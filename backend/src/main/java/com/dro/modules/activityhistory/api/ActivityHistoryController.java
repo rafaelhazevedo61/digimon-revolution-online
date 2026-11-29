@@ -13,5 +13,5 @@ public class ActivityHistoryController {
     @GetMapping public Page page(@RequestHeader("Authorization")String token,
             @RequestParam(defaultValue="ALL")String type,@RequestParam(required=false)String from,
             @RequestParam(required=false)String to,@RequestParam(required=false)String cursor,
-            @RequestParam(defaultValue="20")int size){return service.page(TokenExtractor.extractPlayerId(token),type,from,to,cursor,size);}
+            @RequestParam(defaultValue="20")int size,@RequestParam(defaultValue="")String q){return service.page(TokenExtractor.extractPlayerId(token),type,from,to,cursor,size,q);}
 }

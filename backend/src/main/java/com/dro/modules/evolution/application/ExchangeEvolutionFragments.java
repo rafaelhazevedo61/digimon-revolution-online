@@ -1,5 +1,7 @@
 package com.dro.modules.evolution.application;
 
+import com.dro.modules.activityhistory.application.ProgressionActivityPublisher;
+
 import com.dro.modules.digimon.domain.enums.Stage;
 import com.dro.modules.digimon.infra.DigimonRepository;
 import com.dro.modules.evolution.domain.EvolutionLineStep;
@@ -27,6 +29,7 @@ import java.util.UUID;
 
 @Service
 public class ExchangeEvolutionFragments {
+    private final ProgressionActivityPublisher activityHistory;
     private static final int RATE = 3;
     private static final int MAX_INPUT = 2997;
 
@@ -43,6 +46,15 @@ public class ExchangeEvolutionFragments {
                                       EvolutionLineRepository lines, InventoryRepository inventory,
                                       ItemDefinitionRepository definitions, ConsumeItemUseCase consume,
                                       AddItemUseCase grant, FragmentExchangeDailyRepository daily) {
+        this(players, digimons, lines, inventory, definitions, consume, grant, daily, null);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ExchangeEvolutionFragments(PlayerRepository players, DigimonRepository digimons,
+                                      EvolutionLineRepository lines, InventoryRepository inventory,
+                                      ItemDefinitionRepository definitions, ConsumeItemUseCase consume,
+                                      AddItemUseCase grant, FragmentExchangeDailyRepository daily, ProgressionActivityPublisher activityHistory) {
+        this.activityHistory = activityHistory;
         this.daily = daily;
         this.players = players;
         this.digimons = digimons;
@@ -99,6 +111,7 @@ public class ExchangeEvolutionFragments {
         }
         daily.add(playerId, stage, date, received);
         grant.addMaterialToPlayer(playerId, target, received);
+        if (activityHistory != null) activityHistory.fragments(playerId,digimonId,target.getName(),received,inputs);
         return new Result(target.getName(), received);
     }
 

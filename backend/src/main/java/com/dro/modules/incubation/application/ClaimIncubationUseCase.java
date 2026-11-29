@@ -1,5 +1,7 @@
 package com.dro.modules.incubation.application;
 
+import com.dro.modules.activityhistory.application.ProgressionActivityPublisher;
+
 import com.dro.modules.achievement.application.AchievementGameplayRecorder;
 import com.dro.modules.collection.application.CollectionRegistrationService;
 import com.dro.modules.digitama.application.DigitamaPoolEligibilityService;
@@ -37,6 +39,7 @@ import java.util.UUID;
 
 @Service
 public class ClaimIncubationUseCase {
+    private final ProgressionActivityPublisher activityHistory;
     private final AchievementGameplayRecorder achievementRecorder;
     private final IncubationRepository incubationRepository;
     private final DigimonRepository digimonRepository;
@@ -74,6 +77,7 @@ public class ClaimIncubationUseCase {
         Digimon digimon = createDigimonFromIncubation(playerId, incubation);
         digimonRepository.save(digimon);
         if (achievementRecorder != null) achievementRecorder.birth(digimon);
+        if (activityHistory != null) activityHistory.birth(digimon, DigitamaHatchRules.toDigitamaType(incubation.getDigitamaType()).name());
         if (collectionRegistrationService != null) {
             collectionRegistrationService.registerIfMissing(digimon, "HATCH");
         }
@@ -155,7 +159,6 @@ public class ClaimIncubationUseCase {
         this(incubationRepository, digimonRepository, playerRepository, digitamaPoolRepository, digitamaPoolEligibilityService, tutorialService, activityCalendarService, collectionRegistrationService, null);
     }
 
-    @org.springframework.beans.factory.annotation.Autowired
     public ClaimIncubationUseCase(
             IncubationRepository incubationRepository,
             DigimonRepository digimonRepository,
@@ -166,6 +169,21 @@ public class ClaimIncubationUseCase {
             ActivityCalendarService activityCalendarService,
             CollectionRegistrationService collectionRegistrationService,
             AchievementGameplayRecorder achievementRecorder) {
+        this(incubationRepository, digimonRepository, playerRepository, digitamaPoolRepository, digitamaPoolEligibilityService, tutorialService, activityCalendarService, collectionRegistrationService, achievementRecorder, null);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ClaimIncubationUseCase(
+            IncubationRepository incubationRepository,
+            DigimonRepository digimonRepository,
+            PlayerRepository playerRepository,
+            DigitamaPoolRepository digitamaPoolRepository,
+            DigitamaPoolEligibilityService digitamaPoolEligibilityService,
+            TutorialService tutorialService,
+            ActivityCalendarService activityCalendarService,
+            CollectionRegistrationService collectionRegistrationService,
+            AchievementGameplayRecorder achievementRecorder, ProgressionActivityPublisher activityHistory) {
+        this.activityHistory = activityHistory;
         this.incubationRepository = incubationRepository;
         this.digimonRepository = digimonRepository;
         this.playerRepository = playerRepository;

@@ -1,5 +1,7 @@
 package com.dro.modules.digimon.application;
 
+import com.dro.modules.activityhistory.application.ProgressionActivityPublisher;
+
 import com.dro.modules.digimon.domain.*;
 import com.dro.modules.digimon.domain.enums.*;
 import com.dro.modules.digimon.infra.DigimonInfosRepository;
@@ -40,6 +42,7 @@ import java.util.UUID;
  */
 @Service
 public class RebirthUseCase {
+    private final ProgressionActivityPublisher activityHistory;
     private static final int MAX_IV = 100;
     private static final int REQUIRED_LEVEL = 100;
     private static final double HP_IV_WEIGHT = 0.3;
@@ -109,6 +112,7 @@ public class RebirthUseCase {
             clanMissionProgressTracker.track(playerId, ClanMissionObjectiveType.REBIRTHS_DONE);
         }
         updateActiveDigimonIfNeeded(player, oldDigimon, newDigimon);
+        if (activityHistory != null) activityHistory.rebirth(oldDigimon,newDigimon,bitsCost,digitalDataCost,dataCoreCost,codeInfiniteCost,preserveRarity);
     }
 
     private void removeRebornDigimonFromTeams(UUID playerId, UUID digimonId) {
@@ -325,8 +329,13 @@ public class RebirthUseCase {
         this(digimonRepository, playerRepository, inventoryRepository, missionInstanceRepository, digimonInfosRepository, evolutionLineRepository, equipmentRepository, clanMissionProgressTracker, null, null);
     }
 
-    @Autowired
     public RebirthUseCase(final DigimonRepository digimonRepository, final PlayerRepository playerRepository, final InventoryRepository inventoryRepository, final MissionInstanceRepository missionInstanceRepository, final DigimonInfosRepository digimonInfosRepository, final EvolutionLineRepository evolutionLineRepository, final EquipmentRepository equipmentRepository, final ClanMissionProgressTracker clanMissionProgressTracker, final MissionTeamRepository missionTeamRepository, final CollectionRegistrationService collectionRegistrationService) {
+        this(digimonRepository, playerRepository, inventoryRepository, missionInstanceRepository, digimonInfosRepository, evolutionLineRepository, equipmentRepository, clanMissionProgressTracker, missionTeamRepository, collectionRegistrationService, null);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public RebirthUseCase(final DigimonRepository digimonRepository, final PlayerRepository playerRepository, final InventoryRepository inventoryRepository, final MissionInstanceRepository missionInstanceRepository, final DigimonInfosRepository digimonInfosRepository, final EvolutionLineRepository evolutionLineRepository, final EquipmentRepository equipmentRepository, final ClanMissionProgressTracker clanMissionProgressTracker, final MissionTeamRepository missionTeamRepository, final CollectionRegistrationService collectionRegistrationService, ProgressionActivityPublisher activityHistory) {
+        this.activityHistory = activityHistory;
         this.digimonRepository = digimonRepository;
         this.playerRepository = playerRepository;
         this.inventoryRepository = inventoryRepository;

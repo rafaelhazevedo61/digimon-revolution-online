@@ -43,4 +43,37 @@ class PlayerActivityRecorderTest {
         when(repository.achievementName("A")).thenReturn("Primeiro parceiro");when(repository.itemNames(any())).thenReturn(Map.of("ENERGY_CELL","Célula"));
         recorder.record("a","ACHIEVEMENT_CLAIMED",Map.of("playerId",player.toString(),"achievementCode","A","bits",100,"itemCode","ENERGY_CELL","quantity",1));assertEquals("Primeiro parceiro",captured().summary());
     }
+
+    @Test void birthShowsSafeSnapshot(){
+        recorder.record("birth","DIGIMON_BORN",Map.of("playerId",player.toString(),"digimonName","Botamon",
+                "rarity","RARE","grade","S","digitamaName","Inicial","token","SECRET"));
+        var v=captured();assertEquals(Type.BIRTH,v.type());assertEquals("Botamon",v.summary());
+        assertEquals(List.of("Raridade: Raro","Grade: S","Digitama: Inicial"),v.details());
+        assertFalse(v.toString().contains("SECRET"));
+    }
+    @Test void evolutionShowsSpeciesAndConsumedMaterials(){
+        when(repository.itemNames(any())).thenReturn(Map.of("FRAGMENT_AGUMON","Fragmento de Agumon"));
+        recorder.record("evolve","DIGIMON_EVOLVED",Map.of("playerId",player.toString(),"previousName","Koromon",
+                "digimonName","Meu parceiro","targetName","Agumon","level",8,
+                "items",List.of(Map.of("itemCode","FRAGMENT_AGUMON","quantity",10))));
+        var v=captured();assertEquals(Type.EVOLUTION,v.type());assertEquals("Koromon → Agumon",v.summary());
+        assertTrue(v.details().contains("Parceiro: Meu parceiro"));
+        assertTrue(v.details().contains("Consumido: 10 × Fragmento de Agumon"));
+    }
+    @Test void rebirthShowsResultCostsAndPreservation(){
+        recorder.record("rebirth","DIGIMON_REBORN",Map.of("playerId",player.toString(),"previousName","Greymon",
+                "digimonName","Botamon","rebirthCount",3,"rarity","EPIC","grade","SS",
+                "costBits",1000,"digitalDataCost",20,"preserveRarity",true));
+        var v=captured();assertEquals(Type.REBIRTH,v.type());assertTrue(v.details().contains("Renascimentos: 3"));
+        assertTrue(v.details().contains("Custo: 1000 Bits e 20 Dados Digitais"));
+        assertTrue(v.details().contains("Raridade preservada com cristal"));
+    }
+    @Test void fragmentExchangeSeparatesReceivedFromConsumed(){
+        when(repository.itemNames(any())).thenReturn(Map.of("FRAGMENT_A","Fragmento A"));
+        recorder.record("exchange","EVOLUTION_FRAGMENTS_EXCHANGED",Map.of("playerId",player.toString(),
+                "targetName","Fragmento B","receivedQuantity",2,"items",List.of(Map.of("itemCode","FRAGMENT_A","quantity",6))));
+        var v=captured();assertEquals(Type.FRAGMENT_EXCHANGE,v.type());assertEquals("2 × Fragmento B",v.summary());
+        assertEquals(List.of("Consumido: 6 × Fragmento A"),v.details());assertFalse(v.toString().contains(player.toString()));
+    }
+
 }

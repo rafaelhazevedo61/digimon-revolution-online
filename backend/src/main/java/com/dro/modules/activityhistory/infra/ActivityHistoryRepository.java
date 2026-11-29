@@ -21,16 +21,22 @@ public class ActivityHistoryRepository {
         catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new IllegalStateException(e);}
     }
     public List<Entry> list(UUID player,Type type,Instant from,Instant to,long before,int size){
+        return list(player,type,from,to,before,size,"");
+    }
+    public List<Entry> list(UUID player,Type type,Instant from,Instant to,long before,int size,String search){
+        String pattern="%"+search.toLowerCase(Locale.ROOT).replace("!","!!").replace("%","!%").replace("_","!_")+"%";
         return jdbc.query("""
             SELECT id,activity_type,title,summary,details,occurred_at FROM player_activity_history
             WHERE player_id=? AND occurred_at>=? AND occurred_at<? AND id<?
-              AND (CAST(? AS VARCHAR) IS NULL OR activity_type=?) ORDER BY id DESC LIMIT ?
+              AND (CAST(? AS VARCHAR) IS NULL OR activity_type=?)
+              AND (? = '' OR lower(title || ' ' || summary || ' ' || details::text) LIKE ? ESCAPE '!')
+            ORDER BY id DESC LIMIT ?
             """,(rs,row)->{
                 List<String> details;
                 try{details=mapper.readValue(rs.getString("details"),new TypeReference<List<String>>(){});}
                 catch(Exception e){throw new IllegalStateException("Histórico inválido",e);}
                 return new Entry(rs.getString("id"),Type.valueOf(rs.getString("activity_type")),rs.getString("title"),rs.getString("summary"),details,rs.getTimestamp("occurred_at").toInstant());
-            },player,Timestamp.from(from),Timestamp.from(to),before,type==null?null:type.name(),type==null?null:type.name(),size);
+            },player,Timestamp.from(from),Timestamp.from(to),before,type==null?null:type.name(),type==null?null:type.name(),search,pattern,size);
     }
     public int purge(Instant cutoff){return jdbc.update("""
         DELETE FROM player_activity_history WHERE id IN (

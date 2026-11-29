@@ -16,6 +16,8 @@ public class PlayerActivityRecorder {
     public void record(String eventId,String eventType,Map<String,Object> payload){
         if(payload==null)return;
         Type type=switch(eventType){
+            case "DIGIMON_BORN"->Type.BIRTH;case "DIGIMON_EVOLVED"->Type.EVOLUTION;
+            case "DIGIMON_REBORN"->Type.REBIRTH;case "EVOLUTION_FRAGMENTS_EXCHANGED"->Type.FRAGMENT_EXCHANGE;
             case "MISSION_CLAIMED"->Type.MISSION;case "CHEST_OPENED"->Type.CHEST;
             case "BOSS_CHALLENGED","WORLD_BOSS_ATTACKED"->Type.BOSS;
             case "TOWER_CHALLENGED"->Type.TOWER;case "ACHIEVEMENT_CLAIMED"->Type.ACHIEVEMENT;
@@ -44,6 +46,10 @@ public class PlayerActivityRecorder {
         long xp=number(p,"xpGained");if(xp>0)details.add("+"+xp+" XP");
         String title,summary;
         switch(type){
+            case BIRTH->{title="Digimon nasceu";summary=label(p,"digimonName","Digimon");details.add("Raridade: "+rarityLabel(text(p,"rarity")));details.add("Grade: "+label(p,"grade","Não informada"));details.add("Digitama: "+label(p,"digitamaName","Digitama"));}
+            case EVOLUTION->{title="Digievolução concluída";summary=label(p,"previousName","Digimon")+" → "+label(p,"targetName",label(p,"digimonName","Digimon"));details.add("Parceiro: "+label(p,"digimonName","Digimon"));details.add("Nível: "+number(p,"level"));}
+            case REBIRTH->{title="Renascimento concluído";summary=label(p,"previousName","Digimon")+" → "+label(p,"digimonName","Digimon");details.add("Renascimentos: "+number(p,"rebirthCount"));details.add("Raridade: "+rarityLabel(text(p,"rarity")));details.add("Grade: "+label(p,"grade","Não informada"));details.add("Custo: "+number(p,"costBits")+" Bits e "+number(p,"digitalDataCost")+" Dados Digitais");if(Boolean.TRUE.equals(p.get("preserveRarity")))details.add("Raridade preservada com cristal");}
+            case FRAGMENT_EXCHANGE->{title="Troca de fragmentos";summary=number(p,"receivedQuantity")+" × "+label(p,"targetName","Fragmento de evolução");}
             case MISSION->{title="Missão resgatada";summary=label(p,"missionName","Recompensas da missão recebidas.");}
             case CHEST->{title="Baú aberto";summary=number(p,"chestQuantity")+" × "+names.getOrDefault(text(p,"chestCode"),"Baú");}
             case BOSS->{title=event.equals("WORLD_BOSS_ATTACKED")?"Ataque ao Chefe Mundial":"Desafio de chefe";summary=label(p,"bossName","Chefe")+" · "+(event.equals("WORLD_BOSS_ATTACKED")?"Ataque realizado":text(p,"status").equals("VICTORY")?"Vitória":"Derrota");long damage=number(p,event.equals("WORLD_BOSS_ATTACKED")?"damage":"damageDealt");details.add("Dano causado: "+damage);}
@@ -67,7 +73,7 @@ public class PlayerActivityRecorder {
             boolean equip=!equipment.isBlank()||"EQUIPMENT".equals(value(reward.get("type")))||"EQUIPMENT".equals(value(reward.get("itemType")));
             String name=!equipment.isBlank()?equipment:equip?code:names.getOrDefault(code,"Item de recompensa");
             String rarity=value(reward.containsKey("equipmentRarity")?reward.get("equipmentRarity"):reward.get("rarity"));
-            details.add(quantity+" × "+clip(name,160)+(rarity.isBlank()?"":" · "+rarityLabel(rarity)));
+            details.add(((type==Type.EVOLUTION||type==Type.REBIRTH||type==Type.FRAGMENT_EXCHANGE)?"Consumido: ":"")+quantity+" × "+clip(name,160)+(rarity.isBlank()?"":" · "+rarityLabel(rarity)));
         }
         if(rewards.size()>100)details.add("Há mais itens neste resultado; consulte o inventário e a auditoria com o suporte.");
         String item=text(p,"itemCode");long quantity=number(p,"quantity");

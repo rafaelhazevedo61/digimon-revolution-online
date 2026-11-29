@@ -17,6 +17,12 @@ public class ActivityHistoryService {
     public int retentionDays(){return retentionDays;}
     @Transactional(readOnly=true)
     public Page page(UUID player,String type,String from,String to,String cursor,int size){
+        return page(player,type,from,to,cursor,size,"");
+    }
+    @Transactional(readOnly=true)
+    public Page page(UUID player,String type,String from,String to,String cursor,int size,String query){
+        String search=query==null?"":query.strip();
+        if(search.length()>100)throw new BadRequestException("Busca deve ter no máximo 100 caracteres");
         if(size<1||size>50)throw new BadRequestException("Tamanho da página deve estar entre 1 e 50");
         Type category;
         LocalDate end,start;long before=Long.MAX_VALUE;
@@ -30,7 +36,7 @@ public class ActivityHistoryService {
         if(start.isAfter(end))throw new BadRequestException("A data inicial deve ser anterior ou igual à final");
         Instant cutoff=Instant.now().minus(Duration.ofDays(retentionDays));
         Instant first=start.atStartOfDay(ZONE).toInstant();if(first.isBefore(cutoff))first=cutoff;
-        List<Entry> rows=repository.list(player,category,first,end.plusDays(1).atStartOfDay(ZONE).toInstant(),before,size+1);
+        List<Entry> rows=repository.list(player,category,first,end.plusDays(1).atStartOfDay(ZONE).toInstant(),before,size+1,search);
         boolean more=rows.size()>size;List<Entry> entries=List.copyOf(rows.subList(0,Math.min(rows.size(),size)));
         return new Page(entries,more?entries.get(entries.size()-1).id():null,retentionDays,start,end);
     }
