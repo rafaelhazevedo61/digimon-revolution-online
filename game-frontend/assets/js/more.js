@@ -6,6 +6,7 @@ async function renderMorePage() {
     {
       label: "Combate",
       items: [
+        { route: "expeditions", icon: "◈", title: "Expedição Cooperativa", desc: "Explore com 2–3 jogadores, um parceiro por pessoa" },
         { route: "tower", icon: "♜", title: "Torre Infinita", desc: "Suba com seu time e conquiste recompensas" },
         {
           route: "bosses",
