@@ -4,7 +4,7 @@
 
 Álbum automático por conta, acessível em **Mais → Coleção de Equipamentos**. Cada modelo corresponde a **set + slot** (arma, armadura ou acessório). Tier e raridade não multiplicam a quantidade de modelos: as quatro raridades têm registros próprios dentro de cada modelo.
 
-Não há consumo de peça, botão de registro, bônus de atributos, pontuação de treinador ou novas recompensas neste primeiro protótipo.
+Não há consumo de peça, botão de registro ou bônus de atributos. A V262 acrescenta 24 conquistas com Bits, itens e pontos de treinador, listadas em `CONQUISTAS.md`.
 
 ## Início da contagem — sem retroatividade
 
@@ -49,21 +49,22 @@ O marcador não é mapeado na entidade JPA e fica sob responsabilidade do banco.
 
 A consulta é vinculada à conta. Modelos desconhecidos aparecem com símbolo de interrogação e nome oculto; os filtros combinam busca, set, slot, estado e raridade obtida. Atualiza ao entrar na tela ou clicar Atualizar. Erro oferece nova tentativa; respostas de telas abandonadas são descartadas. Cache PWA v89.
 
+## Conquistas e processamento agendado
+
+A V262 cria `achievement_equipment_models`, snapshot dos modelos ativos por set/slot na implantação das conquistas. As metas de catálogo, slots e sets usam essa lista e não dependem de alterações posteriores nos templates. Os totais são calculados uma vez na migration e persistidos nas definições. As metas comuns de quantidade de modelos, maestrias e Lendários podem contar modelos futuros; tier/refinamento/ascensão consultam os máximos permanentes do álbum.
+
+O trigger do álbum apenas enfileira a conta. A rotina existente de conquistas calcula progresso em lote; não há processamento de conquistas dentro da ação de gameplay nem novo scheduler. A alteração do catálogo enfileira as contas uma vez, aproveitando álbuns já iniciados na V261, sem recuperar estoque anterior.
+
 ## Validação e roteiro
 
-Foram preparados:
-- JUnit: contagem de modelos versus raridades, conclusão de sets, álbum vazio e identidade/autorização da consulta.
-- SQL/PGlite: ausência de backfill, estoque antigo ignorado, inserção nova, forja de peça antiga, máximos, transferência, exclusão, rollback e catálogo desativado.
-- DOM/JSDOM: filtros, texto escapado, modelos ocultos, erro/tentativa, navegação durante carregamento e resposta ultrapassada.
-
-**Nesta sessão não havia ambiente de execução disponível para rodar Maven, PostgreSQL/PGlite ou JSDOM.** Foi feita revisão estática e verificação em JavaScript das funções puras. Executar antes de integrar:
+Executados: compilação Java; testes JUnit da coleção e do processamento de conquistas; testes SQL/PGlite e DOM/JSDOM do álbum; integração SQL da V262, com catálogo real de 27 modelos/9 sets, metas congeladas, raridades, máximos, exclusão e fila agendada.
 
 ```bash
 cd backend
-./mvnw -Dtest=EquipmentCollectionServiceTest test
+./mvnw -Dtest=EquipmentCollectionServiceTest,AchievementProcessorTest,AchievementServiceTest,AchievementProcessingJobTest test
 cd ..
 npm install --prefix /tmp/dro-equipment-tests jsdom @electric-sql/pglite
-NODE_PATH=/tmp/dro-equipment-tests/node_modules node --test scripts/equipment-collection.test.cjs
+NODE_PATH=/tmp/dro-equipment-tests/node_modules node --test scripts/equipment-collection.test.cjs scripts/equipment-achievements.test.cjs
 ```
 
-Homologação: guardar uma peça antes de aplicar V261; confirmar álbum vazio e que equipar/refinar essa peça não a registra. Obter uma nova peça, forjar um tier com peças antigas, consultar os marcos e vender/desmontar uma peça registrada. Confirmar permanência e isolamento entre duas contas. Ainda é necessário validar startup e concorrência em PostgreSQL real.
+Homologação: guardar uma peça antes de aplicar V261; confirmar álbum vazio e que equipar/refinar essa peça não a registra. Obter uma nova peça, forjar um tier com peças antigas, consultar os marcos e vender/desmontar uma peça registrada. Aplicar V262, aguardar o lote de conquistas e conferir progresso/resgate. Confirmar isolamento entre duas contas. Startup completo e carga concorrente com múltiplas instâncias em PostgreSQL real não foram executados; PGlite não substitui essa homologação.

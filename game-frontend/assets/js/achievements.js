@@ -1,4 +1,5 @@
 const ACHIEVEMENT_CATEGORIES = {
+  COLECAO_EQUIPAMENTOS: { name: "Coleção de equipamentos", icon: "🛡" },
   PRIMEIROS_PASSOS: { name: "Primeiros passos", icon: "✧" },
   RARIDADE: { name: "Raridade e talentos", icon: "🎲" },
   EXPLORACAO: { name: "Exploração", icon: "🗺" },

@@ -1,8 +1,8 @@
 # Conquistas — catálogo completo
 
-O catálogo contém **101 conquistas permanentes por conta**, em **13 categorias**. Acesso: **Mais → Conquistas**. Cada recompensa pode ser resgatada uma única vez por conta, independentemente do Digimon ativo.
+O catálogo contém **125 conquistas permanentes por conta**, em **14 categorias**. Acesso: **Mais → Conquistas**. Cada recompensa pode ser resgatada uma única vez por conta, independentemente do Digimon ativo.
 
-Fontes: [V250 — catálogo inicial](../db/migration/V250__achievement_prototype_and_vip_pass.sql) e [V251 — expansão para 100](../db/migration/V251__expand_achievements_to_100.sql). A expansão preserva as 33 definições originais e seus resgates. A [V252](../db/migration/V252__scheduled_achievement_processing.sql) acrescenta o processamento agendado, sem mudar as 100 metas ou recompensas originais. A V259 acrescenta a conquista de leitura do Guia do Treinador.
+Fontes: [V250 — catálogo inicial](../db/migration/V250__achievement_prototype_and_vip_pass.sql) e [V251 — expansão para 100](../db/migration/V251__expand_achievements_to_100.sql). A expansão preserva as 33 definições originais e seus resgates. A [V252](../db/migration/V252__scheduled_achievement_processing.sql) acrescenta o processamento agendado, sem mudar as 100 metas ou recompensas originais. A V259 acrescenta a conquista de leitura do Guia do Treinador. A V262 acrescenta 24 conquistas da coleção de equipamentos, sem importar o estoque antigo.
 
 As metas acumulam o progresso entre etapas. Os Bits são creditados à conta e os itens ficam no inventário até o uso. O progresso é processado em segundo plano, com intervalo padrão de 30 segundos entre lotes de até 100 contas pendentes. Abrir/atualizar a página consulta o resultado já processado; resgatar não força um recálculo.
 
@@ -242,3 +242,36 @@ Os 30 segundos são um intervalo de execução, não um prazo garantido: backlog
 As leituras já salvas antes da V259 contam. Cada leitura nova apenas enfileira a conta na rotina existente; não recalcula as conquistas no clique. A definição nova também enfileira as contas para avaliação retroativa. A conclusão e o resgate são os mesmos das outras conquistas: recompensa única, transacional, de **500 Bits + 1 Carga de Energia Total**, e **25 pontos de treinador** por concluir, sem exigir resgate.
 
 A lista de 12 tópicos está congelada para esta meta. Tópicos futuros/desconhecidos não substituem uma leitura obrigatória nem retiram uma conquista concluída; alterações futuras precisam de decisão explícita no catálogo. Não muda as seis etapas nem os resgates do tutorial inicial.
+
+## Coleção de equipamentos
+
+Contam apenas os registros permanentes do álbum (V261), incluindo novas aquisições e forjas de tier. Estoque antigo não é importado. Venda, quebra ou consumo não apagam progresso. A lista congelada da V262 contém 27 modelos de 9 sets (9 modelos por slot) no catálogo inicial. Novos modelos não substituem modelos faltantes nas metas de completar esse catálogo.
+
+| Código | Conquista | Condição | Bits | Item recebido | Pontos de treinador |
+|---|---|---|---:|---|---:|
+| `EQ_ALBUM_MODELS_1` | Arsenal descoberto — 1 | Registre 1 modelos na coleção de equipamentos. | 250 | 2 × Célula de Energia | 25 |
+| `EQ_ALBUM_MODELS_5` | Arsenal descoberto — 5 | Registre 5 modelos na coleção de equipamentos. | 750 | 2 × Disco de XP +3% | 25 |
+| `EQ_ALBUM_MODELS_10` | Arsenal descoberto — 10 | Registre 10 modelos na coleção de equipamentos. | 1.500 | 1 × Carga de Energia Total | 25 |
+| `EQ_ALBUM_MODELS_20` | Arsenal descoberto — 20 | Registre 20 modelos na coleção de equipamentos. | 3.000 | 1 × Cristal de Preservação de Raridade | 50 |
+| `EQ_ALBUM_ALL_MODELS` | Arquivo completo | Descubra todos os modelos do catálogo congelado na V262. | 5.000 | 1 × Passe VIP de 1 Dia | 50 |
+| `EQ_ALBUM_SETS_1` | Conjuntos reunidos — 1 | Descubra os três slots de 1 sets do catálogo da V262. | 750 | 1 × Carga de Energia Total | 25 |
+| `EQ_ALBUM_SETS_3` | Conjuntos reunidos — 3 | Descubra os três slots de 3 sets do catálogo da V262. | 2.000 | 1 × Cristal de Preservação de Raridade | 25 |
+| `EQ_ALBUM_SETS_5` | Conjuntos reunidos — 5 | Descubra os três slots de 5 sets do catálogo da V262. | 3.500 | 1 × Núcleo de Ascensão | 50 |
+| `EQ_ALBUM_ALL_SETS` | Todos os conjuntos | Complete todos os sets do catálogo congelado na V262. | 6.000 | 1 × Passe VIP de 1 Dia | 100 |
+| `EQ_ALBUM_ALL_WEAPONS` | Especialista em armas | Descubra todos os modelos de armas do catálogo da V262. | 2.500 | 1 × Dado de Raridade | 50 |
+| `EQ_ALBUM_ALL_ARMORS` | Especialista em armaduras | Descubra todos os modelos de armaduras do catálogo da V262. | 2.500 | 1 × Dado de Raridade | 50 |
+| `EQ_ALBUM_ALL_ACCESSORIES` | Especialista em acessórios | Descubra todos os modelos de acessórios do catálogo da V262. | 2.500 | 1 × Dado de Raridade | 50 |
+| `EQ_ALBUM_MASTERED_1` | Todas as cores — 1 | Registre 1 modelos nas quatro raridades. | 1.500 | 1 × Cristal de Preservação de Raridade | 25 |
+| `EQ_ALBUM_MASTERED_3` | Todas as cores — 3 | Registre 3 modelos nas quatro raridades. | 3.000 | 1 × Dado de Raridade | 50 |
+| `EQ_ALBUM_MASTERED_5` | Todas as cores — 5 | Registre 5 modelos nas quatro raridades. | 5.000 | 1 × Passe VIP de 1 Dia | 50 |
+| `EQ_ALBUM_LEGENDARY_1` | Arsenal lendário — 1 | Registre 1 modelos Lendários no álbum. | 1.000 | 1 × Carga de Energia Total | 25 |
+| `EQ_ALBUM_LEGENDARY_5` | Arsenal lendário — 5 | Registre 5 modelos Lendários no álbum. | 3.000 | 1 × Cristal de Preservação de Raridade | 50 |
+| `EQ_ALBUM_LEGENDARY_10` | Arsenal lendário — 10 | Registre 10 modelos Lendários no álbum. | 6.000 | 1 × Passe VIP de 1 Dia | 100 |
+| `EQ_ALBUM_TIER_3` | Evolução do arsenal — T3 | Registre no álbum uma peça T3 ou superior. | 750 | 1 × Disco de XP +3% | 25 |
+| `EQ_ALBUM_TIER_5` | Evolução do arsenal — T5 | Registre no álbum uma peça T5 ou superior. | 2.000 | 1 × Carga de Energia Total | 25 |
+| `EQ_ALBUM_TIER_7` | Evolução do arsenal — T7 | Registre no álbum uma peça T7 ou superior. | 3.500 | 1 × Núcleo de Ascensão | 50 |
+| `EQ_ALBUM_TIER_10` | Evolução do arsenal — T10 | Registre no álbum uma peça T10 ou superior. | 7.500 | 1 × Passe VIP de 1 Dia | 100 |
+| `EQ_ALBUM_REFINE_10` | Brilho máximo | Registre refinamento +10 em uma peça elegível do álbum. | 3.000 | 1 × Cristal de Preservação de Raridade | 50 |
+| `EQ_ALBUM_ASCEND_3` | Obra-prima do arsenal | Registre ascensão 3 em uma peça elegível do álbum. | 5.000 | 2 × Núcleo de Ascensão | 50 |
+
+As metas de 1/5/10/20 modelos, maestrias e Lendários podem contar modelos novos futuros; as metas de catálogo, slots e sets usam o snapshot da V262. Os recordes de refinamento e ascensão são do álbum, não das antigas métricas de inventário. As recompensas seguem o resgate individual único existente, e os pontos usam as faixas 25/50/100 do ranking.

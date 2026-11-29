@@ -9,6 +9,8 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Conquistas da coleção de equipamentos**: 24 metas de modelos, sets, slots, raridades e aprimoramentos do álbum; Bits, itens e pontos de treinador, processamento agendado e catálogo congelado para metas completas. Total de 125 conquistas.
+
 - **Coleção de Equipamentos**: álbum automático para novas aquisições e forjas de tier, sem registrar o estoque antigo. Modelos por set/slot, raridades, recordes e filtros, com persistência após venda ou consumo. Regras em `COLECAO-DE-EQUIPAMENTOS.md`.
 
 - **Baú de Contribuição**: recompensa pessoal ao resgatar missões de clã, preservando XP e HM do clã; pool de sete itens, apresentação separada das recompensas e resgate transacional com bloqueios contra duplicação. Regras em `BAU-DE-CONTRIBUICAO.md`.
