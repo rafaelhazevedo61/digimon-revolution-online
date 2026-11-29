@@ -25,6 +25,7 @@ const routes = {
   "arena-shop": renderArenaShopPage,
   storage: renderStoragePage,
   collection: renderCollectionPage,
+  "equipment-collection": renderEquipmentCollectionPage,
   clans: renderClansPage,
   "clan-ranking": (p) => renderRankingPage({ ...p, tab: "clans" }),
   "world-boss": renderWorldBossPage,

@@ -76,3 +76,7 @@ LIMIT 20;
 ```
 
 Homologar com múltiplas instâncias reais e PostgreSQL antes de afirmar capacidade de carga. A implementação não fixa uma promessa de quantos usuários simultâneos suporta; ajustar intervalo/lote conforme duração dos lotes, idade da fila e taxa de falhas.
+
+### Coleção de equipamentos (V262)
+
+Inserções e atualizações do álbum permanente enfileiram a conta pela função existente. O worker consulta uma única agregação adicional para as 11 métricas do álbum. Não consulta inventário nem importa peças antigas. Novas metas de completar catálogo/sets/slots usam o snapshot `achievement_equipment_models`. A migration do catálogo provoca uma reavaliação única das contas, preservando álbuns já iniciados e todos os resgates anteriores.

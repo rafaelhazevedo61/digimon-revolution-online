@@ -119,6 +119,7 @@ public class AchievementRepository {
                 SELECT COUNT(*) FROM trainer_guide_read_topics WHERE player_id = ?
                     AND topic IN ('COLLECTION', 'ACHIEVEMENTS', 'ENERGY', 'INCUBATION', 'TEAMS', 'BOSSES', 'ARENA', 'TOWER', 'RANKING', 'FORGE', 'REBIRTH', 'VIP')
                 """, playerId));
+        result.putAll(EquipmentCollectionAchievementMetrics.read(jdbc, playerId));
         return result;
     }
 

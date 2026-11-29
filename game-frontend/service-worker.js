@@ -1,4 +1,4 @@
-const CACHE_NAME = "dro-cache-v88";
+const CACHE_NAME = "dro-cache-v90";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
@@ -32,6 +32,8 @@ const STATIC_ASSETS = [
   "/assets/css/tower.css",
   "/assets/css/achievements.css",
   "/assets/js/collection.js",
+  "/assets/js/equipment-collection.js",
+  "/assets/css/equipment-collection.css",
   "/assets/img/world-boss-apocalymon.png"
 ];
 

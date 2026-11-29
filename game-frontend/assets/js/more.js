@@ -32,6 +32,7 @@ async function renderMorePage() {
     {
       label: "Atividades",
       items: [
+        { route: "equipment-collection", icon: "🛡", title: "Coleção de Equipamentos", desc: "Descubra modelos, raridades e complete sets" },
         {
           route: "achievements",
           icon: "🏆",
