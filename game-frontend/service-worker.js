@@ -1,4 +1,4 @@
-const CACHE_NAME = "dro-cache-v91";
+const CACHE_NAME = "dro-cache-v92";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
