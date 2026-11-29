@@ -9,6 +9,8 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Expedição Cooperativa PvE**: salas públicas ou por código para 2–3 jogadores, um Digimon por pessoa, confirmação de prontidão e três encontros imediatos com HP contínuo. Duas dificuldades, três tentativas diárias, Bits e baús individuais, resultado persistido e proteção contra resgates repetidos. Regras em `EXPEDICOES-COOPERATIVAS.md`.
+
 - **Conquistas da coleção de equipamentos**: 24 metas de modelos, sets, slots, raridades e aprimoramentos do álbum; Bits, itens e pontos de treinador, processamento agendado e catálogo congelado para metas completas. Total de 125 conquistas.
 
 - **Coleção de Equipamentos**: álbum automático para novas aquisições e forjas de tier, sem registrar o estoque antigo. Modelos por set/slot, raridades, recordes e filtros, com persistência após venda ou consumo. Regras em `COLECAO-DE-EQUIPAMENTOS.md`.

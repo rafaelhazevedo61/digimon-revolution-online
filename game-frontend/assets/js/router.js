@@ -34,6 +34,7 @@ const routes = {
   vip: renderVipPage,
   achievements: renderAchievementsPage,
   tower: renderTowerPage,
+  expeditions: renderExpeditionsPage,
   settings: renderSettingsPage
 };
 

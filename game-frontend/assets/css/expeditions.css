@@ -1,0 +1,82 @@
+/* A expedição ocupa a área de conteúdo do desktop, sem herdar o limite mobile global. */
+#app > .expedition-page-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(16px, 2.5vw, 32px) clamp(16px, 2.5vw, 32px) 96px;
+  box-sizing: border-box;
+}
+.expedition-page { color: #e2e8f0; min-width: 0; container: expedition / inline-size; }
+.expedition-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.expedition-header > div { min-width: 0; flex: 1 1 300px; }
+.expedition-header h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+.expedition-header p, .expedition-note { font-size: .8rem; color: #94a3b8; line-height: 1.75; }
+.expedition-header button { flex-shrink: 0; }
+.expedition-kicker { color: #67e8f9 !important; font-size: .7rem !important; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+.expedition-banner { border: 1px solid #155e75; background: #08334470; padding: 16px 20px; border-radius: 14px; margin-bottom: 24px; font-size: .82rem; line-height: 1.7; }
+/* Uma coluna é o padrão; duas apenas quando o conteúdo realmente tem largura. */
+.expedition-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; }
+.expedition-layout > section { min-width: 0; }
+.expedition-secondary-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 18px; margin-top: 4px; }
+.expedition-page .card { margin-bottom: 18px; min-width: 0; border-radius: 16px; padding: 22px; }
+.expedition-page h3 { font-weight: 750; font-size: 1.05rem; margin-bottom: 14px; }
+.expedition-setup { display: grid; gap: 16px; }
+.expedition-setup label { display: grid; gap: 8px; font-size: .78rem; color: #cbd5e1; }
+.expedition-setup select, .expedition-setup input:not([type=checkbox]) { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #475569; background: #0f172a; border-radius: 10px; color: #e2e8f0; font-size: .8rem; text-overflow: ellipsis; }
+.expedition-checkbox { display: flex !important; align-items: center; line-height: 1.5; }
+.expedition-list-room { display: grid; text-align: left; gap: 8px; padding: 14px; border: 1px solid #334155; border-radius: 10px; width: 100%; margin-top: 12px; background: #0f172a; font-size: .78rem; overflow-wrap: anywhere; }
+.expedition-list-room strong { color: #67e8f9; letter-spacing: .05em; }
+.expedition-room { border: 1px solid #164e63; background: radial-gradient(ellipse at top right, #164e6338, transparent 60%), #0f172acc; }
+.expedition-room > .expedition-kicker { overflow-wrap: anywhere; user-select: text; }
+.expedition-room-roster-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #334155; padding-top: 22px; margin: 22px 0 14px; }
+.expedition-room-roster-heading h4 { font-weight: 700; font-size: .9rem; }
+.expedition-room-roster-heading > span { color: #94a3b8; font-size: .75rem; }
+/* Nenhum card de participante fica menor que 170px, mesmo num painel estreito. */
+.expedition-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; margin: 0 0 24px; }
+.expedition-members article { min-width: 0; box-sizing: border-box; border: 1px solid #334155; border-radius: 14px; padding: 18px 14px; background: #02061766; font-size: .78rem; word-break: normal; overflow-wrap: normal; }
+.expedition-member { display: flex; flex-direction: column; gap: 14px; }
+.expedition-member.is-ready { border-color: #0e7490; }
+.expedition-member-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.expedition-member-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #67e8f9; background: #083344; font-size: 1.4rem; flex-shrink: 0; }
+.expedition-member-role { color: #94a3b8; font-size: .68rem; }
+.expedition-member-username { font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.expedition-member-partner { display: grid; gap: 6px; }
+.expedition-member-partner strong { color: #e2e8f0; font-size: .85rem; overflow-wrap: anywhere; }
+.expedition-member-partner span { color: #94a3b8; font-size: .68rem; }
+.expedition-member-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; border-top: 1px solid #334155; padding-top: 14px; }
+.expedition-member-stats dt { color: #94a3b8; font-size: .6rem; white-space: nowrap; }
+.expedition-member-stats dd { font-weight: 750; font-size: .78rem; margin-top: 5px; overflow-wrap: anywhere; }
+.expedition-member-ready { color: #94a3b8; font-size: .7rem; line-height: 1.5; margin-top: auto; padding-top: 4px; }
+.is-ready .expedition-member-ready { color: #67e8f9; }
+.expedition-members .expedition-empty-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; border-style: dashed; color: #94a3b8; min-height: 220px; }
+.expedition-empty-slot > span { font-size: 2rem; font-weight: 300; color: #475569; }
+.expedition-empty-slot strong { color: #cbd5e1; font-size: .8rem; line-height: 1.4; }
+.expedition-empty-slot p { font-size: .72rem; line-height: 1.65; max-width: 150px; }
+.expedition-room-empty { display: grid; align-content: center; justify-items: center; text-align: center; min-height: 360px; border: 1px dashed #334155; }
+.expedition-room-empty > span { font-size: 3rem; color: #155e75; margin-bottom: 18px; }
+.expedition-room-empty p { color: #94a3b8; line-height: 1.8; max-width: 420px; font-size: .85rem; }
+.expedition-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.expedition-actions button { font-size: .78rem; white-space: normal; line-height: 1.5; }
+.expedition-page button:disabled { opacity: .4; cursor: not-allowed; }
+.expedition-result { border-top: 1px solid #155e75; padding-top: 24px; margin-top: 24px; }
+.expedition-result > p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; font-size: .82rem; margin: 14px 0; line-height: 1.6; }
+.expedition-result > p > span { white-space: nowrap; }
+.expedition-result h4 { color: #67e8f9; margin: 24px 0 14px; font-weight: 700; }
+.expedition-result details, .expedition-challenges { font-size: .78rem; line-height: 1.85; }
+.expedition-result details { padding: 14px 0; border-top: 1px solid #334155; }
+.expedition-page summary { cursor: pointer; color: #67e8f9; }
+.expedition-challenges h3 { margin-top: 20px; }
+@container expedition (min-width: 980px) {
+  .expedition-layout { grid-template-columns: minmax(300px, 340px) minmax(0, 1fr); }
+  .expedition-secondary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .expedition-page .card { padding: 18px; }
+  .expedition-layout { gap: 16px; }
+  .expedition-banner { padding: 14px 16px; }
+  .expedition-actions { display: grid; }
+  .expedition-actions button { width: 100%; }
+  .expedition-members .expedition-empty-slot { min-height: 110px; gap: 6px; }
+  .expedition-empty-slot > span { font-size: 1.5rem; }
+  .expedition-empty-slot p { display: none; }
+}
