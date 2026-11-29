@@ -111,6 +111,12 @@ class AttackWorldBossUseCaseTest {
 
     @BeforeEach
     void setUp() {
+        // O resumo de derrota lê os ataques já persistidos, inclusive o golpe atual.
+        List<WorldBossAttack> savedAttacks = new java.util.ArrayList<>();
+        lenient().when(worldBossAttackRepository.save(any(WorldBossAttack.class))).thenAnswer(invocation -> {
+            WorldBossAttack attack = invocation.getArgument(0); savedAttacks.add(attack); return attack;
+        });
+        lenient().when(worldBossAttackRepository.findByWorldBossIdOrderByCreatedAtDesc(any())).thenAnswer(invocation -> List.copyOf(savedAttacks));
         playerId = UUID.randomUUID();
         digimonId = UUID.randomUUID();
         token = createToken(playerId);

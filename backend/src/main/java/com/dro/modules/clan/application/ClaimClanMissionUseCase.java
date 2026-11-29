@@ -25,6 +25,7 @@ import java.util.UUID;
  */
 @Service
 public class ClaimClanMissionUseCase {
+    private final com.dro.shared.audit.TransactionAuditPublisher history;
     private final PlayerRepository playerRepository;
     private final ClanRepository clanRepository;
     private final ClanMissionRepository clanMissionRepository;
@@ -67,10 +68,14 @@ public class ClaimClanMissionUseCase {
         active.setCompletedAt(LocalDateTime.now());
         clanRepository.save(clan);
         playerClanMissionRepository.save(active);
+        if (history != null) history.success("clan-mission:" + active.getId(), "CLAN_MISSION_CLAIMED", "ClanMission", active.getId().toString(),
+                java.util.Map.of("playerId", playerId.toString(), "missionName", mission.getTitle(), "clanXp", mission.getClanXpReward(),
+                        "honorMarks", finalHonorMarks, "itemCode", ClanMissionResponseMapper.CONTRIBUTION_CHEST_CODE, "quantity", 1));
         return mapper.toPlayerMission(active, mission);
     }
 
-    public ClaimClanMissionUseCase(final PlayerRepository playerRepository, final ClanRepository clanRepository, final ClanMissionRepository clanMissionRepository, final PlayerClanMissionRepository playerClanMissionRepository, final ClanBonusService clanBonusService, final ClanMissionResponseMapper mapper, final AddItemUseCase addItemUseCase, final ItemDefinitionRepository itemDefinitionRepository) {
+    public ClaimClanMissionUseCase(final PlayerRepository playerRepository, final ClanRepository clanRepository, final ClanMissionRepository clanMissionRepository, final PlayerClanMissionRepository playerClanMissionRepository, final ClanBonusService clanBonusService, final ClanMissionResponseMapper mapper, final AddItemUseCase addItemUseCase, final ItemDefinitionRepository itemDefinitionRepository, com.dro.shared.audit.TransactionAuditPublisher history) {
+        this.history = history;
         this.playerRepository = playerRepository;
         this.clanRepository = clanRepository;
         this.clanMissionRepository = clanMissionRepository;

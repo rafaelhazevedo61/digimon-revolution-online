@@ -114,7 +114,7 @@ public class ExpeditionService {
         List<Health> health=new ArrayList<>();
         for(int i=0;i<members.size();i++){var m=members.get(i);health.add(new Health(m.playerId(),m.username(),m.digimonId(),partners.get(m.digimonId()).getName(),stats.get(i).hp(),battle.remainingHp().get(i)));rooms.countAttempt(m.playerId(),day);}
         var result=new Result(request.requestId(),battle.won(),battle.won()?def.bits():0,battle.won()?def.chests():0,List.copyOf(health),battle.waves());rooms.finish(r.id(),result);
-        audit.success("cooperative-expedition:"+r.id(),"COOPERATIVE_EXPEDITION_FINISHED","Expedition",r.id().toString(),Map.of("leaderId",id.toString(),"difficulty",r.difficulty(),"participants",members.size(),"won",battle.won()));
+        audit.success("cooperative-expedition:"+r.id(),"COOPERATIVE_EXPEDITION_FINISHED","Expedition",r.id().toString(),Map.of("leaderId",id.toString(),"difficulty",r.difficulty(),"participants",members.size(),"participantIds",members.stream().map(m->m.playerId().toString()).toList(),"bits",result.bits(),"itemCode","CHEST_COOPERATIVE_EXPEDITION","quantity",result.chests(),"won",battle.won()));
         return room(id,code);
     }
 }

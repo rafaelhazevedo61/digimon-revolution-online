@@ -220,6 +220,7 @@ public class ChallengeBossUseCase {
         payload.put("operation", "challenge");
         payload.put("playerId", playerId.toString());
         payload.put("bossCode", boss.getCode());
+        payload.put("bossName", boss.getName());
         payload.put("bossType", boss.getBossType().name());
         payload.put("status", attempt.getStatus().name());
         payload.put("damageDealt", attempt.getDamageDealt());

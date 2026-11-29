@@ -1,0 +1,46 @@
+package com.dro.modules.activityhistory.application;
+
+import com.dro.modules.activityhistory.api.ActivityHistoryDtos.*;
+import com.dro.modules.activityhistory.infra.ActivityHistoryRepository;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class PlayerActivityRecorderTest {
+    final ActivityHistoryRepository repository=mock(ActivityHistoryRepository.class);
+    final PlayerActivityRecorder recorder=new PlayerActivityRecorder(repository);
+    final UUID player=UUID.randomUUID();
+    View captured(){var cap=ArgumentCaptor.forClass(View.class);verify(repository).record(eq(player),anyString(),cap.capture());return cap.getValue();}
+    @Test void ignoresAdminAndUnknownEventsEvenWithPlayerId(){recorder.record("x","ADMIN_CHEST_UPDATED",Map.of("playerId",player.toString()));recorder.record("y","UNSUPPORTED",Map.of("playerId",player.toString()));verifyNoInteractions(repository);}
+    @Test void missionUsesActualRewardLinesWithoutTechnicalFields(){
+        when(repository.itemNames(any())).thenReturn(Map.of("ENERGY_CELL","Célula de Energia"));
+        recorder.record("m","MISSION_CLAIMED",Map.of("playerId",player.toString(),"missionName","Savana","bitsGained",500,"xpGained",50,"items",List.of(Map.of("itemCode","ENERGY_CELL","quantity",2)),"correlationId","SECRET","password","SECRET"));
+        var view=captured();assertEquals(Type.MISSION,view.type());assertEquals("Savana",view.summary());assertEquals(List.of("+500 Bits","+50 XP","2 × Célula de Energia"),view.details());assertFalse(view.toString().contains("SECRET"));
+    }
+    @Test void chestShowsOnlyCreditedItemsAndExplainsDiscardedExcess(){
+        when(repository.itemNames(any())).thenReturn(Map.of("CHEST_X","Baú X","ENERGY_CELL","Célula"));
+        recorder.record("c","CHEST_OPENED",Map.of("playerId",player.toString(),"chestCode","CHEST_X","chestQuantity",2,"items",List.of(Map.of("itemType","ENERGY_CELL","quantity",3,"rarity","COMMON")),"itemsAtStackLimit",List.of("Célula")));
+        var view=captured();assertEquals("2 × Baú X",view.summary());assertEquals(2,view.details().size());assertTrue(view.details().get(0).contains("3 × Célula"));assertTrue(view.details().get(1).contains("descartados"));
+    }
+    @Test void equipmentAcceptsActorOnlyForAllowlistedEquipmentEvents(){
+        recorder.record("r","EQUIPMENT_REFINED",Map.of("actorId",player.toString(),"equipmentName","Garra","success",false,"destroyed",true,"newLevel",8,"costBits",200));
+        var view=captured();assertTrue(view.summary().contains("destruída"));assertEquals(List.of("Custo: 200 Bits"),view.details());
+    }
+    @Test void invalidOwnerNeverCreatesHistory(){recorder.record("r","CHEST_OPENED",Map.of("playerId","invalid","actorId",player.toString()));verifyNoInteractions(repository);}
+    @Test void cooperativeEventFansOutOnlyToParticipantsAndDoesNotExposeTheirIds(){
+        UUID other=UUID.randomUUID();when(repository.itemNames(any())).thenReturn(Map.of("CHEST_COOPERATIVE_EXPEDITION","Baú de Expedição"));
+        recorder.record("coop","COOPERATIVE_EXPEDITION_FINISHED",Map.of("participantIds",List.of(player.toString(),other.toString()),"leaderId",player.toString(),"won",true,"difficulty","NORMAL","bits",800,"itemCode","CHEST_COOPERATIVE_EXPEDITION","quantity",1));
+        var cap=ArgumentCaptor.forClass(View.class);verify(repository).record(eq(player),eq("coop"),cap.capture());verify(repository).record(eq(other),eq("coop"),any());assertFalse(cap.getValue().toString().contains(other.toString()));assertTrue(cap.getValue().details().contains("+800 Bits"));
+    }
+    @Test void bossChestDropIsNotDuplicatedByMetadata(){
+        when(repository.itemNames(any())).thenReturn(Map.of("CHEST_X","Baú"));
+        recorder.record("boss","BOSS_CHALLENGED",Map.of("playerId",player.toString(),"status","VICTORY","chestCode","CHEST_X","drops",List.of(Map.of("code","CHEST_X","quantity",1,"type","CHEST"))));
+        assertEquals(1,captured().details().stream().filter(x->x.contains("× Baú")).count());
+    }
+    @Test void achievementUsesHumanNameAndOnlyPersonalReward(){
+        when(repository.achievementName("A")).thenReturn("Primeiro parceiro");when(repository.itemNames(any())).thenReturn(Map.of("ENERGY_CELL","Célula"));
+        recorder.record("a","ACHIEVEMENT_CLAIMED",Map.of("playerId",player.toString(),"achievementCode","A","bits",100,"itemCode","ENERGY_CELL","quantity",1));assertEquals("Primeiro parceiro",captured().summary());
+    }
+}

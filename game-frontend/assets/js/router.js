@@ -35,6 +35,7 @@ const routes = {
   achievements: renderAchievementsPage,
   tower: renderTowerPage,
   expeditions: renderExpeditionsPage,
+  "activity-history": renderActivityHistoryPage,
   settings: renderSettingsPage
 };
 

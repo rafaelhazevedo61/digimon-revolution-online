@@ -100,7 +100,7 @@ public class TowerService {
                 config.isTowerCooldownEnabled() ? now.plusSeconds(TowerRules.COOLDOWN_SECONDS) : now, result);
         repository.save(playerId, updated);
         audit.success("tower:" + playerId + ":" + result.requestId(), "TOWER_CHALLENGED", "Player", playerId.toString(),
-                Map.of("floor", result.floor(), "won", result.won(), "rounds", result.rounds(),
+                Map.of("playerId", playerId.toString(), "itemCode", reward.itemCode() == null ? "" : reward.itemCode(), "floor", result.floor(), "won", result.won(), "rounds", result.rounds(),
                         "teamId", request.teamId().toString(), "bits", reward.bits(), "quantity", reward.quantity()));
         return page(updated, now);
     }

@@ -173,6 +173,9 @@ public class AttackWorldBossUseCase {
         payload.put("operation", "attack");
         payload.put("playerId", playerId.toString());
         payload.put("bossCode", boss.getCode());
+        payload.put("bossName", boss.getName());
+        payload.put("bitsGained", attack.getBitsGained());
+        payload.put("xpGained", attack.getXpGained());
         payload.put("worldBossId", instance.getId().toString());
         payload.put("damage", attack.getDamage());
         payload.put("remainingHpAfter", attack.getRemainingHpAfter());
