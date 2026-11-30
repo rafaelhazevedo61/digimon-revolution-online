@@ -668,7 +668,7 @@ function incubShowDigitamaPicker(incubatorType, slotNumber, digitamas) {
               const type = String(item.itemType || "");
               const name = item.itemDefinition?.name || incubItemName(type);
               return `<button type="button" class="card-sm text-center hover:border-cyan-500" onclick="incubStartFromPicker('${escapeAttr(incubatorType)}', '${escapeAttr(type)}', ${Number(slotNumber)})">
-                <span class="text-3xl block mb-2">${incubDigitamaEmoji(type)}</span>
+                <span class="incub-picker-egg">${incubDigitamaVisual(type)}</span>
                 <p class="text-xs font-bold text-slate-200">${escapeHtml(name.replace(/^Digitama /i, ""))}</p>
                 <p class="text-[11px] text-slate-500 mt-1">Qtd: ${Number(item.quantity) || 0}</p>
               </button>`;
@@ -805,10 +805,9 @@ async function incubRenderStart(response) {
         ${digitamas.map(d => {
           const def = d.itemDefinition;
           const name = def ? def.name : incubItemName(d.itemType);
-          const emoji = incubDigitamaEmoji(d.itemType);
           return `
             <button class="card-sm flex items-center gap-3 text-left w-full incub-select-btn" data-type="digitama" data-value="${escapeAttr(d.itemType)}" onclick="incubSelect(this, 'digitama')">
-              <span class="text-2xl">${emoji}</span>
+              ${incubDigitamaVisual(d.itemType)}
               <div class="flex-1"><p class="font-bold text-sm">${escapeHtml(name)}</p><p class="text-xs text-slate-500">Qtd: ${d.quantity}</p></div>
             </button>
           `;
@@ -919,6 +918,13 @@ function incubItemName(type) {
     INCUBATOR_LEGENDARY: "Incubadora Lendária"
   };
   return map[type] || type;
+}
+
+function incubDigitamaVisual(type) {
+  const element = String(type || "").replace(/^DIGITAMA_/, "").toLowerCase();
+  const themes = new Set(["fire", "water", "nature", "earth", "wind", "light", "dark", "thunder", "neutral", "ice", "steel"]);
+  const theme = themes.has(element) ? element : "neutral";
+  return `<span class="starter-egg starter-egg--${theme} incub-selection-egg" aria-hidden="true"></span>`;
 }
 
 function incubDigitamaEmoji(type) {
