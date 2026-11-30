@@ -1,5 +1,7 @@
 package com.dro.modules.digimon.application;
 
+import com.dro.modules.activityhistory.application.ProgressionActivityPublisher;
+
 import com.dro.modules.collection.application.CollectionRegistrationService;
 import com.dro.modules.digimon.domain.*;
 import com.dro.modules.digimon.domain.enums.Stage;
@@ -29,6 +31,7 @@ import java.util.UUID;
 
 @Service
 public class EvolveDigimonUseCase {
+    private final ProgressionActivityPublisher activityHistory;
     private static final double HP_IV_WEIGHT = 0.3;
     private static final double ATTACK_IV_WEIGHT = 0.2;
     private static final double DEFENSE_IV_WEIGHT = 0.2;
@@ -62,6 +65,7 @@ public class EvolveDigimonUseCase {
         validateLevel(digimon, nextStep);
         consumeRequiredMaterials(digimon.getId(), nextStep);
 
+        String previousName = digimon.getName();
         DigimonInfos nextInfo = nextStep.getDigimonInfo();
         DigimonInfos currentInfo = digimonInfosRepository.findById(digimon.getDigimonInfoId()).orElse(null);
         boolean hasCustomName = currentInfo == null || !digimon.getName().equals(currentInfo.getName());
@@ -77,6 +81,11 @@ public class EvolveDigimonUseCase {
             collectionRegistrationService.registerIfMissing(digimon, "EVOLUTION");
         }
         tutorialService.completeStep(playerId, TutorialStep.EVOLVE_DIGIMON);
+        if (activityHistory != null) {
+            List<java.util.Map<String,Object>> materials = nextStep.getMaterials().stream()
+                    .map(m -> java.util.Map.<String,Object>of("itemCode",m.getMaterialCode(),"quantity",m.getQuantity())).toList();
+            activityHistory.evolution(digimon, currentInfo == null ? previousName : currentInfo.getName(), nextInfo.getName(), materials);
+        }
     }
 
     private EvolutionLine resolveEvolutionLine(Digimon digimon, Long evolutionLineId) {
@@ -189,7 +198,6 @@ public class EvolveDigimonUseCase {
                 consumeItemUseCase, itemDefinitionRepository, tutorialService, null);
     }
 
-    @Autowired
     public EvolveDigimonUseCase(
             PlayerRepository playerRepository,
             DigimonRepository digimonRepository,
@@ -200,6 +208,22 @@ public class EvolveDigimonUseCase {
             TutorialService tutorialService,
             CollectionRegistrationService collectionRegistrationService
     ) {
+        this(playerRepository, digimonRepository, digimonInfosRepository, evolutionLineRepository, consumeItemUseCase, itemDefinitionRepository, tutorialService, collectionRegistrationService, null);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public EvolveDigimonUseCase(
+            PlayerRepository playerRepository,
+            DigimonRepository digimonRepository,
+            DigimonInfosRepository digimonInfosRepository,
+            EvolutionLineRepository evolutionLineRepository,
+            ConsumeItemUseCase consumeItemUseCase,
+            ItemDefinitionRepository itemDefinitionRepository,
+            TutorialService tutorialService,
+            CollectionRegistrationService collectionRegistrationService,
+            ProgressionActivityPublisher activityHistory
+    ) {
+        this.activityHistory = activityHistory;
         this.playerRepository = playerRepository;
         this.digimonRepository = digimonRepository;
         this.digimonInfosRepository = digimonInfosRepository;

@@ -141,6 +141,7 @@ async function renderMorePage() {
     {
       label: "Conta",
       items: [
+        { route: "activity-history", icon: "◷", title: "Histórico de atividades", desc: "Consulte recompensas, desafios e aprimoramentos" },
         { route: "trainer-guide", icon: "🎓", title: "Guia do Treinador", desc: "Primeiros passos e novas descobertas" },
         {
           route: "vip",

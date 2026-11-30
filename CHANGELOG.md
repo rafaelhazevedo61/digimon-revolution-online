@@ -9,6 +9,10 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Progressão no histórico**: nascimentos, digievoluções, renascimentos e trocas de fragmentos, com custos e materiais consumidos. Busca por nome de Digimon ou item, filtros aplicados preservados na paginação e validação do período.
+
+- **Histórico de atividades do jogador**: página privada em Mais, filtros por tipo e período, paginação e detalhes de recompensas. Registra novas missões, baús, chefes, torre, conquistas, ferreiro, expedições e missões de clã, com retenção padrão de 90 dias. Regras em `HISTORICO-DE-ATIVIDADES.md`.
+
 - **Expedição Cooperativa PvE**: salas públicas ou por código para 2–3 jogadores, um Digimon por pessoa, confirmação de prontidão e três encontros imediatos com HP contínuo. Duas dificuldades, três tentativas diárias, Bits e baús individuais, resultado persistido e proteção contra resgates repetidos. Regras em `EXPEDICOES-COOPERATIVAS.md`.
 
 - **Conquistas da coleção de equipamentos**: 24 metas de modelos, sets, slots, raridades e aprimoramentos do álbum; Bits, itens e pontos de treinador, processamento agendado e catálogo congelado para metas completas. Total de 125 conquistas.

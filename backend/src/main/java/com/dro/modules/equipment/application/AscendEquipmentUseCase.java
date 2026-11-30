@@ -28,6 +28,7 @@ import java.util.UUID;
 @Service
 public class AscendEquipmentUseCase {
     private final AchievementGameplayRecorder achievementRecorder;
+    private final com.dro.shared.audit.TransactionAuditPublisher history;
     private final EquipmentRepository equipmentRepository;
     private final DigimonRepository digimonRepository;
     private final PlayerRepository playerRepository;
@@ -38,9 +39,15 @@ public class AscendEquipmentUseCase {
         this(equipmentRepository, digimonRepository, playerRepository, inventoryRepository, null);
     }
 
+    public AscendEquipmentUseCase(EquipmentRepository equipmentRepository, DigimonRepository digimonRepository,
+            PlayerRepository playerRepository, InventoryRepository inventoryRepository, AchievementGameplayRecorder achievementRecorder) {
+        this(equipmentRepository,digimonRepository,playerRepository,inventoryRepository,achievementRecorder,null);
+    }
+
     @org.springframework.beans.factory.annotation.Autowired
     public AscendEquipmentUseCase(EquipmentRepository equipmentRepository, DigimonRepository digimonRepository,
-                                  PlayerRepository playerRepository, InventoryRepository inventoryRepository, AchievementGameplayRecorder achievementRecorder) {
+                                  PlayerRepository playerRepository, InventoryRepository inventoryRepository, AchievementGameplayRecorder achievementRecorder, com.dro.shared.audit.TransactionAuditPublisher history) {
+        this.history = history;
         this.equipmentRepository = equipmentRepository;
         this.digimonRepository = digimonRepository;
         this.playerRepository = playerRepository;
@@ -93,6 +100,8 @@ public class AscendEquipmentUseCase {
         if (core.getQuantity() == 0) inventoryRepository.delete(core);
         else inventoryRepository.save(core);
         if (achievementRecorder != null) achievementRecorder.ascension(playerId, equipment.getId(), targetLevel);
+        if (history != null) history.success("equipment-ascend:" + UUID.randomUUID(), "EQUIPMENT_ASCENDED", "Equipment", equipment.getId().toString(),
+                java.util.Map.of("actorId", playerId.toString(), "equipmentName", equipment.getName(), "newLevel", targetLevel, "costBits", bitsCost));
         return new AscendEquipmentResponse(
                 "Ascensão " + targetLevel + " realizada com sucesso!",
                 targetLevel,

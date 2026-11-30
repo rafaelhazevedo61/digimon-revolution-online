@@ -278,7 +278,7 @@ public class ClaimMissionUseCase {
                 "MISSION_CLAIMED",
                 "MissionInstance",
                 missionInstanceId.toString(),
-                buildAuditPayload(playerId, mission, xpGained, bitsGained)
+                buildAuditPayload(playerId, mission, xpGained, bitsGained, rewards)
         );
 
         List<MissionDigimonExperienceResponse> digimonExperience = digimons.stream()
@@ -451,7 +451,7 @@ public class ClaimMissionUseCase {
             UUID playerId,
             MissionDefinition mission,
             int xpGained,
-            int bitsGained
+            int bitsGained, List<RewardResponse> rewards
     ) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("module", "mission");
@@ -461,10 +461,18 @@ public class ClaimMissionUseCase {
         payload.put("area", mission.getArea().name());
         payload.put("xpGained", xpGained);
         payload.put("bitsGained", bitsGained);
-        if (mission.getChestCode() != null) {
-            payload.put("chestCode", mission.getChestCode());
-            payload.put("chestQuantity", 1);
-        }
+        payload.put("missionName", mission.getName());
+        payload.put("items", rewards.stream().map(reward -> {
+            Map<String,Object> item = new LinkedHashMap<>();
+            item.put("itemCode", reward.itemCode() != null ? reward.itemCode() : reward.item().name());
+            item.put("quantity", reward.quantity());
+            return item;
+        }).toList());
+        rewards.stream().filter(reward -> reward.item() == com.dro.modules.inventory.domain.ItemType.LOOT_CHEST && reward.itemCode() != null)
+                .findFirst().ifPresent(reward -> {
+                    payload.put("chestCode", reward.itemCode());
+                    payload.put("chestQuantity", reward.quantity());
+                });
         payload.put("summary", "Mission claimed successfully");
         return payload;
     }

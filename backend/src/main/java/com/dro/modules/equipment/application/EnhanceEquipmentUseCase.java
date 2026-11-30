@@ -28,6 +28,7 @@ import java.util.UUID;
 /** Consome três cópias exatas e um núcleo para elevar um equipamento em um tier. */
 @Service
 public class EnhanceEquipmentUseCase {
+    private final com.dro.shared.audit.TransactionAuditPublisher history;
     private final EquipmentRepository equipmentRepository;
     private final EquipmentTemplateRepository equipmentTemplateRepository;
     private final InventoryRepository inventoryRepository;
@@ -76,6 +77,9 @@ public class EnhanceEquipmentUseCase {
         applyTemplate(target, nextTemplate, nextTier);
         equipmentRepository.save(target);
 
+        if (history != null) history.success("equipment-forge:" + UUID.randomUUID(), "EQUIPMENT_ENHANCED", "Equipment", target.getId().toString(),
+                java.util.Map.of("actorId", playerId.toString(), "equipmentName", target.getName(), "previousTier", previousTier,
+                        "newTier", nextTier, "materialCopies", request.materialEquipmentIds().size(), "coreCode", coreCode));
         return EnhanceEquipmentResponse.from(target, previousTier, coreCode, List.copyOf(request.materialEquipmentIds()));
     }
 
@@ -110,10 +114,16 @@ public class EnhanceEquipmentUseCase {
         target.setCreatedAt(LocalDateTime.now());
     }
 
+    public EnhanceEquipmentUseCase(EquipmentRepository equipmentRepository, EquipmentTemplateRepository equipmentTemplateRepository,
+            InventoryRepository inventoryRepository, ItemDefinitionRepository itemDefinitionRepository) {
+        this(equipmentRepository,equipmentTemplateRepository,inventoryRepository,itemDefinitionRepository,null);
+    }
+    @org.springframework.beans.factory.annotation.Autowired
     public EnhanceEquipmentUseCase(EquipmentRepository equipmentRepository,
                                    EquipmentTemplateRepository equipmentTemplateRepository,
                                    InventoryRepository inventoryRepository,
-                                   ItemDefinitionRepository itemDefinitionRepository) {
+                                   ItemDefinitionRepository itemDefinitionRepository, com.dro.shared.audit.TransactionAuditPublisher history) {
+        this.history = history;
         this.equipmentRepository = equipmentRepository;
         this.equipmentTemplateRepository = equipmentTemplateRepository;
         this.inventoryRepository = inventoryRepository;
