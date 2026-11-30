@@ -95,6 +95,7 @@ async function renderMorePage() {
     {
       label: "Comércio",
       items: [
+        { route: "traveling-merchant", icon: "⚖", title: "Comerciante Itinerante", desc: "Ofertas rotativas e estoque individual por Bits" },
         {
           route: "auction-house",
           iconImage: "assets/img/casaleilao.webp",

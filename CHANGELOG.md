@@ -9,6 +9,8 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Comerciante Itinerante**: seis ofertas globais a cada seis horas, estoque individual, compras por Bits e requisitos por estágio. Baús de fragmentos, núcleos, incubadoras e outros materiais, com recibos idempotentes e histórico. Regras em `COMERCIANTE-ITINERANTE.md`.
+
 - **Progressão no histórico**: nascimentos, digievoluções, renascimentos e trocas de fragmentos, com custos e materiais consumidos. Busca por nome de Digimon ou item, filtros aplicados preservados na paginação e validação do período.
 
 - **Histórico de atividades do jogador**: página privada em Mais, filtros por tipo e período, paginação e detalhes de recompensas. Registra novas missões, baús, chefes, torre, conquistas, ferreiro, expedições e missões de clã, com retenção padrão de 90 dias. Regras em `HISTORICO-DE-ATIVIDADES.md`.
