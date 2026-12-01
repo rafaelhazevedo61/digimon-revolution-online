@@ -10,7 +10,7 @@ A renovação padrão ocorre às **00h, 06h, 12h e 18h de São Paulo**. A tela m
 
 ## Catálogo inicial
 
-Preços provisórios para avaliar o protótipo. O estágio é o mínimo de um Digimon da conta em estado ACTIVE, STORED ou HATCHED; um parceiro superior também atende. Parceiros renascidos, sacrificados ou consumidos não desbloqueiam compras. Não há requisito de nível. Baús do próximo estágio exigem o estágio anterior, preservando a progressão atual.
+Preços provisórios para avaliar o protótipo. **Não existe requisito de estágio ou nível para comprar.** Qualquer jogador pode adquirir as ofertas com saldo e estoque disponíveis, inclusive baús de fragmentos de estágios superiores.
 
 | Grupo | Código do item | Bits/unidade | Limite/rotação | Estágio mínimo |
 | --- | --- | ---: | ---: | --- |
@@ -40,7 +40,7 @@ Reutiliza as definições, efeitos e conteúdos dos baús existentes. Não vende
 
 Não é necessário scheduler. No primeiro acesso de cada janela, a aplicação cria a rotação, bloqueia sua linha no PostgreSQL, sorteia o catálogo ativo e salva as seis ofertas. Outros acessos reutilizam esse snapshot. O caminho de leitura de uma rotação já criada não bloqueia a linha da rotação. Reiniciar o servidor não muda ofertas, preços nem compras realizadas.
 
-O sorteio é uniforme dentro de cada grupo, sem repetição de item na janela. A identidade da rotação estabiliza a seleção durante a criação; o snapshot persistido é a fonte de verdade. Alterações de catálogo só entram nas próximas janelas. Nome, descrição, raridade, preço, limite e requisito ficam congelados; a concessão usa o código do item existente.
+O sorteio é uniforme dentro de cada grupo, sem repetição de item na janela. A identidade da rotação estabiliza a seleção durante a criação; o snapshot persistido é a fonte de verdade. Alterações de catálogo só entram nas próximas janelas. Nome, descrição, raridade, preço e limite ficam congelados; a concessão usa o código do item existente.
 
 ### Gestão no painel administrativo
 
@@ -49,7 +49,7 @@ Acesse **Catálogo → Comerciante Itinerante** no painel Admin. A tela lista of
 Para adicionar:
 1. Busque um item existente por nome ou código e selecione o resultado (até 40 por busca).
 2. Escolha Essenciais, Progressão ou Especial.
-3. Informe preço em Bits por unidade, limite individual por rotação (1–99), estágio mínimo e status.
+3. Informe preço em Bits por unidade, limite individual por rotação (1–99), status.
 4. Clique em Adicionar. Para mudar uma entrada existente, use Editar. Ativar/Desativar altera o status desejado sem apagar o cadastro.
 
 O backend impede duplicar o código de um item, inclusive quando o cadastro anterior está inativo. Desativar, trocar de grupo ou editar uma oferta não pode deixar menos de três essenciais, dois de progressão ou um especial ativos. Cadastre/ative a substituição antes de remover um item do sorteio. Não existe exclusão física pela tela.
@@ -63,17 +63,17 @@ Endpoints protegidos pelo AdminAuthInterceptor e pela validação de token:
 - PUT /admin/traveling-merchant/{id} — edição.
 - PUT /admin/traveling-merchant/{id}/active — status explícito.
 
-Cadastro/edição recebem itemCode, group (BASIC/PROGRESSION/SPECIAL), priceBits, purchaseLimit, requiredStage e active. O endpoint de status recebe {active:true/false}; repetir o mesmo status não o inverte. Alterações bem-sucedidas geram eventos ADMIN_MERCHANT_CATALOG_* no outbox na mesma transação, com o administrador responsável. Esses eventos não aparecem no histórico privado do jogador.
+Cadastro/edição recebem itemCode, group (BASIC/PROGRESSION/SPECIAL), priceBits, purchaseLimit, active. O endpoint de status recebe {active:true/false}; repetir o mesmo status não o inverte. Alterações bem-sucedidas geram eventos ADMIN_MERCHANT_CATALOG_* no outbox na mesma transação, com o administrador responsável. Esses eventos não aparecem no histórico privado do jogador.
 
 Não é necessária outra migration para o painel: usa a estrutura V266. O painel administra a participação de itens já cadastrados; criar definições de item, editar efeitos ou conteúdos dos baús continua sendo uma operação separada.
 
 ## API e consistência
 
-- `GET /traveling-merchant`: autenticação obrigatória; retorna horários do servidor, identidade da janela, saldo e ofertas com limite pessoal e requisitos.
+- `GET /traveling-merchant`: autenticação obrigatória; retorna horários do servidor, identidade da janela, saldo e ofertas com limite pessoal.
 - `POST /traveling-merchant/buy`: recebe `{requestId, rotationId, offerId, quantity}`. O jogador vem do token. Quantidade inteira entre 1 e 99, limitada também pelo estoque.
 - `requestId`: UUID novo para uma intenção de compra; a interface reutiliza o mesmo UUID e quantidade ao repetir uma falha ambígua enquanto a página está aberta.
 - Mesma identidade e mesmo conteúdo retornam o recibo original, mesmo após a rotação, sem nova cobrança. Reutilização com conteúdo diferente gera conflito.
-- Compra com janela expirada ou oferta ausente não é aceita. Valida a janela novamente após carregar o estoque.
+- Compra com janela expirada ou oferta ausente não é aceita. Valida a janela novamente após carregar o estoque. Não verifica estágio.
 
 O serviço bloqueia a linha do jogador, verifica o saldo e as unidades já compradas e concede o item respeitando o limite de estoque do inventário. Concessão, débito, recibo, outbox e histórico pertencem à mesma transação. Falha em qualquer etapa reverte a compra. O total é calculado com long e validado antes de converter para o saldo int. A chave `(player_id,request_id)` impede repetir a cobrança da mesma requisição; as consultas de consumo são por jogador, rotação e oferta.
 
@@ -87,7 +87,7 @@ O expurgo de missões e a retenção do histórico não apagam recibos comerciai
 
 ## Verificação
 
-46 testes Java direcionados (comerciante e histórico/progressão) e 11 testes Node passaram. Os testes Java cobrem horários/viradas, composição 3+2+1, variação e estabilidade do sorteio, saldo, estágio, estoque, item ausente, inventário cheio, idempotência e conflitos. Testes Node executam a migration e SQL em PGlite, isolamento de contas, imutabilidade do preço, rollback, novos registros e estados da interface. Layout conferido com dados simulados em 1440, 1024, 768 e 390 px, sem overflow horizontal.
+46 testes Java direcionados (comerciante e histórico/progressão) e 11 testes Node passaram. Os testes Java cobrem horários/viradas, composição 3+2+1, variação e estabilidade do sorteio, saldo, compras sem exigência de estágio, estoque, item ausente, inventário cheio, idempotência e conflitos. Testes Node executam a migration e SQL em PGlite, isolamento de contas, imutabilidade do preço, rollback, novos registros e estados da interface. Layout conferido com dados simulados em 1440, 1024, 768 e 390 px, sem overflow horizontal.
 
 Ainda necessária homologação com aplicação completa, contas autenticadas e PostgreSQL real. Não foi executado teste de carga ou de concorrência entre múltiplas instâncias. Preços e limites precisam ser avaliados na economia da Alpha.
 
@@ -97,6 +97,10 @@ Foram adicionados 10 testes Java de cadastro, duplicidade, mínimos por grupo, e
 
 ## Catálogo visível ao jogador
 
-Na tela do jogador, a seção expansível **Possíveis ofertas**, abaixo das seis ofertas da janela, mostra todos os itens ativos do catálogo, agrupados em Essenciais, Progressão e Especial. Cada entrada apresenta nome, descrição, raridade e estágio mínimo. Itens cujo requisito ainda não foi atingido continuam visíveis com indicação de bloqueio.
+Na tela do jogador, a seção expansível **Possíveis ofertas**, abaixo das seis ofertas da janela, mostra todos os itens ativos do catálogo, agrupados em Essenciais, Progressão e Especial. Cada entrada apresenta nome, descrição e raridade. Não há indicação de bloqueio por estágio.
 
 A lista é informativa e não permite compras; apenas as ofertas da rotação atual são compráveis. Mostra o catálogo ativo para os próximos sorteios, que pode diferir do snapshot atual após uma edição administrativa. Não exibe preços futuros, códigos administrativos ou entradas inativas. Atualiza junto com o botão Atualizar, sem polling adicional. O GET do comerciante inclui o campo pool com essa projeção pública; não precisa de nova migration.
+
+## Compras livres de estágio
+
+A exigência de estágio foi removida do servidor, das ofertas do jogador, da lista de possíveis ofertas e do formulário administrativo. Saldo, estoque individual, janela, quantidade e limite do inventário continuam validados. Colunas/campos legados de estágio são mantidos por compatibilidade de dados/API, mas não restringem compras; novos cadastros administrativos usam o valor neutro BABY. Não é necessária nova migration.

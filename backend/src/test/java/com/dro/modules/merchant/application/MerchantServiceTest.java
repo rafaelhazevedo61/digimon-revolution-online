@@ -61,9 +61,9 @@ class MerchantServiceTest {
         when(repository.used(playerId,rotation.id())).thenReturn(Map.of(1,2));
         assertThrows(ConflictException.class,()->service.buy(playerId,request(1)));assertEquals(100000,player.getBits());verifyNoInteractions(grant,audit);
     }
-    @Test void insufficientProgressionCannotBeBypassed(){
-        when(repository.stage(playerId)).thenReturn(0);
-        assertThrows(BadRequestException.class,()->service.buy(playerId,request(1)));verifyNoInteractions(grant,audit);
+    @Test void purchaseDoesNotRequireAnyDigimonOrEvolutionStage(){
+        service.buy(playerId,request(1));
+        verify(repository,never()).stage(any());verify(grant).addMaterialToPlayer(playerId,item,1);
     }
     @Test void insufficientBitsAndOverflowAreRejectedBeforeGrant(){
         player.setBits(100);assertThrows(UnprocessableException.class,()->service.buy(playerId,request(1)));verifyNoInteractions(grant,audit);
@@ -80,7 +80,7 @@ class MerchantServiceTest {
     }
     @Test void overviewContainsPersonalStockAndLocksWithoutHidingGlobalOffers(){
         when(repository.used(playerId,rotation.id())).thenReturn(Map.of(1,1));when(repository.stage(playerId)).thenReturn(0);
-        Overview view=service.overview(playerId);assertEquals(1,view.offers().get(0).remaining());assertFalse(view.offers().get(0).unlocked());assertEquals(rotation.endsAt(),view.endsAt());
+        Overview view=service.overview(playerId);assertEquals(1,view.offers().get(0).remaining());assertTrue(view.offers().get(0).unlocked());assertEquals(rotation.endsAt(),view.endsAt());
     }
     @Test void missingItemDoesNotSpendOrGrant(){
         when(items.findByCode(offer.code())).thenReturn(Optional.empty());
@@ -99,8 +99,8 @@ class MerchantServiceTest {
     }
     @Test void overviewIncludesCatalogSeparatelyFromPurchasableRotation(){
         var pool=List.of(new PoolItem("ADVANCED_ENHANCEMENT_CORE","Núcleo avançado","Descrição","EPIC","PROGRESSION","CHAMPION",false));
-        when(repository.pool(2)).thenReturn(pool);
+        when(repository.pool()).thenReturn(pool);
         var view=service.overview(playerId);assertEquals(pool,view.pool());assertEquals(1,view.offers().size());
-        verify(repository).pool(2);
+        verify(repository).pool();
     }
 }

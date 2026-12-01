@@ -37,9 +37,9 @@ test('SQL: migration, catalog, snapshots, account stock, stable request identity
 const sample={rotationId:'r1',serverTime:new Date().toISOString(),startsAt:new Date().toISOString(),endsAt:new Date(Date.now()+3600000).toISOString(),rotationHours:6,bits:100000,offers:[{id:1,itemCode:'CHEST_FRAGMENT_ROOKIE',name:'Baú <img>',description:'Fragmentos <script>',rarity:'RARE',group:'BASIC',priceBits:25000,limit:2,remaining:2,requiredStage:'BABY_II',unlocked:true}]};
 function setup(){const dom=new JSDOM('<div id="app"></div>',{runScripts:'outside-only'}),w=dom.window;w.showBottomNav=()=>{};w.escapeHtml=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');w.escapeAttr=w.escapeHtml;w.eval(read('game-frontend/assets/js/traveling-merchant.js'));return dom;}
 const flush=()=>new Promise(r=>setTimeout(r,5));
-test('DOM: names escaped and personal stock, affordability and progression disable buys',async()=>{
+test('DOM: names escaped and personal stock and affordability disable buys',async()=>{
  const dom=setup(),w=dom.window;try{w.apiGet=async()=>sample;await w.renderTravelingMerchantPage();assert.equal(w.document.querySelector('img'),null);assert.equal(w.document.querySelector('script'),null);assert.equal(w.document.querySelector('[data-merchant-buy]').disabled,false);
- for(const offer of [{remaining:0},{unlocked:false},{priceBits:200000}]){w.apiGet=async()=>({...sample,offers:[{...sample.offers[0],...offer}]});await w.renderTravelingMerchantPage();assert.equal(w.document.querySelector('[data-merchant-buy]').disabled,true);}
+ for(const offer of [{remaining:0},{priceBits:200000}]){w.apiGet=async()=>({...sample,offers:[{...sample.offers[0],...offer}]});await w.renderTravelingMerchantPage();assert.equal(w.document.querySelector('[data-merchant-buy]').disabled,true);}
  }finally{w.close();}
 });
 test('DOM: retry after ambiguous response reuses identity and submits server rotation, offer and quantity',async()=>{
@@ -65,8 +65,13 @@ test('DOM: pool disclosure groups active catalog separately from purchasable sto
  w.apiGet=async()=>({...sample,pool:[{itemCode:'CORE',name:'Núcleo <img>',description:'Descrição <script>',rarity:'RARE',group:'PROGRESSION',requiredStage:'CHAMPION',unlocked:false}]});
  await w.renderTravelingMerchantPage();assert.ok(w.document.querySelector('.merchant-pool'));
  assert.ok(w.document.querySelector('.merchant-pool summary').textContent.includes('1 item'));
- assert.ok(w.document.querySelector('.merchant-pool').textContent.includes('Estágio ainda não atingido'));
+ assert.ok(!w.document.querySelector('.merchant-pool').textContent.includes('Estágio ainda não atingido'));
+ assert.ok(!w.document.querySelector('.merchant-pool').textContent.includes('Requer'));
  assert.equal(w.document.querySelectorAll('.merchant-pool [data-merchant-buy]').length,0);
  assert.equal(w.document.querySelectorAll('.merchant-pool img,.merchant-pool script').length,0);
  }finally{w.close();}
+});
+
+test('DOM: legacy stage flag does not block buying offers',async()=>{
+ const dom=setup(),w=dom.window;try{w.apiGet=async()=>({...sample,offers:[{...sample.offers[0],unlocked:false,requiredStage:'MEGA'}]});await w.renderTravelingMerchantPage();assert.equal(w.document.querySelector('[data-merchant-buy]').disabled,false);assert.ok(!w.document.body.textContent.includes('Requer um Digimon'));}finally{w.close();}
 });

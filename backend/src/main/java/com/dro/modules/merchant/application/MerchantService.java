@@ -42,9 +42,9 @@ public class MerchantService {
         Player player=players.findById(playerId).orElseThrow(()->new NotFoundException("Jogador não encontrado"));
         Instant now=clock.instant();MerchantRotation rotation=MerchantRotation.at(now,hours);
         List<Stock> stock=repository.stock(rotation);Map<Integer,Integer> used=repository.used(playerId,rotation.id());
-        int stage=repository.stage(playerId);
-        List<Offer> offers=stock.stream().map(s->new Offer(s.id(),s.code(),s.name(),s.description(),s.rarity(),s.group(),s.price(),s.limit(),Math.max(0,s.limit()-used.getOrDefault(s.id(),0)),Stage.values()[s.stage()].name(),stage>=s.stage())).toList();
-        return new Overview(rotation.id(),now,rotation.startsAt(),rotation.endsAt(),hours,player.getBits(),offers,repository.pool(stage));
+        // Todos os jogadores podem comprar, independentemente do estágio.
+        List<Offer> offers=stock.stream().map(s->new Offer(s.id(),s.code(),s.name(),s.description(),s.rarity(),s.group(),s.price(),s.limit(),Math.max(0,s.limit()-used.getOrDefault(s.id(),0)),Stage.BABY.name(),true)).toList();
+        return new Overview(rotation.id(),now,rotation.startsAt(),rotation.endsAt(),hours,player.getBits(),offers,repository.pool());
     }
     @Transactional
     public Receipt buy(UUID playerId,Buy request){
@@ -60,7 +60,6 @@ public class MerchantService {
         if(!rotation.id().equals(request.rotationId()))throw new ConflictException("O estoque foi renovado. Atualize as ofertas.");
         Stock offer=repository.stock(rotation).stream().filter(s->s.id()==request.offerId()).findFirst().orElseThrow(()->new NotFoundException("Oferta não encontrada nesta rotação"));
         if(!clock.instant().isBefore(rotation.endsAt()))throw new ConflictException("O estoque foi renovado. Atualize as ofertas.");
-        if(repository.stage(playerId)<offer.stage())throw new BadRequestException("Seu Digimon ainda não atingiu o estágio exigido");
         int used=repository.used(playerId,rotation.id()).getOrDefault(offer.id(),0);
         if(request.quantity()>offer.limit()-used)throw new ConflictException("Estoque individual insuficiente nesta rotação");
         long cost=(long)offer.price()*request.quantity();

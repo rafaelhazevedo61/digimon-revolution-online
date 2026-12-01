@@ -5,6 +5,7 @@ import com.dro.modules.merchant.infra.AdminMerchantRepository;
 import com.dro.modules.merchant.infra.MerchantRepository;
 import org.springframework.beans.factory.annotation.Value;
 import java.time.Instant;
+import com.dro.modules.digimon.domain.enums.Stage;
 import com.dro.modules.inventory.infra.ItemDefinitionRepository;
 import com.dro.shared.audit.TransactionAuditPublisher;
 import com.dro.shared.exception.*;
@@ -32,8 +33,9 @@ public class AdminMerchantService {
         return repository.items(value);
     }
     @Transactional
-    public Entry save(UUID actor,Integer id,Save request){
-        validate(request);
+    public Entry save(UUID actor,Integer id,Save input){
+        validate(input);
+        Save request=new Save(input.itemCode(),input.group(),input.priceBits(),input.purchaseLimit(),Stage.BABY,input.active());
         repository.lockCatalog();
         List<Entry> rows=repository.list();
         if(id!=null)find(rows,id);
@@ -58,7 +60,7 @@ public class AdminMerchantService {
         repository.lockCatalog();List<Entry> rows=repository.list();Entry old=find(rows,id);
         if(old.active()==active)return old;
         Entry next=new Entry(old.id(),old.itemCode(),old.name(),old.rarity(),old.group(),old.priceBits(),
-                old.purchaseLimit(),old.requiredStage(),active);
+                old.purchaseLimit(),Stage.BABY,active);
         requireMinimums(rows,id,next);
         freezeCurrentRotation();
         repository.update(id,new Save(next.itemCode(),next.group(),next.priceBits(),next.purchaseLimit(),next.requiredStage(),next.active()));
@@ -70,8 +72,8 @@ public class AdminMerchantService {
     }
     private void validate(Save r){
         if(r==null||r.itemCode()==null||r.itemCode().isBlank()||r.itemCode().length()>80||r.group()==null||
-           r.priceBits()<1||r.purchaseLimit()<1||r.purchaseLimit()>99||r.requiredStage()==null||r.active()==null)
-            throw new BadRequestException("Confira item, grupo, preço, limite, estágio e status");
+           r.priceBits()<1||r.purchaseLimit()<1||r.purchaseLimit()>99||r.active()==null)
+            throw new BadRequestException("Confira item, grupo, preço, limite e status");
     }
     private void requireMinimums(List<Entry> rows,Integer replacing,Entry candidate){
         EnumMap<Group,Integer> counts=new EnumMap<>(Group.class);

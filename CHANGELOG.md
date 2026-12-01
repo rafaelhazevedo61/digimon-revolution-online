@@ -9,6 +9,8 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Compras livres no comerciante**: removida a exigência de estágio das compras, dos avisos ao jogador e do formulário administrativo. Continuam os limites de saldo, estoque e inventário.
+
 - **Possíveis ofertas do comerciante**: catálogo ativo consultável na tela do jogador, agrupado por tipo, com raridade, descrição e estágio mínimo, separado das ofertas compráveis da rotação.
 
 - **Gestão do Comerciante no Admin**: busca de itens existentes, cadastro/edição de ofertas, preço, limite, estágio e ativação, com proteção transacional dos mínimos por grupo e alterações apenas na próxima rotação.

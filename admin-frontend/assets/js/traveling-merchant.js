@@ -10,7 +10,6 @@ async function renderAdminMerchantPage() {
       <label>Grupo<select class="input" name="group"><option value="BASIC">Essenciais</option><option value="PROGRESSION">Progressão</option><option value="SPECIAL">Especial</option></select></label>
       <label>Preço por unidade em Bits<input class="input" name="priceBits" type="number" min="1" max="2147483647" step="1" required></label>
       <label>Limite por conta/rotação<input class="input" name="purchaseLimit" type="number" min="1" max="99" step="1" value="1" required></label>
-      <label>Estágio mínimo<select class="input" name="requiredStage"><option value="BABY">Baby</option><option value="BABY_II">Baby II</option><option value="ROOKIE">Rookie</option><option value="CHAMPION">Champion</option><option value="ULTIMATE">Ultimate</option><option value="MEGA">Mega</option></select></label>
       <label class="admin-merchant-check"><input name="active" type="checkbox" checked> Participa dos próximos sorteios</label>
       <p class="admin-merchant-help">Mantenha no mínimo 3 essenciais, 2 de progressão e 1 especial ativos. Cadastre uma substituição antes de desativar o último item necessário.</p>
       <div class="admin-merchant-form-actions"><button type="submit" class="btn-primary" data-am-save>Adicionar</button><button type="button" class="btn-secondary" data-am-new>Limpar / novo</button></div>
@@ -18,7 +17,6 @@ async function renderAdminMerchantPage() {
   const root = document.getElementById("admin-merchant"), live = () => root.isConnected;
   const form = root.querySelector("[data-am-form]"), status = root.querySelector("[data-am-status]");
   const groups = {BASIC:"Essenciais",PROGRESSION:"Progressão",SPECIAL:"Especial"};
-  const stages = {BABY:"Baby",BABY_II:"Baby II",ROOKIE:"Rookie",CHAMPION:"Champion",ULTIMATE:"Ultimate",MEGA:"Mega"};
   let rows = [], editing = null, selected = null, busy = false, loading = false, itemSerial = 0, searchTimer;
   const message = text => { if (live()) status.textContent = text; };
   const field = name => form.elements.namedItem(name);
@@ -29,7 +27,7 @@ async function renderAdminMerchantPage() {
     const active = root.querySelector("[data-am-active-filter]").checked;
     const filtered = rows.filter(r => (!group || r.group === group) && (!active || r.active) && (r.name + " " + r.itemCode).toLocaleLowerCase("pt-BR").includes(needle));
     root.querySelector("[data-am-counts]").innerHTML = Object.entries(groups).map(([key,label]) => `<div class="card"><strong>${label}</strong><p>${rows.filter(r=>r.group===key&&r.active).length} ativos · mínimo ${key==="BASIC"?3:key==="PROGRESSION"?2:1}</p></div>`).join("");
-    root.querySelector("[data-am-list]").innerHTML = `<div class="table-wrapper"><table class="table"><thead><tr><th>Item</th><th>Grupo</th><th>Bits/unidade</th><th>Limite</th><th>Estágio</th><th>Status</th><th>Ações</th></tr></thead><tbody>${filtered.map(r=>`<tr><td><strong>${escapeHtml(r.name)}</strong><div class="admin-merchant-code">${escapeHtml(r.itemCode)}</div></td><td>${escapeHtml(groups[r.group]||r.group)}</td><td>${Number(r.priceBits).toLocaleString("pt-BR")}</td><td>${Number(r.purchaseLimit)}</td><td>${escapeHtml(stages[r.requiredStage]||r.requiredStage)}</td><td>${r.active?"Ativo":"Inativo"}</td><td><div class="admin-merchant-row-actions"><button type="button" class="btn-sm btn-secondary" data-am-edit="${Number(r.id)}">Editar</button><button type="button" class="btn-sm ${r.active?"btn-warning":"btn-success-outline"}" data-am-toggle="${Number(r.id)}">${r.active?"Desativar":"Ativar"}</button></div></td></tr>`).join("")}</tbody></table></div>${filtered.length?"":'<p class="card">Nenhuma oferta encontrada.</p>'}`;
+    root.querySelector("[data-am-list]").innerHTML = `<div class="table-wrapper"><table class="table"><thead><tr><th>Item</th><th>Grupo</th><th>Bits/unidade</th><th>Limite</th><th>Status</th><th>Ações</th></tr></thead><tbody>${filtered.map(r=>`<tr><td><strong>${escapeHtml(r.name)}</strong><div class="admin-merchant-code">${escapeHtml(r.itemCode)}</div></td><td>${escapeHtml(groups[r.group]||r.group)}</td><td>${Number(r.priceBits).toLocaleString("pt-BR")}</td><td>${Number(r.purchaseLimit)}</td><td>${r.active?"Ativo":"Inativo"}</td><td><div class="admin-merchant-row-actions"><button type="button" class="btn-sm btn-secondary" data-am-edit="${Number(r.id)}">Editar</button><button type="button" class="btn-sm ${r.active?"btn-warning":"btn-success-outline"}" data-am-toggle="${Number(r.id)}">${r.active?"Desativar":"Ativar"}</button></div></td></tr>`).join("")}</tbody></table></div>${filtered.length?"":'<p class="card">Nenhuma oferta encontrada.</p>'}`;
     root.querySelectorAll("[data-am-edit]").forEach(b=>b.onclick=()=>edit(Number(b.dataset.amEdit)));
     root.querySelectorAll("[data-am-toggle]").forEach(b=>b.onclick=()=>toggle(Number(b.dataset.amToggle)));
   };
@@ -48,7 +46,7 @@ async function renderAdminMerchantPage() {
     if (busy || loading) return;
     const row = rows.find(r=>r.id===id); if (!row) return;
     reset(); editing = id; choose({code:row.itemCode,name:row.name});
-    for (const key of ["group","priceBits","purchaseLimit","requiredStage"]) field(key).value = row[key];
+    for (const key of ["group","priceBits","purchaseLimit"]) field(key).value = row[key];
     field("active").checked = row.active;
     root.querySelector("[data-am-heading]").textContent = "Editar oferta";
     root.querySelector("[data-am-save]").textContent = "Salvar alterações";
@@ -79,7 +77,7 @@ async function renderAdminMerchantPage() {
   form.onsubmit = async event => {
     event.preventDefault(); if (busy || loading) return;
     if (!selected) { message("Selecione um item existente antes de salvar."); return; }
-    const body = {itemCode:selected.code,group:field("group").value,priceBits:Number(field("priceBits").value),purchaseLimit:Number(field("purchaseLimit").value),requiredStage:field("requiredStage").value,active:field("active").checked};
+    const body = {itemCode:selected.code,group:field("group").value,priceBits:Number(field("priceBits").value),purchaseLimit:Number(field("purchaseLimit").value),requiredStage:"BABY",active:field("active").checked};
     if(!Number.isInteger(body.priceBits)||body.priceBits<1||body.priceBits>2147483647||!Number.isInteger(body.purchaseLimit)||body.purchaseLimit<1||body.purchaseLimit>99){message("Confira preço e limite.");return;}
     busy = true; itemSerial++; disable(true); message("Salvando…");
     try {

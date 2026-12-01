@@ -22,7 +22,7 @@ class AdminMerchantServiceTest {
     final UUID actor=UUID.randomUUID();
     List<Entry> rows;
     Entry entry(int id,Group group,boolean active){return new Entry(id,"ITEM_"+id,"Item "+id,"COMMON",group,100,2,Stage.BABY,active);}
-    Save save(String code,Group group,boolean active){return new Save(code,group,200,3,Stage.ROOKIE,active);}
+    Save save(String code,Group group,boolean active){return new Save(code,group,200,3,Stage.BABY,active);}
     @BeforeEach void defaults(){
         rows=new ArrayList<>(List.of(entry(1,Group.BASIC,true),entry(2,Group.BASIC,true),entry(3,Group.BASIC,true),
                 entry(4,Group.PROGRESSION,true),entry(5,Group.PROGRESSION,true),entry(6,Group.SPECIAL,true)));
