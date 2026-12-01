@@ -76,4 +76,9 @@ class PlayerActivityRecorderTest {
         assertEquals(List.of("Consumido: 6 × Fragmento A"),v.details());assertFalse(v.toString().contains(player.toString()));
     }
 
+    @Test void merchantPurchaseShowsPersonalItemAndCost(){
+        recorder.record("merchant","MERCHANT_PURCHASED",Map.of("playerId",player.toString(),"itemName","Baú de Fragmentos","quantity",2,"costBits",50000,"requestId","SECRET"));
+        var view=captured();assertEquals(Type.MERCHANT,view.type());assertEquals("2 × Baú de Fragmentos",view.summary());
+        assertEquals(List.of("Custo: 50000 Bits"),view.details());assertFalse(view.toString().contains("SECRET"));
+    }
 }

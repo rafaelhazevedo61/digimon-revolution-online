@@ -16,6 +16,7 @@ public class PlayerActivityRecorder {
     public void record(String eventId,String eventType,Map<String,Object> payload){
         if(payload==null)return;
         Type type=switch(eventType){
+            case "MERCHANT_PURCHASED"->Type.MERCHANT;
             case "DIGIMON_BORN"->Type.BIRTH;case "DIGIMON_EVOLVED"->Type.EVOLUTION;
             case "DIGIMON_REBORN"->Type.REBIRTH;case "EVOLUTION_FRAGMENTS_EXCHANGED"->Type.FRAGMENT_EXCHANGE;
             case "MISSION_CLAIMED"->Type.MISSION;case "CHEST_OPENED"->Type.CHEST;
@@ -46,6 +47,7 @@ public class PlayerActivityRecorder {
         long xp=number(p,"xpGained");if(xp>0)details.add("+"+xp+" XP");
         String title,summary;
         switch(type){
+            case MERCHANT->{title="Compra no Comerciante Itinerante";summary=number(p,"quantity")+" × "+label(p,"itemName","Item");details.add("Custo: "+number(p,"costBits")+" Bits");}
             case BIRTH->{title="Digimon nasceu";summary=label(p,"digimonName","Digimon");details.add("Raridade: "+rarityLabel(text(p,"rarity")));details.add("Grade: "+label(p,"grade","Não informada"));details.add("Digitama: "+label(p,"digitamaName","Digitama"));}
             case EVOLUTION->{title="Digievolução concluída";summary=label(p,"previousName","Digimon")+" → "+label(p,"targetName",label(p,"digimonName","Digimon"));details.add("Parceiro: "+label(p,"digimonName","Digimon"));details.add("Nível: "+number(p,"level"));}
             case REBIRTH->{title="Renascimento concluído";summary=label(p,"previousName","Digimon")+" → "+label(p,"digimonName","Digimon");details.add("Renascimentos: "+number(p,"rebirthCount"));details.add("Raridade: "+rarityLabel(text(p,"rarity")));details.add("Grade: "+label(p,"grade","Não informada"));details.add("Custo: "+number(p,"costBits")+" Bits e "+number(p,"digitalDataCost")+" Dados Digitais");if(Boolean.TRUE.equals(p.get("preserveRarity")))details.add("Raridade preservada com cristal");}

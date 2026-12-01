@@ -1,4 +1,5 @@
 const routes = {
+    "traveling-merchant": renderAdminMerchantPage,
     dashboard: renderDashboard,
     items: renderItemsPage,
     "digimon-infos": renderDigimonInfosPage,

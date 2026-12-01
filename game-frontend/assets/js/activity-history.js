@@ -3,7 +3,7 @@ const ACTIVITY_HISTORY_TYPES = {
   MISSION: ["Missões", "🧭"], BOSS: ["Chefes", "⚔"], CHEST: ["Baús", "▣"],
   TOWER: ["Torre", "♜"], EQUIPMENT: ["Equipamentos", "⚒"], ACHIEVEMENT: ["Conquistas", "🏆"],
   EXPEDITION: ["Expedições cooperativas", "◈"], CLAN: ["Missões de clã", "⚑"],
-  BIRTH: ["Nascimentos", "🥚"], EVOLUTION: ["Digievoluções", "✦"],
+  MERCHANT: ["Comerciante Itinerante", "⚖"], BIRTH: ["Nascimentos", "🥚"], EVOLUTION: ["Digievoluções", "✦"],
   REBIRTH: ["Renascimentos", "♻"], FRAGMENT_EXCHANGE: ["Trocas de fragmentos", "⇄"]
 };
 

@@ -63,6 +63,6 @@ test('DOM: search resets cursor and pending edits preserve applied filters',asyn
  let q=new URLSearchParams(queries.at(-1).split('?')[1]);assert.equal(q.get('q'),'Célula de Energia');assert.equal(q.has('cursor'),false);
  input.value='Rascunho';w.document.querySelector('[data-history-next]').click();await flush();
  q=new URLSearchParams(queries.at(-1).split('?')[1]);assert.equal(q.get('q'),'Célula de Energia');assert.equal(q.get('cursor'),'99');
- assert.equal(w.document.querySelectorAll('[data-history-type] option').length,13);
+ assert.equal(w.document.querySelectorAll('[data-history-type] option').length,14);
  }finally{w.close();}
 });

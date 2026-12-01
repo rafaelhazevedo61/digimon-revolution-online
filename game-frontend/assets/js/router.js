@@ -1,4 +1,5 @@
 const routes = {
+  "traveling-merchant": renderTravelingMerchantPage,
   login: renderLoginPage,
   starter: renderStarterPage,
   dashboard: renderDashboardPage,

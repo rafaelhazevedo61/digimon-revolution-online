@@ -38,6 +38,8 @@ logging:
     org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: ERROR
 
 dro:
+  merchant:
+    rotation-hours: ${DRO_MERCHANT_ROTATION_HOURS:6}
   achievements:
     scheduler:
       enabled: ${DRO_ACHIEVEMENTS_SCHEDULER_ENABLED:true}

@@ -9,6 +9,14 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Compras livres no comerciante**: removida a exigência de estágio das compras, dos avisos ao jogador e do formulário administrativo. Continuam os limites de saldo, estoque e inventário.
+
+- **Possíveis ofertas do comerciante**: catálogo ativo consultável na tela do jogador, agrupado por tipo, com raridade, descrição e estágio mínimo, separado das ofertas compráveis da rotação.
+
+- **Gestão do Comerciante no Admin**: busca de itens existentes, cadastro/edição de ofertas, preço, limite, estágio e ativação, com proteção transacional dos mínimos por grupo e alterações apenas na próxima rotação.
+
+- **Comerciante Itinerante**: seis ofertas globais a cada seis horas, estoque individual, compras por Bits e requisitos por estágio. Baús de fragmentos, núcleos, incubadoras e outros materiais, com recibos idempotentes e histórico. Regras em `COMERCIANTE-ITINERANTE.md`.
+
 - **Progressão no histórico**: nascimentos, digievoluções, renascimentos e trocas de fragmentos, com custos e materiais consumidos. Busca por nome de Digimon ou item, filtros aplicados preservados na paginação e validação do período.
 
 - **Histórico de atividades do jogador**: página privada em Mais, filtros por tipo e período, paginação e detalhes de recompensas. Registra novas missões, baús, chefes, torre, conquistas, ferreiro, expedições e missões de clã, com retenção padrão de 90 dias. Regras em `HISTORICO-DE-ATIVIDADES.md`.
