@@ -42,7 +42,30 @@ Não é necessário scheduler. No primeiro acesso de cada janela, a aplicação 
 
 O sorteio é uniforme dentro de cada grupo, sem repetição de item na janela. A identidade da rotação estabiliza a seleção durante a criação; o snapshot persistido é a fonte de verdade. Alterações de catálogo só entram nas próximas janelas. Nome, descrição, raridade, preço, limite e requisito ficam congelados; a concessão usa o código do item existente.
 
-A tabela `merchant_catalog` permite ajustar preço, limite, requisito e flag `active` via manutenção do banco. Não há tela administrativa nova. Manter ao menos três itens essenciais, dois de progressão e um especial ativos; um catálogo incompleto falha e não publica estoque parcial.
+### Gestão no painel administrativo
+
+Acesse **Catálogo → Comerciante Itinerante** no painel Admin. A tela lista ofertas ativas e inativas, permite filtrar por nome/código e grupo e mostra os totais ativos com mínimos 3/2/1.
+
+Para adicionar:
+1. Busque um item existente por nome ou código e selecione o resultado (até 40 por busca).
+2. Escolha Essenciais, Progressão ou Especial.
+3. Informe preço em Bits por unidade, limite individual por rotação (1–99), estágio mínimo e status.
+4. Clique em Adicionar. Para mudar uma entrada existente, use Editar. Ativar/Desativar altera o status desejado sem apagar o cadastro.
+
+O backend impede duplicar o código de um item, inclusive quando o cadastro anterior está inativo. Desativar, trocar de grupo ou editar uma oferta não pode deixar menos de três essenciais, dois de progressão ou um especial ativos. Cadastre/ative a substituição antes de remover um item do sorteio. Não existe exclusão física pela tela.
+
+As gravações administrativas são serializadas com um advisory lock transacional no PostgreSQL, evitando que duas desativações concorrentes ultrapassem o mínimo. Antes de mudar o catálogo, a aplicação garante o snapshot da janela atual usando as definições anteriores, mesmo se nenhum jogador tiver aberto o comerciante. As alterações entram na próxima janela; não refazem ofertas nem restauram limites atuais.
+
+Endpoints protegidos pelo AdminAuthInterceptor e pela validação de token:
+- GET /admin/traveling-merchant — catálogo completo.
+- GET /admin/traveling-merchant/items?q=texto — busca de itens existentes; até 100 caracteres.
+- POST /admin/traveling-merchant — cadastro.
+- PUT /admin/traveling-merchant/{id} — edição.
+- PUT /admin/traveling-merchant/{id}/active — status explícito.
+
+Cadastro/edição recebem itemCode, group (BASIC/PROGRESSION/SPECIAL), priceBits, purchaseLimit, requiredStage e active. O endpoint de status recebe {active:true/false}; repetir o mesmo status não o inverte. Alterações bem-sucedidas geram eventos ADMIN_MERCHANT_CATALOG_* no outbox na mesma transação, com o administrador responsável. Esses eventos não aparecem no histórico privado do jogador.
+
+Não é necessária outra migration para o painel: usa a estrutura V266. O painel administra a participação de itens já cadastrados; criar definições de item, editar efeitos ou conteúdos dos baús continua sendo uma operação separada.
 
 ## API e consistência
 
@@ -67,3 +90,7 @@ O expurgo de missões e a retenção do histórico não apagam recibos comerciai
 46 testes Java direcionados (comerciante e histórico/progressão) e 11 testes Node passaram. Os testes Java cobrem horários/viradas, composição 3+2+1, variação e estabilidade do sorteio, saldo, estágio, estoque, item ausente, inventário cheio, idempotência e conflitos. Testes Node executam a migration e SQL em PGlite, isolamento de contas, imutabilidade do preço, rollback, novos registros e estados da interface. Layout conferido com dados simulados em 1440, 1024, 768 e 390 px, sem overflow horizontal.
 
 Ainda necessária homologação com aplicação completa, contas autenticadas e PostgreSQL real. Não foi executado teste de carga ou de concorrência entre múltiplas instâncias. Preços e limites precisam ser avaliados na economia da Alpha.
+
+### Validação da gestão administrativa
+
+Foram adicionados 10 testes Java de cadastro, duplicidade, mínimos por grupo, edição, desativação após substituição, status idempotente e ordem do bloqueio/snapshot. O script scripts/admin-merchant.test.cjs inclui SQL de manutenção do catálogo e cinco cenários de SQL/DOM, com busca, edição, ativação, erro de mínimo, criação e resposta atrasada. A sintaxe JavaScript foi conferida. O ambiente de execução estava indisponível nesta ampliação: compilação, execução dos novos testes e homologação visual/autenticada ainda estão pendentes; os resultados anteriores do protótipo não validam esta ampliação.

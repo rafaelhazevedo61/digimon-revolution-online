@@ -9,6 +9,8 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Gestão do Comerciante no Admin**: busca de itens existentes, cadastro/edição de ofertas, preço, limite, estágio e ativação, com proteção transacional dos mínimos por grupo e alterações apenas na próxima rotação.
+
 - **Comerciante Itinerante**: seis ofertas globais a cada seis horas, estoque individual, compras por Bits e requisitos por estágio. Baús de fragmentos, núcleos, incubadoras e outros materiais, com recibos idempotentes e histórico. Regras em `COMERCIANTE-ITINERANTE.md`.
 
 - **Progressão no histórico**: nascimentos, digievoluções, renascimentos e trocas de fragmentos, com custos e materiais consumidos. Busca por nome de Digimon ou item, filtros aplicados preservados na paginação e validação do período.
