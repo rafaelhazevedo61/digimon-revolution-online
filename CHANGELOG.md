@@ -9,6 +9,8 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Possíveis ofertas do comerciante**: catálogo ativo consultável na tela do jogador, agrupado por tipo, com raridade, descrição e estágio mínimo, separado das ofertas compráveis da rotação.
+
 - **Gestão do Comerciante no Admin**: busca de itens existentes, cadastro/edição de ofertas, preço, limite, estágio e ativação, com proteção transacional dos mínimos por grupo e alterações apenas na próxima rotação.
 
 - **Comerciante Itinerante**: seis ofertas globais a cada seis horas, estoque individual, compras por Bits e requisitos por estágio. Baús de fragmentos, núcleos, incubadoras e outros materiais, com recibos idempotentes e histórico. Regras em `COMERCIANTE-ITINERANTE.md`.

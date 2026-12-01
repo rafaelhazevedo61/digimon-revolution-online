@@ -97,4 +97,10 @@ class MerchantServiceTest {
         player.setBits(Integer.MAX_VALUE);
         assertThrows(UnprocessableException.class,()->service.buy(playerId,request(2)));verifyNoInteractions(grant,audit);
     }
+    @Test void overviewIncludesCatalogSeparatelyFromPurchasableRotation(){
+        var pool=List.of(new PoolItem("ADVANCED_ENHANCEMENT_CORE","Núcleo avançado","Descrição","EPIC","PROGRESSION","CHAMPION",false));
+        when(repository.pool(2)).thenReturn(pool);
+        var view=service.overview(playerId);assertEquals(pool,view.pool());assertEquals(1,view.offers().size());
+        verify(repository).pool(2);
+    }
 }

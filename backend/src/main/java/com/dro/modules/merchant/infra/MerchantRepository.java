@@ -48,4 +48,13 @@ public class MerchantRepository {
         INSERT INTO merchant_purchases(player_id,request_id,rotation_id,offer_id,item_name,quantity,total_bits,bits_after,purchased_at)
         VALUES(?,?,?,?,?,?,?,?,?)
         """,player,r.requestId(),r.rotationId(),r.offerId(),r.itemName(),r.quantity(),r.totalBits(),r.bitsAfter(),Timestamp.from(r.purchasedAt()));}
+    /** Catálogo ativo para próximos sorteios, separado do snapshot comprável da janela. */
+    public List<PoolItem> pool(int stage){return jdbc.query("""
+        SELECT c.item_code,i.name,i.description,i.rarity,c.offer_group,c.required_stage
+        FROM merchant_catalog c JOIN item_definitions i ON i.code=c.item_code
+        WHERE c.active ORDER BY c.offer_group,i.name,c.item_code
+        """,(rs,n)->new PoolItem(rs.getString("item_code"),rs.getString("name"),rs.getString("description"),
+                rs.getString("rarity"),rs.getString("offer_group"),
+                com.dro.modules.digimon.domain.enums.Stage.values()[rs.getInt("required_stage")].name(),
+                stage>=rs.getInt("required_stage")));}
 }

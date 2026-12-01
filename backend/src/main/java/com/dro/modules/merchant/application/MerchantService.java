@@ -44,7 +44,7 @@ public class MerchantService {
         List<Stock> stock=repository.stock(rotation);Map<Integer,Integer> used=repository.used(playerId,rotation.id());
         int stage=repository.stage(playerId);
         List<Offer> offers=stock.stream().map(s->new Offer(s.id(),s.code(),s.name(),s.description(),s.rarity(),s.group(),s.price(),s.limit(),Math.max(0,s.limit()-used.getOrDefault(s.id(),0)),Stage.values()[s.stage()].name(),stage>=s.stage())).toList();
-        return new Overview(rotation.id(),now,rotation.startsAt(),rotation.endsAt(),hours,player.getBits(),offers);
+        return new Overview(rotation.id(),now,rotation.startsAt(),rotation.endsAt(),hours,player.getBits(),offers,repository.pool(stage));
     }
     @Transactional
     public Receipt buy(UUID playerId,Buy request){

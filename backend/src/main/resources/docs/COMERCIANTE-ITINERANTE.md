@@ -93,4 +93,10 @@ Ainda necessária homologação com aplicação completa, contas autenticadas e 
 
 ### Validação da gestão administrativa
 
-Foram adicionados 10 testes Java de cadastro, duplicidade, mínimos por grupo, edição, desativação após substituição, status idempotente e ordem do bloqueio/snapshot. O script scripts/admin-merchant.test.cjs inclui SQL de manutenção do catálogo e cinco cenários de SQL/DOM, com busca, edição, ativação, erro de mínimo, criação e resposta atrasada. A sintaxe JavaScript foi conferida. O ambiente de execução estava indisponível nesta ampliação: compilação, execução dos novos testes e homologação visual/autenticada ainda estão pendentes; os resultados anteriores do protótipo não validam esta ampliação.
+Foram adicionados 10 testes Java de cadastro, duplicidade, mínimos por grupo, edição, desativação após substituição, status idempotente e ordem do bloqueio/snapshot. O script scripts/admin-merchant.test.cjs inclui SQL de manutenção do catálogo e cinco cenários de SQL/DOM, com busca, edição, ativação, erro de mínimo, criação e resposta atrasada. A sintaxe JavaScript foi conferida. Na entrega da consulta de possíveis ofertas, a compilação e os testes pendentes foram executados: 31 testes Java de comerciante/Admin e 11 testes Node de SQL/DOM passaram, incluindo os 10 testes administrativos e a consulta do catálogo ativo. A homologação visual/autenticada em aplicação completa continua pendente.
+
+## Catálogo visível ao jogador
+
+Na tela do jogador, a seção expansível **Possíveis ofertas**, abaixo das seis ofertas da janela, mostra todos os itens ativos do catálogo, agrupados em Essenciais, Progressão e Especial. Cada entrada apresenta nome, descrição, raridade e estágio mínimo. Itens cujo requisito ainda não foi atingido continuam visíveis com indicação de bloqueio.
+
+A lista é informativa e não permite compras; apenas as ofertas da rotação atual são compráveis. Mostra o catálogo ativo para os próximos sorteios, que pode diferir do snapshot atual após uma edição administrativa. Não exibe preços futuros, códigos administrativos ou entradas inativas. Atualiza junto com o botão Atualizar, sem polling adicional. O GET do comerciante inclui o campo pool com essa projeção pública; não precisa de nova migration.

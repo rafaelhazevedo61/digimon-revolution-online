@@ -26,6 +26,10 @@ test('SQL: migration, catalog, snapshots, account stock, stable request identity
  await d.exec('BEGIN');await d.query('UPDATE players SET bits=bits-$2 WHERE id=$1',[a,chosen.price_bits]);await save(a);await d.exec('ROLLBACK');
  assert.equal((await d.query('SELECT bits FROM players WHERE id=$1',[a])).rows[0].bits,100000);assert.equal((await d.query('SELECT * FROM merchant_purchases')).rows.length,0);
  await save(a);await assert.rejects(save(a),/unique/);await save(b);
+ const pool=sql(blocks[4]);assert.equal((await d.query(pool)).rows.length,17);
+ await d.query('UPDATE merchant_catalog SET active=false WHERE id=$1',[chosen.id]);
+ const visible=(await d.query(pool)).rows;assert.equal(visible.length,16);assert.ok(!visible.some(i=>i.item_code===chosen.item_code));
+ assert.equal((await d.query('SELECT count(*) AS n FROM merchant_offers')).rows[0].n,1,'disabling pool entry preserves live snapshot');
  const used=(await d.query('SELECT sum(quantity) AS n FROM merchant_purchases WHERE player_id=$1 AND rotation_id=$2 AND offer_id=$3',[a,'r1',chosen.id])).rows[0].n;assert.equal(Number(used),1,'stock belongs to each account');
  await d.query("INSERT INTO player_activity_history(player_id,source_event_id,activity_type,title,summary,details) VALUES($1,'merchant','MERCHANT','Compra','Item','[]')",[a]);
  }finally{await d.close();}
@@ -53,5 +57,16 @@ test('DOM: successful purchase reloads balance and stock; stale page response is
 test('DOM: expired rotation disables purchases; fetch failure allows retry',async()=>{
  const dom=setup(),w=dom.window;try{w.apiGet=async()=>({...sample,serverTime:new Date().toISOString(),endsAt:new Date(Date.now()-1000).toISOString()});await w.renderTravelingMerchantPage();assert.equal(w.document.querySelector('[data-merchant-buy]').disabled,true);assert.ok(w.document.body.textContent.includes('Estoque renovado'));
  w.apiGet=async()=>{throw Error('offline')};await w.renderTravelingMerchantPage();assert.ok(w.document.querySelector('[data-merchant-retry]'));
+ }finally{w.close();}
+});
+
+test('DOM: pool disclosure groups active catalog separately from purchasable stock and escapes names',async()=>{
+ const dom=setup(),w=dom.window;try{
+ w.apiGet=async()=>({...sample,pool:[{itemCode:'CORE',name:'Núcleo <img>',description:'Descrição <script>',rarity:'RARE',group:'PROGRESSION',requiredStage:'CHAMPION',unlocked:false}]});
+ await w.renderTravelingMerchantPage();assert.ok(w.document.querySelector('.merchant-pool'));
+ assert.ok(w.document.querySelector('.merchant-pool summary').textContent.includes('1 item'));
+ assert.ok(w.document.querySelector('.merchant-pool').textContent.includes('Estágio ainda não atingido'));
+ assert.equal(w.document.querySelectorAll('.merchant-pool [data-merchant-buy]').length,0);
+ assert.equal(w.document.querySelectorAll('.merchant-pool img,.merchant-pool script').length,0);
  }finally{w.close();}
 });
