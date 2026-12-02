@@ -10,3 +10,5 @@
 .skills-grid .skill-card>.skill-train{grid-row:7}
 .skills-grid .skill-card>.skill-preserved{grid-row:5}
 @supports(grid-template-rows:subgrid){.skills-grid .skill-card{grid-template-rows:subgrid;grid-row:span 7}}
+
+.skills-page input[type="search"]{background:#020617;border:1px solid #475569;border-radius:9px;color:#e2e8f0;padding:12px;min-width:0;width:100%;font:inherit}.skills-page input[type="search"]:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}

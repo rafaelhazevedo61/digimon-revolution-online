@@ -95,3 +95,17 @@ test('SQL: full catalog and deterministic ancestral compensation preserve traini
  for(const s of (await d.query('SELECT i.name species,s.name,s.kind,s.power,s.growth,s.cooldown FROM skill_definitions s JOIN digimon_infos i ON i.id=s.species_id')).rows)assert.ok(docs.includes(`| ${s.species} | ${s.name} | ${s.kind} | ${s.power} | ${s.growth} | ${s.cooldown} |`));
  }finally{await d.close();}
 });
+
+test('DOM: partner name search ignores accents, preserves selection and recovers from no matches',async()=>{
+ const dom=setup(),w=dom.window,calls=[];try{
+ const second={id:baby,name:'Árvoremon',stage:'ROOKIE',level:10};
+ w.apiGet=async url=>{calls.push(url);if(url==='/digimon-skills')return [{...partner,active:true},second];return {...view,digimonId:url.split('/').pop()};};
+ await w.renderSkillsPage();const search=w.document.querySelector('[data-skills-search]'),select=w.document.querySelector('[data-skills-partner]');
+ assert.ok(select.options[0].textContent.startsWith('Ativo · '));assert.equal(select.value,old);
+ search.value='ARV';search.dispatchEvent(new w.Event('input'));await flush();assert.equal(select.value,baby);assert.equal(select.options.length,1);
+ assert.ok(calls.includes('/digimon-skills/'+baby));
+ search.value='inexistente';search.dispatchEvent(new w.Event('input'));assert.equal(select.disabled,true);assert.ok(w.document.body.textContent.includes('Nenhum Digimon encontrado'));
+ search.value='';search.dispatchEvent(new w.Event('input'));await flush();assert.equal(select.value,old);assert.equal(select.disabled,false);assert.equal(select.options.length,2);
+ const before=calls.length;search.value='Agumon';search.dispatchEvent(new w.Event('input'));await flush();assert.equal(calls.length,before);
+ }finally{w.close();}
+});

@@ -19,7 +19,13 @@ public class SkillService {
     private final SkillRepository repository;private final DigimonRepository digimons;private final PlayerRepository players;private final TransactionAuditPublisher audit;
     public SkillService(SkillRepository repository,DigimonRepository digimons,PlayerRepository players,TransactionAuditPublisher audit){this.repository=repository;this.digimons=digimons;this.players=players;this.audit=audit;}
     private boolean playable(Digimon d){return Set.of(DigimonStatus.ACTIVE,DigimonStatus.STORED,DigimonStatus.HATCHED).contains(d.getStatus());}
-    @Transactional(readOnly=true) public List<Partner> partners(UUID player){return digimons.findByPlayerId(player).stream().filter(this::playable).map(d->new Partner(d.getId(),d.getName(),d.getLevel(),d.getStage().name(),d.getRebirthCount())).toList();}
+    @Transactional(readOnly=true) public List<Partner> partners(UUID player){
+        UUID activeId=players.findById(player).orElseThrow(()->new NotFoundException("Jogador não encontrado")).getActiveDigimonId();
+        return digimons.findByPlayerId(player).stream().filter(this::playable)
+            .sorted(Comparator.comparing((Digimon d)->!d.getId().equals(activeId))
+                .thenComparing(Digimon::getName,String.CASE_INSENSITIVE_ORDER).thenComparing(Digimon::getId))
+            .map(d->new Partner(d.getId(),d.getName(),d.getLevel(),d.getStage().name(),d.getRebirthCount(),d.getId().equals(activeId))).toList();
+    }
     private Player player(UUID id){return players.findByIdForUpdate(id).orElseThrow(()->new NotFoundException("Jogador não encontrado"));}
     private Digimon owned(UUID player,UUID id){return digimons.findByIdForUpdate(id).filter(d->player.equals(d.getPlayerId())&&playable(d)).orElseThrow(()->new NotFoundException("Digimon indisponível para esta conta"));}
     @Transactional public Overview overview(UUID player,UUID id){Player p=player(player);Digimon d=owned(player,id);repository.learn(d);return view(p,d);}

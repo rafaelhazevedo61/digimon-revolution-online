@@ -123,3 +123,7 @@ Ainda é necessária homologação com contas reais, PostgreSQL real e aplicaç�
 A interface apresenta a descrição conforme o efeito: percentual do ATK para dano, do HP máximo para cura, redução de dano e duração para guarda, e dano mais redução de defesa para técnicas de ruptura. Os textos usam o nível efetivo atual e indicam quando o nível treinado está temporariamente limitado.
 
 A compensação V269 é coberta por teste SQL de linha única, múltiplas linhas, preferência por ativa, desempate por código, limite na forma atual, ausência de linha, estados inativos, preservação de treinamento/slots e repetição sem duplicação.
+
+## Seleção de parceiro
+
+A lista mostra primeiro o parceiro indicado por `players.active_digimon_id`, identificado como “Ativo”, seguido dos demais por nome e ID para desempate. O campo de busca filtra pelo nome exibido, sem diferenciar maiúsculas e acentos. Mantém o parceiro selecionado enquanto ele corresponder ao filtro; caso contrário, carrega o primeiro resultado. Sem resultados, limpa os detalhes e informa a ausência de correspondências. Limpar a busca restaura a lista. A pesquisa é local e não altera o Digimon ativo da conta.

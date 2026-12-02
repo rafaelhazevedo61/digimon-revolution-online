@@ -1,28 +1,30 @@
 let skillsGeneration=0;
 async function renderSkillsPage(){
   showBottomNav("more");const generation=++skillsGeneration;
-  document.getElementById("app").innerHTML=`<section class="page-container skills-page" id="skills-page"><header><p class="skills-kicker">Estratégia de combate · Piloto</p><h2>Técnicas do Digimon</h2><p>Escolha até quatro técnicas e sua prioridade para a Arena.</p></header><button type="button" class="btn-secondary" data-skills-refresh disabled>Atualizar técnicas</button><label>Parceiro<select data-skills-partner></select></label><div data-skills-content aria-live="polite">Carregando…</div></section>`;
+  document.getElementById("app").innerHTML=`<section class="page-container skills-page" id="skills-page"><header><p class="skills-kicker">Estratégia de combate · Piloto</p><h2>Técnicas do Digimon</h2><p>Escolha até quatro técnicas e sua prioridade para a Arena.</p></header><button type="button" class="btn-secondary" data-skills-refresh disabled>Atualizar técnicas</button><label>Buscar Digimon<input type="search" data-skills-search placeholder="Digite o nome do Digimon" autocomplete="off" disabled></label><label>Parceiro<select data-skills-partner></select></label><div data-skills-content aria-live="polite">Carregando…</div></section>`;
   const root=document.getElementById("skills-page"),select=root.querySelector("select"),content=root.querySelector("[data-skills-content]");
   const live=()=>root.isConnected&&generation===skillsGeneration;
-  let data,busy=false,serial=0;const requests=new Map();
+  let data,busy=false,serial=0,partners=[];const requests=new Map();
+  const search=root.querySelector("[data-skills-search]");
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").trim();
   const kinds={DAMAGE:"Dano",HEAL:"Cura",GUARD:"Proteção",BREAK:"Dano e redução de defesa"};
   const paint=()=>{
     const selected=data.skills.filter(s=>s.priority!=null).sort((a,b)=>a.priority-b.priority).map(s=>s.code);
-    content.innerHTML=`<div class="skills-summary"><strong>${Number(data.bits).toLocaleString("pt-BR")} Bits</strong><span>Limite atual das técnicas: ${data.cap}/10 · ${data.rebirths} renascimento(s)</span></div><p class="skills-note">Uma técnica por espécie na linha piloto Botamon → WarGreymon. As técnicas antigas permanecem aprendidas. Recargas em turnos; cura apenas abaixo de 70% do HP.</p><div class="skills-loadout"><h3>Prioridade de uso</h3>${[0,1,2,3].map(i=>`<label>${i+1}ª posição<select data-skills-slot="${i}"><option value="">Ataque básico / vaga livre</option>${data.skills.map(s=>`<option value="${escapeAttr(s.code)}" ${selected[i]===s.code?"selected":""}>${escapeHtml(s.name)} · Nv. ${s.effectiveLevel}</option>`).join("")}</select></label>`).join("")}<button type="button" class="btn-primary" data-skills-equip>Salvar prioridades</button></div><div class="skills-grid">${data.skills.map(s=>`<article class="skill-card"><span>${escapeHtml(s.species)} · ${escapeHtml(kinds[s.kind]||s.kind)}</span><h3>${escapeHtml(s.name)}</h3><p>Nível treinado: ${s.trainedLevel} · Em uso: ${s.effectiveLevel} · Limite atual: ${s.cap}</p><p class="skill-description">${escapeHtml(skillEffectDescription(s))}</p><p class="skill-preserved">${s.trainedLevel>s.effectiveLevel?'O treinamento foi preservado. O nível em uso está limitado pelo nível e pelos renascimentos atuais do parceiro.':''}</p><p class="skill-cooldown">Recarga: ${Number(s.cooldown)} turno(s) do próprio Digimon após o uso.</p>${renderSkillTrainButton(s, data.bits)}</article>`).join("")}</div>${data.skills.length?"":'<p class="skills-note">Esta espécie ainda não possui técnicas no piloto. Na Arena, usará ataque básico.</p>'}<p class="skills-note" data-skills-message role="status"></p>`;
+    content.innerHTML=`<div class="skills-summary"><strong>${Number(data.bits).toLocaleString("pt-BR")} Bits</strong><span>Limite atual das técnicas: ${data.cap}/10 · ${data.rebirths} renascimento(s)</span></div><p class="skills-note">Uma técnica por espécie. As técnicas antigas permanecem aprendidas. Recargas em turnos; cura apenas abaixo de 70% do HP.</p><div class="skills-loadout"><h3>Prioridade de uso</h3>${[0,1,2,3].map(i=>`<label>${i+1}ª posição<select data-skills-slot="${i}"><option value="">Ataque básico / vaga livre</option>${data.skills.map(s=>`<option value="${escapeAttr(s.code)}" ${selected[i]===s.code?"selected":""}>${escapeHtml(s.name)} · Nv. ${s.effectiveLevel}</option>`).join("")}</select></label>`).join("")}<button type="button" class="btn-primary" data-skills-equip>Salvar prioridades</button></div><div class="skills-grid">${data.skills.map(s=>`<article class="skill-card"><span>${escapeHtml(s.species)} · ${escapeHtml(kinds[s.kind]||s.kind)}</span><h3>${escapeHtml(s.name)}</h3><p>Nível treinado: ${s.trainedLevel} · Em uso: ${s.effectiveLevel} · Limite atual: ${s.cap}</p><p class="skill-description">${escapeHtml(skillEffectDescription(s))}</p><p class="skill-preserved">${s.trainedLevel>s.effectiveLevel?'O treinamento foi preservado. O nível em uso está limitado pelo nível e pelos renascimentos atuais do parceiro.':''}</p><p class="skill-cooldown">Recarga: ${Number(s.cooldown)} turno(s) do próprio Digimon após o uso.</p>${renderSkillTrainButton(s, data.bits)}</article>`).join("")}</div>${data.skills.length?"":'<p class="skills-note">Nenhuma técnica aprendida por este parceiro. Na Arena, usará ataque básico.</p>'}<p class="skills-note" data-skills-message role="status"></p>`;
     content.querySelector("[data-skills-equip]").onclick=equip;
     content.querySelectorAll("[data-skills-train]").forEach(b=>b.onclick=()=>train(b.dataset.skillsTrain));
   };
   const load=async()=>{
-    const request=++serial;busy=true;select.disabled=true;root.querySelector("[data-skills-refresh]").disabled=true;content.textContent="Carregando técnicas…";
+    const request=++serial;busy=true;search.disabled=true;select.disabled=true;root.querySelector("[data-skills-refresh]").disabled=true;content.textContent="Carregando técnicas…";
     try{const next=await apiGet("/digimon-skills/"+select.value);if(!live()||request!==serial)return;data=next;paint();}
     catch(error){if(live()&&request===serial){content.innerHTML='<p class="skills-note" data-skills-error></p><button class="btn-secondary" data-skills-retry>Tentar novamente</button>';content.querySelector("[data-skills-error]").textContent=error.message;content.querySelector("button").onclick=load;}}
-    finally{if(live()&&request===serial){busy=false;select.disabled=false;root.querySelector("[data-skills-refresh]").disabled=false;}}
+    finally{if(live()&&request===serial){busy=false;search.disabled=false;select.disabled=false;root.querySelector("[data-skills-refresh]").disabled=false;}}
   };
   const mutate=async(url,body,method)=>{
-    if(busy)return;busy=true;select.disabled=true;content.querySelectorAll("button").forEach(b=>b.disabled=true);
+    if(busy)return;busy=true;search.disabled=true;select.disabled=true;content.querySelectorAll("button").forEach(b=>b.disabled=true);
     try{const next=await (method==="PUT"?apiPut(url,body):apiPost(url,body));if(!live())return;data=next;paint();content.querySelector("[data-skills-message]").textContent="Estratégia atualizada.";}
     catch(error){if(live()){paint();content.querySelector("[data-skills-message]").textContent=error.message||"Não foi possível salvar.";}}
-    finally{busy=false;if(live())select.disabled=false;}
+    finally{busy=false;if(live()){select.disabled=false;search.disabled=false;}}
   };
   const equip=()=>{
     const codes=[...content.querySelectorAll("[data-skills-slot]")].map(s=>s.value).filter(Boolean);
@@ -34,11 +36,22 @@ async function renderSkillsPage(){
     if(!requests.has(key))requests.set(key,crypto.randomUUID());
     mutate("/digimon-skills/"+data.digimonId+"/train",{requestId:requests.get(key),code,expectedLevel:skill.trainedLevel},"POST");
   };
+  const filterPartners=()=>{
+    if(busy)return;
+    const previous=select.value,query=normalize(search.value);
+    const visible=partners.filter(d=>normalize(d.name).includes(query));
+    select.innerHTML=visible.map(d=>`<option value="${escapeAttr(d.id)}">${d.active?'Ativo · ':''}${escapeHtml(d.name)} · ${escapeHtml(d.stage)} Nv. ${Number(d.level)}</option>`).join("");
+    if(visible.some(d=>d.id===previous))select.value=previous;
+    select.disabled=!visible.length;
+    if(!visible.length){++serial;data=null;content.textContent="Nenhum Digimon encontrado para esse nome.";root.querySelector("[data-skills-refresh]").disabled=true;return;}
+    if(!data||data.digimonId!==select.value)load();
+  };
+  search.oninput=filterPartners;
   select.onchange=load;
   root.querySelector("[data-skills-refresh]").onclick=()=>{if(!busy&&data)load();};
-  try{const partners=await apiGet("/digimon-skills");if(!live())return;
-    select.innerHTML=partners.map(d=>`<option value="${escapeAttr(d.id)}">${escapeHtml(d.name)} · ${escapeHtml(d.stage)} Nv. ${Number(d.level)}</option>`).join("");
-    if(partners.length)await load();else content.textContent="Nenhum Digimon disponível.";
+  try{partners=await apiGet("/digimon-skills");if(!live())return;
+    select.innerHTML=partners.map(d=>`<option value="${escapeAttr(d.id)}">${d.active?'Ativo · ':''}${escapeHtml(d.name)} · ${escapeHtml(d.stage)} Nv. ${Number(d.level)}</option>`).join("");
+    if(partners.length)await load();else{select.disabled=true;content.textContent="Nenhum Digimon disponível.";}
   }catch(error){if(live()){content.textContent=error.message;const b=document.createElement("button");b.className="btn-secondary";b.textContent="Tentar novamente";b.onclick=renderSkillsPage;content.appendChild(b);}}
 }
 function renderSkillCombat(combat){
