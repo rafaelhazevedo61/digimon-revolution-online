@@ -111,3 +111,33 @@ test('DOM: explicit search waits for submit, ignores accents and clearing restor
  const before=calls.length;search.value='Agumon';form.dispatchEvent(new w.Event('submit',{cancelable:true}));await flush();assert.equal(calls.length,before);
  }finally{w.close();}
 });
+test('DOM: next-level preview covers all effects and never promises training above cap',()=>{
+ const dom=setup(),w=dom.window;try{
+ const preview=(kind,extra={})=>w.renderSkillTrainingPreview({...skill,name:'<script>',kind,...extra});
+ assert.ok(preview('DAMAGE').includes('110% do ATK'));
+ assert.ok(preview('HEAL',{power:12,growth:2}).includes('14% do HP máximo'));
+ assert.ok(preview('GUARD',{power:20,growth:3}).includes('23% nos próximos 1 ataques'));
+ assert.ok(preview('BREAK',{power:115,growth:8}).includes('123% do ATK'));
+ assert.ok(preview('BREAK',{power:115,growth:8}).includes('22% para os próximos'));
+ assert.ok(preview('HEAL',{power:60,growth:10}).includes('60% do HP máximo'));
+ assert.ok(preview('GUARD',{power:60,growth:10}).includes('60% nos próximos'));
+ assert.ok(preview('DAMAGE',{trainedLevel:3,cap:3,nextCost:0}).includes('limite atual atingido'));
+ assert.ok(preview('DAMAGE').includes('1.000 Bits'));assert.ok(preview('DAMAGE').includes('permanece 2 turno'));
+ }finally{w.close();}
+});
+test('DOM: equipped summary shows saved priorities, empty positions and updates after saving',async()=>{
+ const dom=setup(),w=dom.window;try{
+ const guard={...skill,code:'GUARD',name:'Guarda <img>',kind:'GUARD',priority:null,power:20,growth:3};
+ w.apiGet=async url=>url==='/digimon-skills'?[partner]:{...view,skills:[skill,guard]};
+ w.apiPut=async(url,body)=>({...view,skills:[{...skill,priority:null},{...guard,priority:1}]});
+ await w.renderSkillsPage();let summary=w.document.querySelector('.skills-equipped');
+ assert.equal(summary.querySelectorAll('li').length,4);assert.equal(summary.querySelectorAll('.skills-equipped-empty').length,3);
+ assert.ok(summary.textContent.includes('1ª · Fogo'));assert.ok(summary.textContent.includes('100% do ATK'));
+ w.document.querySelector('[data-skills-slot="0"]').value='GUARD';
+ assert.ok(summary.textContent.includes('1ª · Fogo'));
+ w.document.querySelector('[data-skills-equip]').click();await flush();summary=w.document.querySelector('.skills-equipped');
+ assert.ok(summary.textContent.includes('1ª · Guarda'));assert.ok(summary.textContent.includes('20% nos próximos'));
+ assert.equal(summary.querySelector('img'),null);
+ assert.ok(w.renderEquippedSkills([]).includes('Técnicas equipadas · 0/4'));
+ }finally{w.close();}
+});

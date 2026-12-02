@@ -127,3 +127,9 @@ A compensação V269 é coberta por teste SQL de linha única, múltiplas linhas
 ## Seleção de parceiro
 
 A lista mostra primeiro o parceiro indicado por `players.active_digimon_id`, identificado como “Ativo”, seguido dos demais por nome e ID para desempate. O campo de busca filtra pelo nome exibido, sem diferenciar maiúsculas e acentos, somente ao pressionar Enter ou clicar em Buscar. Digitar não filtra, não troca o parceiro e não faz requisições. Mantém o parceiro selecionado enquanto ele corresponder ao filtro; caso contrário, carrega o primeiro resultado. Sem resultados, limpa os detalhes e informa a ausência de correspondências. O botão Limpar apaga o texto e restaura a lista sem precisar confirmar outra busca. A pesquisa é local e não altera o Digimon ativo da conta.
+
+## Resumo e prévia de treinamento
+
+A página exibe as quatro posições da seleção salva, com espécie, nível efetivo, descrição do efeito e recarga. Posições livres são identificadas; mudanças nos seletores só aparecem como equipadas após salvar com sucesso. Ataque básico é a alternativa quando nenhuma técnica equipada está disponível e válida, não uma ação adicional por vaga livre.
+
+Cada card mostra o efeito do próximo nível treinável e o custo antes do gasto, inclusive quando faltam Bits. A prévia usa o nível efetivo seguinte limitado pelo cap e as mesmas fórmulas das descrições atuais: dano, cura, guarda e ruptura, respeitando limites de percentual. A recarga não muda com treinamento. No limite atual, informa que o próximo nível está indisponível, sem prometer ganho acima do cap. O treinamento e débito continuam validados pelo servidor.
