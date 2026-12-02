@@ -1,11 +1,13 @@
 let skillsGeneration=0;
 async function renderSkillsPage(){
   showBottomNav("more");const generation=++skillsGeneration;
-  document.getElementById("app").innerHTML=`<section class="page-container skills-page" id="skills-page"><header><p class="skills-kicker">Estratégia de combate · Piloto</p><h2>Técnicas do Digimon</h2><p>Escolha até quatro técnicas e sua prioridade para a Arena.</p></header><button type="button" class="btn-secondary" data-skills-refresh disabled>Atualizar técnicas</button><label>Buscar Digimon<input type="search" data-skills-search placeholder="Digite o nome do Digimon" autocomplete="off" disabled></label><label>Parceiro<select data-skills-partner></select></label><div data-skills-content aria-live="polite">Carregando…</div></section>`;
+  document.getElementById("app").innerHTML=`<section class="page-container skills-page" id="skills-page"><header><p class="skills-kicker">Estratégia de combate · Piloto</p><h2>Técnicas do Digimon</h2><p>Escolha até quatro técnicas e sua prioridade para a Arena.</p></header><button type="button" class="btn-secondary" data-skills-refresh disabled>Atualizar técnicas</button><form class="skills-search" data-skills-search-form role="search"><label>Buscar Digimon<input type="search" data-skills-search placeholder="Digite o nome do Digimon" autocomplete="off" disabled></label><div class="skills-search-actions"><button type="submit" class="btn-primary" data-skills-search-submit disabled>Buscar</button><button type="button" class="btn-secondary" data-skills-search-clear disabled>Limpar</button></div></form><label>Parceiro<select data-skills-partner></select></label><div data-skills-content aria-live="polite">Carregando…</div></section>`;
   const root=document.getElementById("skills-page"),select=root.querySelector("select"),content=root.querySelector("[data-skills-content]");
   const live=()=>root.isConnected&&generation===skillsGeneration;
   let data,busy=false,serial=0,partners=[];const requests=new Map();
   const search=root.querySelector("[data-skills-search]");
+  const searchForm=root.querySelector("[data-skills-search-form]");
+  const setSearchDisabled=disabled=>{search.disabled=disabled;searchForm.querySelectorAll("button").forEach(button=>button.disabled=disabled);};
   const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").trim();
   const kinds={DAMAGE:"Dano",HEAL:"Cura",GUARD:"Proteção",BREAK:"Dano e redução de defesa"};
   const paint=()=>{
@@ -15,16 +17,16 @@ async function renderSkillsPage(){
     content.querySelectorAll("[data-skills-train]").forEach(b=>b.onclick=()=>train(b.dataset.skillsTrain));
   };
   const load=async()=>{
-    const request=++serial;busy=true;search.disabled=true;select.disabled=true;root.querySelector("[data-skills-refresh]").disabled=true;content.textContent="Carregando técnicas…";
+    const request=++serial;busy=true;setSearchDisabled(true);select.disabled=true;root.querySelector("[data-skills-refresh]").disabled=true;content.textContent="Carregando técnicas…";
     try{const next=await apiGet("/digimon-skills/"+select.value);if(!live()||request!==serial)return;data=next;paint();}
     catch(error){if(live()&&request===serial){content.innerHTML='<p class="skills-note" data-skills-error></p><button class="btn-secondary" data-skills-retry>Tentar novamente</button>';content.querySelector("[data-skills-error]").textContent=error.message;content.querySelector("button").onclick=load;}}
-    finally{if(live()&&request===serial){busy=false;search.disabled=false;select.disabled=false;root.querySelector("[data-skills-refresh]").disabled=false;}}
+    finally{if(live()&&request===serial){busy=false;setSearchDisabled(false);select.disabled=false;root.querySelector("[data-skills-refresh]").disabled=false;}}
   };
   const mutate=async(url,body,method)=>{
-    if(busy)return;busy=true;search.disabled=true;select.disabled=true;content.querySelectorAll("button").forEach(b=>b.disabled=true);
+    if(busy)return;busy=true;setSearchDisabled(true);select.disabled=true;content.querySelectorAll("button").forEach(b=>b.disabled=true);
     try{const next=await (method==="PUT"?apiPut(url,body):apiPost(url,body));if(!live())return;data=next;paint();content.querySelector("[data-skills-message]").textContent="Estratégia atualizada.";}
     catch(error){if(live()){paint();content.querySelector("[data-skills-message]").textContent=error.message||"Não foi possível salvar.";}}
-    finally{busy=false;if(live()){select.disabled=false;search.disabled=false;}}
+    finally{busy=false;if(live()){select.disabled=false;setSearchDisabled(false);}}
   };
   const equip=()=>{
     const codes=[...content.querySelectorAll("[data-skills-slot]")].map(s=>s.value).filter(Boolean);
@@ -46,7 +48,12 @@ async function renderSkillsPage(){
     if(!visible.length){++serial;data=null;content.textContent="Nenhum Digimon encontrado para esse nome.";root.querySelector("[data-skills-refresh]").disabled=true;return;}
     if(!data||data.digimonId!==select.value)load();
   };
-  search.oninput=filterPartners;
+  searchForm.onsubmit=event=>{event.preventDefault();filterPartners();};
+  root.querySelector("[data-skills-search-clear]").onclick=()=>{
+    if(busy)return;
+    search.value="";filterPartners();
+    if(!search.disabled)search.focus();
+  };
   select.onchange=load;
   root.querySelector("[data-skills-refresh]").onclick=()=>{if(!busy&&data)load();};
   try{partners=await apiGet("/digimon-skills");if(!live())return;
