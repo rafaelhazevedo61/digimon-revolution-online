@@ -19,7 +19,7 @@ public final class SkillCombat {
     public static Result fight(Fighter a,Fighter b,boolean attackerFirst){
         State left=new State(a),right=new State(b);List<Event> log=new ArrayList<>();int round=0;
         for(round=1;round<=40;round++){
-            boolean first=round%2==1?attackerFirst:!attackerFirst;
+            boolean first=attackerFirst;
             act(first?left:right,first?right:left,round,left,right,log);
             if(left.hp<=0||right.hp<=0)break;
             act(first?right:left,first?left:right,round,left,right,log);

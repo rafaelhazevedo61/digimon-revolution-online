@@ -65,7 +65,7 @@ Cura só é usada abaixo de 70% do HP e não ultrapassa o máximo. Guarda proteg
 
 ## Resolução da Arena
 
-Cada rodada dá uma ação a cada parceiro vivo. O primeiro a agir na primeira rodada é sorteado; a iniciativa alterna nas seguintes. A cada ação, o motor percorre as quatro técnicas por prioridade e escolhe a primeira disponível e válida. Se nenhuma puder ser usada, executa ataque básico.
+Cada rodada dá uma ação a cada parceiro vivo. O primeiro a agir é sorteado uma única vez no início do combate; essa ordem é mantida em todas as rodadas, sem ações consecutivas do mesmo parceiro na passagem entre rodadas. A cada ação, o motor percorre as quatro técnicas por prioridade e escolhe a primeira disponível e válida. Se nenhuma puder ser usada, executa ataque básico.
 
 Uma recarga de dois turnos impede usar a técnica nos próximos dois turnos daquele parceiro: uso no turno 1 permite reutilizar no turno 4. A recarga não é tempo real e não consome a energia de entrada nos conteúdos.
 
