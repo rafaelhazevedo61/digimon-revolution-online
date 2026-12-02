@@ -8,7 +8,7 @@ async function renderSkillsPage(){
   const kinds={DAMAGE:"Dano",HEAL:"Cura",GUARD:"Proteção",BREAK:"Dano e redução de defesa"};
   const paint=()=>{
     const selected=data.skills.filter(s=>s.priority!=null).sort((a,b)=>a.priority-b.priority).map(s=>s.code);
-    content.innerHTML=`<div class="skills-summary"><strong>${Number(data.bits).toLocaleString("pt-BR")} Bits</strong><span>Cap atual: ${data.cap}/10 · ${data.rebirths} renascimento(s)</span></div><p class="skills-note">Uma técnica por espécie na linha piloto Botamon → WarGreymon. As técnicas antigas permanecem aprendidas. Recargas em turnos; cura apenas abaixo de 70% do HP.</p><div class="skills-loadout"><h3>Prioridade de uso</h3>${[0,1,2,3].map(i=>`<label>${i+1}ª posição<select data-skills-slot="${i}"><option value="">Ataque básico / vaga livre</option>${data.skills.map(s=>`<option value="${escapeAttr(s.code)}" ${selected[i]===s.code?"selected":""}>${escapeHtml(s.name)} · Nv. ${s.effectiveLevel}</option>`).join("")}</select></label>`).join("")}<button type="button" class="btn-primary" data-skills-equip>Salvar prioridades</button></div><div class="skills-grid">${data.skills.map(s=>`<article><span>${escapeHtml(s.species)} · ${escapeHtml(kinds[s.kind]||s.kind)}</span><h3>${escapeHtml(s.name)}</h3><p>Treinado: ${s.trainedLevel} · Efetivo: ${s.effectiveLevel} · Cap: ${s.cap}</p><p>Potência efetiva: ${Number(s.power)+Number(s.growth)*(s.effectiveLevel-1)}% · Recarga: ${s.cooldown} turno(s)</p><button type="button" class="btn-secondary" data-skills-train="${escapeAttr(s.code)}" ${!s.nextCost||data.bits<s.nextCost?"disabled":""}>${s.nextCost?`Treinar · ${Number(s.nextCost).toLocaleString("pt-BR")} Bits`:"Cap atual atingido"}</button></article>`).join("")}</div>${data.skills.length?"":'<p class="skills-note">Esta espécie ainda não possui técnicas no piloto. Na Arena, usará ataque básico.</p>'}<p class="skills-note" data-skills-message role="status"></p>`;
+    content.innerHTML=`<div class="skills-summary"><strong>${Number(data.bits).toLocaleString("pt-BR")} Bits</strong><span>Limite atual das técnicas: ${data.cap}/10 · ${data.rebirths} renascimento(s)</span></div><p class="skills-note">Uma técnica por espécie na linha piloto Botamon → WarGreymon. As técnicas antigas permanecem aprendidas. Recargas em turnos; cura apenas abaixo de 70% do HP.</p><div class="skills-loadout"><h3>Prioridade de uso</h3>${[0,1,2,3].map(i=>`<label>${i+1}ª posição<select data-skills-slot="${i}"><option value="">Ataque básico / vaga livre</option>${data.skills.map(s=>`<option value="${escapeAttr(s.code)}" ${selected[i]===s.code?"selected":""}>${escapeHtml(s.name)} · Nv. ${s.effectiveLevel}</option>`).join("")}</select></label>`).join("")}<button type="button" class="btn-primary" data-skills-equip>Salvar prioridades</button></div><div class="skills-grid">${data.skills.map(s=>`<article><span>${escapeHtml(s.species)} · ${escapeHtml(kinds[s.kind]||s.kind)}</span><h3>${escapeHtml(s.name)}</h3><p>Nível treinado: ${s.trainedLevel} · Em uso: ${s.effectiveLevel} · Limite atual: ${s.cap}</p><p>${escapeHtml(skillEffectDescription(s))}</p><p>Recarga: ${Number(s.cooldown)} turno(s) do próprio Digimon após o uso.</p>${s.trainedLevel>s.effectiveLevel?'<p>O treinamento foi preservado. O nível em uso está limitado pelo nível e pelos renascimentos atuais do parceiro.</p>':''}<button type="button" class="btn-secondary" data-skills-train="${escapeAttr(s.code)}" ${!s.nextCost||data.bits<s.nextCost?"disabled":""}>${s.nextCost?`Treinar · ${Number(s.nextCost).toLocaleString("pt-BR")} Bits`:"Limite atual atingido"}</button></article>`).join("")}</div>${data.skills.length?"":'<p class="skills-note">Esta espécie ainda não possui técnicas no piloto. Na Arena, usará ataque básico.</p>'}<p class="skills-note" data-skills-message role="status"></p>`;
     content.querySelector("[data-skills-equip]").onclick=equip;
     content.querySelectorAll("[data-skills-train]").forEach(b=>b.onclick=()=>train(b.dataset.skillsTrain));
   };
@@ -49,4 +49,22 @@ async function showArenaSkillHistory(id){
   const target=document.querySelector(`[data-arena-skill-log="${CSS.escape(id)}"]`);if(!target)return;target.textContent="Carregando…";
   try{const result=await apiGet("/digimon-skills/arena-matches/"+encodeURIComponent(id));if(target.isConnected)target.innerHTML=renderSkillCombat(result);}
   catch(error){if(target.isConnected)target.textContent=error.message||"Detalhes indisponíveis para esta partida.";}
+}
+
+function skillEffectDescription(skill) {
+  const level = Number(skill.effectiveLevel);
+  const potency = Math.max(1, Number(skill.power) + Number(skill.growth) * (level - 1));
+  const duration = Number(skill.duration);
+  switch (skill.kind) {
+    case "DAMAGE":
+      return `Dano: ${potency}% do ATK, antes de descontar a defesa e a proteção do alvo.`;
+    case "HEAL":
+      return `Cura: ${Math.min(60, potency)}% do HP máximo. Usada quando o HP fica abaixo de 70%, sem ultrapassar o máximo.`;
+    case "GUARD":
+      return `Redução de dano: ${Math.min(60, potency)}% nos próximos ${duration} ataques recebidos. Não reaplica enquanto a proteção estiver ativa.`;
+    case "BREAK":
+      return `Dano: ${potency}% do ATK, antes da defesa. Depois, reduz a defesa do alvo em ${Math.min(60, 20 + 2 * (level - 1))}% para os próximos ${duration} ataques recebidos por ele. Não reaplica enquanto a redução estiver ativa.`;
+    default:
+      return "Descrição do efeito indisponível.";
+  }
 }

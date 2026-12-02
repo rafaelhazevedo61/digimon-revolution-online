@@ -98,3 +98,5 @@ Migration **V267__species_skills_and_arena_combat.sql** cria definições por es
 75 testes Java direcionados e 5 testes Node de SQL/DOM passaram. Os testes abrangem cap/custos, efeitos, recargas, empate/limite, ownership, duplicidade de loadout, repetição de treino, herança, integração de resultado com Arena, migração/backfill e interface. Layout verificado com API simulada em 1440/1024/768/390 px sem overflow horizontal.
 
 Ainda é necessária homologação com contas reais, PostgreSQL real e aplicação completa, avaliação de balanceamento e teste de carga/concorrência. Expandir o catálogo, criar edição administrativa e integrar outros modos são etapas posteriores.
+
+A interface apresenta a descrição conforme o efeito: percentual do ATK para dano, do HP máximo para cura, redução de dano e duração para guarda, e dano mais redução de defesa para Garra Perfurante. Os textos usam o nível efetivo atual e indicam quando o nível treinado está temporariamente limitado.
