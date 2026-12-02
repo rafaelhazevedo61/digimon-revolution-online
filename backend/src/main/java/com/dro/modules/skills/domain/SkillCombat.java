@@ -10,7 +10,10 @@ public final class SkillCombat {
         public int potency(){return Math.max(1,power+growth*(level-1));}
     }
     public record Fighter(String name,long hp,long attack,long defense,List<Technique> skills) {}
-    public record Event(int round,String actor,String technique,int level,String effect,long amount,long attackerHp,long defenderHp) {}
+    public record Event(int round,String actor,String technique,int level,String effect,long amount,long attackerHp,long defenderHp,List<String> details) {
+        public Event {details=details==null?List.of():List.copyOf(details);}
+        public Event(int round,String actor,String technique,int level,String effect,long amount,long attackerHp,long defenderHp){this(round,actor,technique,level,effect,amount,attackerHp,defenderHp,List.of());}
+    }
     public record Result(boolean attackerWon,int rounds,long attackerMaxHp,long defenderMaxHp,long attackerHp,long defenderHp,String decision,List<Event> events) {}
     private static final class State {
         Fighter f;long hp;int guard,guardHits,broken,breakHits,turn;Map<String,Integer> ready=new HashMap<>();
@@ -30,6 +33,9 @@ public final class SkillCombat {
         if(decision.equals("HP_RATIO")&&(double)left.hp/Math.max(1,a.hp())==(double)right.hp/Math.max(1,b.hp()))decision="TIE_DEFENDER";
         return new Result(won,Math.min(round,40),Math.max(1,a.hp()),Math.max(1,b.hp()),left.hp,right.hp,decision,List.copyOf(log));
     }
+    private static String effectConsumption(String label,int percentage,int remaining){
+        return label+" ("+percentage+"%): "+(remaining==0?"efeito encerrado":remaining==1?"resta 1 ataque recebido":"restam "+remaining+" ataques recebidos");
+    }
     private static void act(State actor,State target,int round,State left,State right,List<Event> log){
         actor.turn++;
         Technique used=null;
@@ -40,7 +46,7 @@ public final class SkillCombat {
             if(t.kind()==Kind.BREAK&&target.breakHits>0)continue;
             used=t;break;
         }
-        long amount=0;String effect="Dano";
+        long amount=0;String effect="Dano";List<String> details=new ArrayList<>();
         if(used!=null&&used.kind()==Kind.HEAL){amount=Math.min(Math.max(1,actor.f.hp())-actor.hp,Math.max(1,actor.f.hp()*Math.min(60,used.potency())/100));actor.hp+=amount;effect="Cura";}
         else if(used!=null&&used.kind()==Kind.GUARD){actor.guard=Math.min(60,used.potency());actor.guardHits=used.duration();effect="Proteção de "+actor.guard+"% por "+actor.guardHits+" ataques recebidos";}
         else{
@@ -50,10 +56,18 @@ public final class SkillCombat {
             amount=Math.max(1,attack*potency/100-defense/2);
             if(target.guardHits>0)amount=Math.max(1,amount*(100-target.guard)/100);
             amount=Math.min(target.hp,amount);target.hp-=amount;
-            if(target.guardHits>0)target.guardHits--;if(target.breakHits>0)target.breakHits--;
+            String targetLabel=target==left?"atacante":"defensor";
+            if(target.guardHits>0){
+                target.guardHits--;
+                details.add(effectConsumption("Proteção do "+targetLabel,target.guard,target.guardHits));
+            }
+            if(target.breakHits>0){
+                target.breakHits--;
+                details.add(effectConsumption("Redução de defesa do "+targetLabel,target.broken,target.breakHits));
+            }
             if(used!=null&&used.kind()==Kind.BREAK){target.broken=Math.min(60,20+2*(used.level()-1));target.breakHits=used.duration();effect="Dano e defesa reduzida em "+target.broken+"% por "+target.breakHits+" ataques";}
         }
         if(used!=null)actor.ready.put(used.code(),actor.turn+used.cooldown()+1);
-        log.add(new Event(round,actor==left?"ATTACKER":"DEFENDER",used==null?"Ataque básico":used.name(),used==null?0:used.level(),effect,amount,left.hp,right.hp));
+        log.add(new Event(round,actor==left?"ATTACKER":"DEFENDER",used==null?"Ataque básico":used.name(),used==null?0:used.level(),effect,amount,left.hp,right.hp,details));
     }
 }

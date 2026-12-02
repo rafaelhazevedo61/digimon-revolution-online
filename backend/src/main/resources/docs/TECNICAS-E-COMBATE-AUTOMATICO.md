@@ -137,3 +137,9 @@ Cada card mostra o efeito do próximo nível treinável e o custo antes do gasto
 ## Laboratório administrativo
 
 O painel inclui o **Simulador de combate**, com atributos finais e até quatro técnicas configuráveis por lado, cap real de técnicas e comparação das duas iniciativas pelo mesmo motor da Arena. Não escreve nas contas nem concede recompensas. Consulte [SIMULADOR-COMBATE-ADMIN.md](SIMULADOR-COMBATE-ADMIN.md) para API, limites, estatísticas e interpretação dos resultados.
+
+## Consumo de efeitos no histórico
+
+Novos combates registram, em `events[].details`, mensagens de consumo de proteção e redução de defesa no golpe que utiliza o efeito. Cada mensagem identifica o lado afetado, o percentual e quantos ataques recebidos restam; ao consumir o último, informa “efeito encerrado”. Proteção e ruptura continuam sem acumular, e cura/guarda não consomem esses contadores. O golpe de aplicação de ruptura não consome uma carga da redução que acabou de aplicar. Se os dois efeitos forem consumidos no mesmo golpe, ambos são registrados. As mensagens não adicionam ações nem alteram dano, recarga ou estatísticas.
+
+Arena e simulador exibem esses detalhes abaixo da ação, separadamente do valor do dano. O dano continua limitado ao HP restante do alvo. Históricos antigos sem `details` continuam legíveis, sem reconstrução retroativa dos contadores. Nenhuma migration é necessária.

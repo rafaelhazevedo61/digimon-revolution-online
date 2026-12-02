@@ -6,7 +6,7 @@ const catalog=[{code:'FIRE',name:'Fogo <img>',species:'Agumon',kind:'DAMAGE',coo
 function setup(){const dom=new JSDOM('<div id="app"></div>',{runScripts:'outside-only'}),w=dom.window;w.setPageHeader=()=>{};w.eval(read('admin-frontend/assets/js/escape.js'));w.eval(read('admin-frontend/assets/js/skill-simulator.js'));w.apiGet=async()=>catalog;return dom;}
 const flush=()=>new Promise(r=>setTimeout(r,5));
 const stats={damage:100,healing:0,actions:1,techniques:[{technique:'Fogo <script>',level:1,uses:1,damage:100,healing:0}]};
-const combat={attackerWon:true,rounds:1,decision:'KO',attackerHp:100,attackerMaxHp:100,defenderHp:0,defenderMaxHp:100,events:[{round:1,actor:'ATTACKER',technique:'Fogo <script>',effect:'Dano',amount:100,attackerHp:100,defenderHp:0}]};
+const combat={attackerWon:true,rounds:1,decision:'KO',attackerHp:100,attackerMaxHp:100,defenderHp:0,defenderMaxHp:100,events:[{round:1,actor:'ATTACKER',technique:'Fogo <script>',effect:'Dano',amount:100,details:['Redução de defesa do defensor (20%): efeito encerrado <img>'],attackerHp:100,defenderHp:0}]};
 const result={attackerCap:5,defenderCap:5,attacker:{name:'A <img>',skills:[]},defender:{name:'B',skills:[]},scenarios:[{attackerFirst:true,combat,attacker:stats,defender:stats},{attackerFirst:false,combat:{...combat,attackerWon:false},attacker:stats,defender:stats}]};
 test('admin form submits configured stats and ordered skills only once; renders two scenarios safely',async()=>{
  const dom=setup(),w=dom.window;try{
@@ -15,7 +15,7 @@ test('admin form submits configured stats and ordered skills only once; renders 
  const form=w.document.querySelector('form');form.elements.namedItem('a-skill-1').value='FIRE';form.elements.namedItem('a-trained-1').value='7';form.elements.namedItem('a-level').value='20';
  form.dispatchEvent(new w.Event('submit',{cancelable:true}));form.dispatchEvent(new w.Event('submit',{cancelable:true}));
  assert.equal(posts.length,1);assert.equal(posts[0].url,'/admin/skill-simulator');assert.deepEqual(JSON.parse(JSON.stringify(posts[0].body.attacker.skills)),[{code:'FIRE',trainedLevel:7}]);assert.equal(posts[0].body.attacker.level,20);
- resolve(result);await flush();assert.equal(w.document.querySelectorAll('[data-sim-results] article').length,2);assert.equal(w.document.querySelector('img,script'),null);assert.ok(w.document.body.textContent.includes('Cura realizada'));assert.equal(form.querySelector('button').disabled,false);
+ resolve(result);await flush();assert.equal(w.document.querySelectorAll('[data-sim-results] article').length,2);assert.equal(w.document.querySelector('img,script'),null);assert.ok(w.document.body.textContent.includes('Cura realizada'));assert.ok(w.document.body.textContent.includes('Redução de defesa do defensor (20%): efeito encerrado'));assert.equal(form.querySelector('button').disabled,false);
  }finally{w.close();}
 });
 test('admin form rejects duplicate skills and reports API errors without losing configuration',async()=>{

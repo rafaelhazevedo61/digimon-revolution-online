@@ -56,3 +56,5 @@ Nome obrigatório de até 60 caracteres; HP/ATK de 1 a 1.000.000; DEF de 0 a 1.0
 Testes do serviço comparam os dois resultados diretamente com o motor real, verificam nível efetivo/prioridade, códigos desconhecidos/duplicados, limites de entrada, estatísticas e ausência de operações de escrita JDBC. Testes existentes do motor e da autorização administrativa acompanham a validação. Testes DOM verificam payload configurado, bloqueio de envios simultâneos, mensagens de erro sem perder a configuração, escape de conteúdo, dois resultados e descarte de resposta ao sair da página.
 
 Homologação com aplicação completa e conta administradora continua recomendada.
+
+O log de novos resultados também mostra o consumo de proteção e redução de defesa, com lado afetado, percentual, ataques restantes e encerramento do efeito. Essas mensagens ficam na mesma ação e não contam como usos adicionais.
