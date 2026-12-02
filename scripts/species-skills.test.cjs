@@ -35,3 +35,39 @@ test('DOM: skills escaped and duplicate equipped choices rejected',async()=>{con
 test('DOM: training retries use stable request identity and current expected level',async()=>{const dom=setup(),w=dom.window,posts=[];try{w.apiGet=async url=>url==='/digimon-skills'?[partner]:view;w.apiPost=async(url,body)=>{posts.push(body);throw Error('offline')};await w.renderSkillsPage();w.document.querySelector('[data-skills-train]').click();await flush();w.document.querySelector('[data-skills-train]').click();await flush();assert.equal(posts.length,2);assert.equal(posts[0].requestId,posts[1].requestId);assert.equal(posts[0].expectedLevel,1);}finally{w.close();}});
 test('DOM: combat actions escape text and show HP without persisting damage',()=>{const dom=setup(),w=dom.window;try{const html=w.renderSkillCombat({rounds:1,attackerHp:80,attackerMaxHp:100,defenderHp:0,defenderMaxHp:50,decision:'KO',events:[{round:1,actor:'ATTACKER',technique:'Fogo <script>',effect:'Dano',level:2,amount:50,attackerHp:80,defenderHp:0}]});w.document.getElementById('app').innerHTML=html;assert.equal(w.document.querySelector('script'),null);assert.ok(w.document.body.textContent.includes('80/100'));assert.ok(w.document.body.textContent.includes('Rodada 1'));}finally{w.close();}});
 test('DOM: late partner list never overwrites another page',async()=>{const dom=setup(),w=dom.window;try{let resolve;w.apiGet=()=>new Promise(r=>resolve=r);const pending=w.renderSkillsPage();w.document.getElementById('app').innerHTML='Outra página';resolve([partner]);await pending;assert.equal(w.document.body.textContent,'Outra página');}finally{w.close();}});
+test('SQL: full seeded catalog, existing accounts and preservation of training/loadouts',async()=>{
+ const d=new PGlite();try{
+ const dir='backend/src/main/resources/db/migration/';
+ await d.exec(read(dir+'V22__create_digimon_infos_table.sql'));
+ await d.exec('ALTER TABLE digimon_infos ADD COLUMN image_url text');
+ for(const filename of ['V25__seed_baby_digimon_infos.sql','V30__seed_more_digimons_in_digimoninfo_table.sql','V35__seed_ultimates_megas_digimoninfo.sql','V142__seed_evolution_expansion_digimon_infos.sql','V150__seed_evolution_expansion_2_digimon_infos.sql','V163__add_metal_digitama_lines.sql']){
+  if(filename.startsWith('V30'))await d.exec('ALTER SEQUENCE digimon_infos_id_seq RESTART WITH 54');
+  const insert=read(dir+filename).match(/INSERT INTO digimon_infos[\s\S]*?;/)[0];await d.exec(insert);
+ }
+ // Apply the catalog deletions of V164 and canonical spelling merges of V234.
+ await d.exec("DELETE FROM digimon_infos WHERE name IN ('Mekamon','Thunderballmon','Megadramon','Machinedramon','Grappu Leomon','Tunomon','Mochimon','Pichimon','Pabumon','Pukamon')");
+ await d.exec('CREATE TABLE players(id uuid primary key);CREATE TABLE digimons(id uuid primary key,player_id uuid,digimon_info_id bigint,status text);CREATE TABLE arena_matches(id uuid primary key)');
+ await d.query('INSERT INTO players VALUES($1)',[owner]);
+ await d.query("INSERT INTO digimons SELECT $1,$2,id,'ACTIVE' FROM digimon_infos WHERE name='WarGreymon'",[old,owner]);
+ await d.exec(read(dir+'V267__species_skills_and_arena_combat.sql'));
+ await d.query("UPDATE digimon_learned_skills SET trained_level=7 WHERE digimon_id=$1 AND skill_code='AGUMON_PEPPER_BREATH'",[old]);
+ const prior=(await d.query('SELECT * FROM digimon_skill_slots WHERE digimon_id=$1 ORDER BY priority',[old])).rows;
+ await d.query("INSERT INTO digimons SELECT $1,$2,id,'STORED' FROM digimon_infos WHERE name='Gabumon'",[baby,owner]);
+ const inactive='10000000-0000-0000-0000-000000000003';
+ await d.query("INSERT INTO digimons SELECT $1,$2,id,'SACRIFICED' FROM digimon_infos WHERE name='Gabumon'",[inactive,owner]);
+ const migration=read(dir+'V268__complete_species_skills_catalog.sql');await d.exec(migration);
+ assert.equal((await d.query('SELECT count(*) n FROM digimon_infos')).rows[0].n,310);
+ assert.equal((await d.query('SELECT count(*) n FROM skill_definitions')).rows[0].n,310);
+ assert.equal((await d.query('SELECT count(*) n FROM digimon_infos i LEFT JOIN skill_definitions s ON s.species_id=i.id WHERE s.code IS NULL')).rows[0].n,0);
+ for(const stage of ['BABY','BABY_II','ROOKIE','CHAMPION','ULTIMATE','MEGA'])assert.ok((await d.query('SELECT count(*) n FROM skill_definitions s JOIN digimon_infos i ON i.id=s.species_id WHERE i.stage=$1',[stage])).rows[0].n>0);
+ assert.deepEqual((await d.query('SELECT * FROM digimon_skill_slots WHERE digimon_id=$1 ORDER BY priority',[old])).rows,prior);
+ assert.equal((await d.query("SELECT trained_level FROM digimon_learned_skills WHERE digimon_id=$1 AND skill_code='AGUMON_PEPPER_BREATH'",[old])).rows[0].trained_level,7);
+ assert.equal((await d.query('SELECT count(*) n FROM digimon_learned_skills WHERE digimon_id=$1',[baby])).rows[0].n,1);
+ assert.equal((await d.query('SELECT skill_code FROM digimon_skill_slots WHERE digimon_id=$1',[baby])).rows[0].skill_code,'SPECIES_GABUMON');
+ assert.equal((await d.query('SELECT count(*) n FROM digimon_learned_skills WHERE digimon_id=$1',[inactive])).rows[0].n,0);
+ await d.query('DELETE FROM digimon_skill_slots WHERE digimon_id=$1',[baby]);await d.exec(migration);
+ assert.equal((await d.query('SELECT count(*) n FROM digimon_skill_slots WHERE digimon_id=$1',[baby])).rows[0].n,0);
+ const docs=read('backend/src/main/resources/docs/CATALOGO-TECNICAS.md');
+ for(const s of (await d.query('SELECT i.name species,s.name,s.kind,s.power,s.growth,s.cooldown FROM skill_definitions s JOIN digimon_infos i ON i.id=s.species_id')).rows)assert.ok(docs.includes(`| ${s.species} | ${s.name} | ${s.kind} | ${s.power} | ${s.growth} | ${s.cooldown} |`));
+ }finally{await d.close();}
+});

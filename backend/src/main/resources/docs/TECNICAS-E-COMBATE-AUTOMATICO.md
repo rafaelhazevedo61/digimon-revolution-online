@@ -1,10 +1,10 @@
-# Técnicas por espécie e combate automático — piloto
+# Técnicas por espécie e combate automático
 
 ## Escopo
 
 Tela em **Mais → Combate → Técnicas do Digimon**. Treine com Bits e selecione até quatro técnicas na ordem desejada. Nesta entrega o motor é integrado **somente à Arena 1×1**; missões, chefes, torre e expedições continuam com seus motores existentes.
 
-O catálogo inicial cobre uma linha canônica: **Botamon → Koromon → Agumon → Greymon → MetalGreymon → WarGreymon**. Nomes e valores de técnicas são propostas do protótipo, sujeitos a revisão. Outras espécies ainda não têm técnica cadastrada e usam ataque básico, preservando técnicas já aprendidas caso tenham passado por uma forma do piloto.
+O catálogo cobre **as 310 espécies cadastradas**, com uma técnica por espécie. As seis técnicas iniciais da linha Botamon foram preservadas. A V268 acrescenta as outras 304. Nomes e valores são propostas originais do protótipo, sujeitos a revisão, e não um catálogo de ataques oficiais. Consulte a tabela completa em [CATALOGO-TECNICAS.md](CATALOGO-TECNICAS.md).
 
 ## Aprendizado e herança
 
@@ -19,6 +19,8 @@ O catálogo inicial cobre uma linha canônica: **Botamon → Koromon → Agumon 
 ### Contas existentes
 
 A V267 concede, em nível 1, técnicas das formas anteriores da linha canônica até a espécie atual aos Digimons ACTIVE, STORED ou HATCHED que já estão nessa linha. Equipa as primeiras quatro na ordem evolutiva. Não reconstrói caminhos antigos de outros renascimentos ou de ramificações anteriores; não concede retroativamente níveis de treinamento.
+
+A V268 concede a técnica da **espécie atual** a todos os parceiros ACTIVE, STORED ou HATCHED que ainda não a tenham. Não inventa ancestrais de linhas ramificadas. Parceiros sem qualquer aprendizado recebem essa técnica equipada na posição 1. Repertórios e seleções anteriores (inclusive seleção vazia), prioridades e níveis treinados são preservados. Nas próximas evoluções, as técnicas das novas formas serão aprendidas normalmente.
 
 ## Níveis e treinamento
 
@@ -48,7 +50,7 @@ Custo para subir de N para N+1 = **1.000 × N² Bits**. Não usa materiais adici
 | 8 → 9 | 64.000 |
 | 9 → 10 | 81.000 |
 
-## Técnicas iniciais
+## Valores e catálogo completo
 
 Potência efetiva = potência base + crescimento × (nível efetivo − 1). Recarga permanece fixa. Os nomes abaixo são rótulos iniciais do jogo, sem pretensão de catálogo oficial completo.
 
@@ -61,7 +63,20 @@ Potência efetiva = potência base + crescimento × (nível efetivo − 1). Reca
 | MetalGreymon | Garra Perfurante | Dano (% ATK) + redução de defesa | 115% | +8 p.p. | 3 turnos |
 | WarGreymon | Força de Gaia | Dano (% ATK) | 180% | +12 p.p. | 4 turnos |
 
-Cura só é usada abaixo de 70% do HP e não ultrapassa o máximo. Guarda protege contra os próximos dois ataques recebidos e não é reaplicada enquanto houver proteção. Garra Perfurante reduz a defesa em 20% + 2 p.p. por nível adicional para os próximos dois ataques recebidos pelo alvo; a técnica não é reaplicada enquanto esse efeito estiver ativo. Esses contadores avançam ao receber dano, não ao curar ou se proteger.
+Os valores das seis técnicas iniciais acima continuam válidos. Para as outras espécies, os orçamentos por estágio são:
+
+| Estágio | Dano: base/crescimento/recarga | Cura: base/crescimento/recarga | Guarda: base/crescimento/recarga | Ruptura: base/crescimento/recarga |
+| --- | --- | --- | --- | --- |
+| Baby | 110/8/1 | 10/2/4 | 12/3/4 | 95/6/3 |
+| Baby II | 120/8/1 | 12/2/4 | 15/3/4 | 100/6/3 |
+| Rookie | 140/10/2 | 14/2/4 | 18/3/4 | 105/7/3 |
+| Champion | 150/10/2 | 16/2/4 | 20/3/4 | 110/7/3 |
+| Ultimate | 165/11/3 | 18/2/4 | 23/3/4 | 115/8/3 |
+| Mega | 180/12/4 | 20/2/4 | 26/3/4 | 125/8/3 |
+
+Base em percentual e crescimento em pontos percentuais por nível adicional; recarga em ações próprias. Nem todo estágio usa todos os tipos. A distribuição inicial favorece cura para Luz/Madeira em Baby II, Ultimate e Mega; guarda para Terra/Aço ou máquinas em Baby, Champion e Mega; ruptura para Trevas ou insetos em Rookie, Ultimate e Mega; dano nos demais casos. Os seis casos iniciais são exceções preservadas. A afinidade inspira o repertório, sem multiplicador elemental no combate. Não há rolagem aleatória de técnica: cada definição é explícita na migration e compartilhada por todos os parceiros daquela espécie.
+
+Cura só é usada abaixo de 70% do HP e não ultrapassa o máximo. Guarda protege contra os próximos dois ataques recebidos e não é reaplicada enquanto houver proteção. Técnicas BREAK, incluindo Garra Perfurante, reduzem a defesa em 20% + 2 p.p. por nível adicional para os próximos dois ataques recebidos pelo alvo; a técnica não é reaplicada enquanto esse efeito estiver ativo. Esses contadores avançam ao receber dano, não ao curar ou se proteger.
 
 ## Resolução da Arena
 
@@ -95,8 +110,8 @@ Resultado da Arena inclui rodadas, HP restante/máximo, critério da decisão e 
 
 Migration **V267__species_skills_and_arena_combat.sql** cria definições por espécie, aprendizado por parceiro, quatro posições com FK para técnica aprendida, recibos e resultados JSON da Arena. Treinamento/débito/recibo/auditoria compartilham a transação. Geração de novos Digimons faz flush antes da concessão JDBC; o resultado da Arena é salvo após flush da partida, na mesma transação. Apagar a conta/parceiro/partida segue as chaves estrangeiras; não há expurgo específico de recibos novos nesta entrega.
 
-75 testes Java direcionados e 5 testes Node de SQL/DOM passaram. Os testes abrangem cap/custos, efeitos, recargas, empate/limite, ownership, duplicidade de loadout, repetição de treino, herança, integração de resultado com Arena, migração/backfill e interface. Layout verificado com API simulada em 1440/1024/768/390 px sem overflow horizontal.
+A validação inicial contou com 75 testes Java direcionados e 5 testes Node de SQL/DOM. O ajuste de iniciativa passou em 43 testes Java direcionados. A expansão adiciona um sexto teste Node que executa os seeds reais de espécies e as migrations V267/V268, verifica cobertura de 310/310, concessão a contas existentes, preservação de níveis/seleções, estados inativos e correspondência do catálogo com a documentação. Os testes abrangem cap/custos, efeitos, recargas, empate/limite, ownership, duplicidade de loadout, repetição de treino, herança, integração de resultado com Arena, migração/backfill e interface. Layout verificado com API simulada em 1440/1024/768/390 px sem overflow horizontal.
 
-Ainda é necessária homologação com contas reais, PostgreSQL real e aplicação completa, avaliação de balanceamento e teste de carga/concorrência. Expandir o catálogo, criar edição administrativa e integrar outros modos são etapas posteriores.
+Ainda é necessária homologação com contas reais, PostgreSQL real e aplicação completa, avaliação de balanceamento e teste de carga/concorrência. Criar edição administrativa e integrar outros modos são etapas posteriores. Novas espécies precisam de definição adicional em uma nova migration e de atualização do catálogo documentado; a V268 falha explicitamente se encontrar espécie sem definição. O balanceamento inicial por estágio requer avaliação em partidas reais; cobertura completa não implica equilíbrio competitivo comprovado.
 
-A interface apresenta a descrição conforme o efeito: percentual do ATK para dano, do HP máximo para cura, redução de dano e duração para guarda, e dano mais redução de defesa para Garra Perfurante. Os textos usam o nível efetivo atual e indicam quando o nível treinado está temporariamente limitado.
+A interface apresenta a descrição conforme o efeito: percentual do ATK para dano, do HP máximo para cura, redução de dano e duração para guarda, e dano mais redução de defesa para técnicas de ruptura. Os textos usam o nível efetivo atual e indicam quando o nível treinado está temporariamente limitado.
