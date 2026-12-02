@@ -9,6 +9,8 @@ e o projeto segue versionamento incremental por entregas (PRs).
 
 ### Adicionado
 
+- **Técnicas por espécie e combate automático na Arena**: piloto Botamon → WarGreymon, treinamento com Bits, quatro técnicas por prioridade, cap por nível e bônus dos cinco primeiros renascimentos. Aprendizado preservado na evolução/renascimento, simulação por rodadas, HP e ações persistidos no resultado/histórico. Regras em `TECNICAS-E-COMBATE-AUTOMATICO.md`.
+
 - **Compras livres no comerciante**: removida a exigência de estágio das compras, dos avisos ao jogador e do formulário administrativo. Continuam os limites de saldo, estoque e inventário.
 
 - **Possíveis ofertas do comerciante**: catálogo ativo consultável na tela do jogador, agrupado por tipo, com raridade, descrição e estágio mínimo, separado das ofertas compráveis da rotação.

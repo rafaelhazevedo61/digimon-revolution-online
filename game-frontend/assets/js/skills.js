@@ -1,0 +1,52 @@
+let skillsGeneration=0;
+async function renderSkillsPage(){
+  showBottomNav("more");const generation=++skillsGeneration;
+  document.getElementById("app").innerHTML=`<section class="page-container skills-page" id="skills-page"><header><p class="skills-kicker">Estratégia de combate · Piloto</p><h2>Técnicas do Digimon</h2><p>Escolha até quatro técnicas e sua prioridade para a Arena.</p></header><button type="button" class="btn-secondary" data-skills-refresh disabled>Atualizar técnicas</button><label>Parceiro<select data-skills-partner></select></label><div data-skills-content aria-live="polite">Carregando…</div></section>`;
+  const root=document.getElementById("skills-page"),select=root.querySelector("select"),content=root.querySelector("[data-skills-content]");
+  const live=()=>root.isConnected&&generation===skillsGeneration;
+  let data,busy=false,serial=0;const requests=new Map();
+  const kinds={DAMAGE:"Dano",HEAL:"Cura",GUARD:"Proteção",BREAK:"Dano e redução de defesa"};
+  const paint=()=>{
+    const selected=data.skills.filter(s=>s.priority!=null).sort((a,b)=>a.priority-b.priority).map(s=>s.code);
+    content.innerHTML=`<div class="skills-summary"><strong>${Number(data.bits).toLocaleString("pt-BR")} Bits</strong><span>Cap atual: ${data.cap}/10 · ${data.rebirths} renascimento(s)</span></div><p class="skills-note">Uma técnica por espécie na linha piloto Botamon → WarGreymon. As técnicas antigas permanecem aprendidas. Recargas em turnos; cura apenas abaixo de 70% do HP.</p><div class="skills-loadout"><h3>Prioridade de uso</h3>${[0,1,2,3].map(i=>`<label>${i+1}ª posição<select data-skills-slot="${i}"><option value="">Ataque básico / vaga livre</option>${data.skills.map(s=>`<option value="${escapeAttr(s.code)}" ${selected[i]===s.code?"selected":""}>${escapeHtml(s.name)} · Nv. ${s.effectiveLevel}</option>`).join("")}</select></label>`).join("")}<button type="button" class="btn-primary" data-skills-equip>Salvar prioridades</button></div><div class="skills-grid">${data.skills.map(s=>`<article><span>${escapeHtml(s.species)} · ${escapeHtml(kinds[s.kind]||s.kind)}</span><h3>${escapeHtml(s.name)}</h3><p>Treinado: ${s.trainedLevel} · Efetivo: ${s.effectiveLevel} · Cap: ${s.cap}</p><p>Potência efetiva: ${Number(s.power)+Number(s.growth)*(s.effectiveLevel-1)}% · Recarga: ${s.cooldown} turno(s)</p><button type="button" class="btn-secondary" data-skills-train="${escapeAttr(s.code)}" ${!s.nextCost||data.bits<s.nextCost?"disabled":""}>${s.nextCost?`Treinar · ${Number(s.nextCost).toLocaleString("pt-BR")} Bits`:"Cap atual atingido"}</button></article>`).join("")}</div>${data.skills.length?"":'<p class="skills-note">Esta espécie ainda não possui técnicas no piloto. Na Arena, usará ataque básico.</p>'}<p class="skills-note" data-skills-message role="status"></p>`;
+    content.querySelector("[data-skills-equip]").onclick=equip;
+    content.querySelectorAll("[data-skills-train]").forEach(b=>b.onclick=()=>train(b.dataset.skillsTrain));
+  };
+  const load=async()=>{
+    const request=++serial;busy=true;select.disabled=true;root.querySelector("[data-skills-refresh]").disabled=true;content.textContent="Carregando técnicas…";
+    try{const next=await apiGet("/digimon-skills/"+select.value);if(!live()||request!==serial)return;data=next;paint();}
+    catch(error){if(live()&&request===serial){content.innerHTML='<p class="skills-note" data-skills-error></p><button class="btn-secondary" data-skills-retry>Tentar novamente</button>';content.querySelector("[data-skills-error]").textContent=error.message;content.querySelector("button").onclick=load;}}
+    finally{if(live()&&request===serial){busy=false;select.disabled=false;root.querySelector("[data-skills-refresh]").disabled=false;}}
+  };
+  const mutate=async(url,body,method)=>{
+    if(busy)return;busy=true;select.disabled=true;content.querySelectorAll("button").forEach(b=>b.disabled=true);
+    try{const next=await (method==="PUT"?apiPut(url,body):apiPost(url,body));if(!live())return;data=next;paint();content.querySelector("[data-skills-message]").textContent="Estratégia atualizada.";}
+    catch(error){if(live()){paint();content.querySelector("[data-skills-message]").textContent=error.message||"Não foi possível salvar.";}}
+    finally{busy=false;if(live())select.disabled=false;}
+  };
+  const equip=()=>{
+    const codes=[...content.querySelectorAll("[data-skills-slot]")].map(s=>s.value).filter(Boolean);
+    if(new Set(codes).size!==codes.length){content.querySelector("[data-skills-message]").textContent="Selecione técnicas distintas.";return;}
+    mutate("/digimon-skills/"+data.digimonId+"/loadout",{skills:codes},"PUT");
+  };
+  const train=code=>{
+    const skill=data.skills.find(s=>s.code===code),key=data.digimonId+":"+code+":"+skill.trainedLevel;
+    if(!requests.has(key))requests.set(key,crypto.randomUUID());
+    mutate("/digimon-skills/"+data.digimonId+"/train",{requestId:requests.get(key),code,expectedLevel:skill.trainedLevel},"POST");
+  };
+  select.onchange=load;
+  root.querySelector("[data-skills-refresh]").onclick=()=>{if(!busy&&data)load();};
+  try{const partners=await apiGet("/digimon-skills");if(!live())return;
+    select.innerHTML=partners.map(d=>`<option value="${escapeAttr(d.id)}">${escapeHtml(d.name)} · ${escapeHtml(d.stage)} Nv. ${Number(d.level)}</option>`).join("");
+    if(partners.length)await load();else content.textContent="Nenhum Digimon disponível.";
+  }catch(error){if(live()){content.textContent=error.message;const b=document.createElement("button");b.className="btn-secondary";b.textContent="Tentar novamente";b.onclick=renderSkillsPage;content.appendChild(b);}}
+}
+function renderSkillCombat(combat){
+  if(!combat)return "";
+  return `<section class="skill-combat"><h3>Combate · ${Number(combat.rounds)} rodada(s)</h3><p>Atacante: ${Number(combat.attackerHp)}/${Number(combat.attackerMaxHp)} HP · Defensor: ${Number(combat.defenderHp)}/${Number(combat.defenderMaxHp)} HP</p>${combat.decision!=="KO"?'<p>Limite de rodadas: vence a maior proporção de HP; empate favorece o defensor.</p>':''}<details><summary>Ver ações do combate</summary><ol>${combat.events.map(e=>`<li><strong>Rodada ${Number(e.round)} · ${e.actor==="ATTACKER"?"Atacante":"Defensor"}</strong>: ${escapeHtml(e.technique)}${e.level?` Nv. ${Number(e.level)}`:""} · ${escapeHtml(e.effect)}${e.amount?`: ${Number(e.amount)}`:""}<small>HP: ${Number(e.attackerHp)} × ${Number(e.defenderHp)}</small></li>`).join("")}</ol></details></section>`;
+}
+async function showArenaSkillHistory(id){
+  const target=document.querySelector(`[data-arena-skill-log="${CSS.escape(id)}"]`);if(!target)return;target.textContent="Carregando…";
+  try{const result=await apiGet("/digimon-skills/arena-matches/"+encodeURIComponent(id));if(target.isConnected)target.innerHTML=renderSkillCombat(result);}
+  catch(error){if(target.isConnected)target.textContent=error.message||"Detalhes indisponíveis para esta partida.";}
+}

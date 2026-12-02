@@ -43,6 +43,10 @@ import java.util.UUID;
  */
 @Service
 public class ChallengeArenaUseCase {
+    private com.dro.modules.skills.application.SkillService skills;
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setSkills(com.dro.modules.skills.application.SkillService skills){this.skills=skills;}
+
     private final PlayerRepository playerRepository;
     private final DigimonRepository digimonRepository;
     private final ArenaMatchRepository arenaMatchRepository;
@@ -125,6 +129,18 @@ public class ChallengeArenaUseCase {
         int winChance = buffActive ? 100 : ArenaRules.winChance(attackerPower, defenderPower);
         int roll = ArenaRules.roll();
         boolean victory = buffActive || roll <= winChance;
+        com.dro.modules.skills.domain.SkillCombat.Result combat=null;
+        if(skills!=null&&!buffActive){
+            var a=digimonPowerService.effectiveStats(attacker,attackerClanId);
+            UUID defenderClan=playerRepository.findById(defender.getPlayerId()).map(Player::getClanId).orElse(null);
+            var b=digimonPowerService.effectiveStats(defender,defenderClan);
+            combat=com.dro.modules.skills.domain.SkillCombat.fight(
+                new com.dro.modules.skills.domain.SkillCombat.Fighter(attacker.getName(),a.hp(),a.attack(),a.defense(),skills.loadout(attacker)),
+                new com.dro.modules.skills.domain.SkillCombat.Fighter(defender.getName(),b.hp(),b.attack(),b.defense(),skills.loadout(defender)),
+                (UUID.randomUUID().getLeastSignificantBits()&1)==0);
+            victory=combat.attackerWon();
+        }
+
         int attackerRatingBefore = attacker.getArenaRating();
         int defenderRatingBefore = defender.getArenaRating();
         double attackerExpected = ArenaRules.expectedScore(attackerRatingBefore, defenderRatingBefore);
@@ -185,9 +201,10 @@ public class ChallengeArenaUseCase {
         int defenderRatingChange = defenderRatingAfter - defenderRatingBefore;
         ArenaMatch match = ArenaMatch.builder().id(UUID.randomUUID()).attackerPlayerId(playerId).attackerDigimonId(attacker.getId()).defenderPlayerId(defender.getPlayerId()).defenderDigimonId(defender.getId()).attackerWon(victory).attackerPower((int) Math.round(attackerPower)).defenderPower((int) Math.round(defenderPower)).winChance(winChance).attackerRatingChange(attackerRatingChange).attackerRatingAfter(attackerRatingAfter).defenderRatingChange(defenderRatingChange).defenderRatingAfter(defenderRatingAfter).bitsGained(bitsGained).rewardChest(rewardChest).createdAt(Instant.now()).build();
         arenaMatchRepository.save(match);
+        if(combat!=null){arenaMatchRepository.flush();skills.saveBattle(match.getId(),combat);}
         if (activityCalendarService != null) activityCalendarService.recordActivity(playerId, ActivitySource.ARENA_MATCH, match.getId().toString());
         transactionAuditPublisher.success("arena-challenge:" + match.getId(), "ARENA_CHALLENGED", "ArenaMatch", match.getId().toString(), buildAuditPayload(playerId, attacker, defender, match, rewardChest));
-        return new ArenaMatchResponse(victory, defender.getName(), winChance, attackerPower, defenderPower, attackerRatingChange, attackerRatingAfter, bitsGained, arenaCoinsGained, player.getArenaCoins(), ArenaRules.tierFor(attackerRatingAfter).getLabel(), rewardChest != null ? rewardChest.getCode() : null, rewardChest != null ? rewardChest.getName() : null);
+        return new ArenaMatchResponse(victory, defender.getName(), winChance, attackerPower, defenderPower, attackerRatingChange, attackerRatingAfter, bitsGained, arenaCoinsGained, player.getArenaCoins(), ArenaRules.tierFor(attackerRatingAfter).getLabel(), rewardChest != null ? rewardChest.getCode() : null, rewardChest != null ? rewardChest.getName() : null,combat);
     }
 
     private ChestDefinitionEntity resolveRewardChest(ArenaTier tier) {

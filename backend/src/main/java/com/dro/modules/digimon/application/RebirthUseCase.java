@@ -42,6 +42,10 @@ import java.util.UUID;
  */
 @Service
 public class RebirthUseCase {
+    private com.dro.modules.skills.application.SkillService skills;
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setSkills(com.dro.modules.skills.application.SkillService skills){this.skills=skills;}
+
     private final ProgressionActivityPublisher activityHistory;
     private static final int MAX_IV = 100;
     private static final int REQUIRED_LEVEL = 100;
@@ -105,6 +109,7 @@ public class RebirthUseCase {
         oldDigimon.setStatus(DigimonStatus.REBORN);
         digimonRepository.saveAndFlush(oldDigimon);
         digimonRepository.save(newDigimon);
+        if(skills!=null){digimonRepository.flush();skills.inherit(oldDigimon,newDigimon);}
         inventoryRepository.save(dataCore);
         if (codeInfinite != null && codeInfiniteCost > 0) inventoryRepository.save(codeInfinite);
         if (rarityPreservation != null) consumeRarityPreservationItem(rarityPreservation);

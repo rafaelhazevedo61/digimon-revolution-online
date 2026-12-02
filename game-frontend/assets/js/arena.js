@@ -130,7 +130,7 @@ function renderArenaLobby(lobby, rewardPreview = null) {
           <div class="arena-opponent-identity"><div class="arena-opponent-avatar" aria-hidden="true">⚡</div><div class="min-w-0"><div class="arena-opponent-name-row"><h3>${escapeHtml(o.digimonName)}</h3>${o.bot ? `<span class="arena-opponent-badge is-bot">BOT</span>` : ""}${arenaTierBadge(o.tier)}</div><p>@${escapeHtml(o.playerName)}</p></div></div>
           <strong class="arena-opponent-rating">${Number(o.rating || 0).toLocaleString("pt-BR")}<small>pts</small></strong>
         </div>
-        <div class="arena-opponent-compact-meta"><span>${escapeHtml(ARENA_STAGE_LABELS[o.stage] || o.stage)}</span><span>Lv. ${o.level}</span><span>Poder ${Number(o.power || 0).toLocaleString("pt-BR")}</span><strong class="${arenaWinChanceColor(o.winChance)}">Chance ${o.winChance}%</strong></div>
+        <div class="arena-opponent-compact-meta"><span>${escapeHtml(ARENA_STAGE_LABELS[o.stage] || o.stage)}</span><span>Lv. ${o.level}</span><span>Poder ${Number(o.power || 0).toLocaleString("pt-BR")}</span><strong class="${arenaWinChanceColor(o.winChance)}">Poder relativo ${o.winChance}%</strong></div>
         <div class="arena-opponent-footer"><span class="arena-opponent-reward"><strong>+${Number(o.bitsReward || 0).toLocaleString("pt-BR")} Bits</strong></span>${onCooldown ? `<span class="arena-opponent-cooldown">Aguarde ${arenaFormatCooldown(o.cooldownSecondsRemaining)}</span>` : ""}<button type="button" class="arena-challenge-button ${canFight ? "" : "is-disabled"}" ${canFight ? `data-arena-opponent-id="${escapeAttr(o.digimonId)}" data-arena-opponent-name="${escapeAttr(o.digimonName)}"` : "disabled"}>${btnLabel}</button></div>
       </article>
     `;
@@ -184,8 +184,8 @@ function renderArenaResult(result) {
       <div class="card-sm w-full mb-3">
         <div class="grid grid-cols-2 gap-3 text-center text-sm">
           <div>
-            <span class="text-slate-400 text-xs">Chance</span><br>
-            <span class="font-bold ${arenaWinChanceColor(result.winChance)}">${result.winChance}%</span>
+            <span class="text-slate-400 text-xs">${result.combat?"Rodadas":"Chance (bônus global)"}</span><br>
+            <span class="font-bold ${arenaWinChanceColor(result.winChance)}">${result.combat?result.combat.rounds:result.winChance+"%"}</span>
           </div>
           <div>
             <span class="text-slate-400 text-xs">Poder</span><br>
@@ -215,6 +215,7 @@ function renderArenaResult(result) {
         </div>` : ""}
       </div>
 
+      ${renderSkillCombat(result.combat)}
       <div class="flex gap-2 w-full">
         <button class="btn-primary flex-1" onclick="navigateTo('arena')">Voltar a Arena</button>
         <button class="flex-1 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-700 hover:bg-slate-600 transition-colors" onclick="navigateTo('ranking', {tab: 'arena'})">
@@ -247,8 +248,9 @@ async function renderArenaHistoryPage() {
       const date = new Date(m.createdAt);
       const dateStr = date.toLocaleDateString("pt-BR") + " · " + date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
       const changeStr = m.ratingChange >= 0 ? `+${m.ratingChange}` : `${m.ratingChange}`;
-      return `<article class="arena-history-row"><div class="arena-history-result ${m.won ? "is-win" : "is-loss"}">${m.won ? "V" : "D"}</div><div class="arena-history-opponent"><div><strong>${escapeHtml(m.opponentName)}</strong><span class="arena-history-outcome ${m.won ? "is-win" : "is-loss"}">${m.won ? "Vitória" : "Derrota"}</span></div><p>${m.attacker ? "Desafio iniciado por você" : "Você foi desafiado"}</p></div><div class="arena-history-power"><span>Poder</span><strong>${Number(m.myPower || 0).toLocaleString("pt-BR")} <small>vs</small> ${Number(m.opponentPower || 0).toLocaleString("pt-BR")}</strong></div><div class="arena-history-change ${m.ratingChange >= 0 ? "is-win" : "is-loss"}"><span>Rating</span><strong>${changeStr} pts</strong>${m.bitsGained > 0 ? `<small>+${Number(m.bitsGained).toLocaleString("pt-BR")} Bits</small>` : ""}</div><time>${dateStr}</time></article>`;
+      return `<article class="arena-history-row"><div class="arena-history-result ${m.won ? "is-win" : "is-loss"}">${m.won ? "V" : "D"}</div><div class="arena-history-opponent"><div><strong>${escapeHtml(m.opponentName)}</strong><span class="arena-history-outcome ${m.won ? "is-win" : "is-loss"}">${m.won ? "Vitória" : "Derrota"}</span></div><p>${m.attacker ? "Desafio iniciado por você" : "Você foi desafiado"}</p></div><div class="arena-history-power"><span>Poder</span><strong>${Number(m.myPower || 0).toLocaleString("pt-BR")} <small>vs</small> ${Number(m.opponentPower || 0).toLocaleString("pt-BR")}</strong></div><div class="arena-history-change ${m.ratingChange >= 0 ? "is-win" : "is-loss"}"><span>Rating</span><strong>${changeStr} pts</strong>${m.bitsGained > 0 ? `<small>+${Number(m.bitsGained).toLocaleString("pt-BR")} Bits</small>` : ""}</div><time>${dateStr}</time></article>${m.matchId?`<button type="button" class="btn-secondary arena-history-skill-button" data-skill-match="${escapeAttr(m.matchId)}">Detalhes do combate</button><div data-arena-skill-log="${escapeAttr(m.matchId)}"></div>`:""}`;
     }).join("");
+    container.querySelectorAll("[data-skill-match]").forEach(b=>b.onclick=()=>showArenaSkillHistory(b.dataset.skillMatch));
   } catch (err) {
     document.getElementById("arena-history-list").innerHTML = `<div class="card border-red-900"><p class="text-red-300 text-sm">${escapeHtml(err.message)}</p></div>`;
   }

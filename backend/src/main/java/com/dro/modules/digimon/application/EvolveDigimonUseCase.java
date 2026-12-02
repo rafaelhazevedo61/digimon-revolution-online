@@ -31,6 +31,10 @@ import java.util.UUID;
 
 @Service
 public class EvolveDigimonUseCase {
+    private com.dro.modules.skills.application.SkillService skills;
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setSkills(com.dro.modules.skills.application.SkillService skills){this.skills=skills;}
+
     private final ProgressionActivityPublisher activityHistory;
     private static final double HP_IV_WEIGHT = 0.3;
     private static final double ATTACK_IV_WEIGHT = 0.2;
@@ -60,6 +64,7 @@ public class EvolveDigimonUseCase {
             throw new BadRequestException("Digimon has no linked DigimonInfo. Cannot evolve.");
         }
 
+        if(skills!=null)skills.learnCurrent(digimon);
         EvolutionLine line = resolveEvolutionLine(digimon, evolutionLineId);
         EvolutionLineStep nextStep = findNextStep(line, digimon);
         validateLevel(digimon, nextStep);
@@ -77,6 +82,7 @@ public class EvolveDigimonUseCase {
         digimon.setDigimonInfoId(nextInfo.getId());
         recalculateStats(digimon, nextInfo);
         digimonRepository.save(digimon);
+        if(skills!=null)skills.learnCurrent(digimon);
         if (collectionRegistrationService != null) {
             collectionRegistrationService.registerIfMissing(digimon, "EVOLUTION");
         }

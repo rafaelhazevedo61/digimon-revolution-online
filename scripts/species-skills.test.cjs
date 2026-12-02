@@ -1,0 +1,37 @@
+// npm install --prefix /tmp/dro-skills-tests jsdom @electric-sql/pglite
+// NODE_PATH=/tmp/dro-skills-tests/node_modules node --test scripts/species-skills.test.cjs
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {PGlite}=require('@electric-sql/pglite'),{JSDOM}=require('jsdom');const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const owner='00000000-0000-0000-0000-000000000001',other='00000000-0000-0000-0000-000000000002',old='10000000-0000-0000-0000-000000000001',baby='10000000-0000-0000-0000-000000000002';
+const source=read('backend/src/main/java/com/dro/modules/skills/infra/SkillRepository.java'),blocks=[...source.matchAll(/"""([\s\S]*?)"""/g)].map(m=>m[1]);
+const sql=q=>{let n=0;return q.replace(/\?/g,()=>'$'+(++n));};
+test('SQL: pilot migration, ancestral unlocks, four slots, level inheritance, ownership and rollback',async()=>{
+ const d=new PGlite();try{
+ await d.exec('CREATE TABLE players(id uuid primary key,bits int);CREATE TABLE digimon_infos(id bigint primary key,name text,stage text);CREATE TABLE digimons(id uuid primary key,player_id uuid,digimon_info_id bigint,status text);CREATE TABLE arena_matches(id uuid primary key,attacker_player_id uuid,defender_player_id uuid);');
+ await d.query('INSERT INTO players VALUES($1,10000),($2,10000)',[owner,other]);
+ for(const [i,name] of ['Botamon','Koromon','Agumon','Greymon','MetalGreymon','WarGreymon'].entries())await d.query('INSERT INTO digimon_infos VALUES($1,$2,$3)',[i+1,name,['BABY','BABY_II','ROOKIE','CHAMPION','ULTIMATE','MEGA'][i]]);
+ await d.query("INSERT INTO digimons VALUES($1,$2,6,'ACTIVE'),($3,$2,1,'ACTIVE')",[old,owner,baby]);
+ await d.exec(read('backend/src/main/resources/db/migration/V267__species_skills_and_arena_combat.sql'));
+ assert.equal((await d.query('SELECT count(*) AS n FROM skill_definitions')).rows[0].n,6);
+ assert.equal((await d.query('SELECT count(*) AS n FROM digimon_learned_skills WHERE digimon_id=$1',[old])).rows[0].n,6);
+ const slots=(await d.query('SELECT skill_code FROM digimon_skill_slots WHERE digimon_id=$1 ORDER BY priority',[old])).rows.map(x=>x.skill_code);
+ assert.deepEqual(slots,['BOTAMON_BUBBLES','KOROMON_RECOVERY','AGUMON_PEPPER_BREATH','GREYMON_GUARD']);
+ await assert.rejects(d.query("INSERT INTO digimon_skill_slots VALUES($1,5,'WARGREYMON_TERRA_FORCE')",[old]),/check/);
+ await d.query("UPDATE digimon_learned_skills SET trained_level=7 WHERE digimon_id=$1 AND skill_code='AGUMON_PEPPER_BREATH'",[old]);
+ await d.query('DELETE FROM digimon_skill_slots WHERE digimon_id=$1',[baby]);await d.query('DELETE FROM digimon_learned_skills WHERE digimon_id=$1',[baby]);
+ const inheritance=source.match(/jdbc.update\("(INSERT INTO digimon_learned_skills[^"]+)"/)[1];await d.query(sql(inheritance),[baby,old]);
+ assert.equal((await d.query("SELECT trained_level FROM digimon_learned_skills WHERE digimon_id=$1 AND skill_code='AGUMON_PEPPER_BREATH'",[baby])).rows[0].trained_level,7);
+ await d.exec('BEGIN');await d.query('UPDATE players SET bits=bits-1000 WHERE id=$1',[owner]);await d.query("UPDATE digimon_learned_skills SET trained_level=8 WHERE digimon_id=$1 AND skill_code='AGUMON_PEPPER_BREATH'",[baby]);await d.exec('ROLLBACK');
+ assert.equal((await d.query('SELECT bits FROM players WHERE id=$1',[owner])).rows[0].bits,10000);
+ const match='20000000-0000-0000-0000-000000000001';await d.query('INSERT INTO arena_matches VALUES($1,$2,$3)',[match,owner,owner]);await d.query("INSERT INTO arena_skill_results VALUES($1,'{}')",[match]);
+ const query=source.match(/jdbc.query\("(SELECT r.result[^"]+)"/)[1];assert.equal((await d.query(sql(query),[match,other,other])).rows.length,0);assert.equal((await d.query(sql(query),[match,owner,owner])).rows.length,1);
+ }finally{await d.close();}
+});
+function setup(){const dom=new JSDOM('<div id="app"></div>',{runScripts:'outside-only'}),w=dom.window;w.showBottomNav=()=>{};w.escapeHtml=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');w.escapeAttr=w.escapeHtml;w.eval(read('game-frontend/assets/js/skills.js'));return dom;}
+const skill={code:'FIRE',name:'Fogo <img>',species:'Agumon',kind:'DAMAGE',trainedLevel:1,effectiveLevel:1,cap:3,nextCost:1000,cooldown:2,power:100,growth:10,duration:1,priority:1};
+const view={digimonId:old,name:'Agumon',level:20,rebirths:0,cap:3,bits:10000,skills:[skill]};const partner={id:old,name:'Agumon',level:20,stage:'ROOKIE'};
+const flush=()=>new Promise(r=>setTimeout(r,5));
+test('DOM: skills escaped and duplicate equipped choices rejected',async()=>{const dom=setup(),w=dom.window;try{w.apiGet=async url=>url==='/digimon-skills'?[partner]:view;let posted=false;w.apiPut=async()=>{posted=true;return view};await w.renderSkillsPage();assert.equal(w.document.querySelector('img'),null);w.document.querySelector('[data-skills-slot="1"]').value='FIRE';w.document.querySelector('[data-skills-equip]').click();assert.equal(posted,false);assert.ok(w.document.body.textContent.includes('distintas'));}finally{w.close();}});
+test('DOM: training retries use stable request identity and current expected level',async()=>{const dom=setup(),w=dom.window,posts=[];try{w.apiGet=async url=>url==='/digimon-skills'?[partner]:view;w.apiPost=async(url,body)=>{posts.push(body);throw Error('offline')};await w.renderSkillsPage();w.document.querySelector('[data-skills-train]').click();await flush();w.document.querySelector('[data-skills-train]').click();await flush();assert.equal(posts.length,2);assert.equal(posts[0].requestId,posts[1].requestId);assert.equal(posts[0].expectedLevel,1);}finally{w.close();}});
+test('DOM: combat actions escape text and show HP without persisting damage',()=>{const dom=setup(),w=dom.window;try{const html=w.renderSkillCombat({rounds:1,attackerHp:80,attackerMaxHp:100,defenderHp:0,defenderMaxHp:50,decision:'KO',events:[{round:1,actor:'ATTACKER',technique:'Fogo <script>',effect:'Dano',level:2,amount:50,attackerHp:80,defenderHp:0}]});w.document.getElementById('app').innerHTML=html;assert.equal(w.document.querySelector('script'),null);assert.ok(w.document.body.textContent.includes('80/100'));assert.ok(w.document.body.textContent.includes('Rodada 1'));}finally{w.close();}});
+test('DOM: late partner list never overwrites another page',async()=>{const dom=setup(),w=dom.window;try{let resolve;w.apiGet=()=>new Promise(r=>resolve=r);const pending=w.renderSkillsPage();w.document.getElementById('app').innerHTML='Outra página';resolve([partner]);await pending;assert.equal(w.document.body.textContent,'Outra página');}finally{w.close();}});
