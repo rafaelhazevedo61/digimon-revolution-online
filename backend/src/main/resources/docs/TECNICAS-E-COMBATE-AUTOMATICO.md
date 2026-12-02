@@ -133,3 +133,7 @@ A lista mostra primeiro o parceiro indicado por `players.active_digimon_id`, ide
 A página exibe as quatro posições da seleção salva, com espécie, nível efetivo, descrição do efeito e recarga. Posições livres são identificadas; mudanças nos seletores só aparecem como equipadas após salvar com sucesso. Ataque básico é a alternativa quando nenhuma técnica equipada está disponível e válida, não uma ação adicional por vaga livre.
 
 Cada card mostra o efeito do próximo nível treinável e o custo antes do gasto, inclusive quando faltam Bits. A prévia usa o nível efetivo seguinte limitado pelo cap e as mesmas fórmulas das descrições atuais: dano, cura, guarda e ruptura, respeitando limites de percentual. A recarga não muda com treinamento. No limite atual, informa que o próximo nível está indisponível, sem prometer ganho acima do cap. O treinamento e débito continuam validados pelo servidor.
+
+## Laboratório administrativo
+
+O painel inclui o **Simulador de combate**, com atributos finais e até quatro técnicas configuráveis por lado, cap real de técnicas e comparação das duas iniciativas pelo mesmo motor da Arena. Não escreve nas contas nem concede recompensas. Consulte [SIMULADOR-COMBATE-ADMIN.md](SIMULADOR-COMBATE-ADMIN.md) para API, limites, estatísticas e interpretação dos resultados.
