@@ -22,6 +22,12 @@ A V267 concede, em nível 1, técnicas das formas anteriores da linha canônica 
 
 A V268 concede a técnica da **espécie atual** a todos os parceiros ACTIVE, STORED ou HATCHED que ainda não a tenham. Não inventa ancestrais de linhas ramificadas. Parceiros sem qualquer aprendizado recebem essa técnica equipada na posição 1. Repertórios e seleções anteriores (inclusive seleção vazia), prioridades e níveis treinados são preservados. Nas próximas evoluções, as técnicas das novas formas serão aprendidas normalmente.
 
+A **V269** complementa essa concessão com uma compensação única para os parceiros existentes: escolhe uma linha que contenha a espécie atual e concede, em nível 1, as técnicas dos passos até essa espécie (inclusive). Prefere linhas ativas; entre elas, escolhe o menor código em ordenação binária (`COLLATE "C"`), usando o ID como último desempate. Se só houver linhas inativas, usa a primeira delas pela mesma ordem. A escolha independe de nomes personalizados, linha acompanhada pelo jogador e histórico real. Espécies sem linha mantêm a técnica atual da V268.
+
+Isso é uma **compensação de implantação**, não uma reconstrução do caminho percorrido. Não concede passos posteriores à forma atual nem repete a concessão a cada acesso. Não altera níveis treinados, técnicas já aprendidas de outras linhas ou slots equipados, inclusive seleção vazia. As técnicas adicionais ficam disponíveis para escolha manual. Não cobra Bits. A regra contempla ACTIVE, STORED e HATCHED; outros estados ficam de fora. Não modifica as migrations V267/V268 já aplicadas.
+
+Por exemplo, Dukemon recebe as técnicas da linha cadastrada que passa por Jyarimon, Gigimon, Guilmon, Growmon e Megalo Growmon, além de manter a técnica própria. Em uma espécie compartilhada entre linhas, só uma delas é escolhida pela regra acima. Parceiros criados depois da migração continuam aprendendo apenas as formas realmente adquiridas, com herança de renascimento já existente.
+
 ## Níveis e treinamento
 
 Cap = min(10, min(5, 1 + floor(nível do Digimon / 10)) + min(5, renascimentos)).
@@ -115,3 +121,5 @@ A validação inicial contou com 75 testes Java direcionados e 5 testes Node de 
 Ainda é necessária homologação com contas reais, PostgreSQL real e aplicação completa, avaliação de balanceamento e teste de carga/concorrência. Criar edição administrativa e integrar outros modos são etapas posteriores. Novas espécies precisam de definição adicional em uma nova migration e de atualização do catálogo documentado; a V268 falha explicitamente se encontrar espécie sem definição. O balanceamento inicial por estágio requer avaliação em partidas reais; cobertura completa não implica equilíbrio competitivo comprovado.
 
 A interface apresenta a descrição conforme o efeito: percentual do ATK para dano, do HP máximo para cura, redução de dano e duração para guarda, e dano mais redução de defesa para técnicas de ruptura. Os textos usam o nível efetivo atual e indicam quando o nível treinado está temporariamente limitado.
+
+A compensação V269 é coberta por teste SQL de linha única, múltiplas linhas, preferência por ativa, desempate por código, limite na forma atual, ausência de linha, estados inativos, preservação de treinamento/slots e repetição sem duplicação.
