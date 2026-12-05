@@ -118,7 +118,7 @@ Migration **V267__species_skills_and_arena_combat.sql** cria definições por es
 
 A validação inicial contou com 75 testes Java direcionados e 5 testes Node de SQL/DOM. O ajuste de iniciativa passou em 43 testes Java direcionados. A expansão adiciona um sexto teste Node que executa os seeds reais de espécies e as migrations V267/V268, verifica cobertura de 310/310, concessão a contas existentes, preservação de níveis/seleções, estados inativos e correspondência do catálogo com a documentação. Os testes abrangem cap/custos, efeitos, recargas, empate/limite, ownership, duplicidade de loadout, repetição de treino, herança, integração de resultado com Arena, migração/backfill e interface. Layout verificado com API simulada em 1440/1024/768/390 px sem overflow horizontal.
 
-Ainda é necessária homologação com contas reais, PostgreSQL real e aplicação completa, avaliação de balanceamento e teste de carga/concorrência. Criar edição administrativa e integrar outros modos são etapas posteriores. Novas espécies precisam de definição adicional em uma nova migration e de atualização do catálogo documentado; a V268 falha explicitamente se encontrar espécie sem definição. O balanceamento inicial por estágio requer avaliação em partidas reais; cobertura completa não implica equilíbrio competitivo comprovado.
+Ainda é necessária homologação com contas reais, PostgreSQL real e aplicação completa, avaliação de balanceamento e teste de carga/concorrência. A edição administrativa está disponível conforme a seção de balanceamento abaixo; integrar outros modos permanece como etapa posterior. Novas espécies precisam de definição adicional em uma nova migration e de atualização do catálogo documentado; a V268 falha explicitamente se encontrar espécie sem definição. O balanceamento inicial por estágio requer avaliação em partidas reais; cobertura completa não implica equilíbrio competitivo comprovado.
 
 A interface apresenta a descrição conforme o efeito: percentual do ATK para dano, do HP máximo para cura, redução de dano e duração para guarda, e dano mais redução de defesa para técnicas de ruptura. Os textos usam o nível efetivo atual e indicam quando o nível treinado está temporariamente limitado.
 
@@ -143,3 +143,13 @@ O painel inclui o **Simulador de combate**, com atributos finais e até quatro t
 Novos combates registram, em `events[].details`, mensagens de consumo de proteção e redução de defesa no golpe que utiliza o efeito. Cada mensagem identifica o lado afetado, o percentual e quantos ataques recebidos restam; ao consumir o último, informa “efeito encerrado”. Proteção e ruptura continuam sem acumular, e cura/guarda não consomem esses contadores. O golpe de aplicação de ruptura não consome uma carga da redução que acabou de aplicar. Se os dois efeitos forem consumidos no mesmo golpe, ambos são registrados. As mensagens não adicionam ações nem alteram dano, recarga ou estatísticas.
 
 Arena e simulador exibem esses detalhes abaixo da ação, separadamente do valor do dano. O dano continua limitado ao HP restante do alvo. Históricos antigos sem `details` continuam legíveis, sem reconstrução retroativa dos contadores. Nenhuma migration é necessária.
+
+## Balanceamento administrativo
+
+O painel **Técnicas de combate** permite editar nome, potência, crescimento, recarga e duração, com prévia nos níveis efetivos 1/5/10, controle de versão e histórico de autoria/valores. Leia [ADMINISTRACAO-TECNICAS.md](ADMINISTRACAO-TECNICAS.md). As tabelas deste documento e do catálogo representam valores iniciais; após edição, os valores atuais são os do banco. Treinamento e slots permanecem intactos, e resultados antigos não são recalculados.
+
+## Identidade dos nomes (V271)
+
+O catálogo documentado contém 310 nomes próprios distintos; a V271 substitui 304 nomes genéricos e mantém os seis nomes do piloto. O objetivo é distinguir as técnicas de uma mesma linha sem depender de um sufixo com a espécie. Elemento, características e efeito orientam a identidade: por exemplo, Lalamon usa Semente Sonora, Sunflowmon usa Facho de Fotossíntese e Rosemon usa Bálsamo da Rosa Soberana. São criações do jogo, não nomes oficiais de ataques.
+
+A concessão e o treinamento continuam ligados ao código estável da técnica. A migration preserva nomes que já tenham sido personalizados no admin e incrementa a versão somente quando renomeia a definição. Logs de combates existentes não são reescritos. Consulte o catálogo para os nomes de referência e o painel para as definições atuais da instalação.

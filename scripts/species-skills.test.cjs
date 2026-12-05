@@ -91,6 +91,19 @@ test('SQL: full catalog and deterministic ancestral compensation preserve traini
  assert.deepEqual((await d.query('SELECT priority,skill_code FROM digimon_skill_slots WHERE digimon_id=$1',[duke])).rows,[{priority:2,skill_code:'SPECIES_DUKEMON'}]);
  const count=(await d.query('SELECT count(*) n FROM digimon_learned_skills')).rows[0].n;await d.exec(compensation);
  assert.equal((await d.query('SELECT count(*) n FROM digimon_learned_skills')).rows[0].n,count);
+ const beforeRename=(await d.query('SELECT * FROM skill_definitions ORDER BY code')).rows;
+ const learnedBefore=(await d.query('SELECT * FROM digimon_learned_skills ORDER BY digimon_id,skill_code')).rows;
+ const slotsBefore=(await d.query('SELECT * FROM digimon_skill_slots ORDER BY digimon_id,priority')).rows;
+ await d.exec(read(dir+'V270__admin_skill_balancing.sql'));
+ await d.exec(read(dir+'V271__distinct_species_skill_names.sql'));
+ const afterRename=(await d.query('SELECT * FROM skill_definitions ORDER BY code')).rows;
+ assert.equal(new Set(afterRename.map(s=>s.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim())).size,310);
+ for(const [index,s] of afterRename.entries()){
+  const {name:oldName,...old}=beforeRename[index],{name:newName,version,...rest}=s;
+  assert.deepEqual(rest,old);assert.equal(version,oldName===newName?0:1);
+ }
+ assert.deepEqual((await d.query('SELECT * FROM digimon_learned_skills ORDER BY digimon_id,skill_code')).rows,learnedBefore);
+ assert.deepEqual((await d.query('SELECT * FROM digimon_skill_slots ORDER BY digimon_id,priority')).rows,slotsBefore);
  const docs=read('backend/src/main/resources/docs/CATALOGO-TECNICAS.md');
  for(const s of (await d.query('SELECT i.name species,s.name,s.kind,s.power,s.growth,s.cooldown FROM skill_definitions s JOIN digimon_infos i ON i.id=s.species_id')).rows)assert.ok(docs.includes(`| ${s.species} | ${s.name} | ${s.kind} | ${s.power} | ${s.growth} | ${s.cooldown} |`));
  }finally{await d.close();}
