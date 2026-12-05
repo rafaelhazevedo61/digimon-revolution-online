@@ -13,5 +13,8 @@ public record ArenaHistoryEntryResponse(
         int opponentPower,
         int ratingChange,
         int bitsGained,
-        Instant createdAt
-) {}
+        Instant createdAt,
+        java.util.UUID matchId
+) {
+    public ArenaHistoryEntryResponse(boolean attacker,boolean won,String opponentName,int myPower,int opponentPower,int ratingChange,int bitsGained,Instant createdAt){this(attacker,won,opponentName,myPower,opponentPower,ratingChange,bitsGained,createdAt,null);}
+}

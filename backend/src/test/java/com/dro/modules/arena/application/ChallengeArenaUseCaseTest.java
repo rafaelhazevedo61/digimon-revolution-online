@@ -477,4 +477,13 @@ class ChallengeArenaUseCaseTest {
         assertEquals(defenderId, saved.getDefenderDigimonId());
         assertEquals(opponentPlayerId, saved.getDefenderPlayerId());
     }
+    @Test void automaticSkillCombatOverridesPowerRollAndPersistsDetails(){
+        stubDigimons();stubPowers(1000.0,100.0);
+        when(playerRepository.findById(opponentPlayerId)).thenReturn(Optional.empty());
+        var skills=mock(com.dro.modules.skills.application.SkillService.class);useCase.setSkills(skills);
+        when(digimonPowerService.effectiveStats(eq(attacker),any())).thenReturn(new DigimonPowerService.CombatStats(1000,1000,0));
+        when(digimonPowerService.effectiveStats(eq(defender),any())).thenReturn(new DigimonPowerService.CombatStats(10,1,0));
+        var result=useCase.execute(token,defenderId);assertTrue(result.victory());assertNotNull(result.combat());
+        assertEquals(0,result.combat().defenderHp());verify(skills).saveBattle(any(),eq(result.combat()));
+    }
 }

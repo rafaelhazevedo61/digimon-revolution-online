@@ -34,6 +34,10 @@ import java.util.UUID;
  */
 @Service
 public class HatchDigitamaUseCase {
+    private com.dro.modules.skills.application.SkillService skills;
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setSkills(com.dro.modules.skills.application.SkillService skills){this.skills=skills;}
+
     private final ProgressionActivityPublisher activityHistory;
     private final AchievementGameplayRecorder achievementRecorder;
     private static final String STARTER_DIGITAMA_POOL_CODE = "DIGITAMA_STARTER";
@@ -74,6 +78,7 @@ public class HatchDigitamaUseCase {
                 throw new BadRequestException("Failed create digimon from digitama");
             }
             digimonRepository.save(digimon);
+        if(skills!=null){digimonRepository.flush();skills.learnCurrent(digimon);}
             if (achievementRecorder != null) achievementRecorder.birth(digimon);
             if (activityHistory != null) activityHistory.birth(digimon, player.getSelectedDigitama().name());
             historyRepository.save(DigitamaHistory.builder().id(UUID.randomUUID()).playerId(playerId).digitamaType(player.getSelectedDigitama()).digimonName(infos.getName()).digimonId(digimon.getId()).hatchedAt(LocalDateTime.now()).source(HatchSource.DIRECT_HATCH).build());

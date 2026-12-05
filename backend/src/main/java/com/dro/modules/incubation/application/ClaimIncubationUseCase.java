@@ -39,6 +39,10 @@ import java.util.UUID;
 
 @Service
 public class ClaimIncubationUseCase {
+    private com.dro.modules.skills.application.SkillService skills;
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setSkills(com.dro.modules.skills.application.SkillService skills){this.skills=skills;}
+
     private final ProgressionActivityPublisher activityHistory;
     private final AchievementGameplayRecorder achievementRecorder;
     private final IncubationRepository incubationRepository;
@@ -76,6 +80,7 @@ public class ClaimIncubationUseCase {
         ensureStorageHasSpace(player);
         Digimon digimon = createDigimonFromIncubation(playerId, incubation);
         digimonRepository.save(digimon);
+        if(skills!=null){digimonRepository.flush();skills.learnCurrent(digimon);}
         if (achievementRecorder != null) achievementRecorder.birth(digimon);
         if (activityHistory != null) activityHistory.birth(digimon, DigitamaHatchRules.toDigitamaType(incubation.getDigitamaType()).name());
         if (collectionRegistrationService != null) {

@@ -40,7 +40,7 @@ public class GetArenaHistoryUseCase {
             int myPower = isAttacker ? m.getAttackerPower() : m.getDefenderPower();
             int oppPower = isAttacker ? m.getDefenderPower() : m.getAttackerPower();
             int bits = isAttacker ? m.getBitsGained() : 0;
-            return new ArenaHistoryEntryResponse(isAttacker, won, opponentName, myPower, oppPower, ratingChange, bits, m.getCreatedAt());
+            return new ArenaHistoryEntryResponse(isAttacker, won, opponentName, myPower, oppPower, ratingChange, bits, m.getCreatedAt(),m.getId());
         }).toList();
     }
 
