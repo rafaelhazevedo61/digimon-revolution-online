@@ -62,3 +62,11 @@ A resposta fornece a definição salva com a nova versão. V270 adiciona `skill_
 Testes Java cobrem atualização/auditoria com antes/depois, identidade imutável, conflito sem escrita, envio sem mudança, filtros e validação de limites. Testes SQL/PGlite executam a V270 e queries reais do repositório, verificando busca literal, bloqueio, histórico, unicidade de versão, rollback, preservação de treinamento/slots/resultados e autoria após exclusão da conta. Testes DOM cobrem busca explícita, prévia, payload com versão, atualização após salvar, conflito sem perder os campos, escape de conteúdo e descarte de resposta após navegar.
 
 A homologação com a aplicação completa e duas sessões administrativas ainda é recomendada para verificar concorrência e o fluxo visual no ambiente real.
+
+## Revisão de nomes (V271)
+
+O catálogo de referência passa a ter 310 nomes distintos, incluindo comparação sem caixa/acentos, com nomes próprios do jogo ligados a cada espécie e efeito. Os seis nomes iniciais do piloto foram revisados e mantidos; os 304 rótulos genéricos foram substituídos. Não são apresentados como ataques oficiais.
+
+A V271 altera apenas o nome quando ele ainda corresponde exatamente ao rótulo inicial daquela técnica. Nomes personalizados no admin são preservados; por isso uma instalação personalizada pode divergir do catálogo de referência. A versão é incrementada nas linhas renomeadas, impedindo que um formulário antigo sobrescreva silenciosamente o novo nome. Não há criação de auditoria administrativa fictícia para essa revisão de implantação: o mapeamento fica registrado na própria migration. As próximas edições pela API continuam registradas normalmente.
+
+Código, espécie, tipo, potência, crescimento, recarga, duração, treinamento e slots permanecem iguais. Partidas e auditorias antigas mantêm os nomes gravados na época. Reexecutar o SQL não renomeia novamente uma definição que já foi atualizada.

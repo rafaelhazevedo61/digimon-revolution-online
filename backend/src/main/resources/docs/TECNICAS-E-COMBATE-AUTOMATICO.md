@@ -147,3 +147,9 @@ Arena e simulador exibem esses detalhes abaixo da ação, separadamente do valor
 ## Balanceamento administrativo
 
 O painel **Técnicas de combate** permite editar nome, potência, crescimento, recarga e duração, com prévia nos níveis efetivos 1/5/10, controle de versão e histórico de autoria/valores. Leia [ADMINISTRACAO-TECNICAS.md](ADMINISTRACAO-TECNICAS.md). As tabelas deste documento e do catálogo representam valores iniciais; após edição, os valores atuais são os do banco. Treinamento e slots permanecem intactos, e resultados antigos não são recalculados.
+
+## Identidade dos nomes (V271)
+
+O catálogo documentado contém 310 nomes próprios distintos; a V271 substitui 304 nomes genéricos e mantém os seis nomes do piloto. O objetivo é distinguir as técnicas de uma mesma linha sem depender de um sufixo com a espécie. Elemento, características e efeito orientam a identidade: por exemplo, Lalamon usa Semente Sonora, Sunflowmon usa Facho de Fotossíntese e Rosemon usa Bálsamo da Rosa Soberana. São criações do jogo, não nomes oficiais de ataques.
+
+A concessão e o treinamento continuam ligados ao código estável da técnica. A migration preserva nomes que já tenham sido personalizados no admin e incrementa a versão somente quando renomeia a definição. Logs de combates existentes não são reescritos. Consulte o catálogo para os nomes de referência e o painel para as definições atuais da instalação.

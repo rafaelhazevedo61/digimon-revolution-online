@@ -50,3 +50,19 @@ test('DOM: cap-aware previews, audit diff escaping and save conflicts keep draft
 test('late catalog response never overwrites another page',async()=>{
  const dom=setup(),w=dom.window;try{let resolve;w.apiGet=()=>new Promise(r=>resolve=r);const pending=w.renderAdminSkillsPage();w.document.getElementById('app').textContent='Outra página';resolve([def]);await pending;assert.equal(w.document.body.textContent,'Outra página');}finally{w.close();}
 });
+
+test('SQL: naming migration preserves customized names, trained levels and recorded battle snapshots',async()=>{
+ const d=new PGlite();try{
+ await d.exec("CREATE TABLE skill_definitions(code varchar(80) primary key,name text,power int,growth int,cooldown int,duration int);INSERT INTO skill_definitions VALUES('SPECIES_SUNFLOWMON','Impacto de Seiva · Sunflowmon',150,10,2,1),('SPECIES_CANDMON','Minha chama favorita',120,8,1,1);CREATE TABLE digimon_learned_skills(skill_code text,trained_level int);INSERT INTO digimon_learned_skills VALUES('SPECIES_SUNFLOWMON',7);CREATE TABLE arena_skill_results(result jsonb);INSERT INTO arena_skill_results VALUES('{\"technique\":\"Impacto de Seiva · Sunflowmon\"}')");
+ await d.exec(read('backend/src/main/resources/db/migration/V270__admin_skill_balancing.sql'));
+ await d.exec("UPDATE skill_definitions SET version=7 WHERE code='SPECIES_CANDMON'");
+ const migration=read('backend/src/main/resources/db/migration/V271__distinct_species_skill_names.sql');await d.exec(migration);
+ const rows=(await d.query('SELECT * FROM skill_definitions ORDER BY code')).rows;
+ assert.equal(rows[0].name,'Minha chama favorita');assert.equal(rows[0].version,7);
+ assert.equal(rows[1].name,'Facho de Fotossíntese');assert.equal(rows[1].version,1);assert.equal(rows[1].power,150);assert.equal(rows[1].cooldown,2);
+ assert.equal((await d.query('SELECT trained_level FROM digimon_learned_skills')).rows[0].trained_level,7);
+ assert.equal((await d.query('SELECT result FROM arena_skill_results')).rows[0].result.technique,'Impacto de Seiva · Sunflowmon');
+ await d.exec(migration);assert.deepEqual((await d.query('SELECT * FROM skill_definitions ORDER BY code')).rows,rows);
+ assert.equal((await d.query('SELECT count(*) n FROM skill_definition_changes')).rows[0].n,0);
+ }finally{await d.close();}
+});
