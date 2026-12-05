@@ -58,3 +58,7 @@ Testes do serviço comparam os dois resultados diretamente com o motor real, ver
 Homologação com aplicação completa e conta administradora continua recomendada.
 
 O log de novos resultados também mostra o consumo de proteção e redução de defesa, com lado afetado, percentual, ataques restantes e encerramento do efeito. Essas mensagens ficam na mesma ação e não contam como usos adicionais.
+
+## Simulação da torre em equipe
+
+O menu **Simulador da Torre** complementa esta ferramenta 1×1, com até três aliados contra um andar real, iniciativa reproduzível por semente e comparação exaustiva das ordens. Consulte [SIMULADOR-TORRE-ADMIN.md](SIMULADOR-TORRE-ADMIN.md). O modo 1×1 continua usando o motor da Arena e suas duas iniciativas; o laboratório da torre usa o motor coletivo e o limite de 60 rodadas da torre.
