@@ -1,4 +1,5 @@
 const routes = {
+    "tower-simulator": renderTowerSimulatorPage,
     "skills": renderAdminSkillsPage,
     "skill-simulator": renderSkillSimulatorPage,
     "traveling-merchant": renderAdminMerchantPage,

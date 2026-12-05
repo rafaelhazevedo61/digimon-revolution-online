@@ -164,3 +164,7 @@ O resultado inclui o log expansível e a ordem da iniciativa, repertórios, HP f
 A Arena e seu motor 1×1 permanecem como estão. O motor da torre usa BigDecimal para continuar suportando andares com atributos acima de Long.MAX_VALUE; os cálculos de técnicas seguem a mesma semântica de dano, efeitos e recargas da Arena. O bônus global de vitória garantida não entra na torre.
 
 Testes cobrem iniciativa fixa mista, uma ação por vivo/rodada, pulo de mortos, alvo por formação, nocaute imediato, cooldown próprio, cura individual, consumo coletivo de proteção/ruptura, limite de rodadas, precisão arbitrária, serialização e equivalência com a Arena em confrontos 1×1. Regressões verificam tentativas, cooldown, recompensa, repetição e falhas de inventário. SQL real verifica migração, snapshot e rollback; interface verifica log, escape e precisão de números grandes. O balanceamento de andares deve ser homologado: a introdução de técnicas e a iniciativa sorteada alteram resultados esperados mesmo com os atributos e recompensas anteriores mantidos.
+
+## Laboratório de balanceamento
+
+O admin dispõe do **Simulador da Torre**, com atributos/técnicas manuais para até três aliados, carregamento de um andar real, semente reproduzível e comparação das 2/6/24 ordens de ação possíveis. Usa o mesmo motor, sem alterar progresso ou conceder recompensas. Veja [SIMULADOR-TORRE-ADMIN.md](SIMULADOR-TORRE-ADMIN.md).
