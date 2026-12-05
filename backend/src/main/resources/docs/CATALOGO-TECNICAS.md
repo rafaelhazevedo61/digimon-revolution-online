@@ -1,6 +1,6 @@
 # Catálogo de técnicas por espécie
 
-310 espécies, uma técnica por espécie. Rótulos originais do protótipo, sem alegação de nomes oficiais. Elemento inspira o nome e o papel; não concede vantagem elemental no motor atual.
+310 espécies, uma técnica por espécie. **Valores iniciais das migrations**: após balanceamento administrativo, consulte o painel/API para os valores atuais. Veja [ADMINISTRACAO-TECNICAS.md](ADMINISTRACAO-TECNICAS.md). Rótulos originais do protótipo, sem alegação de nomes oficiais. Elemento inspira o nome e o papel; não concede vantagem elemental no motor atual.
 
 DAMAGE = % ATK; HEAL = % HP máximo; GUARD = % redução de dano; BREAK = % ATK + redução de DEF (20% + 2 p.p. por nível adicional). Duração de GUARD/BREAK: dois ataques recebidos. Recargas em ações próprias. Base + crescimento × (nível efetivo − 1).
 
