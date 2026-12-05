@@ -12,13 +12,14 @@ const player = '00000000-0000-0000-0000-000000000001';
 const request = '00000000-0000-0000-0000-000000000002';
 const java = read('backend/src/main/java/com/dro/modules/tower/infra/TowerRepository.java');
 const sql = java.match(/"""\s*(INSERT INTO[\s\S]*?)"""/)[1].replace(/\?/g, (()=>{let i=0; return () => '$'+(++i);})());
-const params = [player,1,1,new Date('2026-11-23T12:00:30Z'),request,1,true,1,100,'ENERGY_CELL','Célula de Energia',1,'Time','Koromon'];
+const params = [player,1,1,new Date('2026-11-23T12:00:30Z'),request,1,true,1,100,'ENERGY_CELL','Célula de Energia',1,'Time','Koromon',null];
 async function db() {
   const db = new PGlite();
   await db.exec('CREATE TABLE players(id uuid primary key,bits int not null default 0); CREATE TABLE items(player_id uuid,quantity int CHECK(quantity <= 1));');
   await db.query('INSERT INTO players VALUES ($1, 20)', [player]);
   await db.exec(read('backend/src/main/resources/db/migration/V253__infinite_tower.sql'));
   await db.exec(read('backend/src/main/resources/db/migration/V254__tower_result_member_health.sql'));
+  await db.exec(read('backend/src/main/resources/db/migration/V272__tower_team_skill_combat.sql'));
   return db;
 }
 test('real migration and repository upsert persist one row per account', async()=>{
@@ -132,4 +133,35 @@ test('result details display each member HP and defeated status safely',async()=
 test('old result explains that HP details start with the next fight',async()=>{
  const state=initial();state.lastResult={floor:1,won:false,rounds:1,teamName:'Time',enemyName:'Koromon',reward:{bits:0},members:[]};
  const dom=await ui({state});try{assert.match(dom.window.document.body.textContent,/Detalhes de HP disponíveis a partir do próximo combate/);}finally{dom.window.close();}
+});
+test('combat initiative and JSON snapshots persist with the progress and roll back on failure',async()=>{
+ const d=await db();try{
+ const trace={order:['d1','enemy-1'],events:[{technique:'Nome antigo',amount:'9007199254740993'}]};const values=[...params];values[14]=JSON.stringify(trace);await d.query(sql,values);
+ assert.deepEqual((await d.query(snapshotSelect,[player])).rows[0].last_combat,trace);
+ await assert.rejects(d.transaction(async tx=>{const next=[...values];next[2]=2;next[14]=JSON.stringify({order:['enemy-1','d1']});await tx.query(sql,next);await tx.query('INSERT INTO items VALUES($1,2)',[player]);}));
+ assert.deepEqual((await d.query(snapshotSelect,[player])).rows[0].last_combat,trace);
+ }finally{await d.close();}
+});
+test('combat log displays fixed order, targets, effects and exact large HP safely',async()=>{
+ const dom=await ui();try{
+ const w=dom.window,combat={decision:'ROUND_LIMIT',order:['e','a'],fighters:[{id:'a',name:'Agumon <img>',ally:true,skills:[{name:'Chama <script>',level:2}]},{id:'e',name:'Guardião',ally:false,skills:[]}],health:[{id:'a',remainingHp:'0',maxHp:'100'},{id:'e',remainingHp:'9007199254740993',maxHp:'9007199254740993'}],events:[{round:1,actorId:'e',targetId:'a',technique:'Golpe <img>',level:1,effect:'Dano',amount:'100',actorHp:'9007199254740993',targetHp:'0',details:['Proteção encerrada <script>']}]};
+ w.document.getElementById('app').innerHTML=w.towerCombatDetails(combat);const text=w.document.body.textContent;
+ assert.ok(text.includes('9.007.199.254.740.993'));assert.ok(text.includes('Inimigo · Guardião'));assert.ok(text.includes('Aliado · Agumon'));assert.ok(text.includes('limite')||text.includes('Limite'));assert.equal(w.document.querySelector('img,script'),null);
+ assert.ok(w.towerCombatDetails(null).includes('próximo combate'));
+ }finally{dom.window.close();}
+});
+test('enemy repertoire uses current definitions and nearest ancestors from one deterministic line',async()=>{
+ const d=new PGlite();try{
+ await d.exec("CREATE TABLE digimon_infos(id bigint primary key,name text);CREATE TABLE evolution_lines(id bigint primary key,code text,active boolean);CREATE TABLE evolution_line_steps(evolution_line_id bigint,digimon_info_id bigint,step_order int);CREATE TABLE skill_definitions(code text primary key,species_id bigint,name text,kind text,power int,growth int,cooldown int,duration int,version bigint)");
+ for(let i=1;i<=7;i++)await d.query('INSERT INTO digimon_infos VALUES($1,$2)',[i,'Species'+i]);
+ await d.exec("INSERT INTO evolution_lines VALUES(1,'A',true),(2,'Z',true),(3,'0',false)");
+ for(let i=1;i<=6;i++){await d.query('INSERT INTO evolution_line_steps VALUES(1,$1,$2)',[i,i]);await d.query("INSERT INTO skill_definitions VALUES($1,$2,$3,'DAMAGE',140,10,2,1,0)",['S'+i,i,'Técnica '+i]);}
+ await d.exec("INSERT INTO evolution_line_steps VALUES(2,7,1),(2,5,2),(3,7,1),(3,5,2);INSERT INTO skill_definitions VALUES('S7',7,'Outra linha','GUARD',20,3,4,2,0)");
+ const source=read('backend/src/main/java/com/dro/modules/tower/application/TowerBattleService.java'),query=source.match(/"""([\s\S]*?)"""/)[1].replace(/\?/g,(()=>{let i=0;return()=>'$'+(++i)})());
+ assert.deepEqual((await d.query(query,['Species5','Species5'])).rows.map(r=>r.code),['S5','S4','S3','S2']);
+ assert.deepEqual((await d.query(query,['Species7','Species7'])).rows.map(r=>r.code),['S7']);
+ assert.equal((await d.query(query,['Tanemon','Tanemon'])).rows.length,0);
+ await d.exec("INSERT INTO digimon_infos VALUES(8,'Sem linha');INSERT INTO skill_definitions VALUES('S8',8,'Técnica própria','HEAL',12,2,4,1,0)");assert.deepEqual((await d.query(query,['Sem linha','Sem linha'])).rows.map(r=>r.code),['S8']);
+ await d.exec("UPDATE skill_definitions SET name='Nome revisado',power=180 WHERE code='S5'");assert.equal((await d.query(query,['Species5','Species5'])).rows[0].name,'Nome revisado');
+ }finally{await d.close();}
 });

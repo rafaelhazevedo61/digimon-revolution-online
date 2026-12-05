@@ -11,8 +11,8 @@ Disponível em **Mais → Combate → Torre Infinita**. A torre reutiliza as for
 - Membros devem pertencer à conta e estar ACTIVE, HATCHED ou STORED. Bots e Digimons renascidos/sacrificados/consumidos não participam.
 - Membros vinculados a missões RUNNING ou COMPLETED precisam concluir e resgatar essas missões antes do desafio.
 - A caixa do último resultado possui detalhes expansíveis com nome, HP restante/máximo, barra de vida e estado de cada membro na ordem da formação. É um snapshot persistente do fim do combate; não modifica o HP real dos Digimons. Derrota por limite de rodadas pode deixar sobreviventes. Resultados anteriores à V254 continuam disponíveis sem detalhes retroativos.
-- O combate é automático e determinístico. O time ataca primeiro; os membros vivos atacam o mesmo guardião, que alterna seus ataques entre os membros vivos em ordem de formação. Limite de 60 rodadas; se não vencer nesse prazo, conta como derrota.
-- Equipamentos, refinamento, conjuntos e bônus de clã usam os mesmos atributos efetivos calculados pela arena. Não há vantagens elementais, atributos de personalidade ou habilidades adicionais nesta versão.
+- O combate é automático. Uma única ordem é sorteada entre todos os aliados e o guardião no início da batalha e mantida em todas as rodadas. Cada participante vivo realiza uma ação por rodada; derrotados são pulados sem reorganização. Ataques miram o primeiro adversário vivo na ordem de formação, trocando de alvo após nocaute. Limite de 60 rodadas; guardião sobrevivente nesse prazo significa derrota.
+- Equipamentos, refinamento, conjuntos e bônus de clã usam os mesmos atributos efetivos calculados pela arena. Não há vantagens elementais adicionais. As técnicas equipadas são usadas conforme prioridade, nível efetivo e recarga; cura e proteção são individuais. Os atributos efetivos continuam vindo do serviço existente.
 
 ## Guardiões e dificuldade
 
@@ -70,7 +70,7 @@ Esses exemplos são iguais para todos os jogadores. Uma composição mais forte 
 
 ### Resolução do combate
 
-Dano por ataque: `ceil(max(ATK - DEF_alvo × 0,5; ATK × 0,1; 1))`. Sem sorteio de vitória. A ordem dos membros pode influenciar a sobrevivência.
+Dano por ataque: `max(1, floor(ATK × potência / 100) − floor(DEF efetiva do alvo / 2))`, seguido da redução de proteção com piso e mínimo 1, limitado ao HP restante. Ataque básico usa potência 100%. Não existe mais o piso antigo de 10% do ATK. O vencedor é resolvido pelas ações e HP, sem sorteio de vitória. A formação determina os alvos; a iniciativa sorteada determina quem age.
 
 Atributos usam BigDecimal para não transbordar em andares altos. Não há último andar de conteúdo; IDs de andar/tentativa usam BIGINT (limite técnico próximo de 9,22 × 10¹⁸, tratado com erro de negócio).
 
@@ -138,3 +138,29 @@ Os testes de SQL usam PostgreSQL embarcado (PGlite). Não substituem homologaç�
 A flag `dro.gameplay.tower-cooldown-enabled` tem padrão **true** em `GameplayConfig`. No perfil `local`, `application-local.yml` define `tower-cooldown-enabled: ${DRO_TOWER_COOLDOWN_ENABLED:false}`, desativando o intervalo por padrão. Reinicie o backend com o perfil local ativo para aplicar.
 
 Para reativar os 30 segundos localmente, defina `DRO_TOWER_COOLDOWN_ENABLED=true`. Quando desativado, timestamps futuros de combates anteriores são ignorados e a API informa disponibilidade imediata à interface. A flag é independente do cooldown dos outros chefes. Pedidos repetidos e versões antigas continuam protegidos.
+
+## Técnicas e iniciativa — V272
+
+A formação do time mantém a ordem salva em Meus Times. Antes de resolver o combate, o motor embaralha uma cópia da lista de IDs de todos os participantes **uma única vez**. Cada rodada percorre essa mesma ordem; mortos são ignorados. Não há prioridade garantida para o jogador nem alternância obrigatória entre lados. A sequência dos sobreviventes se repete, sem ações adicionais na troca de rodada. O combate encerra imediatamente ao derrotar o último membro de um lado.
+
+Cada aliado usa até quatro técnicas efetivamente equipadas, em prioridade, com os mesmos níveis efetivos calculados por nível/renascimentos. Ao entrar, a técnica da forma atual é aprendida se estiver faltando, sem reequipar técnicas já conhecidas que tenham sido removidas da seleção. Nenhuma técnica disponível/válida resulta em ataque básico.
+
+Cura: apenas no próprio usuário abaixo de 70% do HP, limitada ao HP máximo e a 60% de potência. Proteção: apenas no usuário, até 60% de redução, consumida por ataques recebidos. Ruptura: reduz a defesa do alvo em 20% + 2 pontos por nível adicional (até 60%), consumida pelos próximos ataques recebidos de qualquer aliado. O golpe de aplicação não gasta uma carga nova de ruptura. Não reaplica proteção/ruptura enquanto o efeito equivalente estiver ativo. Recargas avançam só nas ações do próprio usuário; recarga 2 significa uso no turno próprio 1 e novamente no 4. Cura e proteção não consomem cargas recebidas. O log indica consumo e encerramento.
+
+### Repertório do guardião
+
+O guardião usa até quatro técnicas do catálogo atual. Escolhe uma linha que contenha a espécie (ativas primeiro, depois código em ordem binária e ID) e considera apenas as formas até ela, em ordem evolutiva inversa: forma atual primeiro, seguida das anteriores mais próximas. Se houver espécie com técnica mas sem linha, usa só a técnica própria. Espécies sem definição usam ataque básico; **Tanemon é um nome legado da torre sem espécie/técnica no catálogo atual**, portanto permanece com ataque básico. Não substitui sua identidade por outra espécie.
+
+Nível das técnicas inimigas: `min(10, 1 + floor((andar − 1) / 20))`. Andares 1–20 usam nível 1; 21–40, nível 2; 81–100, nível 5; a partir do 181, nível 10. Não depende da força do jogador e não aplica renascimentos de uma conta. Nomes, valores, recargas e durações refletem o catálogo balanceado no admin a cada novo confronto. A fórmula de atributos do andar e o elenco de guardiões não mudam.
+
+### Persistência e interface
+
+A V272 adiciona `last_combat` JSONB ao progresso. Guarda somente o último combate por jogador: formação, atributos e definições usadas, ordem sorteada, até 240 ações (time de até três e um guardião), alvos e HP final. O limite do motor genérico é seis participantes e 360 ações; a torre atual continua com um único guardião. Campos de dano e HP do log são strings decimais para preservar precisão no navegador em andares altos.
+
+O resultado inclui o log expansível e a ordem da iniciativa, repertórios, HP final dos dois lados e indicação de derrota por limite. Histórico antigo permanece disponível sem log retroativo. Repetir o mesmo requestId retorna o resultado salvo, inclusive a ordem sorteada, sem nova simulação/recompensa. Progresso, snapshot, membros, inventário, Bits e auditoria continuam na transação existente. Não cria tabela de histórico ilimitado.
+
+### Escopo e validação
+
+A Arena e seu motor 1×1 permanecem como estão. O motor da torre usa BigDecimal para continuar suportando andares com atributos acima de Long.MAX_VALUE; os cálculos de técnicas seguem a mesma semântica de dano, efeitos e recargas da Arena. O bônus global de vitória garantida não entra na torre.
+
+Testes cobrem iniciativa fixa mista, uma ação por vivo/rodada, pulo de mortos, alvo por formação, nocaute imediato, cooldown próprio, cura individual, consumo coletivo de proteção/ruptura, limite de rodadas, precisão arbitrária, serialização e equivalência com a Arena em confrontos 1×1. Regressões verificam tentativas, cooldown, recompensa, repetição e falhas de inventário. SQL real verifica migração, snapshot e rollback; interface verifica log, escape e precisão de números grandes. O balanceamento de andares deve ser homologado: a introdução de técnicas e a iniciativa sorteada alteram resultados esperados mesmo com os atributos e recompensas anteriores mantidos.
