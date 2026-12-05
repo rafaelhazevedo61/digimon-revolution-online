@@ -34,12 +34,13 @@ public class TowerService {
     private final AddItemUseCase grant;
     private final TransactionAuditPublisher audit;
     private final GameplayConfig config;
+    private final TowerBattleService battle;
 
     public TowerService(TowerRepository repository, PlayerRepository players, MissionTeamRepository teams,
                         DigimonRepository digimons, MissionInstanceRepository missions, DigimonPowerService power,
-                        ItemDefinitionRepository items, AddItemUseCase grant, TransactionAuditPublisher audit, GameplayConfig config) {
+                        ItemDefinitionRepository items, AddItemUseCase grant, TransactionAuditPublisher audit, GameplayConfig config, TowerBattleService battle) {
         this.repository = repository; this.players = players; this.teams = teams; this.digimons = digimons;
-        this.missions = missions; this.power = power; this.items = items; this.grant = grant; this.audit = audit; this.config = config;
+        this.missions = missions; this.power = power; this.items = items; this.grant = grant; this.audit = audit; this.config = config; this.battle=battle;
     }
 
     @Transactional(readOnly = true)
@@ -78,7 +79,7 @@ public class TowerService {
         var stats = orderedMembers.stream().map(d -> power.effectiveStats(d, player.getClanId()))
                 .map(s -> Stats.of(s.hp(), s.attack(), s.defense())).toList();
         Floor floor = TowerRules.floor(Math.addExact(state.highestFloor(), 1));
-        Combat combat = TowerRules.fight(stats, floor.stats());
+        var combat = battle.fight(orderedMembers,stats,floor);
         Reward reward = combat.won() ? floor.reward() : new Reward(0, null, null, 0);
         if (combat.won()) {
             if ((long) player.getBits() + reward.bits() > Integer.MAX_VALUE)
@@ -92,10 +93,10 @@ public class TowerService {
         for (int i = 0; i < orderedMembers.size(); i++) {
             var member = orderedMembers.get(i);
             health.add(new MemberHealth(member.getId(), member.getName(),
-                    combat.remainingHp().get(i).intValueExact(), stats.get(i).hp().intValueExact()));
+                    combat.health().stream().filter(h->h.id().equals(member.getId().toString())).findFirst().orElseThrow().remainingHp().intValueExact(), stats.get(i).hp().intValueExact()));
         }
         Result result = new Result(request.requestId(), floor.number(), combat.won(), combat.rounds(),
-                team.getName(), floor.enemyName(), reward, health);
+                team.getName(), floor.enemyName(), reward, health, combat);
         State updated = new State(combat.won() ? floor.number() : state.highestFloor(), Math.addExact(state.attempts(), 1),
                 config.isTowerCooldownEnabled() ? now.plusSeconds(TowerRules.COOLDOWN_SECONDS) : now, result);
         repository.save(playerId, updated);

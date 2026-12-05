@@ -2,7 +2,7 @@
 
 ## Escopo
 
-Tela em **Mais → Combate → Técnicas do Digimon**. Treine com Bits e selecione até quatro técnicas na ordem desejada. Nesta entrega o motor é integrado **somente à Arena 1×1**; missões, chefes, torre e expedições continuam com seus motores existentes.
+Tela em **Mais → Combate → Técnicas do Digimon**. Treine com Bits e selecione até quatro técnicas na ordem desejada. As técnicas são integradas à **Arena 1×1 e à Torre Infinita em equipe**. Missões, chefes e expedições mantêm seus motores existentes. A torre possui iniciativa coletiva e limite de 60 rodadas: consulte [TORRE-INFINITA.md](TORRE-INFINITA.md).
 
 O catálogo cobre **as 310 espécies cadastradas**, com uma técnica por espécie. As seis técnicas iniciais da linha Botamon foram preservadas. A V268 acrescenta as outras 304. Nomes e valores são propostas originais do protótipo, sujeitos a revisão, e não um catálogo de ataques oficiais. Consulte a tabela completa em [CATALOGO-TECNICAS.md](CATALOGO-TECNICAS.md).
 

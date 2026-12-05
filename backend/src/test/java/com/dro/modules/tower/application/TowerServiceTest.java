@@ -31,6 +31,7 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class TowerServiceTest {
     @Mock TowerRepository repository;
+    @Mock TowerBattleService battle;
     @Mock PlayerRepository players;
     @Mock MissionTeamRepository teams;
     @Mock DigimonRepository digimons;
@@ -46,9 +47,16 @@ class TowerServiceTest {
     Challenge request;
     @BeforeEach void setup() {
         config = new GameplayConfig();
-        service = new TowerService(repository, players, teams, digimons, missions, power, items, grant, audit, config);
+        service = new TowerService(repository, players, teams, digimons, missions, power, items, grant, audit, config, battle);
         player = Player.builder().id(playerId).bits(20).build();
         request = new Challenge(teamId, UUID.randomUUID(), 0);
+        lenient().when(battle.fight(anyList(),anyList(),any())).thenAnswer(call->{
+            List<Digimon> ds=call.getArgument(0);List<Stats> stats=call.getArgument(1);Floor floor=call.getArgument(2);
+            List<com.dro.modules.tower.domain.TowerCombat.Fighter> fs=new ArrayList<>();
+            for(int i=0;i<ds.size();i++)fs.add(new com.dro.modules.tower.domain.TowerCombat.Fighter(ds.get(i).getId().toString(),ds.get(i).getName(),true,stats.get(i),List.of()));
+            fs.add(new com.dro.modules.tower.domain.TowerCombat.Fighter("enemy-1",floor.enemyName(),false,floor.stats(),List.of()));
+            return com.dro.modules.tower.domain.TowerCombat.fight(fs,fs.stream().map(com.dro.modules.tower.domain.TowerCombat.Fighter::id).toList());
+        });
         lenient().when(players.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         lenient().when(repository.state(playerId)).thenReturn(new State(0, 0, null, null));
     }
@@ -90,7 +98,7 @@ class TowerServiceTest {
         Result saved = new Result(request.requestId(), 1, true, 1, "Time", "Koromon", new Reward(100, "ENERGY_CELL", "Célula", 1), List.of(new MemberHealth(digimonId, "Agumon", 1000, 1000)));
         when(repository.state(playerId)).thenReturn(new State(1, 1, Instant.now().plusSeconds(30), saved));
         assertEquals(saved, service.challenge(playerId, request).lastResult());
-        verifyNoInteractions(teams, digimons, grant, audit); verify(repository, never()).save(any(), any());
+        verifyNoInteractions(teams, digimons, grant, audit, battle); verify(repository, never()).save(any(), any());
     }
     @Test void staleAttemptDoesNotStartAnotherCombat() {
         when(repository.state(playerId)).thenReturn(new State(0, 1, null, null));
