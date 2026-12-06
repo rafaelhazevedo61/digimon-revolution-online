@@ -171,14 +171,15 @@ async function renderMorePage() {
     Conta: "Preferências, acesso e segurança",
   };
 
+  const groupIds={Combate:"combat",Atividades:"activities",Comunidade:"community","Comércio":"trade",Digimon:"digimon",Conta:"account"};
   const renderItem = (item) => `
-        <button class="more-menu-item" onclick="navigateTo('${item.route}')" aria-label="Abrir ${item.title}">
+        <button class="more-menu-item" onclick="navigateTo('${item.route}')" aria-label="${escapeAttr(gameT('common.open',{name:gameT('nav.'+item.route,{},item.title)}))}" data-i18n-aria="common.open" data-i18n-name-key="nav.${item.route}">
           <span class="more-menu-icon">
             ${item.iconImage ? `<img src="${item.iconImage}" alt="" class="more-menu-image ${item.iconClass || ""}" />` : `<span class="more-menu-emoji">${item.icon}</span>`}
           </span>
           <span class="more-menu-copy">
-            <span class="more-menu-title">${item.title}${item.badgeId ? ` <span id="${item.badgeId}" class="badge hidden align-middle"></span>` : ""}</span>
-            <span class="more-menu-description">${item.desc}</span>
+            <span class="more-menu-title"><span data-i18n="nav.${item.route}">${escapeHtml(gameT("nav."+item.route,{},item.title))}</span>${item.badgeId ? ` <span id="${item.badgeId}" class="badge hidden align-middle"></span>` : ""}</span>
+            <span class="more-menu-description" data-i18n="nav.${item.route}.desc">${escapeHtml(gameT("nav."+item.route+".desc",{},item.desc))}</span>
           </span>
           <span class="more-menu-arrow" aria-hidden="true">→</span>
         </button>`;
@@ -188,8 +189,8 @@ async function renderMorePage() {
         <div class="more-section-heading">
           <span class="more-section-number">${String(index + 1).padStart(2, "0")}</span>
           <div>
-            <h3 class="more-section-title">${group.label}</h3>
-            <p class="more-section-description">${groupDescriptions[group.label] || "Ações disponíveis"}</p>
+            <h3 class="more-section-title" data-i18n="more.group.${groupIds[group.label]}.title">${escapeHtml(gameT("more.group."+groupIds[group.label]+".title",{},group.label))}</h3>
+            <p class="more-section-description" data-i18n="more.group.${groupIds[group.label]}.desc">${escapeHtml(gameT("more.group."+groupIds[group.label]+".desc",{},groupDescriptions[group.label]))}</p>
           </div>
         </div>
         <div class="more-menu-list">
@@ -200,20 +201,22 @@ ${group.items.map(renderItem).join("\n")}
   app.innerHTML = `
     <div class="page-container more-page-container">
       <header class="more-page-header">
-        <div class="more-page-kicker"><span class="more-page-kicker-dot"></span> Central de navegação</div>
+        <div class="more-page-kicker"><span class="more-page-kicker-dot"></span><span data-i18n="more.kicker">${escapeHtml(gameT("more.kicker"))}</span></div>
         <div class="more-page-heading-row">
           <div>
-            <h2 class="more-page-title">Mais</h2>
-            <p class="more-page-subtitle">Tudo o que você precisa para explorar o mundo de Digimon.</p>
+            <h2 class="more-page-title" data-i18n="nav.more">${escapeHtml(gameT("nav.more"))}</h2>
+            <p class="more-page-subtitle" data-i18n="more.subtitle">${escapeHtml(gameT("more.subtitle"))}</p>
           </div>
-          <span class="more-page-count">${groups.reduce((total, group) => total + group.items.length, 0)}<small> opções</small></span>
+          <span class="more-page-count">${groups.reduce((total, group) => total + group.items.length, 0)}<small data-i18n="more.options">${escapeHtml(gameT("more.options"))}</small></span>
         </div>
       </header>
+      <p class="more-page-language-notice" data-i18n="language.partial">${escapeHtml(gameT("language.partial"))}</p>
       <div class="more-sections-grid">
 ${groups.map(renderGroup).join("\n")}
       </div>
     </div>
   `;
+  applyGameTranslations(app);
   moreLoadMailUnread();
 }
 

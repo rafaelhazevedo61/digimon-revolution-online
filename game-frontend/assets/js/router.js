@@ -1,4 +1,5 @@
 const routes = {
+  language: renderLanguagePage,
   skills: renderSkillsPage,
   "traveling-merchant": renderTravelingMerchantPage,
   login: renderLoginPage,
@@ -80,6 +81,7 @@ async function refreshCurrentPage() {
 }
 
 function setupRouter() {
+  if(isLoggedIn())syncGameLanguagePreference();
   const rawHash = window.location.hash.replace("#", "");
 
   if (!rawHash) {

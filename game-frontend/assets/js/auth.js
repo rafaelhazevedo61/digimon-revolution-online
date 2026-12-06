@@ -11,6 +11,7 @@ function renderLoginPage() {
   app.innerHTML = `
     <div class="flex items-center justify-center min-h-screen p-4">
       <div class="w-full max-w-sm">
+        ${gameLanguagePicker("auth-language",true)}
         <div class="text-center mb-8">
           <h1 class="text-3xl font-bold text-cyan-400 mb-1">DRO</h1>
           <p class="text-slate-400 text-sm">Digimon Revolution Online</p>
@@ -19,7 +20,7 @@ function renderLoginPage() {
         <div class="card">
           <div class="flex gap-2 mb-6">
             <button
-              id="tab-login"
+              id="tab-login" data-i18n="auth.signIn"
               class="tab-btn active"
               onclick="authSwitchTab('login')"
             >
@@ -27,7 +28,7 @@ function renderLoginPage() {
             </button>
 
             <button
-              id="tab-register"
+              id="tab-register" data-i18n="auth.register"
               class="tab-btn"
               onclick="authSwitchTab('register')"
             >
@@ -43,10 +44,10 @@ function renderLoginPage() {
           <!-- Login form -->
           <form id="login-form" onsubmit="authLogin(event)">
             <div class="mb-4">
-              <label class="label" for="login-identifier">E-mail ou nome de usuário</label>
+              <label class="label" for="login-identifier" data-i18n="auth.identifier">E-mail ou nome de usuário</label>
 
               <input
-                id="login-identifier"
+                id="login-identifier" data-i18n-placeholder="auth.identifierPlaceholder"
                 type="text"
                 autocomplete="username"
                 class="input"
@@ -56,7 +57,7 @@ function renderLoginPage() {
             </div>
 
             <div class="mb-6">
-              <label class="label" for="login-password">Senha</label>
+              <label class="label" for="login-password" data-i18n="auth.password">Senha</label>
 
               <div class="relative">
                 <input style="padding-inline-end: 3rem;"
@@ -66,8 +67,8 @@ function renderLoginPage() {
                   placeholder="••••••••"
                   required
                 />
-                <button type="button" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-slate-400 hover:text-cyan-300 focus-visible:text-cyan-300" aria-controls="login-password" aria-label="Mostrar senha"
-                  onclick="const field = document.getElementById(this.getAttribute('aria-controls')); const show = field.type === 'password'; field.type = show ? 'text' : 'password'; this.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha'); this.children[0].classList.toggle('hidden', show); this.children[1].classList.toggle('hidden', !show);">
+                <button type="button" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-slate-400 hover:text-cyan-300 focus-visible:text-cyan-300" aria-controls="login-password" aria-label="Mostrar senha" data-i18n-aria="auth.showPassword"
+                  onclick="authTogglePassword(this)">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                   <svg class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.2 5.4A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.7M6.1 6.1A18 18 0 0 0 2 12s3.6 7 10 7a11 11 0 0 0 4.2-.9"/></svg>
                 </button>
@@ -77,7 +78,7 @@ function renderLoginPage() {
             <button
               type="submit"
               class="btn-primary w-full"
-              id="login-btn"
+              id="login-btn" data-i18n="auth.signIn"
             >
               Entrar
             </button>
@@ -90,7 +91,7 @@ function renderLoginPage() {
             onsubmit="authRegister(event)"
           >
             <div class="mb-4">
-              <label class="label">Username</label>
+              <label class="label" for="reg-username" data-i18n="auth.username">Nome de usuário</label>
 
               <input
                 id="reg-username"
@@ -103,10 +104,10 @@ function renderLoginPage() {
             </div>
 
             <div class="mb-4">
-              <label class="label">Email</label>
+              <label class="label" for="reg-email" data-i18n="auth.email">E-mail</label>
 
               <input
-                id="reg-email"
+                id="reg-email" data-i18n-placeholder="auth.emailPlaceholder"
                 type="email"
                 class="input"
                 placeholder="seu@email.com"
@@ -115,7 +116,7 @@ function renderLoginPage() {
             </div>
 
             <div class="mb-4">
-              <label class="label">Senha</label>
+              <label class="label" for="reg-password" data-i18n="auth.password">Senha</label>
 
               <input
                 id="reg-password"
@@ -127,7 +128,7 @@ function renderLoginPage() {
                 maxlength="60"
               />
 
-              <p class="text-xs text-slate-500 mt-1">
+              <p class="text-xs text-slate-500 mt-1" data-i18n="auth.passwordHelp">
                 A senha deve ter entre 8 e 60 caracteres.
               </p>
             </div>
@@ -136,7 +137,7 @@ function renderLoginPage() {
               id="invite-code-container"
               class="hidden mb-6"
             >
-              <label class="label">
+              <label class="label" for="reg-invite-code" data-i18n="auth.invite">
                 Código de convite da Alpha
               </label>
 
@@ -148,7 +149,7 @@ function renderLoginPage() {
                 autocomplete="off"
               />
 
-              <p class="text-xs text-slate-500 mt-1">
+              <p class="text-xs text-slate-500 mt-1" data-i18n="auth.inviteHelp">
                 O acesso à Alpha fechada requer um convite válido.
               </p>
             </div>
@@ -156,18 +157,21 @@ function renderLoginPage() {
             <button
               type="submit"
               class="btn-primary w-full"
-              id="reg-btn"
+              id="reg-btn" data-i18n="auth.register"
             >
               Criar Conta
             </button>
           </form>
         </div>
 
+        <p class="language-notice" data-i18n="language.partial">${escapeHtml(gameT("language.partial"))}</p>
         <p id="app-version" class="text-center text-xs text-slate-600 mt-4"></p>
       </div>
     </div>
   `;
 
+  bindGameLanguagePickers(app);
+  authBindValidation();
   loadPublicConfig();
 }
 
@@ -179,7 +183,7 @@ async function loadPublicConfig() {
 
     if (!response.ok) {
       throw new Error(
-        "Não foi possível carregar as configurações públicas."
+        gameT("auth.publicConfigError")
       );
     }
 
@@ -252,6 +256,7 @@ function authSwitchTab(tab) {
   const errorDiv = document.getElementById("auth-error");
 
   errorDiv.classList.add("hidden");
+  delete errorDiv.dataset.i18n;
 
   if (tab === "login") {
     loginForm.classList.remove("hidden");
@@ -277,9 +282,11 @@ async function authLogin(e) {
   const errorDiv = document.getElementById("auth-error");
 
   errorDiv.classList.add("hidden");
+  delete errorDiv.dataset.i18n;
 
   btn.disabled = true;
-  btn.textContent = "Entrando...";
+  btn.dataset.i18n="auth.signingIn";
+  btn.textContent = gameT("auth.signingIn");
 
   try {
     const res = await apiPost(
@@ -305,7 +312,8 @@ async function authLogin(e) {
     errorDiv.classList.remove("hidden");
 
     btn.disabled = false;
-    btn.textContent = "Entrar";
+    btn.dataset.i18n="auth.signIn";
+    btn.textContent = gameT("auth.signIn");
   }
 }
 
@@ -330,10 +338,11 @@ async function authRegister(e) {
     .value;
 
   errorDiv.classList.add("hidden");
+  delete errorDiv.dataset.i18n;
 
   if (password.length < 8 || password.length > 60) {
-    errorDiv.textContent =
-      "A senha deve ter entre 8 e 60 caracteres.";
+    errorDiv.dataset.i18n="auth.passwordHelp";
+    errorDiv.textContent = gameT("auth.passwordHelp");
 
     errorDiv.classList.remove("hidden");
 
@@ -352,8 +361,8 @@ async function authRegister(e) {
       : "";
 
     if (!inviteCode) {
-      errorDiv.textContent =
-        "Informe o código de convite da Alpha.";
+      errorDiv.dataset.i18n="auth.inviteRequired";
+      errorDiv.textContent = gameT("auth.inviteRequired");
 
       errorDiv.classList.remove("hidden");
 
@@ -362,7 +371,8 @@ async function authRegister(e) {
   }
 
   btn.disabled = true;
-  btn.textContent = "Criando...";
+  btn.dataset.i18n="auth.creating";
+  btn.textContent = gameT("auth.creating");
 
   try {
     const registerPayload = {
@@ -398,11 +408,13 @@ async function authRegister(e) {
     errorDiv.classList.remove("hidden");
 
     btn.disabled = false;
-    btn.textContent = "Criar Conta";
+    btn.dataset.i18n="auth.register";
+    btn.textContent = gameT("auth.register");
   }
 }
 
 async function authCheckStartup() {
+  syncGameLanguagePreference();
   try {
     const startup = await apiGet(
       "/players/me/startup"
@@ -433,4 +445,21 @@ async function authCheckStartup() {
 function authLogout() {
   clearAuth();
   navigateTo("login");
+}
+function authTogglePassword(button){
+  const input=document.getElementById(button.getAttribute('aria-controls')),show=input.type==='password';
+  input.type=show?'text':'password';button.dataset.i18nAria=show?'auth.hidePassword':'auth.showPassword';
+  button.setAttribute('aria-label',gameT(button.dataset.i18nAria));
+  button.children[0].classList.toggle('hidden',show);button.children[1].classList.toggle('hidden',!show);
+}
+function authBindValidation(){
+  document.querySelectorAll('#login-form input,#register-form input').forEach(input=>{
+    input.addEventListener('input',()=>input.setCustomValidity(''));
+    input.addEventListener('invalid',()=>{
+      input.setCustomValidity('');
+      if(input.validity.valueMissing)input.setCustomValidity(gameT('validation.required'));
+      else if(input.validity.typeMismatch&&input.type==='email')input.setCustomValidity(gameT('validation.email'));
+      else if(input.validity.tooShort)input.setCustomValidity(gameT('validation.min',{min:input.minLength}));
+    });
+  });
 }
