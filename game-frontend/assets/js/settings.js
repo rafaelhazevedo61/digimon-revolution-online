@@ -8,42 +8,44 @@ function renderSettingsPage() {
         <div class="settings-menu-title-wrap">
           <div class="settings-menu-icon">⚙</div>
           <div>
-            <p class="settings-eyebrow">Conta e preferências</p>
-            <h2 class="settings-menu-title">Configurações</h2>
+            <p class="settings-eyebrow" data-i18n="settings.eyebrow">Conta e preferências</p>
+            <h2 class="settings-menu-title" data-i18n="nav.settings">Configurações</h2>
           </div>
         </div>
-        <span class="settings-menu-caption">Minha conta</span>
+        <span class="settings-menu-caption" data-i18n="settings.caption">Minha conta</span>
       </header>
 
       <section class="settings-menu-card">
         <div class="settings-menu-intro">
-          <p class="settings-eyebrow">Gerencie sua experiência</p>
-          <p class="settings-menu-description">Escolha uma opção para atualizar seus dados, proteger sua conta ou configurar o jogo.</p>
+          <p class="settings-eyebrow" data-i18n="settings.manage">Gerencie sua experiência</p>
+          <p class="settings-menu-description" data-i18n="settings.description">Escolha uma opção para atualizar seus dados, proteger sua conta ou configurar o jogo.</p>
         </div>
-        <nav class="settings-menu-list" aria-label="Opções de configurações">
+        <nav class="settings-menu-list" aria-label="Opções de configurações" data-i18n-aria="settings.options">
           ${settingsMenuItem("username", "👤", "Alterar username", "Atualize o nome exibido no jogo", "Conta")}
           ${settingsMenuItem("email", "✉", "Alterar e-mail", "Atualize o endereço associado à conta", "Conta")}
           ${settingsMenuItem("password", "🔐", "Alterar senha", "Mantenha sua conta protegida", "Segurança")}
           ${settingsMenuItem("sessions", "🚪", "Sessões e acesso", "Sair ou encerrar sessões em outros dispositivos", "Segurança")}
+          ${settingsMenuItem("language","🌐","Idioma do jogo","Português, inglês ou espanhol","Personalização")}
           ${settingsMenuItem("shortcuts", "⌨", "Barra de atalhos", "Configure seus atalhos de jogo", "Personalização")}
         </nav>
       </section>
 
-      <p class="settings-menu-footer">Suas alterações são aplicadas imediatamente e protegidas pela sua sessão atual.</p>
+      <p class="settings-menu-footer" data-i18n="settings.footer">Suas alterações são aplicadas imediatamente e protegidas pela sua sessão atual.</p>
     </div>
   `;
-
+  applyGameTranslations(app);
 }
 
 function settingsMenuItem(type, icon, title, description, category, comingSoon = false) {
-  const action = type === "shortcuts" ? "settingsShowShortcuts()" : `settingsOpenPanel('${type}')`;
+  const action = type === "language" ? "navigateTo('language')" : type === "shortcuts" ? "settingsShowShortcuts()" : `settingsOpenPanel('${type}')`;
+  const categoryKey={Conta:"account","Segurança":"security","Personalização":"customization"}[category];
   return `
     <button type="button" class="settings-menu-item ${comingSoon ? "is-coming-soon" : ""}" onclick="${action}">
       <span class="settings-menu-item-icon" aria-hidden="true">${icon}</span>
       <span class="settings-menu-item-content">
-        <span class="settings-menu-item-category">${category}</span>
-        <span class="settings-menu-item-title">${title}</span>
-        <span class="settings-menu-item-description">${description}</span>
+        <span class="settings-menu-item-category" data-i18n="settings.${categoryKey}">${escapeHtml(gameT("settings."+categoryKey,{},category))}</span>
+        <span class="settings-menu-item-title" data-i18n="settings.${type}.title">${escapeHtml(gameT("settings."+type+".title",{},title))}</span>
+        <span class="settings-menu-item-description" data-i18n="settings.${type}.desc">${escapeHtml(gameT("settings."+type+".desc",{},description))}</span>
       </span>
       <span class="settings-menu-item-arrow" aria-hidden="true">›</span>
       ${comingSoon ? `<span class="settings-coming-soon">Em breve</span>` : ""}

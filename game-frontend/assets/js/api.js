@@ -17,6 +17,7 @@ function getPlayerId() {
 function clearAuth() {
   localStorage.removeItem("dro_token");
   localStorage.removeItem("dro_player_id");
+  if(typeof resetGameLanguageSession==="function")resetGameLanguageSession();
 }
 
 function parseJwtPayload(token) {
@@ -80,7 +81,7 @@ function handleAuthError(response, path = "") {
         window.location.hash = "#login";
       }
       if (typeof showToast === "function") {
-        showToast("Sua sessão expirou. Faça login novamente.", "error");
+        showToast(typeof gameT==="function"?gameT("api.sessionExpired"):"Sua sessão expirou. Faça login novamente.", "error");
       }
     }, 0);
   }
@@ -107,17 +108,19 @@ async function apiRequest(method, path, { params = {}, body, headers = {} } = {}
     // ou revogado armazenado no navegador.
     headers: { ...(isPublicAuthPath(path) ? { "Content-Type": "application/json" } : authHeaders()), ...headers }
   };
+  if(typeof getGameLocale==="function")options.headers["Accept-Language"]=getGameLocale();
   if (body !== undefined && body !== null) options.body = JSON.stringify(body);
 
   let response;
   try {
     response = await fetch(url.toString(), options);
   } catch {
-    throw new Error(NETWORK_ERROR_MESSAGE);
+    throw new Error(typeof gameT==="function"?gameT("api.networkError"):NETWORK_ERROR_MESSAGE);
   }
 
   if (!response.ok) {
-    if (handleAuthError(response, path)) throw new Error("Sessão expirada. Faça login novamente.");
+    if (handleAuthError(response, path)) throw new Error(typeof gameT==="function"?gameT("api.sessionExpired"):"Sessão expirada. Faça login novamente.");
+    if(path==="/auth/login"&&response.status===401&&typeof gameT==="function")throw new Error(gameT("auth.invalidCredentials"));
     const msg = await safeReadError(response);
     throw new Error(msg);
   }
@@ -152,6 +155,6 @@ async function safeReadError(response) {
     const data = await response.json();
     return data.message || data.error || JSON.stringify(data);
   } catch {
-    return `Erro HTTP ${response.status}`;
+    return typeof gameT==="function"?gameT("api.httpError",{status:response.status}):`Erro HTTP ${response.status}`;
   }
 }

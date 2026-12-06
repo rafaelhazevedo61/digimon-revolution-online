@@ -44,7 +44,7 @@ const PLAYER_SHORTCUT_CATALOG = [
 ];
 
 function getPlayerShortcutCatalog() {
-  return PLAYER_SHORTCUT_CATALOG.map(item => ({ ...item }));
+  return PLAYER_SHORTCUT_CATALOG.map(item => ({ ...item, label:typeof gameT==="function"?gameT("shortcut."+item.route,{},item.label):item.label }));
 }
 
 function normalizePlayerShortcutRoutes(routes) {
@@ -76,7 +76,7 @@ function shortcutNavItem(item) {
   const icon = item.image
     ? `<img class="nav-icon nav-image ${item.imageClass || ""}" src="${escapeAttr(item.image)}" alt="" />`
     : `<span class="nav-icon">${item.icon || "•"}</span>`;
-  return `<button class="nav-btn" data-route="${escapeAttr(item.route)}" onclick="navigateTo('${escapeAttr(item.route)}')">${icon}<span>${escapeHtml(item.label)}</span></button>`;
+  return `<button class="nav-btn" data-route="${escapeAttr(item.route)}" onclick="navigateTo('${escapeAttr(item.route)}')">${icon}<span data-i18n="shortcut.${escapeAttr(item.route)}" data-i18n-fallback="${escapeAttr(item.label)}">${escapeHtml(typeof gameT==="function"?gameT("shortcut."+item.route,{},item.label):item.label)}</span></button>`;
 }
 
 async function loadPlayerShortcutPreference() {
