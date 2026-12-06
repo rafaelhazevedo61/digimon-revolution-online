@@ -126,7 +126,52 @@ test('mission area requirements and loot labels translate without changing missi
  }finally{w.close();}
 });
 test('all literal translation keys used in gameplay exist in every dictionary',()=>{
- const dom=setup();try{for(const name of ['dashboard','inventory','missions','shop','storage','ui','i18n']){
+ const dom=setup();try{for(const name of ['dashboard','inventory','missions','shop','storage','ui','i18n','starter','incubation','evolution','rebirth','skills']){
  for(const match of read('game-frontend/assets/js/'+name+'.js').matchAll(/gameT\(["']([^"']+)["']\s*[,)]/g))for(const language of ['pt','en','es'])assert.ok(Object.hasOwn(dom.window.testMessages[language],match[1]),name+': '+language+': '+match[1]);
  }}finally{dom.window.close();}
+});
+function loadCycle(w){w.eval(['ui','dashboard','inventory','missions','shop','storage','starter','incubation','evolution','rebirth','skills'].map(name=>read('game-frontend/assets/js/'+name+'.js')).join('\n'));}
+test('starter translates all three languages while selecting original Digitama type and retaining Digimon name',async()=>{
+ const dom=setup();const w=dom.window;try{loadCycle(w);w.runHatchSequence=()=>{};const requests=[];
+ const digimon={id:'baby',name:'Meu Botamon',stage:'BABY',rarity:'COMMON',hp:10,attack:5,defense:3};
+ w.apiGet=async url=>url==='/players/me/startup'?{redirectTo:'DIGITAMA_SELECTION'}:url==='/digitama-pools/available'?[{type:'FIRE',selectable:true,entries:[{}]}]:{};
+ w.apiPost=async(url,body)=>{requests.push({url,body});return url==='/digitama/hatch'?digimon:{}};
+ for(const [lang,title]of [['pt','Escolha seu Digitama!'],['en','Choose your Digitama!'],['es','¡Elige tu Digitama!']]){await w.saveGameLanguage(lang);await w.renderStarterPage();assert.ok(w.document.body.textContent.includes(title));assert.equal(w.document.querySelector('[onclick="starterSelect(\'FIRE\')"]').disabled,false);assert.equal(w.document.querySelectorAll('#starter-list button:disabled').length,10);}
+ await w.starterSelect('FIRE');assert.equal(requests[0].url,'/digitama/select');assert.deepEqual(JSON.parse(JSON.stringify(requests[0].body)),{type:'FIRE'});assert.equal(requests[1].url,'/digitama/hatch');assert.ok(w.document.body.textContent.includes('Meu Botamon'));assert.ok(w.document.body.textContent.includes('Común'));assert.ok(w.document.body.textContent.includes('¡Empezar aventura!'));
+ }finally{w.close();}
+});
+test('incubation translates slot states and item definitions while preserving start payload',async()=>{
+ const dom=setup();const w=dom.window;try{loadCycle(w);await w.saveGameLanguage('en');
+ w.document.getElementById('app').innerHTML='<div id="incub-content"></div>';
+ const inventory=[{itemType:'INCUBATOR_COMMON',quantity:2,itemDefinition:{code:'INCUBATOR_COMMON',name:'Incubadora Comum',category:'INCUBATOR'}},{itemType:'DIGITAMA_FIRE',quantity:1,itemDefinition:{code:'DIGITAMA_FIRE',name:'Digitama de Fogo',category:'DIGITAMA'}}];
+ w.incubRenderSlots({totalSlots:3,unlockedSlots:1,slots:[{slotNumber:1,unlocked:true,incubation:null}]},inventory,{storedDigimons:0,maxStorageSlots:10});assert.ok(w.document.body.textContent.includes('Common Incubator'));assert.ok(w.document.body.textContent.includes('Empty slot'));
+ w.incubChooseIncubator('INCUBATOR_COMMON');assert.ok(w.document.getElementById('incub-digitama-picker-modal').textContent.includes('Fire Digitama'));
+ let request;w.apiPost=async(url,body)=>{request={url,body};return {}};w.renderIncubationPage=async()=>{};
+ await w.incubStartFromPicker('INCUBATOR_COMMON','DIGITAMA_FIRE',1);assert.equal(request.url,'/incubation/start');assert.deepEqual(JSON.parse(JSON.stringify(request.body)),{slotNumber:1,digitamaType:'DIGITAMA_FIRE',incubatorType:'INCUBATOR_COMMON'});assert.ok(w.document.getElementById('incub-start-result-modal').textContent.includes('Fire Digitama is incubating in Common Incubator'));
+ w.document.getElementById('app').innerHTML=w.incubClaimButton('id',true,10,10);assert.equal(w.document.querySelector('button').disabled,true);assert.ok(w.document.body.textContent.includes('Digimon storage is full'));
+ }finally{w.close();}
+});
+test('fragment exchange retains daily cap, admin bypass and original selection codes',async()=>{
+ const dom=setup();const w=dom.window;try{loadCycle(w);await w.saveGameLanguage('es');w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.dispatchEvent(new w.Event('close'))};
+ let admin=false,request;
+ w.apiGet=async url=>url==='/players/me/dashboard'?{activeDigimon:{id:'d',name:'Koromon',stage:'BABY_II',rarity:'COMMON',level:8}}:url.endsWith('evolution-options')?{options:[]}: {targetName:'Fragmento Agumon',rate:3,inputs:[{code:'FRAGMENT_OTHER',name:'Otro',quantity:9}],targetStage:'ROOKIE',dailyLimit:admin?null:10,remainingToday:admin?null:1};
+ await w.renderEvolutionPage();await w.evoOpenFragmentExchange(7);let dialog=w.document.getElementById('evo-fragment-exchange'),input=dialog.querySelector('input'),submit=dialog.querySelector('[type=submit]');assert.ok(dialog.textContent.includes('Límite diario: 10'));input.value='6';input.dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(submit.disabled,true);input.value='3';input.dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(submit.disabled,false);dialog.close();
+ admin=true;await w.evoOpenFragmentExchange(7);dialog=w.document.getElementById('evo-fragment-exchange');assert.ok(dialog.textContent.includes('sin límite diario'));input=dialog.querySelector('input');input.value='6';input.dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(dialog.querySelector('[type=submit]').disabled,false);
+ w.apiPost=async(url,body)=>{request={url,body};return {quantity:2,targetName:'Fragmento Agumon'}};w.renderEvolutionPage=async()=>{};dialog.querySelector('form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await flush();assert.equal(request.url,'/digimon/d/fragment-exchange/7');assert.deepEqual(JSON.parse(JSON.stringify(request.body)),{inputs:{FRAGMENT_OTHER:6}});
+ }finally{w.close();}
+});
+test('rebirth preview and code allocation remain capped and persist original fields',async()=>{
+ const dom=setup();const w=dom.window;try{loadCycle(w);await w.saveGameLanguage('en');
+ const d={id:'d',name:'Meu Dukemon',stage:'MEGA',rarity:'RARE',level:100,ivHp:10,ivAttack:20,ivDefense:30};const p={currentCodeInfinite:120,rarityPreservationItemQuantity:1,pendingCompletedMissionCount:0,currentRarity:'RARE',currentRebirthCount:0,newRebirthCount:1,statMultiplier:1.1,currentBits:100000,costBits:100,currentDataCore:10,costDataCore:1,currentDigitalData:100,costDigitalData:10,hpIvRange:{min:10,max:100},attackIvRange:{min:20,max:100},defenseIvRange:{min:30,max:100},eligible:true,remainingBitsAfterRebirth:99900};
+ w.apiGet=async url=>url==='/players/me/dashboard'?{activeDigimon:d}:p;
+ await w.renderRebirthPage();assert.ok(w.document.body.textContent.includes('Rebirth ritual'));assert.ok(w.document.body.textContent.includes('Meu Dukemon'));w.rebirthDistributeCodes('hp');assert.equal(w.document.getElementById('code-alloc-hp').textContent,'100');assert.equal(w.document.getElementById('rebirth-hp-min').textContent,'20');assert.ok(w.document.getElementById('code-allocation-summary').textContent.includes('100'));
+ await w.rebirthTogglePreserveRarity(true);let request;w.apiPost=async(url,body)=>{request={url,body};return {}};await w.rebirthExecute();assert.equal(request.url,'/digimon/rebirth');assert.deepEqual(JSON.parse(JSON.stringify(request.body)),{digimonId:'d',codeInfiniteHp:100,codeInfiniteAttack:0,codeInfiniteDefense:0,preserveRarity:true});
+ }finally{w.close();}
+});
+test('technique descriptions, training states and loadout keep formulas and skill codes',async()=>{
+ const dom=setup();const w=dom.window;try{loadCycle(w);await w.saveGameLanguage('en');const skill={code:'SPECIES_TEST',species:'Agumon',name:'Técnica personalizada',kind:'GUARD',power:20,growth:3,duration:2,cooldown:4,trainedLevel:2,effectiveLevel:2,cap:5,nextCost:4000,priority:1};
+ assert.ok(w.skillEffectDescription(skill).includes('23%'));assert.ok(w.skillEffectDescription({...skill,kind:'HEAL',power:100}).includes('60%'));assert.ok(w.skillEffectDescription({...skill,kind:'BREAK'}).includes('22%'));
+ w.document.getElementById('app').innerHTML=w.renderSkillTrainButton(skill,5000);assert.equal(w.document.querySelector('button').disabled,false);assert.ok(w.document.body.textContent.includes('Train'));w.document.getElementById('app').innerHTML=w.renderSkillTrainButton(skill,0);assert.equal(w.document.querySelector('button').disabled,true);assert.ok(w.document.body.textContent.includes('Insufficient Bits'));w.document.getElementById('app').innerHTML=w.renderSkillTrainButton({...skill,nextCost:0},5000);assert.ok(w.document.body.textContent.includes('Current cap reached'));
+ const data={digimonId:'d',bits:5000,cap:5,rebirths:0,skills:[skill]};w.apiGet=async url=>url==='/digimon-skills'?[{id:'d',name:'Meu Agumon',stage:'ROOKIE',level:10,active:true}]:data;let request;w.apiPut=async(url,body)=>{request={url,body};return data};await w.renderSkillsPage();assert.ok(w.document.body.textContent.includes('Técnica personalizada'));w.document.querySelector('[data-skills-equip]').click();await flush();assert.equal(request.url,'/digimon-skills/d/loadout');assert.deepEqual(JSON.parse(JSON.stringify(request.body)),{skills:['SPECIES_TEST']});
+ }finally{w.close();}
 });
