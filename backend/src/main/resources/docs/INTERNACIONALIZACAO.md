@@ -1,8 +1,8 @@
-# Internacionalização — primeira etapa
+# Internacionalização — etapas 1 e 2
 
 ## Idiomas e escopo
 
-O jogo passa a oferecer seleção de **português, inglês e espanhol**. Esta entrega cria a estrutura e traduz um primeiro conjunto de interface; não representa a tradução completa do jogo.
+O jogo passa a oferecer seleção de **português, inglês e espanhol**. As etapas 1 e 2 criam a estrutura e traduzem a interface de acesso e os fluxos principais; ainda não representam a tradução completa do jogo.
 
 | Código salvo | Locale da interface | Opção |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ O jogo passa a oferecer seleção de **português, inglês e espanhol**. Esta en
 
 Traduzidos: login, cadastro, labels/placeholders, estados dos botões, mensagens de validação do cliente, credenciais inválidas no login, erros de rede/sessão, barra de atalhos, títulos/descrições/grupos do menu Mais, tela inicial de Configurações e tela Idioma. Labels acessíveis e `html.lang` acompanham a seleção.
 
-**Permanecem para outras etapas:** telas de jogo internas, seleção inicial de Digitama, painéis internos de configurações (senha/sessões/atalhos etc.), itens, técnicas, missões, conquistas, tutorial, resultados/históricos de combate, notificações e mensagens de negócio arbitrárias do servidor. O admin permanece em português. Traduzir o link de uma funcionalidade no menu não traduz seu conteúdo interno. Login, Mais e Idioma exibem um aviso sobre essa cobertura parcial.
+**Permanecem para outras etapas:** seleção inicial de Digitama, evolução/renascimento/técnicas em suas telas próprias, incubação, coleção, conquistas, tutorial, demais modos de combate, resultados/históricos, notificações, painéis internos de configurações e mensagens de negócio arbitrárias do servidor. Também permanecem os nomes/descrições de conteúdo sem tradução cadastrada, conforme o detalhamento da etapa 2 abaixo. O admin permanece em português. Traduzir o link de uma funcionalidade no menu não traduz seu conteúdo interno. Login, Mais e Idioma exibem um aviso sobre essa cobertura parcial.
 
 ## Fluxo do jogador
 
@@ -31,7 +31,7 @@ A sincronização de preferência ocorre em segundo plano, sem bloquear o startu
 - `game-frontend/assets/js/i18n-messages.js`: dicionários pt/en/es, com chaves estáveis. Não usar nomes de usuários, Digimons, itens ou conteúdos dinâmicos como chaves.
 - `game-frontend/assets/js/i18n.js`: seleção, detecção, fallback, interpolação, cache, sincronização e tela de idioma.
 - `game-frontend/assets/css/i18n.css`: seletor, tela de preferência e aviso de cobertura.
-- Scripts carregados antes das telas. Arquivos incluídos no precache PWA v109; APIs autenticadas continuam sem cache no service worker.
+- Scripts carregados antes das telas. Arquivos incluídos no precache PWA v110; APIs autenticadas continuam sem cache no service worker.
 
 `gameT(key, params, fallback)` resolve idioma selecionado → português → fallback explícito/chave. Exemplo: `gameT('common.open', {name: 'Arena'})`. A interpolação é texto simples; **não retorna HTML confiável**. Em templates, aplique `escapeHtml`/`escapeAttr`, ou use `textContent`.
 
@@ -58,7 +58,7 @@ No navegador: `dro_language_guest_v1` para escolha pública; `dro_language_user_
 
 ## Próximas etapas
 
-1. Converter telas principais com chaves e formatos localizados, começando por parceiros, inventário, missões e loja.
+1. Ampliar as interfaces para evolução, renascimento, incubação e técnicas; concluir a localização de conteúdo dinâmico de missões e loja.
 2. Traduzir o conteúdo dinâmico por códigos estáveis, preservando nomes de referência e ajustes do admin. Não duplicar itens/técnicas por idioma.
 3. Representar mensagens e efeitos de combate por códigos/eventos e parâmetros, em vez de depender da frase em português. Preservar a compatibilidade dos históricos já gravados.
 4. Localizar notificações, erros de negócio e demais fluxos; ampliar a cobertura do tutorial e avaliar o admin separadamente.
@@ -68,3 +68,24 @@ No navegador: `dro_language_guest_v1` para escolha pública; `dro_language_user_
 Testes Java cobrem consulta sem escrita, gravação da própria conta, inicialização sem sobrescrita, códigos inválidos e conta inexistente. Testes SQL/PGlite executam a V273 e o UPSERT real, verificando isolamento entre contas, preservação da escolha manual, restrições, saldo intacto e cascade. Testes DOM cobrem detecção/regiões/fallback, paridade dos dicionários, interpolação, troca em formulário sem perda de dados, menus/badges, conta A/B, respostas atrasadas, alteração manual durante sincronização, falha de rede/localStorage, headers e erros de login.
 
 Homologar com navegador em inglês/espanhol, login em uma conta com preferência diferente, saída e troca de conta no mesmo navegador, segundo dispositivo e falha de conexão ao salvar. Conferir visualmente textos longos em desktop/mobile. Os demais conteúdos em português são uma limitação explícita desta etapa.
+
+
+## Etapa 2 — parceiros, inventário, missões e loja
+
+| Tela | Cobertura desta etapa |
+| --- | --- |
+| Painel do parceiro | Recursos, atributos, personalidade/especialidade, atalhos, renomear, equipamentos e avisos de automação |
+| Armazém | Busca, filtros, ordenação, detalhes, paginação, bloqueio, ativação, seleção e confirmação de sacrifício |
+| Inventário | Categorias, filtros, ações, paginação, abertura de baús, limite de estoque, dado de raridade, aprimoramento, desmontagem e ascensão |
+| Missões | Áreas conhecidas, requisitos, slots, automação, retornos, recompensas, prévia de loot e resgate |
+| Loja | Categorias, busca, compra/venda, quantidades, saldos, confirmações e mensagens de sucesso |
+
+As chaves `play.*` são explícitas nos templates e funções de apresentação. Não há tradução por varredura/substituição de frases arbitrárias no DOM. Textos estáticos anotados com data-i18n acompanham a sincronização de idioma sem recriar os campos. Catálogos globais de labels são consultados no idioma atual. Números e ordenações locais destas telas usam o locale selecionado; busca/ordenação/paginação executadas no servidor mantêm o comportamento da API.
+
+`gameItemName(code, fallback)` traduz nomes de tipos/definições conhecidos (energia, Digitamas, incubadoras, discos XP, fragmentos genéricos, núcleos etc.) por código estável. Códigos sem entrada mantêm o nome recebido. A busca local da loja inclui o nome traduzido e o nome original. A busca do inventário é enviada ao servidor como antes; busca de nomes traduzidos no servidor ainda depende da localização do catálogo no backend.
+
+**Conteúdo ainda em português:** descrições de produtos e missões vindas do banco; nomes de missões além dos IDs já mapeados; nomes específicos de baús, equipamentos e outros conteúdos sem entrada localizada; mensagens de negócio retornadas pelo servidor; nomes de conjuntos específicos podem manter o nome de referência. Nomes de jogadores, equipes e Digimons não são traduzidos. Estes fallbacks preservam o conteúdo, sem inventar descrições ou alterar parâmetros de regras.
+
+Não há nova migration nesta etapa. A V273 continua sendo a única alteração de persistência da internacionalização. IDs, códigos, valores, requisitos, custos, limites, horários de reinício e payloads das ações permanecem iguais.
+
+Validação adicional em DOM cobre compra com payload original, nome localizado de item, preservação de conteúdo personalizado, filtros do inventário, paginação, escaping de avisos, atributos do parceiro, armazém e requisitos das áreas. Um teste verifica a existência das chaves literais utilizadas nos três dicionários. A homologação visual em desktop/mobile e a execução contra uma conta real continuam recomendadas.

@@ -39,7 +39,7 @@ test('auth changes language in place without clearing credentials, registration 
 test('navigation, more and settings landing update translated text without losing unread badge',async()=>{
  const dom=setup();const w=dom.window;try{
  w.apiGet=async()=>({count:2});await w.renderMorePage();await flush();await w.saveGameLanguage('en');
- assert.ok(w.document.body.textContent.includes('Infinite Tower'));assert.ok(w.document.body.textContent.includes('Other screens'));assert.equal(w.document.getElementById('mail-more-unread').textContent,'2');
+ assert.ok(w.document.body.textContent.includes('Infinite Tower'));assert.ok(w.document.body.textContent.includes('still appear in Portuguese'));assert.equal(w.document.getElementById('mail-more-unread').textContent,'2');
  assert.ok(w.document.querySelector('[onclick="navigateTo(\'tower\')"]').getAttribute('aria-label').includes('Infinite Tower'));
  assert.ok(w.document.querySelector('#bottom-nav').textContent.includes('Inventory'));w.renderSettingsPage();assert.ok(w.document.body.textContent.includes('Game language'));assert.ok(w.document.body.textContent.includes('Change password'));
  await w.saveGameLanguage('es');assert.ok(w.document.body.textContent.includes('Cambiar contraseña'));
@@ -85,4 +85,48 @@ test('SQL migration and exact service upsert isolate accounts, preserve manual c
  assert.equal((await d.query('SELECT language FROM player_language_preferences WHERE player_id=$1',[a])).rows[0].language,'es');assert.equal((await d.query('SELECT language FROM player_language_preferences WHERE player_id=$1',[b])).rows[0].language,'pt');
  await assert.rejects(d.query(sql,[b,'de',false]),/check/);assert.equal((await d.query('SELECT bits FROM players WHERE id=$1',[a])).rows[0].bits,123);await d.query('DELETE FROM players WHERE id=$1',[a]);assert.equal((await d.query('SELECT count(*) n FROM player_language_preferences')).rows[0].n,1);
  }finally{await d.close();}
+});
+function loadGameplay(w){w.eval(['ui','dashboard','inventory','missions','shop','storage'].map(name=>read('game-frontend/assets/js/'+name+'.js')).join('\n'));}
+test('gameplay labels follow locale without changing codes, custom names or inventory payloads',async()=>{
+ const dom=setup();const w=dom.window;try{loadGameplay(w);
+ for(const [lang,expected] of [['en','Energy Cell'],['es','Célula de energía'],['pt','Célula de Energia']]){
+ await w.saveGameLanguage(lang);assert.equal(w.gameItemName('ENERGY_CELL','server name'),expected);
+ assert.equal(w.invItemDisplayName({itemType:'ENERGY_CELL',itemDefinition:{code:'ENERGY_CELL',name:'Célula de Energia'}}),expected);
+ assert.equal(w.gameItemName('CUSTOM_CHEST','Baú especial do Rafael'),'Baú especial do Rafael');assert.equal(w.gameItemName('__proto__','Custom'),'Custom');
+ }
+ await w.saveGameLanguage('es');assert.equal(w.formatMissionName({id:'MISSION_2'}),'Cacería en la Sabana Gear');assert.equal(w.formatMissionName({id:'CUSTOM',name:'Missão do Rafael'}),'Missão do Rafael');assert.equal(w.formatRarity('COMMON'),'Común');assert.equal(w.formatElement('WATER'),'Agua');
+ let request;w.apiPost=async(url,body)=>{request={url,body};return {remainingBits:90,name:'Célula de Energia',quantity:1,totalPrice:10}};
+ w.apiGet=async url=>url==='/shop'?{potions:[{code:'ENERGY_CELL',itemDefinitionCode:'ENERGY_CELL',itemType:'ENERGY_CELL',name:'Célula de Energia',price:10,category:'CONSUMABLE'}]}:url==='/players/me/dashboard'?{activeDigimon:{bits:100}}:[];
+ await w.renderShopPage();assert.ok(w.document.body.textContent.includes('Tienda'));assert.ok(w.document.body.textContent.includes('Célula de energía'));
+ w.shopOpenBuy('ENERGY_CELL');assert.ok(w.document.body.textContent.includes('Precio unitario'));assert.equal(w.document.getElementById('shop-qty').max,'1');await w.shopConfirmBuy('ENERGY_CELL',10);
+ assert.equal(request.url,'/shop/buy');assert.deepEqual(JSON.parse(JSON.stringify(request.body)),{productCode:'ENERGY_CELL',quantity:1});assert.ok(w.document.querySelector('.toast').textContent.includes('Compraste'));
+ }finally{w.close();}
+});
+test('inventory filters, item actions, pagination and text escaping are localized',async()=>{
+ const dom=setup();const w=dom.window;try{loadGameplay(w);await w.saveGameLanguage('en');
+ w.apiGet=async url=>url==='/players/me/preferences/pagination'?{paginationEnabled:true}:url.includes('/players/me/dashboard')?{activeDigimon:{id:'active'}}:url.includes('/page')?{content:[],totalElements:0,totalPages:0}:[];
+ await w.renderInventoryPage();assert.ok(w.document.body.textContent.includes('Backpack'));assert.ok(w.document.body.textContent.includes('All categories'));assert.equal(w.document.getElementById('inv-search').placeholder,'Search items or equipment...');
+ w.document.getElementById('inv-content').innerHTML=w.invRenderPagination('items',15,3);assert.ok(w.document.getElementById('inv-content').textContent.includes('Page 1 of 3'));
+ w.invShowStackLimitModal({message:'stack limit exceeded',details:{itemName:'<img src=x onerror=alert(1)>',maxStack:999}});assert.equal(w.document.querySelector('[onerror]'),null);
+ }finally{w.close();}
+});
+test('partner card and storage details preserve Digimon names and translated stat labels',async()=>{
+ const dom=setup();const w=dom.window;try{loadGameplay(w);await w.saveGameLanguage('es');
+ const d={id:'d',name:'Meu Agumon',level:8,experience:20,stage:'BABY_II',rarity:'COMMON',personality:'DURABLE',hp:100,attack:30,defense:20,energy:90,maxEnergy:100,rebirthCount:0};
+ w.document.getElementById('app').innerHTML=w.renderDigimonCard(d);assert.ok(w.document.body.textContent.includes('Meu Agumon'));assert.ok(w.document.body.textContent.includes('Personalidad'));assert.ok(w.document.body.textContent.includes('Resistente'));
+ w.apiGet=async url=>url==='/players/me/preferences/pagination'?{paginationEnabled:true}:url==='/collection'?{entries:[]}:url==='/digimon/storage'?[d]:url==='/players/me/dashboard'?{slotInfo:{storedDigimons:1,maxStorageSlots:10},digitalData:50}:[];
+ await w.renderStoragePage();assert.ok(w.document.body.textContent.includes('Almacén Digimon'));assert.ok(w.document.body.textContent.includes('Selección masiva'),w.document.getElementById('app').textContent);
+ }finally{w.close();}
+});
+test('mission area requirements and loot labels translate without changing mission identities',async()=>{
+ const dom=setup();const w=dom.window;try{loadGameplay(w);await w.saveGameLanguage('en');
+ const markup=w.renderMissionAreaCard({area:'GEAR_SAVANNA',unlocked:true,requiredStage:'BABY_II',requiredLevel:8},1);w.document.getElementById('app').innerHTML=markup;
+ assert.ok(w.document.body.textContent.includes('Gear Savanna'));assert.ok(w.document.body.textContent.includes('Minimum stage'));assert.ok(w.document.body.textContent.includes('Level 8'));assert.ok(markup.includes("area: 'GEAR_SAVANNA'"));
+ assert.equal(w.missionIdentity({id:'MISSION_2'}),'MISSION_2');assert.ok(w.missionLootRarityLabel('COMMON').includes('Common'));
+ }finally{w.close();}
+});
+test('all literal translation keys used in gameplay exist in every dictionary',()=>{
+ const dom=setup();try{for(const name of ['dashboard','inventory','missions','shop','storage','ui','i18n']){
+ for(const match of read('game-frontend/assets/js/'+name+'.js').matchAll(/gameT\(["']([^"']+)["']\s*[,)]/g))for(const language of ['pt','en','es'])assert.ok(Object.hasOwn(dom.window.testMessages[language],match[1]),name+': '+language+': '+match[1]);
+ }}finally{dom.window.close();}
 });

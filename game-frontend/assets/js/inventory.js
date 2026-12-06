@@ -27,9 +27,9 @@ async function renderInventoryPage() {
     <div class="page-container inventory-page">
       <header class="progression-page-header inventory-page-header">
         <div>
-          <p class="progression-eyebrow progression-eyebrow-cyan">Gestão de recursos</p>
-          <h2 class="progression-page-title">Mochila</h2>
-          <p class="progression-page-subtitle">Organize seus itens e equipamentos para manter seu Digimon pronto para qualquer desafio.</p>
+          <p class="progression-eyebrow progression-eyebrow-cyan" data-i18n="play.gestao.de.recursos">${escapeHtml(gameT("play.gestao.de.recursos"))}</p>
+          <h2 class="progression-page-title" data-i18n="play.mochila">${escapeHtml(gameT("play.mochila"))}</h2>
+          <p class="progression-page-subtitle" data-i18n="play.organize.seus.itens.e.equipamentos.para.manter.seu.digimon.pronto.para.q">${escapeHtml(gameT("play.organize.seus.itens.e.equipamentos.para.manter.seu.digimon.pronto.para.q"))}</p>
         </div>
         <button
           id="inv-config-btn"
@@ -37,20 +37,20 @@ async function renderInventoryPage() {
           class="inventory-config-button"
           aria-expanded="false"
         >
-          <span aria-hidden="true">⚙</span> Filtros
+          <span aria-hidden="true">⚙</span> ${escapeHtml(gameT("play.filtros"))}
         </button>
       </header>
 
       <section class="progression-hero progression-hero-cyan inventory-hero mb-4">
         <div class="progression-hero-topline">
-          <span class="progression-hero-kicker">Mochila do jogador</span>
-          <span class="progression-hero-status">Organização ativa</span>
+          <span class="progression-hero-kicker" data-i18n="play.mochila.do.jogador">${escapeHtml(gameT("play.mochila.do.jogador"))}</span>
+          <span class="progression-hero-status" data-i18n="play.organizacao.ativa">${escapeHtml(gameT("play.organizacao.ativa"))}</span>
         </div>
         <div class="flex items-center gap-3">
           <div class="progression-hero-visual inventory-hero-visual" aria-hidden="true">🎒</div>
           <div class="min-w-0">
-            <h3 class="progression-panel-title">Tudo em um só lugar</h3>
-            <p class="inventory-hero-copy">Pesquise, filtre e use seus recursos sem perder de vista o que está disponível.</p>
+            <h3 class="progression-panel-title" data-i18n="play.tudo.em.um.so.lugar">${escapeHtml(gameT("play.tudo.em.um.so.lugar"))}</h3>
+            <p class="inventory-hero-copy" data-i18n="play.pesquise.filtre.e.use.seus.recursos.sem.perder.de.vista.o.que.esta.dispo">${escapeHtml(gameT("play.pesquise.filtre.e.use.seus.recursos.sem.perder.de.vista.o.que.esta.dispo"))}</p>
           </div>
         </div>
       </section>
@@ -58,37 +58,37 @@ async function renderInventoryPage() {
       <div class="inventory-workspace">
         <aside class="inventory-control-rail">
           <div class="inventory-control-heading">
-            <span class="progression-eyebrow progression-eyebrow-cyan">Organização</span>
-            <p>Filtre e encontre seus recursos</p>
+            <span class="progression-eyebrow progression-eyebrow-cyan" data-i18n="play.organizacao">${escapeHtml(gameT("play.organizacao"))}</span>
+            <p data-i18n="play.filtre.e.encontre.seus.recursos">${escapeHtml(gameT("play.filtre.e.encontre.seus.recursos"))}</p>
           </div>
 
       <div id="inv-config-panel" class="card-sm inventory-config-panel mb-3 hidden">
         <div class="mb-3 rounded-lg border border-slate-700 bg-slate-900/50 px-3 py-2">
           <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
             <input id="inv-pagination-enabled" type="checkbox" class="accent-cyan-500" checked>
-            Usar paginação no inventário
+            ${escapeHtml(gameT("play.usar.paginacao.no.inventario"))}
           </label>
-          <p class="text-xs text-slate-500 mt-1">Desative para exibir todos os itens de uma vez.</p>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="play.desative.para.exibir.todos.os.itens.de.uma.vez">${escapeHtml(gameT("play.desative.para.exibir.todos.os.itens.de.uma.vez"))}</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="text-xs text-slate-400 flex flex-col min-w-0">
-            <span class="min-h-8 leading-4 flex items-start">Categoria dos itens</span>
-            <select id="inv-category-filter" class="input mt-1" aria-label="Filtrar itens por categoria">
-              <option value="ALL">Todas as categorias</option>
-              <option value="CONSUMABLE">Consumíveis</option>
-              <option value="MATERIAL">Materiais</option>
-              <option value="EVOLUTION_MATERIAL">Evolução</option>
-              <option value="FRAGMENT">Fragmentos</option>
+            <span class="min-h-8 leading-4 flex items-start" data-i18n="play.categoria.dos.itens">${escapeHtml(gameT("play.categoria.dos.itens"))}</span>
+            <select id="inv-category-filter" class="input mt-1" aria-label="${escapeAttr(gameT("play.filtrar.itens.por.categoria"))}" data-i18n-aria="play.filtrar.itens.por.categoria">
+              <option value="ALL" data-i18n="play.todas.as.categorias">${escapeHtml(gameT("play.todas.as.categorias"))}</option>
+              <option value="CONSUMABLE" data-i18n="play.consumiveis">${escapeHtml(gameT("play.consumiveis"))}</option>
+              <option value="MATERIAL" data-i18n="play.materiais">${escapeHtml(gameT("play.materiais"))}</option>
+              <option value="EVOLUTION_MATERIAL" data-i18n="play.evolucao">${escapeHtml(gameT("play.evolucao"))}</option>
+              <option value="FRAGMENT" data-i18n="play.fragmentos">${escapeHtml(gameT("play.fragmentos"))}</option>
               <option value="DIGITAMA">Digitamas</option>
-              <option value="INCUBATOR">Incubadoras</option>
-              <option value="CHEST">Baús</option>
-              <option value="OTHER">Outros</option>
+              <option value="INCUBATOR" data-i18n="play.incubadoras">${escapeHtml(gameT("play.incubadoras"))}</option>
+              <option value="CHEST" data-i18n="play.baus">${escapeHtml(gameT("play.baus"))}</option>
+              <option value="OTHER" data-i18n="play.outros">${escapeHtml(gameT("play.outros"))}</option>
             </select>
           </label>
           <label id="inv-fragment-stage-filter-wrapper" class="text-xs text-slate-400 flex flex-col min-w-0 hidden">
-            <span class="min-h-8 leading-4 flex items-start">Estágio do fragmento</span>
-            <select id="inv-fragment-stage-filter" class="input mt-1" aria-label="Filtrar fragmentos por estágio">
-              <option value="ALL">Todos os estágios</option>
+            <span class="min-h-8 leading-4 flex items-start" data-i18n="play.estagio.do.fragmento">${escapeHtml(gameT("play.estagio.do.fragmento"))}</span>
+            <select id="inv-fragment-stage-filter" class="input mt-1" aria-label="${escapeAttr(gameT("play.filtrar.fragmentos.por.estagio"))}" data-i18n-aria="play.filtrar.fragmentos.por.estagio">
+              <option value="ALL" data-i18n="play.todos.os.estagios">${escapeHtml(gameT("play.todos.os.estagios"))}</option>
               <option value="BABY_II">Baby II</option>
               <option value="ROOKIE">Rookie</option>
               <option value="CHAMPION">Champion</option>
@@ -97,57 +97,57 @@ async function renderInventoryPage() {
             </select>
           </label>
           <label class="text-xs text-slate-400 flex flex-col min-w-0">
-            <span class="min-h-8 leading-4 flex items-start">Raridade</span>
-            <select id="inv-rarity-filter" class="input mt-1" aria-label="Filtrar por raridade">
-              <option value="ALL">Todas as raridades</option>
-              <option value="LEGENDARY">Lendária</option>
-              <option value="EPIC">Épica</option>
-              <option value="RARE">Rara</option>
-              <option value="COMMON">Comum</option>
+            <span class="min-h-8 leading-4 flex items-start" data-i18n="play.raridade">${escapeHtml(gameT("play.raridade"))}</span>
+            <select id="inv-rarity-filter" class="input mt-1" aria-label="${escapeAttr(gameT("play.filtrar.por.raridade"))}" data-i18n-aria="play.filtrar.por.raridade">
+              <option value="ALL" data-i18n="play.todas.as.raridades">${escapeHtml(gameT("play.todas.as.raridades"))}</option>
+              <option value="LEGENDARY" data-i18n="play.lendaria">${escapeHtml(gameT("play.lendaria"))}</option>
+              <option value="EPIC" data-i18n="play.epica">${escapeHtml(gameT("play.epica"))}</option>
+              <option value="RARE" data-i18n="play.rara">${escapeHtml(gameT("play.rara"))}</option>
+              <option value="COMMON" data-i18n="play.comum">${escapeHtml(gameT("play.comum"))}</option>
             </select>
           </label>
           <label class="text-xs text-slate-400 flex flex-col min-w-0">
-            <span class="min-h-8 leading-4 flex items-start">Slot de equipamento</span>
-            <select id="inv-slot-filter" class="input mt-1" aria-label="Filtrar equipamentos por slot">
-              <option value="ALL">Todos os slots</option>
-              <option value="WEAPON">Armas</option>
-              <option value="ARMOR">Armaduras</option>
-              <option value="ACCESSORY">Acessórios</option>
+            <span class="min-h-8 leading-4 flex items-start" data-i18n="play.slot.de.equipamento">${escapeHtml(gameT("play.slot.de.equipamento"))}</span>
+            <select id="inv-slot-filter" class="input mt-1" aria-label="${escapeAttr(gameT("play.filtrar.equipamentos.por.slot"))}" data-i18n-aria="play.filtrar.equipamentos.por.slot">
+              <option value="ALL" data-i18n="play.todos.os.slots">${escapeHtml(gameT("play.todos.os.slots"))}</option>
+              <option value="WEAPON" data-i18n="play.armas">${escapeHtml(gameT("play.armas"))}</option>
+              <option value="ARMOR" data-i18n="play.armaduras">${escapeHtml(gameT("play.armaduras"))}</option>
+              <option value="ACCESSORY" data-i18n="play.acessorios">${escapeHtml(gameT("play.acessorios"))}</option>
             </select>
           </label>
           <label class="text-xs text-slate-400 flex flex-col min-w-0">
-            <span class="min-h-8 leading-4 flex items-start">Ordenar por</span>
-            <select id="inv-sort" class="input mt-1" aria-label="Ordenar Inventário">
-              <option value="name-asc">Nome: A–Z</option>
-              <option value="name-desc">Nome: Z–A</option>
-              <option value="quantity-desc">Quantidade: maior para menor</option>
-              <option value="quantity-asc">Quantidade: menor para maior</option>
-              <option value="category-asc">Categoria: A–Z</option>
-              <option value="rarity-desc">Raridade: maior para menor</option>
-              <option value="rarity-asc">Raridade: menor para maior</option>
-              <option value="level-desc">Tier do equipamento: maior para menor</option>
-              <option value="refinement-desc">Refinamento: maior para menor</option>
+            <span class="min-h-8 leading-4 flex items-start" data-i18n="play.ordenar.por">${escapeHtml(gameT("play.ordenar.por"))}</span>
+            <select id="inv-sort" class="input mt-1" aria-label="${escapeAttr(gameT("play.ordenar.inventario"))}" data-i18n-aria="play.ordenar.inventario">
+              <option value="name-asc" data-i18n="play.nome.a.z">${escapeHtml(gameT("play.nome.a.z"))}</option>
+              <option value="name-desc" data-i18n="play.nome.z.a">${escapeHtml(gameT("play.nome.z.a"))}</option>
+              <option value="quantity-desc" data-i18n="play.quantidade.maior.para.menor">${escapeHtml(gameT("play.quantidade.maior.para.menor"))}</option>
+              <option value="quantity-asc" data-i18n="play.quantidade.menor.para.maior">${escapeHtml(gameT("play.quantidade.menor.para.maior"))}</option>
+              <option value="category-asc" data-i18n="play.categoria.a.z">${escapeHtml(gameT("play.categoria.a.z"))}</option>
+              <option value="rarity-desc" data-i18n="play.raridade.maior.para.menor">${escapeHtml(gameT("play.raridade.maior.para.menor"))}</option>
+              <option value="rarity-asc" data-i18n="play.raridade.menor.para.maior">${escapeHtml(gameT("play.raridade.menor.para.maior"))}</option>
+              <option value="level-desc" data-i18n="play.tier.do.equipamento.maior.para.menor">${escapeHtml(gameT("play.tier.do.equipamento.maior.para.menor"))}</option>
+              <option value="refinement-desc" data-i18n="play.refinamento.maior.para.menor">${escapeHtml(gameT("play.refinamento.maior.para.menor"))}</option>
             </select>
           </label>
         </div>
         <p id="inv-filter-summary" class="text-xs text-slate-500 mt-3"></p>
       </div>
 
-      <div class="inventory-mode-switch" id="inv-tabs" role="tablist" aria-label="Tipo de inventário">
-        <button class="inventory-mode-button active" data-tab="items" role="tab" aria-selected="true" onclick="invSwitchTab('items')"><span aria-hidden="true">▦</span> Itens</button>
-        <button class="inventory-mode-button" data-tab="equipment" role="tab" aria-selected="false" onclick="invSwitchTab('equipment')"><span aria-hidden="true">⚔</span> Equipamentos</button>
+      <div class="inventory-mode-switch" id="inv-tabs" role="tablist" aria-label="${escapeAttr(gameT("play.tipo.de.inventario"))}" data-i18n-aria="play.tipo.de.inventario">
+        <button class="inventory-mode-button active" data-tab="items" role="tab" aria-selected="true" onclick="invSwitchTab('items')"><span aria-hidden="true">▦</span> ${escapeHtml(gameT("play.itens"))}</button>
+        <button class="inventory-mode-button" data-tab="equipment" role="tab" aria-selected="false" onclick="invSwitchTab('equipment')"><span aria-hidden="true">⚔</span> ${escapeHtml(gameT("play.equipamentos"))}</button>
       </div>
 
-      <nav id="inv-category-tabs" class="inventory-category-nav mb-3" aria-label="Categorias do inventário">
-        <button class="inventory-category-button" data-category="ALL" onclick="invSwitchCategory('ALL')">Todos</button>
-        <button class="inventory-category-button" data-category="CONSUMABLE" onclick="invSwitchCategory('CONSUMABLE')">Consumíveis</button>
-        <button class="inventory-category-button" data-category="MATERIAL" onclick="invSwitchCategory('MATERIAL')">Materiais</button>
-        <button class="inventory-category-button" data-category="EVOLUTION_MATERIAL" onclick="invSwitchCategory('EVOLUTION_MATERIAL')">Evolução</button>
-        <button class="inventory-category-button" data-category="FRAGMENT" onclick="invSwitchCategory('FRAGMENT')">Fragmentos</button>
+      <nav id="inv-category-tabs" class="inventory-category-nav mb-3" aria-label="${escapeAttr(gameT("play.categorias.do.inventario"))}" data-i18n-aria="play.categorias.do.inventario">
+        <button class="inventory-category-button" data-category="ALL" onclick="invSwitchCategory('ALL')" data-i18n="play.todos">${escapeHtml(gameT("play.todos"))}</button>
+        <button class="inventory-category-button" data-category="CONSUMABLE" onclick="invSwitchCategory('CONSUMABLE')" data-i18n="play.consumiveis">${escapeHtml(gameT("play.consumiveis"))}</button>
+        <button class="inventory-category-button" data-category="MATERIAL" onclick="invSwitchCategory('MATERIAL')" data-i18n="play.materiais">${escapeHtml(gameT("play.materiais"))}</button>
+        <button class="inventory-category-button" data-category="EVOLUTION_MATERIAL" onclick="invSwitchCategory('EVOLUTION_MATERIAL')" data-i18n="play.evolucao">${escapeHtml(gameT("play.evolucao"))}</button>
+        <button class="inventory-category-button" data-category="FRAGMENT" onclick="invSwitchCategory('FRAGMENT')" data-i18n="play.fragmentos">${escapeHtml(gameT("play.fragmentos"))}</button>
         <button class="inventory-category-button" data-category="DIGITAMA" onclick="invSwitchCategory('DIGITAMA')">Digitamas</button>
-        <button class="inventory-category-button" data-category="INCUBATOR" onclick="invSwitchCategory('INCUBATOR')">Incubadoras</button>
-        <button class="inventory-category-button" data-category="CHEST" onclick="invSwitchCategory('CHEST')">Baús</button>
-        <button class="inventory-category-button" data-category="OTHER" onclick="invSwitchCategory('OTHER')">Outros</button>
+        <button class="inventory-category-button" data-category="INCUBATOR" onclick="invSwitchCategory('INCUBATOR')" data-i18n="play.incubadoras">${escapeHtml(gameT("play.incubadoras"))}</button>
+        <button class="inventory-category-button" data-category="CHEST" onclick="invSwitchCategory('CHEST')" data-i18n="play.baus">${escapeHtml(gameT("play.baus"))}</button>
+        <button class="inventory-category-button" data-category="OTHER" onclick="invSwitchCategory('OTHER')" data-i18n="play.outros">${escapeHtml(gameT("play.outros"))}</button>
       </nav>
 
         </aside>
@@ -160,21 +160,21 @@ async function renderInventoryPage() {
           class="input inventory-search-input flex-1"
           type="search"
           value="${escapeHtml(invFilterState.search)}"
-          placeholder="Pesquisar item ou equipamento..."
-          aria-label="Pesquisar no Inventário"
+          placeholder="${escapeAttr(gameT("play.pesquisar.item.ou.equipamento"))}" data-i18n-placeholder="play.pesquisar.item.ou.equipamento"
+          aria-label="${escapeAttr(gameT("play.pesquisar.no.inventario"))}" data-i18n-aria="play.pesquisar.no.inventario"
         />
         <div class="flex gap-2">
-          <button type="submit" class="inventory-search-button">Buscar</button>
-          <button id="inv-clear-search" type="button" class="inventory-clear-button">Limpar</button>
+          <button type="submit" class="inventory-search-button" data-i18n="play.buscar">${escapeHtml(gameT("play.buscar"))}</button>
+          <button id="inv-clear-search" type="button" class="inventory-clear-button" data-i18n="play.limpar">${escapeHtml(gameT("play.limpar"))}</button>
         </div>
       </form>
 
       <div class="inventory-list-heading">
         <div>
-          <p class="inventory-list-title">Conteúdo da mochila</p>
-          <p id="inv-visible-summary" class="inventory-list-summary">Carregando inventário...</p>
+          <p class="inventory-list-title" data-i18n="play.conteudo.da.mochila">${escapeHtml(gameT("play.conteudo.da.mochila"))}</p>
+          <p id="inv-visible-summary" class="inventory-list-summary" data-i18n="play.carregando.inventario">${escapeHtml(gameT("play.carregando.inventario"))}</p>
         </div>
-        <span class="inventory-list-state">${invFilterState.open ? "Filtros visíveis" : "Filtros rápidos"}</span>
+        <span class="inventory-list-state">${invFilterState.open ? gameT("play.filtros.visiveis") : gameT("play.filtros.rapidos")}</span>
       </div>
 
       <div id="inv-content">
@@ -399,7 +399,7 @@ function invUpdateFilterVisibility() {
 }
 
 function invUpdateFilterSummary(visible, total, label) {
-  const text = `Exibindo ${visible} de ${total} ${label}${total === 1 ? "" : "s"}.`;
+  const text = gameT("play.inventory.summary", {visible,total,label:gameT(label === "item" ? "play.inventory.items" : "play.inventory.equipment")});
   const summary = document.getElementById("inv-filter-summary");
   const visibleSummary = document.getElementById("inv-visible-summary");
   if (summary) summary.textContent = text;
@@ -433,7 +433,7 @@ function invResolvedCategory(item) {
 }
 
 function invItemDisplayName(item) {
-  return item?.itemDefinition?.name || invItemName(item?.itemType);
+  return gameItemName(item?.itemDefinition?.code || item?.itemType, item?.itemDefinition?.name || invItemName(item?.itemType));
 }
 
 function invFragmentStage(item) {
@@ -480,7 +480,7 @@ function invRarityRank(rarity) {
 }
 
 function invCompareText(a, b) {
-  return String(a || "").localeCompare(String(b || ""), "pt-BR", { sensitivity: "base" });
+  return String(a || "").localeCompare(String(b || ""), getGameLocale(), { sensitivity: "base" });
 }
 
 // ==================== ITEMS TAB ====================
@@ -497,8 +497,8 @@ function invRenderItems() {
   );
 
   if (items.length === 0) {
-    const emptyMessage = page.totalElements === 0 ? "Nenhum item no inventário." : "Nenhum item encontrado com os filtros atuais.";
-    content.innerHTML = `<div class="inventory-empty-state"><span class="inventory-empty-icon" aria-hidden="true">⌁</span><p>${emptyMessage}</p><span>Tente ajustar a categoria, a busca ou os filtros avançados.</span></div>`;
+    const emptyMessage = page.totalElements === 0 ? gameT("play.nenhum.item.no.inventario") : gameT("play.nenhum.item.encontrado.com.os.filtros.atuais");
+    content.innerHTML = `<div class="inventory-empty-state"><span class="inventory-empty-icon" aria-hidden="true">⌁</span><p>${emptyMessage}</p><span data-i18n="play.tente.ajustar.a.categoria.a.busca.ou.os.filtros.avancados">${escapeHtml(gameT("play.tente.ajustar.a.categoria.a.busca.ou.os.filtros.avancados"))}</span></div>`;
     return;
   }
 
@@ -506,7 +506,7 @@ function invRenderItems() {
     const def = item.itemDefinition;
     const isXpDiskItem = invIsXpDisk(item.itemType);
     const isBatchUsableItem = isXpDiskItem || item.itemType === "POTION_SMALL" || item.itemType === "TRAINING_STONE" || item.itemType === "DATA_CORE";
-    const name = def ? def.name : invItemName(item.itemType);
+    const name = invItemDisplayName(item);
     const emoji = isXpDiskItem ? invItemEmoji(item.itemType) : def ? invCategoryEmoji(def.category) : invItemEmoji(item.itemType);
     const catName = def ? invCategoryLabel(def.category) : invItemCategoryName(item.itemType);
     const category = invResolvedCategory(item);
@@ -522,20 +522,20 @@ function invRenderItems() {
     const usable = !incubationOnly && (def ? def.usable : invIsUsable(item.itemType));
     const action = isChest && chestCode ? `
       <div class="inventory-chest-controls flex items-center gap-1">
-        <input id="${chestQuantityInputId}" class="input inventory-quantity-input text-center" type="number" min="1" max="${maxUseQuantity}" value="1" aria-label="Quantidade de baús" />
-        <button class="btn-sm btn-primary inventory-chest-open-btn whitespace-nowrap" onclick="invOpenChest('${escapeHtml(chestCode)}', document.getElementById('${chestQuantityInputId}').value)">Abrir</button>
-        <button type="button" class="btn-sm btn-secondary inventory-max-btn whitespace-nowrap" onclick="document.getElementById('${chestQuantityInputId}').value = ${maxUseQuantity}">Máx.</button>
+        <input id="${chestQuantityInputId}" class="input inventory-quantity-input text-center" type="number" min="1" max="${maxUseQuantity}" value="1" aria-label="${escapeAttr(gameT("play.quantidade.de.baus"))}" data-i18n-aria="play.quantidade.de.baus" />
+        <button class="btn-sm btn-primary inventory-chest-open-btn whitespace-nowrap" onclick="invOpenChest('${escapeHtml(chestCode)}', document.getElementById('${chestQuantityInputId}').value)" data-i18n="play.abrir">${escapeHtml(gameT("play.abrir"))}</button>
+        <button type="button" class="btn-sm btn-secondary inventory-max-btn whitespace-nowrap" onclick="document.getElementById('${chestQuantityInputId}').value = ${maxUseQuantity}" data-i18n="play.max">${escapeHtml(gameT("play.max"))}</button>
       </div>
     ` : incubatorItem ? `
-      <button class="btn-sm btn-primary whitespace-nowrap" onclick="navigateTo('incubation')">Usar</button>
+      <button class="btn-sm btn-primary whitespace-nowrap" onclick="navigateTo('incubation')" data-i18n="play.usar">${escapeHtml(gameT("play.usar"))}</button>
     ` : isBatchUsableItem ? `
       <div class="inventory-batch-controls">
-        <input id="${batchQuantityInputId}" class="input w-16 text-center" type="number" min="1" max="${maxUseQuantity}" value="1" aria-label="Quantidade de ${escapeAttr(name)}" />
-        <button class="btn-sm btn-primary whitespace-nowrap" onclick="invUseItem('${escapeHtml(item.itemType)}', document.getElementById('${batchQuantityInputId}').value)">Usar</button>
-        <button type="button" class="btn-sm btn-secondary inventory-max-btn whitespace-nowrap" onclick="document.getElementById('${batchQuantityInputId}').value = ${maxUseQuantity}">Máx.</button>
+        <input id="${batchQuantityInputId}" class="input w-16 text-center" type="number" min="1" max="${maxUseQuantity}" value="1" aria-label="${escapeAttr(gameT("play.quantity.of",{name}))}" />
+        <button class="btn-sm btn-primary whitespace-nowrap" onclick="invUseItem('${escapeHtml(item.itemType)}', document.getElementById('${batchQuantityInputId}').value)" data-i18n="play.usar">${escapeHtml(gameT("play.usar"))}</button>
+        <button type="button" class="btn-sm btn-secondary inventory-max-btn whitespace-nowrap" onclick="document.getElementById('${batchQuantityInputId}').value = ${maxUseQuantity}" data-i18n="play.max">${escapeHtml(gameT("play.max"))}</button>
       </div>
     ` : usable ? `
-      <button class="btn-sm btn-primary" onclick="invUseItem('${escapeHtml(item.itemType)}')">Usar</button>
+      <button class="btn-sm btn-primary" onclick="invUseItem('${escapeHtml(item.itemType)}')" data-i18n="play.usar">${escapeHtml(gameT("play.usar"))}</button>
     ` : "";
 
     return `
@@ -574,7 +574,7 @@ function invRenderPagination(tab, total, backendTotalPages = null) {
   const totalPages = backendTotalPages == null ? Math.ceil(total / invPagination.pageSize) : backendTotalPages;
   if (totalPages <= 1) return "";
   const currentPage = invPagination[tab];
-  return `<div class="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800"><span class="text-xs text-slate-500">Página ${currentPage + 1} de ${totalPages}</span><div class="flex gap-2"><button type="button" class="btn-sm btn-secondary" ${currentPage === 0 ? "disabled" : ""} onclick="invSetPage('${tab}', ${currentPage - 1})">Anterior</button><button type="button" class="btn-sm btn-secondary" ${currentPage >= totalPages - 1 ? "disabled" : ""} onclick="invSetPage('${tab}', ${currentPage + 1})">Próxima</button></div></div>`;
+  return `<div class="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800"><span class="text-xs text-slate-500">${escapeHtml(gameT("play.pagination", {page:currentPage+1,total:totalPages}))}</span><div class="flex gap-2"><button type="button" class="btn-sm btn-secondary" ${currentPage === 0 ? "disabled" : ""} onclick="invSetPage('${tab}', ${currentPage - 1})" data-i18n="play.anterior">${escapeHtml(gameT("play.anterior"))}</button><button type="button" class="btn-sm btn-secondary" ${currentPage >= totalPages - 1 ? "disabled" : ""} onclick="invSetPage('${tab}', ${currentPage + 1})">${escapeHtml(gameT("play.proxima"))}</button></div></div>`;
 }
 
 function invSetPage(tab, page) {
@@ -691,8 +691,8 @@ function invCategoryEmoji(category) {
 
 function invCategoryLabel(category) {
   const map = {
-    CONSUMABLE: "Consumível", MATERIAL: "Material", FRAGMENT: "Fragmento",
-    EVOLUTION_MATERIAL: "Evolução", DIGITAMA: "Digitama", INCUBATOR: "Incubadora", CHEST: "Baú"
+    CONSUMABLE: gameT("play.consumivel"), MATERIAL: gameT("play.material"), FRAGMENT: "Fragmento",
+    EVOLUTION_MATERIAL: gameT("play.evolucao"), DIGITAMA: "Digitama", INCUBATOR: "Incubadora", CHEST: gameT("play.bau")
   };
   return map[category] || "Item";
 }
@@ -735,20 +735,20 @@ function invShowStackLimitModal(err, options = {}) {
   overlay.setAttribute("aria-modal", "true");
   overlay.setAttribute("aria-labelledby", "inventory-stack-limit-title");
   const bodyText = onIgnore
-    ? `Você pode ignorar o limite: o excedente desse item será descartado, mas o baú será aberto normalmente e as demais recompensas serão entregues. Ou cancele para não abrir agora.`
-    : `A operação foi cancelada e nenhum item foi consumido. Libere espaço ou use parte desse item antes de tentar novamente.`;
+    ? gameT("play.chest.ignore.limit")
+    : gameT("play.item.limit.cancel");
   overlay.innerHTML = `
     <div class="card w-full max-w-md border border-amber-700 bg-slate-900" onclick="event.stopPropagation()">
       <div class="flex items-start gap-3">
         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-700 bg-amber-950/50 text-xl text-amber-300" aria-hidden="true">!</div>
         <div>
-          <p class="text-xs uppercase tracking-wider text-amber-400 font-bold">Limite do inventário</p>
-          <h3 id="inventory-stack-limit-title" class="text-xl font-bold mt-1">${onIgnore ? "Item no limite máximo" : "Não foi possível concluir"}</h3>
+          <p class="text-xs uppercase tracking-wider text-amber-400 font-bold" data-i18n="play.limite.do.inventario">${escapeHtml(gameT("play.limite.do.inventario"))}</p>
+          <h3 id="inventory-stack-limit-title" class="text-xl font-bold mt-1">${onIgnore ? gameT("play.item.no.limite.maximo") : gameT("play.nao.foi.possivel.concluir")}</h3>
         </div>
       </div>
-      <p class="mt-4 text-sm leading-relaxed text-slate-200">O item <strong class="text-amber-300">${escapeHtml(details.itemName)}</strong> já atingiu o limite de <strong class="text-amber-300">${escapeHtml(details.maxStack)} unidades</strong> no inventário.</p>
+      <p class="mt-4 text-sm leading-relaxed text-slate-200">${escapeHtml(gameT("play.item.limit", {name:details.itemName,limit:details.maxStack}))}</p>
       <p class="mt-3 text-sm leading-relaxed text-slate-400">${bodyText}</p>
-      ${onIgnore ? `<button id="inventory-stack-limit-ignore" class="btn-primary mt-6 w-full">Abrir mesmo assim (descartar excedente)</button><button id="inventory-stack-limit-confirm" class="btn-secondary mt-2 w-full">Cancelar</button>` : `<button id="inventory-stack-limit-confirm" class="btn-primary mt-6 w-full">Entendi</button>`}
+      ${onIgnore ? `<button id="inventory-stack-limit-ignore" class="btn-primary mt-6 w-full" data-i18n="play.abrir.mesmo.assim.descartar.excedente">${escapeHtml(gameT("play.abrir.mesmo.assim.descartar.excedente"))}</button><button id="inventory-stack-limit-confirm" class="btn-secondary mt-2 w-full" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button>` : `<button id="inventory-stack-limit-confirm" class="btn-primary mt-6 w-full" data-i18n="play.entendi">${escapeHtml(gameT("play.entendi"))}</button>`}
     </div>
   `;
   document.body.appendChild(overlay);
@@ -773,7 +773,7 @@ async function invUseItem(itemType, quantity = null) {
   if (isBatchUsableItem) {
     requestedQuantity = quantity == null ? 1 : Number.parseInt(quantity, 10);
     if (!Number.isInteger(requestedQuantity) || requestedQuantity < 1 || requestedQuantity > 999) {
-      showToast("Informe uma quantidade válida (1 a 999).", "error");
+      showToast(gameT("play.informe.uma.quantidade.valida.1.a.999"), "error");
       return;
     }
   }
@@ -785,16 +785,16 @@ async function invUseItem(itemType, quantity = null) {
     if (isBatchUsableItem) payload.quantity = requestedQuantity;
     const result = await apiPost("/inventory/use", payload);
     const usedQuantity = Math.max(1, Number(result && result.quantity) || requestedQuantity);
-    const levelMessage = result && result.levelUp ? ` Nível ${result.currentLevel}!` : "";
+    const levelMessage = result && result.levelUp ? " " + gameT("play.level.reached",{level:result.currentLevel}) : "";
     if (result && result.xpGranted > 0) {
-      const quantityMessage = usedQuantity === 1 ? "1 unidade utilizada" : `${usedQuantity} unidades utilizadas`;
-      showToast(`${invItemName(itemType)}: ${quantityMessage}, +${result.xpGranted} XP.${levelMessage}`);
+
+      showToast(gameT("play.item.used.xp",{name:invItemName(itemType),count:usedQuantity,xp:result.xpGranted,level:levelMessage}));
     } else {
       showToast(result && result.message
         ? result.message
         : itemType === "INCUBATION_SLOT_UNLOCK"
-          ? "Slot de incubação desbloqueado!"
-          : `${invItemName(itemType)} usado!`);
+          ? gameT("play.slot.de.incubacao.desbloqueado")
+          : gameT("play.item.used",{name:invItemName(itemType)}));
     }
     await invReloadItems();
     if (result && typeof showNewlyUnlockedContent === "function") {
@@ -820,12 +820,12 @@ function createChestRequestId() {
 
 async function invOpenChest(chestCode, quantity = 1, ignoreMaxStackItems = false) {
   if (!chestCode) {
-    showToast("Definição do baú não encontrada.", "error");
+    showToast(gameT("play.definicao.do.bau.nao.encontrada"), "error");
     return null;
   }
   const requestedQuantity = Number.parseInt(quantity, 10);
   if (!Number.isInteger(requestedQuantity) || requestedQuantity < 1) {
-    showToast("Informe uma quantidade válida de baús.", "error");
+    showToast(gameT("play.informe.uma.quantidade.valida.de.baus"), "error");
     return null;
   }
   if (invChestOpeningInProgress) return null;
@@ -861,12 +861,12 @@ function invShowChestOpeningResult(result) {
 
   const items = Array.isArray(result && result.items) ? result.items : [];
   const chestQuantity = Math.max(1, Number(result && result.quantity) || 1);
-  const title = result && result.replayed ? "Abertura já processada" : chestQuantity > 1 ? "Baús abertos!" : "Baú aberto!";
-  const message = result && result.message ? result.message : "Recompensas recebidas";
+  const title = result && result.replayed ? gameT("play.abertura.ja.processada") : chestQuantity > 1 ? gameT("play.baus.abertos") : gameT("play.bau.aberto");
+  const message = result && result.message ? result.message : gameT("play.recompensas.recebidas");
   const itemsAtStackLimit = Array.isArray(result && result.itemsAtStackLimit) ? result.itemsAtStackLimit : [];
   const stackLimitWarningHtml = itemsAtStackLimit.length > 0 ? `
     <div class="card-sm mb-4 border border-amber-700 bg-amber-950/20 shrink-0">
-      <p class="text-xs text-amber-300 leading-relaxed"><strong>Atenção:</strong> o excedente de ${itemsAtStackLimit.map(name => escapeHtml(name)).join(", ")} foi descartado por já ter atingido o limite máximo de 999 unidades.</p>
+      <p class="text-xs text-amber-300 leading-relaxed"><strong data-i18n="play.atencao">${escapeHtml(gameT("play.atencao"))}</strong> ${escapeHtml(gameT("play.chest.discarded", {names:itemsAtStackLimit.join(", ")}))}</p>
     </div>
   ` : "";
 
@@ -882,11 +882,11 @@ function invShowChestOpeningResult(result) {
       <div class="text-center mb-4 shrink-0">
         <div class="flex justify-center mb-2">${renderChestIcon("w-24 h-24")}</div>
         <h3 class="text-xl font-bold">${escapeHtml(title)}</h3>
-        <p class="text-sm text-slate-400 mt-1">${escapeHtml(result && result.chestName || "Baú")} · ${chestQuantity} ${chestQuantity === 1 ? "baú" : "baús"}</p>
-        <p class="text-xs text-slate-500 mt-2">Cada item possui sua própria raridade</p>
+        <p class="text-sm text-slate-400 mt-1">${escapeHtml(result && result.chestName || gameT("play.bau"))} · ${chestQuantity} ${gameT(chestQuantity===1 ? "play.chest.singular" : "play.chest.plural")}</p>
+        <p class="text-xs text-slate-500 mt-2" data-i18n="play.own.rarity">${escapeHtml(gameT("play.own.rarity"))}</p>
       </div>
       <div class="card-sm mb-4 flex min-h-0 max-h-[52vh] flex-col overflow-hidden shrink-0">
-        <p class="text-xs text-slate-400 mb-2 shrink-0">Recompensas</p>
+        <p class="text-xs text-slate-400 mb-2 shrink-0" data-i18n="play.recompensas">${escapeHtml(gameT("play.recompensas"))}</p>
         <div class="min-h-0 overflow-y-auto overscroll-contain pr-3">
         ${items.length > 0 ? items.map(item => {
           const isEquipment = String(item.itemType || "") === "EQUIPMENT";
@@ -900,17 +900,17 @@ function invShowChestOpeningResult(result) {
                 <p class="font-semibold text-sm truncate">${escapeHtml(itemName)}</p>
                 ${effectiveRarity ? `<span class="badge badge-${String(effectiveRarity).toLowerCase()}">${escapeHtml(rarityLabel)}</span>` : ""}
               </div>
-              ${isEquipment ? `<p class="text-xs font-semibold text-slate-300 mt-1">Raridade do equipamento: ${escapeHtml(rarityLabel)}</p><p class="text-xs text-slate-500 mt-1">Template: ${escapeHtml(item.equipmentTemplateName || item.itemCode || itemName)}</p>` : item.materialCode ? `<p class="text-xs text-slate-500">Material de evolução</p>` : ""}
+              ${isEquipment ? `<p class="text-xs font-semibold text-slate-300 mt-1">Raridade do equipamento: ${escapeHtml(rarityLabel)}</p><p class="text-xs text-slate-500 mt-1">Template: ${escapeHtml(item.equipmentTemplateName || item.itemCode || itemName)}</p>` : item.materialCode ? `<p class="text-xs text-slate-500" data-i18n="play.material.de.evolucao">${escapeHtml(gameT("play.material.de.evolucao"))}</p>` : ""}
             </div>
             <span class="font-bold text-cyan-300 ml-3">x${item.quantity}</span>
           </div>
         `;
-        }).join("") : `<p class="text-sm text-slate-400">Nenhum item foi informado.</p>`}
+        }).join("") : `<p class="text-sm text-slate-400" data-i18n="play.nenhum.item.foi.informado">${escapeHtml(gameT("play.nenhum.item.foi.informado"))}</p>`}
         </div>
       </div>
       ${stackLimitWarningHtml}
       <p class="text-xs text-slate-400 text-center mb-4 shrink-0">${escapeHtml(message)}</p>
-      <button class="btn-primary w-full shrink-0" onclick="document.getElementById('chest-opening-overlay').remove()">Continuar</button>
+      <button class="btn-primary w-full shrink-0" onclick="document.getElementById('chest-opening-overlay').remove()" data-i18n="play.continuar">${escapeHtml(gameT("play.continuar"))}</button>
     </div>
   `;
 
@@ -924,30 +924,30 @@ function invIsXpDisk(itemType) {
 
 function invItemName(itemType) {
   const map = {
-    POTION_SMALL: "Poção Pequena",
-    ENERGY_CELL: "Célula de Energia",
-    VIP_ENERGY_CHARGE: "Carga de Energia Total",
-    VIP_DAY_PASS: "Passe VIP de 1 Dia",
-    TRAINING_STONE: "Pedra de Treino",
-    DATA_CORE: "Núcleo de Dados",
-    DIGITAMA_STARTER: "Digitama Inicial",
-    DIGITAMA_FIRE: "Digitama de Fogo",
-    DIGITAMA_WATER: "Digitama de Água",
-    DIGITAMA_NATURE: "Digitama de Planta",
-    DIGITAMA_EARTH: "Digitama de Terra",
-    DIGITAMA_WIND: "Digitama de Vento",
-    DIGITAMA_LIGHT: "Digitama de Luz",
-    DIGITAMA_DARK: "Digitama de Trevas",
-    DIGITAMA_THUNDER: "Digitama de Trovão",
-    DIGITAMA_NEUTRAL: "Digitama Neutro",
-    DIGITAMA_ICE: "Digitama de Gelo",
-    DIGITAMA_STEEL: "Digitama de Metal",
-    INCUBATOR_COMMON: "Incubadora Comum",
-    INCUBATOR_RARE: "Incubadora Rara",
-    INCUBATOR_EPIC: "Incubadora Épica",
-    INCUBATOR_LEGENDARY: "Incubadora Lendária",
-    INCUBATION_SLOT_UNLOCK: "Expansor de Slot de Incubação",
-    MISSION_SLOT_UNLOCK: "Expansor de Slot de Missão",
+    POTION_SMALL: gameT("play.pocao.pequena"),
+    ENERGY_CELL: gameT("play.celula.de.energia"),
+    VIP_ENERGY_CHARGE: gameT("play.carga.de.energia.total"),
+    VIP_DAY_PASS: gameT("play.passe.vip.de.1.dia"),
+    TRAINING_STONE: gameT("play.pedra.de.treino"),
+    DATA_CORE: gameT("play.nucleo.de.dados"),
+    DIGITAMA_STARTER: gameT("play.digitama.inicial"),
+    DIGITAMA_FIRE: gameT("play.digitama.de.fogo"),
+    DIGITAMA_WATER: gameT("play.digitama.de.agua"),
+    DIGITAMA_NATURE: gameT("play.digitama.de.planta"),
+    DIGITAMA_EARTH: gameT("play.digitama.de.terra"),
+    DIGITAMA_WIND: gameT("play.digitama.de.vento"),
+    DIGITAMA_LIGHT: gameT("play.digitama.de.luz"),
+    DIGITAMA_DARK: gameT("play.digitama.de.trevas"),
+    DIGITAMA_THUNDER: gameT("play.digitama.de.trovao"),
+    DIGITAMA_NEUTRAL: gameT("play.digitama.neutro"),
+    DIGITAMA_ICE: gameT("play.digitama.de.gelo"),
+    DIGITAMA_STEEL: gameT("play.digitama.de.metal"),
+    INCUBATOR_COMMON: gameT("play.incubadora.comum"),
+    INCUBATOR_RARE: gameT("play.incubadora.rara"),
+    INCUBATOR_EPIC: gameT("play.incubadora.epica"),
+    INCUBATOR_LEGENDARY: gameT("play.incubadora.lendaria"),
+    INCUBATION_SLOT_UNLOCK: gameT("play.expansor.de.slot.de.incubacao"),
+    MISSION_SLOT_UNLOCK: gameT("play.expansor.de.slot.de.missao"),
     STORAGE_SLOT_1: "+1 Storage",
     STORAGE_SLOT_5: "+5 Storage",
     STORAGE_SLOT_10: "+10 Storage",
@@ -957,15 +957,15 @@ function invItemName(itemType) {
     XP_DISC_10: "Disco de XP +10%",
     XP_DISC_15: "Disco de XP +15%",
     XP_DISC_20: "Disco de XP +20%",
-    FRAGMENT_ROOKIE: "Fragmento Rookie",
-    FRAGMENT_CHAMPION: "Fragmento Champion",
-    FRAGMENT_ULTIMATE: "Fragmento Ultimate",
-    FRAGMENT_MEGA: "Fragmento Mega",
-    EVOLUTION_MATERIAL: "Material de Evolução",
-    LOOT_CHEST: "Baú",
-    RARITY_REROLL: "Dado de Raridade"
+    FRAGMENT_ROOKIE: gameT("play.fragmento.rookie"),
+    FRAGMENT_CHAMPION: gameT("play.fragmento.champion"),
+    FRAGMENT_ULTIMATE: gameT("play.fragmento.ultimate"),
+    FRAGMENT_MEGA: gameT("play.fragmento.mega"),
+    EVOLUTION_MATERIAL: gameT("play.material.de.evolucao.85bab8"),
+    LOOT_CHEST: gameT("play.bau"),
+    RARITY_REROLL: gameT("play.dado.de.raridade")
   };
-  return map[itemType] || itemType;
+  return gameItemName(itemType, map[itemType] || itemType);
 }
 
 function invItemEmoji(itemType) {
@@ -1010,18 +1010,18 @@ function invItemCategory(itemType) {
 
 function invItemCategoryName(itemType) {
   if (itemType === "VIP_DAY_PASS") return "VIP";
-  if (itemType === "POTION_SMALL") return "Poção";
-  if (itemType === "INCUBATION_SLOT_UNLOCK") return "Incubação";
-  if (itemType === "MISSION_SLOT_UNLOCK") return "Missões";
+  if (itemType === "POTION_SMALL") return gameT("play.pocao");
+  if (itemType === "INCUBATION_SLOT_UNLOCK") return gameT("play.incubacao");
+  if (itemType === "MISSION_SLOT_UNLOCK") return gameT("play.missoes");
   if (itemType.startsWith("STORAGE_SLOT_")) return "Storage";
-  if (itemType.startsWith("XP_DISC_")) return "Experiência";
-  if (itemType === "TRAINING_STONE" || itemType === "DATA_CORE") return "Material";
+  if (itemType.startsWith("XP_DISC_")) return gameT("play.experiencia");
+  if (itemType === "TRAINING_STONE" || itemType === "DATA_CORE") return gameT("play.material");
   if (itemType.startsWith("DIGITAMA_")) return "Digitama";
   if (itemType.startsWith("INCUBATOR_")) return "Incubadora";
   if (itemType.startsWith("FRAGMENT_")) return "Fragmento";
-  if (itemType === "EVOLUTION_MATERIAL") return "Evolução";
-  if (itemType === "LOOT_CHEST") return "Baú";
-  if (itemType === "RARITY_REROLL") return "Raridade";
+  if (itemType === "EVOLUTION_MATERIAL") return gameT("play.evolucao");
+  if (itemType === "LOOT_CHEST") return gameT("play.bau");
+  if (itemType === "RARITY_REROLL") return gameT("play.raridade");
   return "Item";
 }
 
@@ -1033,7 +1033,7 @@ async function invStartRarityReroll() {
     invShowRarityRerollModal(result);
     await invReloadItems();
   } catch (err) {
-    showToast(err.message || "Não foi possível usar o Dado de Raridade.", "error");
+    showToast(err.message || gameT("play.nao.foi.possivel.usar.o.dado.de.raridade"), "error");
   } finally {
     invItemUseInProgress = false;
   }
@@ -1063,17 +1063,17 @@ function invShowRarityRerollModal(result) {
   document.getElementById("rarity-reroll-overlay")?.remove();
   const currentRarityClass = invRarityBadgeClass(result.currentRarity);
   const newRarityClass = invRarityBadgeClass(result.newRarity);
-  const newRarityLabel = result.newRarity ? formatRarity(result.newRarity) : "Sem alteração";
+  const newRarityLabel = result.newRarity ? formatRarity(result.newRarity) : gameT("play.sem.alteracao");
   const currentRarityBoxClass = invRarityBoxClass(result.currentRarity);
   const newRarityBoxClass = invRarityBoxClass(result.newRarity);
   const actionButtons = result.rerollId
-    ? `<div class="grid grid-cols-1 gap-2"><button class="btn-primary" onclick="invResolveRarityReroll('${result.rerollId}','accept')">Aceitar nova</button><button class="btn-secondary" onclick="invResolveRarityReroll('${result.rerollId}','keep',false)">Manter e fechar</button><button class="btn-secondary" onclick="invResolveRarityReroll('${result.rerollId}','keep',true)">Manter e usar outro Dado</button></div>`
-    : `<div class="rounded-lg border border-slate-700 bg-slate-900/70 p-3 text-center text-sm text-slate-300 mb-4">${result.message || "O Dado de Raridade não alterou a raridade do Digimon."}</div><button class="btn-secondary w-full" onclick="document.getElementById('rarity-reroll-overlay')?.remove()">Fechar</button>`;
+    ? `<div class="grid grid-cols-1 gap-2"><button class="btn-primary" onclick="invResolveRarityReroll('${result.rerollId}','accept')" data-i18n="play.aceitar.nova">${escapeHtml(gameT("play.aceitar.nova"))}</button><button class="btn-secondary" onclick="invResolveRarityReroll('${result.rerollId}','keep',false)" data-i18n="play.manter.e.fechar">${escapeHtml(gameT("play.manter.e.fechar"))}</button><button class="btn-secondary" onclick="invResolveRarityReroll('${result.rerollId}','keep',true)" data-i18n="play.manter.e.usar.outro.dado">${escapeHtml(gameT("play.manter.e.usar.outro.dado"))}</button></div>`
+    : `<div class="rounded-lg border border-slate-700 bg-slate-900/70 p-3 text-center text-sm text-slate-300 mb-4">${result.message || gameT("play.o.dado.de.raridade.nao.alterou.a.raridade.do.digimon")}</div><button class="btn-secondary w-full" onclick="document.getElementById('rarity-reroll-overlay')?.remove()" data-i18n="play.fechar">${escapeHtml(gameT("play.fechar"))}</button>`;
   const overlay = document.createElement("div");
   overlay.id = "rarity-reroll-overlay";
   overlay.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:70;display:flex;align-items:center;justify-content:center;padding:1rem;";
-  overlay.innerHTML = `<div class="card w-full max-w-md" role="dialog" aria-modal="true"><div class="flex justify-between items-start gap-4 mb-5"><div><p class="text-xs uppercase tracking-wider text-fuchsia-400 font-bold">Dado de Raridade</p>
-<h3 class="text-xl font-bold mt-1">Escolha o destino</h3></div><button class="text-slate-400 hover:text-white text-2xl" aria-label="Fechar" onclick="document.getElementById('rarity-reroll-overlay')?.remove()">&times;</button></div><div class="grid grid-cols-2 gap-3 mb-4"><div class="rarity-box ${currentRarityBoxClass} p-4 text-center"><p class="rarity-box-label text-xs">Raridade atual</p><p class="mt-2"><span class="badge ${currentRarityClass}">${formatRarity(result.currentRarity)}</span></p></div><div class="rarity-box ${newRarityBoxClass} p-4 text-center"><p class="rarity-box-label text-xs">Nova raridade</p><p class="mt-2"><span class="badge ${newRarityClass}">${newRarityLabel}</span></p></div></div><p class="text-sm text-slate-300 mb-5">Aceitar substitui a raridade atual. Para manter a anterior, será cobrado <strong class="text-amber-300">${Number(result.keepCostBits).toLocaleString('pt-BR')} Bits</strong>.</p>${actionButtons}</div>`;
+  overlay.innerHTML = `<div class="card w-full max-w-md" role="dialog" aria-modal="true"><div class="flex justify-between items-start gap-4 mb-5"><div><p class="text-xs uppercase tracking-wider text-fuchsia-400 font-bold" data-i18n="play.dado.de.raridade">${escapeHtml(gameT("play.dado.de.raridade"))}</p>
+<h3 class="text-xl font-bold mt-1" data-i18n="play.escolha.o.destino">${escapeHtml(gameT("play.escolha.o.destino"))}</h3></div><button class="text-slate-400 hover:text-white text-2xl" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="document.getElementById('rarity-reroll-overlay')?.remove()">&times;</button></div><div class="grid grid-cols-2 gap-3 mb-4"><div class="rarity-box ${currentRarityBoxClass} p-4 text-center"><p class="rarity-box-label text-xs" data-i18n="play.raridade.atual">${escapeHtml(gameT("play.raridade.atual"))}</p><p class="mt-2"><span class="badge ${currentRarityClass}">${formatRarity(result.currentRarity)}</span></p></div><div class="rarity-box ${newRarityBoxClass} p-4 text-center"><p class="rarity-box-label text-xs" data-i18n="play.nova.raridade">${escapeHtml(gameT("play.nova.raridade"))}</p><p class="mt-2"><span class="badge ${newRarityClass}">${newRarityLabel}</span></p></div></div><p class="text-sm text-slate-300 mb-5">${escapeHtml(gameT("play.rarity.keep.cost"))} <strong class="text-amber-300">${Number(result.keepCostBits).toLocaleString(getGameLocale())} Bits</strong>.</p>${actionButtons}</div>`;
   overlay.onclick = (event) => { if (event.target === overlay) overlay.remove(); };
   document.body.appendChild(overlay);
 }
@@ -1083,10 +1083,10 @@ async function invResolveRarityReroll(id, action, retry = false) {
   try {
     const result = await apiPost(`/inventory/rarity-reroll/${id}/${action}`, {});
     overlay?.remove();
-    showToast(result.message || "Dado de Raridade processado com sucesso.");
+    showToast(result.message || gameT("play.dado.de.raridade.processado.com.sucesso"));
     await invReloadItems();
     if (action === "keep" && retry) await invStartRarityReroll();
-  } catch (err) { showToast(err.message || "Não foi possível processar o Dado de Raridade.", "error");
+  } catch (err) { showToast(err.message || gameT("play.nao.foi.possivel.processar.o.dado.de.raridade"), "error");
  }
 }
 
@@ -1094,8 +1094,8 @@ async function invResolveRarityReroll(id, action, retry = false) {
 
 function invSetLabel(setCode) {
   const map = {
-    BERSERKER: "Berserker", GUARDIAN: "Guardião",
-    VITALITY: "Vitalidade", BALANCED: "Equilibrado"
+    BERSERKER: "Berserker", GUARDIAN: gameT("play.guardian"),
+    VITALITY: gameT("play.vitalidade"), BALANCED: "Equilibrado"
   };
   return map[setCode] || setCode;
 }
@@ -1162,21 +1162,21 @@ function invSortEquipments(equipments) {
 
 function invEnhancementCoreLabel(code) {
   const map = {
-    BASIC_ENHANCEMENT_CORE: "Núcleo de Aprimoramento",
-    ADVANCED_ENHANCEMENT_CORE: "Núcleo Avançado",
-    SUPREME_ENHANCEMENT_CORE: "Núcleo Supremo"
+    BASIC_ENHANCEMENT_CORE: gameT("play.nucleo.de.aprimoramento"),
+    ADVANCED_ENHANCEMENT_CORE: gameT("play.nucleo.avancado"),
+    SUPREME_ENHANCEMENT_CORE: gameT("play.nucleo.supremo")
   };
   return map[code] || code;
 }
 function invEnhancementCoreInfo(targetTier) {
-  if (targetTier <= 4) return { code: "BASIC_ENHANCEMENT_CORE", label: "Núcleo de Aprimoramento" };
-  if (targetTier <= 7) return { code: "ADVANCED_ENHANCEMENT_CORE", label: "Núcleo Avançado" };
-  return { code: "SUPREME_ENHANCEMENT_CORE", label: "Núcleo Supremo" };
+  if (targetTier <= 4) return { code: "BASIC_ENHANCEMENT_CORE", label: gameT("play.nucleo.de.aprimoramento") };
+  if (targetTier <= 7) return { code: "ADVANCED_ENHANCEMENT_CORE", label: gameT("play.nucleo.avancado") };
+  return { code: "SUPREME_ENHANCEMENT_CORE", label: gameT("play.nucleo.supremo") };
 }
 function invDismantleReward(tier) {
-  if (tier <= 3) return { code: "BASIC_ENHANCEMENT_CORE", label: "Núcleo de Aprimoramento", quantity: tier === 3 ? 2 : 1 };
-  if (tier <= 6) return { code: "ADVANCED_ENHANCEMENT_CORE", label: "Núcleo Avançado", quantity: tier === 6 ? 2 : 1 };
-  return { code: "SUPREME_ENHANCEMENT_CORE", label: "Núcleo Supremo", quantity: tier === 9 ? 2 : 1 };
+  if (tier <= 3) return { code: "BASIC_ENHANCEMENT_CORE", label: gameT("play.nucleo.de.aprimoramento"), quantity: tier === 3 ? 2 : 1 };
+  if (tier <= 6) return { code: "ADVANCED_ENHANCEMENT_CORE", label: gameT("play.nucleo.avancado"), quantity: tier === 6 ? 2 : 1 };
+  return { code: "SUPREME_ENHANCEMENT_CORE", label: gameT("play.nucleo.supremo"), quantity: tier === 9 ? 2 : 1 };
 }
 function invExactEquipmentKey(equipment) {
   return [equipment.name, equipment.setCode, equipment.slot, equipment.tier, equipment.rarity].map(value => String(value || "").toUpperCase()).join("|");
@@ -1186,7 +1186,7 @@ function invCoreQuantity(items, code) {
 }
 async function invOpenEnhancementModal(equipmentId) {
   const target = invEquipments.find(equipment => equipment.id === equipmentId);
-  if (!target) { showToast("Equipamento não encontrado no inventário.", "error"); return; }
+  if (!target) { showToast(gameT("play.equipamento.nao.encontrado.no.inventario"), "error"); return; }
   let equipments;
   let items;
   try {
@@ -1194,8 +1194,8 @@ async function invOpenEnhancementModal(equipmentId) {
   } catch (err) { showToast(err.message, "error"); return; }
   const freshTarget = equipments.find(equipment => equipment.id === equipmentId) || target;
   const targetTier = Number(freshTarget.tier) || 1;
-  if (targetTier >= 10) { showToast("Este equipamento já está no tier máximo.", "error"); return; }
-  if (freshTarget.locked) { showToast("Destranque o equipamento antes de aprimorar.", "error"); return; }
+  if (targetTier >= 10) { showToast(gameT("play.este.equipamento.ja.esta.no.tier.maximo"), "error"); return; }
+  if (freshTarget.locked) { showToast(gameT("play.destranque.o.equipamento.antes.de.aprimorar"), "error"); return; }
   const candidates = equipments.filter(equipment => equipment.id !== equipmentId && !equipment.equipped && !equipment.locked && invExactEquipmentKey(equipment) === invExactEquipmentKey(freshTarget));
   const nextTier = targetTier + 1;
   const requiredCopies = nextTier <= 5 ? 3 : nextTier <= 8 ? 4 : 5;
@@ -1205,13 +1205,13 @@ async function invOpenEnhancementModal(equipmentId) {
   const overlay = document.createElement("div");
   overlay.id = "inventory-enhancement-modal";
   overlay.className = "fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80";
-  overlay.innerHTML = `<div class="card w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="inventory-enhancement-title"><div class="flex items-start justify-between gap-3 mb-4"><div><p class="text-xs uppercase tracking-wider text-cyan-300 font-bold">Aprimoramento de equipamento</p><h3 id="inventory-enhancement-title" class="font-bold text-xl mt-1">${escapeHtml(freshTarget.name)} → T${nextTier}</h3><p class="text-xs text-slate-400 mt-1">Selecione ${requiredMaterials} cópia(s) exata(s). A raridade será preservada.</p></div><button class="text-slate-400 text-2xl leading-none" aria-label="Fechar" onclick="invCloseEnhancementModal()">&times;</button></div><div class="rounded-xl border border-cyan-900/60 bg-cyan-950/20 p-3 mb-4"><div class="flex justify-between text-sm"><span class="text-slate-400">Equipamentos necessários</span><strong class="text-cyan-200">${requiredCopies} cópias totais</strong></div><div class="flex justify-between text-sm mt-2"><span class="text-slate-400">Equipamento principal</span><strong class="text-cyan-200">T${targetTier} · ${escapeHtml(formatRarity(freshTarget.rarity))}</strong></div><div class="flex justify-between text-sm mt-2"><span class="text-slate-400">Núcleo necessário</span><strong class="${coreQuantity > 0 ? "text-emerald-300" : "text-red-300"}">${escapeHtml(core.label)} · ${coreQuantity}/1</strong></div></div><p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Cópias compatíveis (${candidates.length})</p><div id="inventory-enhancement-materials" class="flex flex-col gap-2 mb-4">${candidates.length ? candidates.map(candidate => `<label class="flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-950/50 p-3 cursor-pointer hover:border-cyan-700"><input type="checkbox" class="inventory-enhancement-material h-4 w-4 accent-cyan-500" value="${candidate.id}"><span class="flex-1"><strong class="text-sm text-slate-200">${escapeHtml(candidate.name)}</strong><span class="block text-xs text-slate-500">T${candidate.tier} · ${escapeHtml(formatRarity(candidate.rarity))} · ${escapeHtml(invSetLabel(candidate.setCode))}</span></span><span class="text-xs text-slate-500">Material</span></label>`).join("") : `<div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3 text-sm text-amber-200">Você não possui cópias compatíveis disponíveis.</div>`}</div><p id="inventory-enhancement-selection" class="text-xs text-slate-500 mb-4">0 de ${requiredMaterials} cópias selecionadas</p><div class="flex gap-2"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:.7rem" onclick="invCloseEnhancementModal()">Cancelar</button><button id="inventory-enhancement-submit" class="btn-sm flex-1" style="background:#0e7490;color:#ecfeff;padding:.7rem" disabled>Aprimorar</button></div></div>`;
+  overlay.innerHTML = `<div class="card w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="inventory-enhancement-title"><div class="flex items-start justify-between gap-3 mb-4"><div><p class="text-xs uppercase tracking-wider text-cyan-300 font-bold" data-i18n="play.aprimoramento.de.equipamento">${escapeHtml(gameT("play.aprimoramento.de.equipamento"))}</p><h3 id="inventory-enhancement-title" class="font-bold text-xl mt-1">${escapeHtml(freshTarget.name)} → T${nextTier}</h3><p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("play.enhance.copies", {count:requiredMaterials}))}</p></div><button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseEnhancementModal()">&times;</button></div><div class="rounded-xl border border-cyan-900/60 bg-cyan-950/20 p-3 mb-4"><div class="flex justify-between text-sm"><span class="text-slate-400" data-i18n="play.equipamentos.necessarios">${escapeHtml(gameT("play.equipamentos.necessarios"))}</span><strong class="text-cyan-200">${escapeHtml(gameT("play.copies.total", {count:requiredCopies}))}</strong></div><div class="flex justify-between text-sm mt-2"><span class="text-slate-400" data-i18n="play.equipamento.principal">${escapeHtml(gameT("play.equipamento.principal"))}</span><strong class="text-cyan-200">T${targetTier} · ${escapeHtml(formatRarity(freshTarget.rarity))}</strong></div><div class="flex justify-between text-sm mt-2"><span class="text-slate-400" data-i18n="play.nucleo.necessario">${escapeHtml(gameT("play.nucleo.necessario"))}</span><strong class="${coreQuantity > 0 ? "text-emerald-300" : "text-red-300"}">${escapeHtml(core.label)} · ${coreQuantity}/1</strong></div></div><p class="text-xs uppercase tracking-wider text-slate-500 mb-2">${escapeHtml(gameT("play.copies.compatible", {count:candidates.length}))}</p><div id="inventory-enhancement-materials" class="flex flex-col gap-2 mb-4">${candidates.length ? candidates.map(candidate => `<label class="flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-950/50 p-3 cursor-pointer hover:border-cyan-700"><input type="checkbox" class="inventory-enhancement-material h-4 w-4 accent-cyan-500" value="${candidate.id}"><span class="flex-1"><strong class="text-sm text-slate-200">${escapeHtml(candidate.name)}</strong><span class="block text-xs text-slate-500">T${candidate.tier} · ${escapeHtml(formatRarity(candidate.rarity))} · ${escapeHtml(invSetLabel(candidate.setCode))}</span></span><span class="text-xs text-slate-500" data-i18n="play.material">${escapeHtml(gameT("play.material"))}</span></label>`).join("") : `<div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3 text-sm text-amber-200" data-i18n="play.voce.nao.possui.copias.compativeis.disponiveis">${escapeHtml(gameT("play.voce.nao.possui.copias.compativeis.disponiveis"))}</div>`}</div><p id="inventory-enhancement-selection" class="text-xs text-slate-500 mb-4">${escapeHtml(gameT("play.copies.selected", {selected:0,total:requiredMaterials}))}</p><div class="flex gap-2"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:.7rem" onclick="invCloseEnhancementModal()" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button><button id="inventory-enhancement-submit" class="btn-sm flex-1" style="background:#0e7490;color:#ecfeff;padding:.7rem" disabled data-i18n="play.aprimorar">${escapeHtml(gameT("play.aprimorar"))}</button></div></div>`;
   overlay.onclick = event => { if (event.target === overlay) invCloseEnhancementModal(); };
   document.body.appendChild(overlay);
   const updateSelection = () => {
     const selected = [...overlay.querySelectorAll(".inventory-enhancement-material:checked")];
     if (selected.length > requiredMaterials) { selected[selected.length - 1].checked = false; return updateSelection(); }
-    overlay.querySelector("#inventory-enhancement-selection").textContent = `${selected.length} de ${requiredMaterials} cópias selecionadas`;
+    overlay.querySelector("#inventory-enhancement-selection").textContent = gameT("play.copies.selected",{selected:selected.length,total:requiredMaterials});
     const submit = overlay.querySelector("#inventory-enhancement-submit");
     submit.disabled = selected.length !== requiredMaterials || coreQuantity < 1;
   };
@@ -1225,22 +1225,22 @@ async function invOpenEnhancementModal(equipmentId) {
       invCloseEnhancementModal();
       showToast(result.message || `Equipamento aprimorado para T${result.currentTier || nextTier}!`);
       await invReloadEquipment();
-    } catch (err) { showToast(err.message, "error"); button.disabled = false; button.textContent = "Aprimorar"; }
+    } catch (err) { showToast(err.message, "error"); button.disabled = false; button.textContent = gameT("play.aprimorar"); }
   });
 }
 function invCloseEnhancementModal() { document.getElementById("inventory-enhancement-modal")?.remove(); }
 function invOpenDismantleModal(equipmentId) {
   const equipment = invEquipments.find(item => item.id === equipmentId);
   if (!equipment) return;
-  if (equipment.locked) { showToast("Destranque o equipamento antes de desmontar.", "error"); return; }
+  if (equipment.locked) { showToast(gameT("play.destranque.o.equipamento.antes.de.desmontar"), "error"); return; }
   const tier = Number(equipment.tier) || 1;
-  if (tier >= 10) { showToast("Equipamentos T10 não podem ser desmontados.", "error"); return; }
+  if (tier >= 10) { showToast(gameT("play.equipamentos.t10.nao.podem.ser.desmontados"), "error"); return; }
   const reward = invDismantleReward(tier);
   document.getElementById("inventory-dismantle-modal")?.remove();
   const overlay = document.createElement("div");
   overlay.id = "inventory-dismantle-modal";
   overlay.className = "fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80";
-  overlay.innerHTML = `<div class="card w-full max-w-md" onclick="event.stopPropagation()" role="dialog" aria-modal="true"><div class="flex items-start justify-between gap-3"><div><p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Desmontagem</p><h3 class="font-bold text-xl mt-1">Converter equipamento em núcleos?</h3></div><button class="text-slate-400 text-2xl leading-none" aria-label="Fechar" onclick="invCloseDismantleModal()">&times;</button></div><div class="rounded-xl border border-amber-900/60 bg-amber-950/20 p-4 my-4"><p class="font-bold text-slate-100">${escapeHtml(equipment.name)}</p><p class="text-sm text-slate-400 mt-1">T${tier} · ${escapeHtml(formatRarity(equipment.rarity))} · ${escapeHtml(invSetLabel(equipment.setCode))}</p><p class="text-sm text-amber-200 mt-3">Você receberá <strong>${reward.quantity}x ${escapeHtml(reward.label)}</strong>.</p></div><p class="text-xs leading-relaxed text-slate-500 mb-5">Esta ação é permanente. O equipamento será removido e a raridade não altera o retorno.</p><div class="flex gap-2"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:.7rem" onclick="invCloseDismantleModal()">Cancelar</button><button id="inventory-dismantle-submit" class="btn-sm flex-1" style="background:#92400e;color:#fef3c7;padding:.7rem">Desmontar</button></div></div>`;
+  overlay.innerHTML = `<div class="card w-full max-w-md" onclick="event.stopPropagation()" role="dialog" aria-modal="true"><div class="flex items-start justify-between gap-3"><div><p class="text-xs uppercase tracking-wider text-amber-300 font-bold" data-i18n="play.desmontagem">${escapeHtml(gameT("play.desmontagem"))}</p><h3 class="font-bold text-xl mt-1" data-i18n="play.converter.equipamento.em.nucleos">${escapeHtml(gameT("play.converter.equipamento.em.nucleos"))}</h3></div><button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseDismantleModal()">&times;</button></div><div class="rounded-xl border border-amber-900/60 bg-amber-950/20 p-4 my-4"><p class="font-bold text-slate-100">${escapeHtml(equipment.name)}</p><p class="text-sm text-slate-400 mt-1">T${tier} · ${escapeHtml(formatRarity(equipment.rarity))} · ${escapeHtml(invSetLabel(equipment.setCode))}</p><p class="text-sm text-amber-200 mt-3">${escapeHtml(gameT("play.voce.recebera"))} <strong>${reward.quantity}x ${escapeHtml(reward.label)}</strong>.</p></div><p class="text-xs leading-relaxed text-slate-500 mb-5" data-i18n="play.esta.acao.e.permanente.o.equipamento.sera.removido.e.a.raridade.nao.alte">${escapeHtml(gameT("play.esta.acao.e.permanente.o.equipamento.sera.removido.e.a.raridade.nao.alte"))}</p><div class="flex gap-2"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:.7rem" onclick="invCloseDismantleModal()" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button><button id="inventory-dismantle-submit" class="btn-sm flex-1" style="background:#92400e;color:#fef3c7;padding:.7rem" data-i18n="play.desmontar">${escapeHtml(gameT("play.desmontar"))}</button></div></div>`;
   overlay.onclick = event => { if (event.target === overlay) invCloseDismantleModal(); };
   document.body.appendChild(overlay);
   overlay.querySelector("#inventory-dismantle-submit")?.addEventListener("click", async event => {
@@ -1248,16 +1248,16 @@ function invOpenDismantleModal(equipmentId) {
     try {
       const result = await apiPost("/equipment/dismantle", { equipmentId });
       invCloseDismantleModal();
-      showToast(`Desmontagem concluída: ${result.quantityGranted || reward.quantity}x ${reward.label}.`);
+      showToast(gameT("play.dismantle.reward", {count:result.quantityGranted||reward.quantity,name:reward.label}));
       await Promise.all([invReloadEquipment(), invReloadItems()]);
-    } catch (err) { showToast(err.message, "error"); button.disabled = false; button.textContent = "Desmontar"; }
+    } catch (err) { showToast(err.message, "error"); button.disabled = false; button.textContent = gameT("play.desmontar"); }
   });
 }
 function invCloseDismantleModal() { document.getElementById("inventory-dismantle-modal")?.remove(); }
 async function invToggleEquipmentLock(equipmentId, locked) {
   try {
     await apiPost("/equipment/lock", { equipmentId, locked });
-    showToast(locked ? "Equipamento trancado." : "Equipamento destrancado.");
+    showToast(locked ? gameT("play.equipamento.trancado") : gameT("play.equipamento.destrancado"));
     await invReloadEquipment();
   } catch (err) { showToast(err.message, "error"); }
 }
@@ -1278,7 +1278,7 @@ async function invSelectAllDismantlable() {
         remainingSlots--;
       }
       if (skippedCount > 0) {
-        showToast(`Limite de ${INVENTORY_DISMANTLE_BATCH_LIMIT} equipamentos por lote atingido. Desmonte a seleção atual e repita para os ${skippedCount} restante(s).`, "error");
+        showToast(gameT("play.dismantle.batch.full", {limit:INVENTORY_DISMANTLE_BATCH_LIMIT,remaining:skippedCount}), "error");
       }
     }
     invRenderEquipment();
@@ -1287,7 +1287,7 @@ async function invSelectAllDismantlable() {
 function invToggleDismantleSelection(equipmentId, selected) {
   if (selected) {
     if (!invSelectedDismantleIds.has(equipmentId) && invSelectedDismantleIds.size >= INVENTORY_DISMANTLE_BATCH_LIMIT) {
-      showToast(`Você pode selecionar no máximo ${INVENTORY_DISMANTLE_BATCH_LIMIT} equipamentos por vez para desmontagem em lote.`, "error");
+      showToast(gameT("play.dismantle.max", {limit:INVENTORY_DISMANTLE_BATCH_LIMIT}), "error");
       invRenderEquipment();
       return;
     }
@@ -1304,8 +1304,8 @@ async function invDismantleSelected() {
   const equipmentIds = [...invSelectedDismantleIds];
   if (!equipmentIds.length) return;
   const confirmed = await showConfirm(
-    `Desmontar ${equipmentIds.length} equipamento(s) selecionado(s)? Esta ação não pode ser desfeita.`,
-    { title: "Desmontagem em lote", confirmText: "Desmontar", danger: true }
+    gameT("play.dismantle.confirm", {count:equipmentIds.length}),
+    { title: gameT("play.desmontagem.em.lote"), confirmText: gameT("play.desmontar"), danger: true }
   );
   if (!confirmed) return;
   const button = document.getElementById("inventory-dismantle-batch-button");
@@ -1314,7 +1314,7 @@ async function invDismantleSelected() {
     const result = await apiPost("/equipment/dismantle/batch", { equipmentIds });
     invSelectedDismantleIds.clear();
     const summary = Object.entries(result.coresGranted || {}).map(([code, quantity]) => `${quantity}x ${invEnhancementCoreLabel(code)}`).join(", ");
-    showToast(`Desmontagem concluída: ${summary || `${result.dismantledCount} equipamento(s)`}.`);
+    showToast(gameT("play.dismantle.done", {summary:summary||gameT("play.equipment.count",{count:result.dismantledCount})}));
     await Promise.all([invReloadEquipment(), invReloadItems()]);
   } catch (err) { showToast(err.message, "error"); if (button) { button.disabled = false; button.textContent = "Desmontar selecionados"; } }
 }
@@ -1330,21 +1330,21 @@ function invRenderEquipment() {
   );
 
   if (equipments.length === 0) {
-    const emptyMessage = page.totalElements === 0 ? "Nenhum equipamento no inventário." : "Nenhum equipamento encontrado com os filtros atuais.";
-    content.innerHTML = `<div class="inventory-empty-state"><span class="inventory-empty-icon" aria-hidden="true">⚔</span><p>${emptyMessage}</p><span>Tente ajustar a busca, raridade, slot ou ordenação.</span></div>`;
+    const emptyMessage = page.totalElements === 0 ? gameT("play.nenhum.equipamento.no.inventario") : gameT("play.nenhum.equipamento.encontrado.com.os.filtros.atuais");
+    content.innerHTML = `<div class="inventory-empty-state"><span class="inventory-empty-icon" aria-hidden="true">⚔</span><p>${emptyMessage}</p><span data-i18n="play.tente.ajustar.a.busca.raridade.slot.ou.ordenacao">${escapeHtml(gameT("play.tente.ajustar.a.busca.raridade.slot.ou.ordenacao"))}</span></div>`;
     return;
   }
 
   const eligibleOnPage = equipments.filter(eq => !eq.equipped && !eq.locked && Number(eq.tier) < 10);
   const allPageSelected = eligibleOnPage.length > 0 && eligibleOnPage.every(eq => invSelectedDismantleIds.has(eq.id));
-  const dismantleToolbar = `<div class="inventory-bulk-toolbar"><div><p class="text-xs uppercase tracking-wider text-orange-300 font-bold">Desmontagem em lote</p><p class="text-xs text-slate-500 mt-1">Selecione equipamentos destrancados para converter vários de uma vez (máx. ${INVENTORY_DISMANTLE_BATCH_LIMIT} por lote).</p></div><div class="flex gap-2"><button class="btn-sm inventory-action-enhance" onclick="invSelectAllDismantlable()">${allPageSelected ? "Limpar seleção" : "Selecionar todos"}</button><button id="inventory-dismantle-batch-button" class="btn-sm inventory-action-dismantle" onclick="invDismantleSelected()" ${invSelectedDismantleIds.size === 0 ? "disabled" : ""}>Desmontar selecionados (<span id="inventory-dismantle-selected-count">${invSelectedDismantleIds.size}</span>/${INVENTORY_DISMANTLE_BATCH_LIMIT})</button></div></div>`;
+  const dismantleToolbar = `<div class="inventory-bulk-toolbar"><div><p class="text-xs uppercase tracking-wider text-orange-300 font-bold" data-i18n="play.desmontagem.em.lote">${escapeHtml(gameT("play.desmontagem.em.lote"))}</p><p class="text-xs text-slate-500 mt-1">${escapeHtml(gameT("play.dismantle.help", {limit:INVENTORY_DISMANTLE_BATCH_LIMIT}))}</p></div><div class="flex gap-2"><button class="btn-sm inventory-action-enhance" onclick="invSelectAllDismantlable()">${allPageSelected ? gameT("play.limpar.selecao") : gameT("play.selecionar.todos")}</button><button id="inventory-dismantle-batch-button" class="btn-sm inventory-action-dismantle" onclick="invDismantleSelected()" ${invSelectedDismantleIds.size === 0 ? "disabled" : ""}>${escapeHtml(gameT("play.dismantle.selected"))} (<span id="inventory-dismantle-selected-count">${invSelectedDismantleIds.size}</span>/${INVENTORY_DISMANTLE_BATCH_LIMIT})</button></div></div>`;
   content.innerHTML = dismantleToolbar + equipments.map(eq => {
     const slotEmoji = { WEAPON: "⚔️", ARMOR: "🛡️", ACCESSORY: "💍" };
-    const slotName = { WEAPON: "Arma", ARMOR: "Armadura", ACCESSORY: "Acessório" };
+    const slotName = { WEAPON: "Arma", ARMOR: "Armadura", ACCESSORY: gameT("play.acessorio") };
     const emoji = slotEmoji[eq.slot] || "⚔️";
     const refLabel = eq.refinementLevel > 0 ? ` +${eq.refinementLevel}` : "";
     const ascensionLevel = Number(eq.ascensionLevel) || 0;
-    const ascensionLabel = ascensionLevel > 0 ? `<span class="badge badge-legendary">Ascensão ${ascensionLevel}</span>` : "";
+    const ascensionLabel = ascensionLevel > 0 ? `<span class="badge badge-legendary">${escapeHtml(gameT("play.ascension.value", {level:ascensionLevel}))}</span>` : "";
     const lockLabel = eq.locked ? '<span class="badge badge-rare">Trancado</span>' : '';
     const canAscend = !eq.equipped && ascensionLevel < 3 && Number(eq.refinementLevel) >= 11;
 
@@ -1359,7 +1359,7 @@ function invRenderEquipment() {
         <div class="inventory-equipment-body">
           <div class="inventory-equipment-heading">
             <p class="inventory-item-name" title="${escapeAttr(`${eq.name}${refLabel}`)}" aria-label="${escapeAttr(`${eq.name}${refLabel}`)}">${escapeHtml(eq.name)}${refLabel}</p>
-            ${eq.equipped ? '<span class="badge badge-success">Equipado</span>' : `<span class="inventory-equipment-state">Disponível</span>${lockLabel}`}
+            ${eq.equipped ? '<span class="badge badge-success">Equipado</span>' : `<span class="inventory-equipment-state" data-i18n="play.disponivel">${escapeHtml(gameT("play.disponivel"))}</span>${lockLabel}`}
           </div>
           <div class="inventory-equipment-meta">
             ${eq.setCode ? `<span class="badge badge-${invSetBadge(eq.setCode)}">${escapeHtml(invSetLabel(eq.setCode))}</span>` : ''}
@@ -1371,13 +1371,13 @@ function invRenderEquipment() {
         </div>
         <div class="inventory-item-action inventory-equipment-action">
           ${eq.equipped ? `
-            <button class="btn-sm inventory-action-danger" onclick="invUnequip('${eq.id}')">Desequipar</button>
+            <button class="btn-sm inventory-action-danger" onclick="invUnequip('${eq.id}')" data-i18n="play.desequipar">${escapeHtml(gameT("play.desequipar"))}</button>
           ` : `
-            <button class="btn-sm btn-primary" onclick="invEquip('${eq.id}')">Equipar</button>
-            ${canAscend ? `<button class="btn-sm inventory-action-ascend" onclick="invOpenAscensionPreview('${eq.id}')">Ascender</button>` : ''}
-            ${!eq.locked && Number(eq.tier) < 10 ? `<button class="btn-sm inventory-action-enhance" onclick="invOpenEnhancementModal('${eq.id}')">Aprimorar</button><button class="btn-sm inventory-action-dismantle" onclick="invOpenDismantleModal('${eq.id}')">Desmontar</button>` : ''}
+            <button class="btn-sm btn-primary" onclick="invEquip('${eq.id}')" data-i18n="play.equipar">${escapeHtml(gameT("play.equipar"))}</button>
+            ${canAscend ? `<button class="btn-sm inventory-action-ascend" onclick="invOpenAscensionPreview('${eq.id}')" data-i18n="play.ascender">${escapeHtml(gameT("play.ascender"))}</button>` : ''}
+            ${!eq.locked && Number(eq.tier) < 10 ? `<button class="btn-sm inventory-action-enhance" onclick="invOpenEnhancementModal('${eq.id}')" data-i18n="play.aprimorar">${escapeHtml(gameT("play.aprimorar"))}</button><button class="btn-sm inventory-action-dismantle" onclick="invOpenDismantleModal('${eq.id}')" data-i18n="play.desmontar">${escapeHtml(gameT("play.desmontar"))}</button>` : ''}
             <button class="btn-sm inventory-action-lock" onclick="invToggleEquipmentLock('${eq.id}', ${!eq.locked})">${eq.locked ? "Destrancar" : "Trancar"}</button>
-            ${!eq.locked && Number(eq.tier) < 10 ? `<label class="inventory-dismantle-check" title="Selecionar para desmontagem"><input type="checkbox" ${invSelectedDismantleIds.has(eq.id) ? "checked" : ""} onchange="invToggleDismantleSelection('${eq.id}', this.checked)"> Lote</label>` : ''}
+            ${!eq.locked && Number(eq.tier) < 10 ? `<label class="inventory-dismantle-check" title="${escapeAttr(gameT("play.selecionar.para.desmontagem"))}"><input type="checkbox" ${invSelectedDismantleIds.has(eq.id) ? "checked" : ""} onchange="invToggleDismantleSelection('${eq.id}', this.checked)"> Lote</label>` : ''}
           `}
         </div>
       </article>
@@ -1388,7 +1388,7 @@ function invRenderEquipment() {
 async function invEquip(equipmentId) {
   try {
     await apiPost("/equipment/equip", { equipmentId: equipmentId });
-    showToast("Equipamento equipado!");
+    showToast(gameT("play.equipamento.equipado"));
     await invReloadEquipment();
   } catch (err) {
     showToast(err.message, "error");
@@ -1398,7 +1398,7 @@ async function invEquip(equipmentId) {
 async function invUnequip(equipmentId) {
   try {
     await apiPost("/equipment/unequip", { equipmentId: equipmentId });
-    showToast("Equipamento removido!");
+    showToast(gameT("play.equipamento.removido"));
     await invReloadEquipment();
     if (typeof renderDashboardPage === "function") renderDashboardPage();
   } catch (err) {
@@ -1416,7 +1416,7 @@ async function invOpenAscensionPreview(equipmentId) {
 }
 
 function invFormatNumber(value) {
-  return Number(value || 0).toLocaleString("pt-BR");
+  return Number(value || 0).toLocaleString(getGameLocale());
 }
 
 function invRenderAscensionPreview(preview) {
@@ -1427,18 +1427,18 @@ function invRenderAscensionPreview(preview) {
   const ascensionBonus = { 1: "+30%", 2: "+50%", 3: "+100%" }[preview.nextAscensionLevel] || "";
   const statRow = (label, before, after, color) => `<div class="flex items-center justify-between rounded-lg bg-slate-900/70 px-3 py-2"><span class="text-xs text-slate-400">${label}</span><span class="text-sm font-bold"><span class="${color}">${invFormatNumber(before)}</span><span class="text-slate-500 mx-2">→</span><span class="text-emerald-300">${invFormatNumber(after)}</span></span></div>`;
   const costRow = (label, current, required) => `<div class="flex items-center justify-between text-sm"><span class="text-slate-400">${label}</span><span class="font-bold ${current >= required ? "text-emerald-300" : "text-red-300"}">${invFormatNumber(current)} / ${invFormatNumber(required)}</span></div>`;
-  const restriction = preview.restrictionMessage ? `<div class="rounded-lg border border-red-900/70 bg-red-950/30 px-3 py-2 text-xs text-red-300">${escapeHtml(preview.restrictionMessage)}</div>` : `<div class="rounded-lg border border-emerald-900/70 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300">Todos os requisitos foram atendidos.</div>`;
+  const restriction = preview.restrictionMessage ? `<div class="rounded-lg border border-red-900/70 bg-red-950/30 px-3 py-2 text-xs text-red-300">${escapeHtml(preview.restrictionMessage)}</div>` : `<div class="rounded-lg border border-emerald-900/70 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300" data-i18n="play.todos.os.requisitos.foram.atendidos">${escapeHtml(gameT("play.todos.os.requisitos.foram.atendidos"))}</div>`;
   overlay.innerHTML = `
     <div class="card w-full max-w-md max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
       <div class="flex items-start justify-between gap-3 mb-4">
-        <div><p class="text-xs uppercase tracking-wider text-amber-400 font-bold">Evolução de equipamento</p><h3 class="font-bold text-lg">Preview da Ascensão ${preview.nextAscensionLevel}</h3><p class="text-xs text-slate-400 mt-1">${escapeHtml(preview.equipment.name)} +${preview.equipment.refinementLevel} <span class="text-amber-300">(${ascensionBonus} atributos)</span></p></div>
-        <button class="text-slate-400 text-2xl leading-none" aria-label="Fechar" onclick="invCloseAscensionPreview()">&times;</button>
+        <div><p class="text-xs uppercase tracking-wider text-amber-400 font-bold" data-i18n="play.evolucao.de.equipamento">${escapeHtml(gameT("play.evolucao.de.equipamento"))}</p><h3 class="font-bold text-lg">${escapeHtml(gameT("play.ascension.preview", {level:preview.nextAscensionLevel}))}</h3><p class="text-xs text-slate-400 mt-1">${escapeHtml(preview.equipment.name)} +${preview.equipment.refinementLevel} <span class="text-amber-300">${escapeHtml(gameT("play.ascension.stats", {value:ascensionBonus}))}</span></p></div>
+        <button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseAscensionPreview()">&times;</button>
       </div>
-      <div class="rounded-xl border border-amber-900/60 bg-amber-950/20 p-3 mb-4"><p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Status do equipamento</p><div class="grid grid-cols-2 gap-2 text-center"><div class="rounded-lg bg-slate-900/70 p-2"><p class="text-[10px] text-slate-500">Atual</p><p class="font-black text-lg">Ascensão ${preview.equipment.ascensionLevel || 0}</p><p class="text-xs text-slate-400">${preview.equipment.refinementLevel >= preview.requiredRefinementLevel ? "Refinamento máximo" : `Refinamento +${preview.equipment.refinementLevel}`}</p></div><div class="rounded-lg bg-amber-900/30 p-2"><p class="text-[10px] text-amber-300">Depois</p><p class="font-black text-lg text-amber-200">Ascensão ${preview.nextAscensionLevel}</p><p class="text-xs text-slate-400">Mesmo cap de refinamento</p></div></div></div>
-      <div class="mb-4"><p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Atributos efetivos</p><div class="flex flex-col gap-2">${statRow("HP", preview.beforeHp, preview.afterHp, "text-red-300")}${statRow("ATK", preview.beforeAttack, preview.afterAttack, "text-orange-300")}${statRow("DEF", preview.beforeDefense, preview.afterDefense, "text-blue-300")}</div></div>
-      <div class="mb-4"><p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Custos e requisitos</p><div class="rounded-lg border border-slate-700 bg-slate-950/50 p-3 flex flex-col gap-2">${costRow("Núcleos de Ascensão", preview.currentCores, preview.coreCost)}${costRow("Bits", preview.currentBits, preview.bitsCost)}<div class="text-[11px] text-slate-500 pt-1">Refinamento necessário: +${preview.requiredRefinementLevel}</div></div></div>
+      <div class="rounded-xl border border-amber-900/60 bg-amber-950/20 p-3 mb-4"><p class="text-xs uppercase tracking-wider text-slate-500 mb-2" data-i18n="play.status.do.equipamento">${escapeHtml(gameT("play.status.do.equipamento"))}</p><div class="grid grid-cols-2 gap-2 text-center"><div class="rounded-lg bg-slate-900/70 p-2"><p class="text-[10px] text-slate-500" data-i18n="play.atual">${escapeHtml(gameT("play.atual"))}</p><p class="font-black text-lg">${escapeHtml(gameT("play.ascension.value",{level:preview.equipment.ascensionLevel||0}))}</p><p class="text-xs text-slate-400">${preview.equipment.refinementLevel >= preview.requiredRefinementLevel ? gameT("play.refinamento.maximo") : gameT("play.refinement.value", {level:preview.equipment.refinementLevel})}</p></div><div class="rounded-lg bg-amber-900/30 p-2"><p class="text-[10px] text-amber-300" data-i18n="play.depois">${escapeHtml(gameT("play.depois"))}</p><p class="font-black text-lg text-amber-200">${escapeHtml(gameT("play.ascension.value",{level:preview.nextAscensionLevel}))}</p><p class="text-xs text-slate-400" data-i18n="play.mesmo.cap.de.refinamento">${escapeHtml(gameT("play.mesmo.cap.de.refinamento"))}</p></div></div></div>
+      <div class="mb-4"><p class="text-xs uppercase tracking-wider text-slate-500 mb-2" data-i18n="play.atributos.efetivos">${escapeHtml(gameT("play.atributos.efetivos"))}</p><div class="flex flex-col gap-2">${statRow("HP", preview.beforeHp, preview.afterHp, "text-red-300")}${statRow("ATK", preview.beforeAttack, preview.afterAttack, "text-orange-300")}${statRow("DEF", preview.beforeDefense, preview.afterDefense, "text-blue-300")}</div></div>
+      <div class="mb-4"><p class="text-xs uppercase tracking-wider text-slate-500 mb-2" data-i18n="play.custos.e.requisitos">${escapeHtml(gameT("play.custos.e.requisitos"))}</p><div class="rounded-lg border border-slate-700 bg-slate-950/50 p-3 flex flex-col gap-2">${costRow(gameT("play.nucleos.de.ascensao"), preview.currentCores, preview.coreCost)}${costRow("Bits", preview.currentBits, preview.bitsCost)}<div class="text-[11px] text-slate-500 pt-1">${escapeHtml(gameT("play.refinement.required", {level:preview.requiredRefinementLevel}))}</div></div></div>
       ${restriction}
-      <div class="flex gap-2 mt-4"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:0.65rem" onclick="invCloseAscensionPreview()">Fechar</button><button id="inventory-ascend-submit" class="btn-sm flex-1" style="background:${preview.canAscend ? "#854d0e" : "#334155"};color:${preview.canAscend ? "#fde68a" : "#64748b"};padding:0.65rem" ${preview.canAscend ? `onclick="invSubmitAscension('${preview.equipment.id}', ${preview.nextAscensionLevel})"` : "disabled"}>Realizar Ascensão</button></div>
+      <div class="flex gap-2 mt-4"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:0.65rem" onclick="invCloseAscensionPreview()" data-i18n="play.fechar">${escapeHtml(gameT("play.fechar"))}</button><button id="inventory-ascend-submit" class="btn-sm flex-1" style="background:${preview.canAscend ? "#854d0e" : "#334155"};color:${preview.canAscend ? "#fde68a" : "#64748b"};padding:0.65rem" ${preview.canAscend ? `onclick="invSubmitAscension('${preview.equipment.id}', ${preview.nextAscensionLevel})"` : "disabled"} data-i18n="play.realizar.ascensao">${escapeHtml(gameT("play.realizar.ascensao"))}</button></div>
     </div>`;
   overlay.onclick = event => { if (event.target === overlay) invCloseAscensionPreview(); };
   document.body.appendChild(overlay);
@@ -1454,11 +1454,11 @@ async function invSubmitAscension(equipmentId, targetLevel) {
   try {
     const result = await apiPost("/equipment/ascend", { equipmentId });
     invCloseAscensionPreview();
-    showToast(result.message || `Ascensão ${targetLevel} realizada!`);
+    showToast(result.message || gameT("play.ascension.done", {level:targetLevel}));
     await invReloadEquipment();
   } catch (err) {
     showToast(err.message, "error");
-    if (button) { button.disabled = false; button.textContent = "Realizar Ascensão"; }
+    if (button) { button.disabled = false; button.textContent = gameT("play.realizar.ascensao"); }
   }
 }
 

@@ -29,27 +29,27 @@ async function renderStoragePage() {
     <div class="page-container storage-page">
       <header class="progression-page-header storage-page-header">
         <div class="storage-page-heading">
-          <button type="button" class="storage-back-button" onclick="navigateTo('dashboard')"><span aria-hidden="true">←</span> Voltar para a Home</button>
-          <p class="progression-eyebrow progression-eyebrow-cyan">Gestão de Digimons</p>
-          <h2 class="progression-page-title">Armazém Digimon</h2>
-          <p class="progression-page-subtitle">Organize sua coleção, proteja seus favoritos e transforme duplicatas em Dados Digitais.</p>
+          <button type="button" class="storage-back-button" onclick="navigateTo('dashboard')"><span aria-hidden="true">←</span> ${escapeHtml(gameT("play.voltar.para.a.home"))}</button>
+          <p class="progression-eyebrow progression-eyebrow-cyan" data-i18n="play.gestao.de.digimons">${escapeHtml(gameT("play.gestao.de.digimons"))}</p>
+          <h2 class="progression-page-title" data-i18n="play.armazem.digimon">${escapeHtml(gameT("play.armazem.digimon"))}</h2>
+          <p class="progression-page-subtitle" data-i18n="play.organize.sua.colecao.proteja.seus.favoritos.e.transforme.duplicatas.em.d">${escapeHtml(gameT("play.organize.sua.colecao.proteja.seus.favoritos.e.transforme.duplicatas.em.d"))}</p>
         </div>
         <div class="storage-header-tools">
-          <button id="storage-config-btn" type="button" class="storage-config-button" aria-expanded="false"><span aria-hidden="true">⚙</span> Filtros</button>
+          <button id="storage-config-btn" type="button" class="storage-config-button" aria-expanded="false"><span aria-hidden="true">⚙</span> ${escapeHtml(gameT("play.filtros"))}</button>
           <div class="storage-header-emblem" aria-hidden="true">▦</div>
         </div>
       </header>
 
       <section class="progression-hero progression-hero-cyan storage-hero mb-4">
         <div class="progression-hero-topline">
-          <span class="progression-hero-kicker">Coleção do jogador</span>
-          <span class="progression-hero-status">Armazém ativo</span>
+          <span class="progression-hero-kicker" data-i18n="play.colecao.do.jogador">${escapeHtml(gameT("play.colecao.do.jogador"))}</span>
+          <span class="progression-hero-status" data-i18n="play.armazem.ativo">${escapeHtml(gameT("play.armazem.ativo"))}</span>
         </div>
         <div class="flex items-center gap-3">
           <div class="progression-hero-visual storage-hero-visual" aria-hidden="true">◈</div>
           <div class="min-w-0">
-            <h3 class="progression-panel-title">Seu próximo parceiro começa aqui</h3>
-            <p class="storage-hero-copy">Pesquise sua coleção, mantenha os Digimons importantes protegidos e recupere um parceiro quando precisar.</p>
+            <h3 class="progression-panel-title" data-i18n="play.seu.proximo.parceiro.comeca.aqui">${escapeHtml(gameT("play.seu.proximo.parceiro.comeca.aqui"))}</h3>
+            <p class="storage-hero-copy" data-i18n="play.pesquise.sua.colecao.mantenha.os.digimons.importantes.protegidos.e.recup">${escapeHtml(gameT("play.pesquise.sua.colecao.mantenha.os.digimons.importantes.protegidos.e.recup"))}</p>
           </div>
         </div>
       </section>
@@ -57,8 +57,8 @@ async function renderStoragePage() {
       <div class="storage-workspace">
         <aside class="storage-control-rail">
           <div class="storage-control-heading">
-            <span class="progression-eyebrow progression-eyebrow-cyan">Visão geral</span>
-            <p>Capacidade, recursos e filtros da coleção.</p>
+            <span class="progression-eyebrow progression-eyebrow-cyan" data-i18n="play.visao.geral">${escapeHtml(gameT("play.visao.geral"))}</span>
+            <p data-i18n="play.capacidade.recursos.e.filtros.da.colecao">${escapeHtml(gameT("play.capacidade.recursos.e.filtros.da.colecao"))}</p>
           </div>
           <div id="storage-info" class="storage-info-grid mb-3"></div>
 
@@ -66,15 +66,15 @@ async function renderStoragePage() {
             <div class="storage-pagination-toggle">
               <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
                 <input id="storage-pagination-enabled" type="checkbox" class="accent-cyan-500" checked>
-                Usar paginação no armazém
+                ${escapeHtml(gameT("play.usar.paginacao.no.armazem"))}
               </label>
-              <p>Desative para exibir todos os Digimons de uma vez.</p>
+              <p data-i18n="play.desative.para.exibir.todos.os.digimons.de.uma.vez">${escapeHtml(gameT("play.desative.para.exibir.todos.os.digimons.de.uma.vez"))}</p>
             </div>
             <div class="grid grid-cols-1 gap-3">
               <label class="text-xs text-slate-400 flex flex-col min-w-0">
-                <span class="storage-filter-label">Estágio</span>
-                <select id="storage-stage-filter" class="input mt-1" aria-label="Filtrar por estágio">
-                  <option value="ALL">Todos os estágios</option>
+                <span class="storage-filter-label" data-i18n="play.estagio">${escapeHtml(gameT("play.estagio"))}</span>
+                <select id="storage-stage-filter" class="input mt-1" aria-label="${escapeAttr(gameT("play.filtrar.por.estagio"))}" data-i18n-aria="play.filtrar.por.estagio">
+                  <option value="ALL" data-i18n="play.todos.os.estagios">${escapeHtml(gameT("play.todos.os.estagios"))}</option>
                   <option value="MEGA">Mega</option>
                   <option value="ULTIMATE">Ultimate</option>
                   <option value="CHAMPION">Champion</option>
@@ -84,9 +84,9 @@ async function renderStoragePage() {
                 </select>
               </label>
               <label class="text-xs text-slate-400 flex flex-col min-w-0">
-                <span class="storage-filter-label">Raridade</span>
-                <select id="storage-rarity-filter" class="input mt-1" aria-label="Filtrar por raridade">
-                  <option value="ALL">Todas as raridades</option>
+                <span class="storage-filter-label" data-i18n="play.raridade">${escapeHtml(gameT("play.raridade"))}</span>
+                <select id="storage-rarity-filter" class="input mt-1" aria-label="${escapeAttr(gameT("play.filtrar.por.raridade"))}" data-i18n-aria="play.filtrar.por.raridade">
+                  <option value="ALL" data-i18n="play.todas.as.raridades">${escapeHtml(gameT("play.todas.as.raridades"))}</option>
                   <option value="LEGENDARY">${formatRarity("LEGENDARY")}</option>
                   <option value="EPIC">${formatRarity("EPIC")}</option>
                   <option value="RARE">${formatRarity("RARE")}</option>
@@ -94,16 +94,16 @@ async function renderStoragePage() {
                 </select>
               </label>
               <label class="text-xs text-slate-400 flex flex-col min-w-0">
-                <span class="storage-filter-label">Ordenar por</span>
-                <select id="storage-sort" class="input mt-1" aria-label="Ordenar Armazém Digimon">
-                  <option value="level-desc">Nível: maior para menor</option>
-                  <option value="level-asc">Nível: menor para maior</option>
-                  <option value="stage-desc">Estágio: maior para menor</option>
-                  <option value="stage-asc">Estágio: menor para maior</option>
-                  <option value="rarity-desc">Raridade: maior para menor</option>
-                  <option value="rarity-asc">Raridade: menor para maior</option>
-                  <option value="name-asc">Nome: A–Z</option>
-                  <option value="name-desc">Nome: Z–A</option>
+                <span class="storage-filter-label" data-i18n="play.ordenar.por">${escapeHtml(gameT("play.ordenar.por"))}</span>
+                <select id="storage-sort" class="input mt-1" aria-label="${escapeAttr(gameT("play.storage.ordenar.armazem.digimon"))}" data-i18n-aria="play.storage.ordenar.armazem.digimon">
+                  <option value="level-desc" data-i18n="play.nivel.maior.para.menor">${escapeHtml(gameT("play.nivel.maior.para.menor"))}</option>
+                  <option value="level-asc" data-i18n="play.nivel.menor.para.maior">${escapeHtml(gameT("play.nivel.menor.para.maior"))}</option>
+                  <option value="stage-desc" data-i18n="play.estagio.maior.para.menor">${escapeHtml(gameT("play.estagio.maior.para.menor"))}</option>
+                  <option value="stage-asc" data-i18n="play.estagio.menor.para.maior">${escapeHtml(gameT("play.estagio.menor.para.maior"))}</option>
+                  <option value="rarity-desc" data-i18n="play.raridade.maior.para.menor">${escapeHtml(gameT("play.raridade.maior.para.menor"))}</option>
+                  <option value="rarity-asc" data-i18n="play.raridade.menor.para.maior">${escapeHtml(gameT("play.raridade.menor.para.maior"))}</option>
+                  <option value="name-asc" data-i18n="play.nome.a.z">${escapeHtml(gameT("play.nome.a.z"))}</option>
+                  <option value="name-desc" data-i18n="play.nome.z.a">${escapeHtml(gameT("play.nome.z.a"))}</option>
                 </select>
               </label>
             </div>
@@ -118,21 +118,21 @@ async function renderStoragePage() {
               class="input storage-search-input flex-1"
               type="search"
               value="${escapeHtml(storageFilterState.search)}"
-              placeholder="Pesquisar Digimon por nome, estágio ou raridade..."
-              aria-label="Pesquisar Digimon no Armazém Digimon"
+              placeholder="${escapeAttr(gameT("play.storage.pesquisar.digimon.por.nome.estagio.ou.raridade"))}" data-i18n-placeholder="play.storage.pesquisar.digimon.por.nome.estagio.ou.raridade"
+              aria-label="${escapeAttr(gameT("play.storage.pesquisar.digimon.no.armazem.digimon"))}" data-i18n-aria="play.storage.pesquisar.digimon.no.armazem.digimon"
             />
             <div>
-              <button type="submit" class="storage-search-button">Buscar</button>
-              <button id="storage-clear-search" type="button" class="storage-clear-button">Limpar</button>
+              <button type="submit" class="storage-search-button" data-i18n="play.buscar">${escapeHtml(gameT("play.buscar"))}</button>
+              <button id="storage-clear-search" type="button" class="storage-clear-button" data-i18n="play.limpar">${escapeHtml(gameT("play.limpar"))}</button>
             </div>
           </form>
 
           <div class="storage-list-heading">
             <div>
-              <p class="storage-list-title">Digimons armazenados</p>
-              <p id="storage-filter-summary" class="storage-list-summary">Carregando armazém...</p>
+              <p class="storage-list-title" data-i18n="play.digimons.armazenados">${escapeHtml(gameT("play.digimons.armazenados"))}</p>
+              <p id="storage-filter-summary" class="storage-list-summary" data-i18n="play.carregando.armazem">${escapeHtml(gameT("play.carregando.armazem"))}</p>
             </div>
-            <span id="storage-list-state" class="storage-list-state">Filtros rápidos</span>
+            <span id="storage-list-state" class="storage-list-state" data-i18n="play.filtros.rapidos">${escapeHtml(gameT("play.filtros.rapidos"))}</span>
           </div>
 
           <div id="storage-bulk-actions" class="mb-3"></div>
@@ -210,15 +210,15 @@ async function renderStoragePage() {
       <div class="storage-stat-card">
         <span class="storage-stat-icon" aria-hidden="true">▦</span>
         <div>
-          <p class="storage-stat-label">Slots ocupados</p>
+          <p class="storage-stat-label" data-i18n="play.slots.ocupados">${escapeHtml(gameT("play.slots.ocupados"))}</p>
           <p class="storage-stat-value ${slotInfo.storedDigimons >= slotInfo.maxStorageSlots ? "storage-stat-value-danger" : ""}">${slotInfo.storedDigimons}/${slotInfo.maxStorageSlots}</p>
         </div>
       </div>
       <div class="storage-stat-card storage-stat-card-data">
         <span class="storage-stat-icon" aria-hidden="true">✦</span>
         <div>
-          <p class="storage-stat-label">Dados Digitais</p>
-          <p class="storage-stat-value">${Number(dashboard.digitalData || 0).toLocaleString()}</p>
+          <p class="storage-stat-label" data-i18n="play.dados.digitais.fb1bb5">${escapeHtml(gameT("play.dados.digitais.fb1bb5"))}</p>
+          <p class="storage-stat-value">${Number(dashboard.digitalData || 0).toLocaleString(getGameLocale())}</p>
         </div>
       </div>
     `;
@@ -227,7 +227,7 @@ async function renderStoragePage() {
     storageUpdateBulkActions();
   } catch (err) {
       document.getElementById("storage-list").innerHTML = `
-      <div class="storage-empty-state storage-empty-state-error"><p>Não foi possível carregar o armazém.</p><span>${escapeHtml(err.message)}</span></div>
+      <div class="storage-empty-state storage-empty-state-error"><p data-i18n="play.nao.foi.possivel.carregar.o.armazem">${escapeHtml(gameT("play.nao.foi.possivel.carregar.o.armazem"))}</p><span>${escapeHtml(err.message)}</span></div>
     `;
   }
 }
@@ -241,7 +241,7 @@ function storageToggleConfig() {
   panel.classList.toggle("hidden", !storageFilterState.open);
   button.setAttribute("aria-expanded", String(storageFilterState.open));
   const state = document.getElementById("storage-list-state");
-  if (state) state.textContent = storageFilterState.open ? "Filtros visíveis" : "Filtros rápidos";
+  if (state) state.textContent = storageFilterState.open ? gameT("play.filtros.visiveis") : gameT("play.filtros.rapidos");
 }
 
 function storageSubmitSearch(event) {
@@ -280,14 +280,14 @@ function storageRenderList() {
   const summary = document.getElementById("storage-filter-summary");
   if (summary) {
     summary.textContent = filtered.length === 0
-      ? "Nenhum Digimon encontrado."
+      ? gameT("play.storage.nenhum.digimon.encontrado")
       : playerPaginationEnabled
-        ? `Exibindo ${pageStart + 1}-${Math.min(pageStart + STORAGE_PAGE_SIZE, filtered.length)} de ${filtered.length} Digimon${filtered.length === 1 ? "" : "s"}.`
-        : `Exibindo todos os ${filtered.length} Digimon${filtered.length === 1 ? "" : "s"}.`;
+        ? gameT("play.storage.summary", {from:pageStart+1,to:Math.min(pageStart+STORAGE_PAGE_SIZE,filtered.length),total:filtered.length})
+        : gameT("play.storage.all", {count:filtered.length});
   }
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div class="storage-empty-state"><span class="storage-empty-icon" aria-hidden="true">◈</span><p>${storageDigimons.length === 0 ? "Armazém Digimon vazio" : "Nenhum Digimon corresponde aos filtros atuais."}</p><span>${storageDigimons.length === 0 ? "Quando um Digimon for armazenado, ele aparecerá aqui." : "Tente ajustar a busca ou os filtros da coleção."}</span></div>`;
+    container.innerHTML = `<div class="storage-empty-state"><span class="storage-empty-icon" aria-hidden="true">◈</span><p>${storageDigimons.length === 0 ? gameT("play.storage.armazem.digimon.vazio") : gameT("play.storage.nenhum.digimon.corresponde.aos.filtros.atuais")}</p><span>${storageDigimons.length === 0 ? gameT("play.storage.quando.um.digimon.for.armazenado.ele.aparecera.aqui") : gameT("play.storage.tente.ajustar.a.busca.ou.os.filtros.da.colecao")}</span></div>`;
     storageRenderPagination(0, 1);
     storageUpdateBulkActions();
     return;
@@ -297,12 +297,12 @@ function storageRenderList() {
     const locked = d.locked === true;
     const inTeam = storageTeamMemberIds.has(String(d.id));
     const canSacrifice = storageCanSacrifice(d);
-    const sacrificeBlock = inTeam ? "Remova o Digimon do time para sacrificá-lo" : "Protegido contra sacrifício";
+    const sacrificeBlock = inTeam ? gameT("play.storage.remova.o.digimon.do.time.para.sacrifica.lo") : gameT("play.storage.protegido.contra.sacrificio");
     const registered = storageCollectionEntries.has(`${d.digimonInfoId}:${String(d.rarity || "").toUpperCase()}`);
     const selected = canSacrifice && storageSelectedDigimonIds.has(String(d.id));
     return `
       <article class="storage-digimon-card ${locked ? "storage-digimon-card-locked" : ""}">
-        <label class="storage-selection-control ${!canSacrifice ? "storage-selection-control-locked" : ""}" title="${!canSacrifice ? sacrificeBlock : "Selecionar Digimon para sacrifício"}">
+        <label class="storage-selection-control ${!canSacrifice ? "storage-selection-control-locked" : ""}" title="${!canSacrifice ? sacrificeBlock : gameT("play.storage.selecionar.digimon.para.sacrificio")}">
           <input
             type="checkbox"
             class="storage-sacrifice-checkbox"
@@ -310,28 +310,28 @@ function storageRenderList() {
             ${selected ? "checked" : ""}
             ${!canSacrifice ? "disabled" : ""}
             onchange="storageToggleSelection('${escapeAttr(d.id)}', this.checked)"
-            aria-label="Selecionar ${escapeAttr(d.name || "Digimon")} para sacrifício"
+            aria-label="${escapeAttr(gameT("play.storage.select.name", {name:d.name||"Digimon"}))}"
           />
-          <span class="storage-selection-label">Selecionar</span>
+          <span class="storage-selection-label" data-i18n="play.selecionar">${escapeHtml(gameT("play.selecionar"))}</span>
         </label>
         <div class="storage-digimon-visual-column">
           ${renderDigimonVisual(d.imageUrl, d.stage, "storage-digimon-visual w-16 h-16", "text-4xl")}
-          <button type="button" class="storage-info-button storage-info-button-desktop" onclick="storageOpenInfoModal('${escapeAttr(d.id)}')" aria-label="Ver mais informações de ${escapeAttr(d.name || "Digimon")}">+Info</button>
+          <button type="button" class="storage-info-button storage-info-button-desktop" onclick="storageOpenInfoModal('${escapeAttr(d.id)}')" aria-label="${escapeAttr(gameT("play.storage.info.name", {name:d.name||"Digimon"}))}">+Info</button>
         </div>
         <div class="storage-digimon-body">
           <div class="storage-digimon-heading">
             <p class="storage-digimon-name">${escapeHtml(d.name)}</p>
           </div>
           <div class="storage-digimon-status-row">
-            <span class="storage-collection-badge ${registered ? "storage-collection-badge-registered" : "storage-collection-badge-available"}" title="${registered ? "Esta espécie e raridade já estão registradas na coleção" : "Esta espécie e raridade ainda não estão registradas na coleção"}">${registered ? "✓ Registrado" : "Não registrado"}</span>
-            ${locked ? '<span class="storage-locked-badge" title="Protegido contra sacrifício">🔒 Bloqueado</span>' : ""}
+            <span class="storage-collection-badge ${registered ? "storage-collection-badge-registered" : "storage-collection-badge-available"}" title="${registered ? gameT("play.storage.esta.especie.e.raridade.ja.estao.registradas.na.colecao") : gameT("play.storage.esta.especie.e.raridade.ainda.nao.estao.registradas.na.colecao")}">${registered ? gameT("play.storage.registrado") : gameT("play.storage.nao.registrado")}</span>
+            ${locked ? `<span class="storage-locked-badge" title="${escapeAttr(gameT("play.storage.protegido.contra.sacrificio"))}">🔒 ${escapeHtml(gameT("play.bloqueado"))}</span>` : ""}
           </div>
           <p class="storage-digimon-meta">Lv.${d.level} <span>•</span> ${escapeHtml(d.stage)} <span>•</span> ${formatRarity(d.rarity)} ${renderRarityDieIndicator(d)}</p>
           <p class="storage-digimon-stats"><span>HP ${d.hp}</span><span>ATK ${d.attack}</span><span>DEF ${d.defense}</span></p>
-          <p class="storage-digimon-reward ${!canSacrifice ? "storage-digimon-reward-locked" : ""}">${!canSacrifice ? sacrificeBlock : `Sacrifício: +${calculateDigitalDataPreview(d)} Dados Digitais`}</p>
+          <p class="storage-digimon-reward ${!canSacrifice ? "storage-digimon-reward-locked" : ""}">${!canSacrifice ? sacrificeBlock : gameT("play.sacrifice.reward", {value:calculateDigitalDataPreview(d)})}</p>
         </div>
         <div class="storage-digimon-actions">
-          <button type="button" class="storage-info-button storage-info-button-mobile" onclick="storageOpenInfoModal('${escapeAttr(d.id)}')" aria-label="Ver mais informações de ${escapeAttr(d.name || "Digimon")}">+Info</button>
+          <button type="button" class="storage-info-button storage-info-button-mobile" onclick="storageOpenInfoModal('${escapeAttr(d.id)}')" aria-label="${escapeAttr(gameT("play.storage.info.name", {name:d.name||"Digimon"}))}">+Info</button>
           <button type="button" class="storage-action-button storage-action-lock ${locked ? "storage-action-lock-active" : ""}"
             onclick="storageToggleLock('${escapeAttr(d.id)}')"
             aria-label="${locked ? "Desbloquear" : "Bloquear"} ${escapeAttr(d.name || "Digimon")}">
@@ -339,12 +339,12 @@ function storageRenderList() {
           </button>
           <button type="button" class="storage-action-button storage-action-retrieve"
             onclick="storageRetrieve('${escapeHtml(d.id)}')">
-            <span aria-hidden="true">↗</span><span>Tornar ativo</span>
+            <span aria-hidden="true">↗</span><span data-i18n="play.tornar.ativo">${escapeHtml(gameT("play.tornar.ativo"))}</span>
           </button>
           <button type="button" class="storage-action-button storage-action-danger"
             onclick="storageSacrifice('${escapeHtml(d.id)}', '${encodeURIComponent(d.name || "Digimon")}')"
             ${!canSacrifice ? "disabled" : ""}>
-            <span aria-hidden="true">×</span><span>${inTeam ? "Em time" : locked ? "Bloqueado" : "Sacrificar"}</span>
+            <span aria-hidden="true">×</span><span>${inTeam ? "Em time" : locked ? gameT("play.bloqueado") : gameT("play.sacrifice")}</span>
           </button>
         </div>
       </article>
@@ -365,7 +365,7 @@ function storageOpenInfoModal(digimonId) {
   const experience = Math.max(0, Number(digimon.experience) || 0);
   const xpNeeded = typeof getXpForLevel === "function" ? getXpForLevel(level) : level * 100;
   const xpPercent = level >= 100 || xpNeeded <= 0 ? 100 : Math.min(100, Math.round((experience / xpNeeded) * 100));
-  const formatNumber = value => Number(value || 0).toLocaleString("pt-BR");
+  const formatNumber = value => Number(value || 0).toLocaleString(getGameLocale());
   const stageLabel = typeof formatStage === "function" ? formatStage(digimon.stage) : (digimon.stage || "—");
   const personalityLabel = typeof formatPersonality === "function" ? formatPersonality(digimon.personality) : (digimon.personality || "—");
   const personalityEffect = typeof formatPersonalityEffect === "function" ? formatPersonalityEffect(digimon.personality) : "";
@@ -396,7 +396,7 @@ function storageOpenInfoModal(digimonId) {
     <div class="storage-info-modal" role="document">
       <div class="storage-info-modal-heading">
         <div>
-          <p class="storage-info-modal-kicker">Detalhes do Digimon</p>
+          <p class="storage-info-modal-kicker" data-i18n="play.detalhes.do.digimon">${escapeHtml(gameT("play.detalhes.do.digimon"))}</p>
           <h3 id="storage-info-modal-title" class="storage-info-modal-title">${escapeHtml(digimon.name || "Digimon")}</h3>
         </div>
         <button type="button" class="storage-info-modal-close" onclick="storageCloseInfoModal()" aria-label="Fechar detalhes">&times;</button>
@@ -406,31 +406,31 @@ function storageOpenInfoModal(digimonId) {
         <div class="storage-info-identity-copy">
           <div class="storage-info-badges">
             <span class="badge badge-${String(digimon.rarity || "common").toLowerCase()}">${escapeHtml(formatRarity(digimon.rarity))}</span>
-            <span class="storage-collection-badge ${registered ? "storage-collection-badge-registered" : "storage-collection-badge-available"}">${registered ? "✓ Registrado" : "Não registrado"}</span>
+            <span class="storage-collection-badge ${registered ? "storage-collection-badge-registered" : "storage-collection-badge-available"}">${registered ? gameT("play.storage.registrado") : gameT("play.storage.nao.registrado")}</span>
             ${digimon.locked ? '<span class="storage-locked-badge">🔒 Bloqueado</span>' : ""}
           </div>
           <p class="storage-info-identity-meta">Lv.${level} <span>•</span> ${escapeHtml(stageLabel)}</p>
-          <p class="storage-info-identity-note">${digimon.rarityChangedByDie ? "Raridade alterada pelo Dado de Raridade." : "Digimon armazenado na sua coleção."}</p>
+          <p class="storage-info-identity-note">${digimon.rarityChangedByDie ? gameT("play.storage.raridade.alterada.pelo.dado.de.raridade") : gameT("play.storage.digimon.armazenado.na.sua.colecao")}</p>
         </div>
       </div>
       <section class="storage-info-section" aria-labelledby="storage-info-progress-title">
-        <div class="storage-info-section-heading"><h4 id="storage-info-progress-title">Progressão</h4><span>${level >= 100 ? "Nível máximo" : `${formatNumber(experience)} / ${formatNumber(xpNeeded)} XP`}</span></div>
-        <div class="storage-info-progress-track" role="progressbar" aria-valuenow="${xpPercent}" aria-valuemin="0" aria-valuemax="100" aria-label="${xpPercent}% da experiência para o próximo nível"><span style="width:${xpPercent}%"></span></div>
-        <div class="storage-info-progress-meta"><span>${xpPercent}% para o próximo nível</span><span>${formatNumber(digimon.rebirthCount)} renascimento${Number(digimon.rebirthCount) === 1 ? "" : "s"}</span></div>
+        <div class="storage-info-section-heading"><h4 id="storage-info-progress-title" data-i18n="play.progressao">${escapeHtml(gameT("play.progressao"))}</h4><span>${level >= 100 ? gameT("play.nivel.maximo") : `${formatNumber(experience)} / ${formatNumber(xpNeeded)} XP`}</span></div>
+        <div class="storage-info-progress-track" role="progressbar" aria-valuenow="${xpPercent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeAttr(gameT("play.xp.progress",{percent:xpPercent}))}"><span style="width:${xpPercent}%"></span></div>
+        <div class="storage-info-progress-meta"><span>${escapeHtml(gameT("play.xp.short", {percent:xpPercent}))}</span><span>${escapeHtml(gameT("play.rebirth.count", {count:formatNumber(digimon.rebirthCount)}))}</span></div>
       </section>
       <section class="storage-info-section" aria-labelledby="storage-info-profile-title">
-        <div class="storage-info-section-heading"><h4 id="storage-info-profile-title">Perfil e especializações</h4><span>Dados do Digimon</span></div>
+        <div class="storage-info-section-heading"><h4 id="storage-info-profile-title" data-i18n="play.perfil.e.especializacoes">${escapeHtml(gameT("play.perfil.e.especializacoes"))}</h4><span data-i18n="play.dados.do.digimon">${escapeHtml(gameT("play.dados.do.digimon"))}</span></div>
         <div class="storage-info-profile-grid">
-          <div class="storage-info-profile-item"><span>Personalidade</span><strong>${escapeHtml(personalityLabel)}</strong><small>${escapeHtml(personalityEffect)}</small></div>
-          <div class="storage-info-profile-item"><span>Especialidade</span><strong>${escapeHtml(traitLabel)}</strong><small>${escapeHtml(traitEffect)}</small></div>
-          <div class="storage-info-profile-item"><span>Atributo</span><strong>${escapeHtml(attributeLabel)}</strong></div>
-          <div class="storage-info-profile-item"><span>Elemento</span><strong>${escapeHtml(elementLabel)}</strong></div>
+          <div class="storage-info-profile-item"><span data-i18n="play.personalidade">${escapeHtml(gameT("play.personalidade"))}</span><strong>${escapeHtml(personalityLabel)}</strong><small>${escapeHtml(personalityEffect)}</small></div>
+          <div class="storage-info-profile-item"><span data-i18n="play.especialidade">${escapeHtml(gameT("play.especialidade"))}</span><strong>${escapeHtml(traitLabel)}</strong><small>${escapeHtml(traitEffect)}</small></div>
+          <div class="storage-info-profile-item"><span data-i18n="play.atributo">${escapeHtml(gameT("play.atributo"))}</span><strong>${escapeHtml(attributeLabel)}</strong></div>
+          <div class="storage-info-profile-item"><span data-i18n="play.elemento">${escapeHtml(gameT("play.elemento"))}</span><strong>${escapeHtml(elementLabel)}</strong></div>
           <div class="storage-info-profile-item"><span>Tier</span><strong>${escapeHtml(digimon.grade || "—")}</strong></div>
-          <div class="storage-info-profile-item"><span>Energia</span><strong>${formatNumber(digimon.energy)} / ${formatNumber(digimon.maxEnergy)}</strong>${Number(digimon.clanBonusMaxEnergy) ? `<small>+${formatNumber(digimon.clanBonusMaxEnergy)} do clã</small>` : ""}</div>
+          <div class="storage-info-profile-item"><span data-i18n="play.energia">${escapeHtml(gameT("play.energia"))}</span><strong>${formatNumber(digimon.energy)} / ${formatNumber(digimon.maxEnergy)}</strong>${Number(digimon.clanBonusMaxEnergy) ? `<small>${escapeHtml(gameT("play.clan.energy", {value:formatNumber(digimon.clanBonusMaxEnergy)}))}</small>` : ""}</div>
         </div>
       </section>
       <section class="storage-info-section" aria-labelledby="storage-info-potential-title">
-        <div class="storage-info-section-heading"><h4 id="storage-info-potential-title">Potencial base</h4><span>Média ${averageIv}%</span></div>
+        <div class="storage-info-section-heading"><h4 id="storage-info-potential-title" data-i18n="play.potencial.base">${escapeHtml(gameT("play.potencial.base"))}</h4><span>${escapeHtml(gameT("play.iv.average",{value:averageIv}))}</span></div>
         <div class="storage-info-potential-grid">
           ${storageRenderInfoPotential("HP", ivHp, "storage-info-potential-hp")}
           ${storageRenderInfoPotential("ATK", ivAttack, "storage-info-potential-atk")}
@@ -438,14 +438,14 @@ function storageOpenInfoModal(digimonId) {
         </div>
       </section>
       <section class="storage-info-section" aria-labelledby="storage-info-combat-title">
-        <div class="storage-info-section-heading"><h4 id="storage-info-combat-title">Leitura de combate</h4><span>Valores efetivos</span></div>
+        <div class="storage-info-section-heading"><h4 id="storage-info-combat-title" data-i18n="play.leitura.de.combate">${escapeHtml(gameT("play.leitura.de.combate"))}</h4><span data-i18n="play.valores.efetivos">${escapeHtml(gameT("play.valores.efetivos"))}</span></div>
         <div class="storage-info-combat-grid">
           ${storageRenderInfoCombatStat("HP", baseHp, equipHp, clanHp, "storage-info-combat-hp")}
           ${storageRenderInfoCombatStat("ATK", baseAttack, equipAttack, clanAttack, "storage-info-combat-atk")}
           ${storageRenderInfoCombatStat("DEF", baseDefense, equipDefense, clanDefense, "storage-info-combat-def")}
         </div>
       </section>
-      <div class="storage-info-modal-footer"><button type="button" class="btn-secondary" onclick="storageCloseInfoModal()">Fechar</button></div>
+      <div class="storage-info-modal-footer"><button type="button" class="btn-secondary" onclick="storageCloseInfoModal()" data-i18n="play.fechar">${escapeHtml(gameT("play.fechar"))}</button></div>
     </div>
   `;
   overlay.addEventListener("click", event => { if (event.target === overlay) storageCloseInfoModal(); });
@@ -465,9 +465,9 @@ function storageRenderInfoPotential(label, value, toneClass) {
 function storageRenderInfoCombatStat(label, base, equipment, clan, toneClass) {
   const total = base + equipment + clan;
   const bonuses = [];
-  if (equipment) bonuses.push(`Equipamentos: +${equipment.toLocaleString("pt-BR")}`);
-  if (clan) bonuses.push(`Clã: +${clan.toLocaleString("pt-BR")}`);
-  return `<div class="storage-info-combat-stat"><div class="storage-info-combat-heading"><span class="${toneClass}">${label}</span><strong>${total.toLocaleString("pt-BR")}</strong></div><div class="storage-info-combat-breakdown"><span>Base: ${base.toLocaleString("pt-BR")}</span>${bonuses.map(bonus => `<span>${escapeHtml(bonus)}</span>`).join("")}</div></div>`;
+  if (equipment) bonuses.push(`Equipamentos: +${equipment.toLocaleString(getGameLocale())}`);
+  if (clan) bonuses.push(gameT("play.clan.stat",{value:clan.toLocaleString(getGameLocale())}));
+  return `<div class="storage-info-combat-stat"><div class="storage-info-combat-heading"><span class="${toneClass}">${label}</span><strong>${total.toLocaleString(getGameLocale())}</strong></div><div class="storage-info-combat-breakdown"><span>Base: ${base.toLocaleString(getGameLocale())}</span>${bonuses.map(bonus => `<span>${escapeHtml(bonus)}</span>`).join("")}</div></div>`;
 }
 
 function storageRenderPagination(totalItems, totalPages) {
@@ -480,9 +480,9 @@ function storageRenderPagination(totalItems, totalPages) {
 
   container.innerHTML = `
     <div class="flex items-center justify-center gap-3">
-      <button type="button" class="btn-secondary" onclick="storageGoToPage(${storageCurrentPage - 1})" ${storageCurrentPage === 1 ? "disabled" : ""}>Anterior</button>
-      <span class="text-sm text-slate-400 whitespace-nowrap">Página ${storageCurrentPage} de ${totalPages}</span>
-      <button type="button" class="btn-secondary" onclick="storageGoToPage(${storageCurrentPage + 1})" ${storageCurrentPage === totalPages ? "disabled" : ""}>Próxima</button>
+      <button type="button" class="btn-secondary" onclick="storageGoToPage(${storageCurrentPage - 1})" ${storageCurrentPage === 1 ? "disabled" : ""} data-i18n="play.anterior">${escapeHtml(gameT("play.anterior"))}</button>
+      <span class="text-sm text-slate-400 whitespace-nowrap">${escapeHtml(gameT("play.pagination",{page:storageCurrentPage,total:totalPages}))}</span>
+      <button type="button" class="btn-secondary" onclick="storageGoToPage(${storageCurrentPage + 1})" ${storageCurrentPage === totalPages ? "disabled" : ""} data-i18n="play.proxima">${escapeHtml(gameT("play.proxima"))}</button>
     </div>
   `;
 }
@@ -511,12 +511,12 @@ function storageUpdateBulkActions() {
   const selectionActions = count === 0 ? "" : `
         <div class="storage-bulk-selection">
           <div>
-            <p class="storage-bulk-selection-title">${count} Digimon${count === 1 ? " selecionado" : "s selecionados"}</p>
-            <p class="storage-bulk-selection-reward">Total estimado: +${totalReward.toLocaleString()} Dados Digitais</p>
+            <p class="storage-bulk-selection-title">${escapeHtml(gameT("play.storage.selected", {count}))}</p>
+            <p class="storage-bulk-selection-reward">${escapeHtml(gameT("play.storage.estimated", {value:totalReward.toLocaleString(getGameLocale())}))}</p>
           </div>
           <div class="storage-bulk-selection-actions">
-            <button type="button" class="storage-bulk-clear" onclick="storageClearSelection()">Limpar</button>
-            <button type="button" class="storage-action-button storage-action-danger" onclick="storageSacrificeSelected()">Sacrificar selecionados</button>
+            <button type="button" class="storage-bulk-clear" onclick="storageClearSelection()" data-i18n="play.limpar">${escapeHtml(gameT("play.limpar"))}</button>
+            <button type="button" class="storage-action-button storage-action-danger" onclick="storageSacrificeSelected()" data-i18n="play.sacrificar.selecionados">${escapeHtml(gameT("play.sacrificar.selecionados"))}</button>
           </div>
         </div>
   `;
@@ -525,11 +525,11 @@ function storageUpdateBulkActions() {
     <section class="storage-bulk-card">
       <div class="storage-bulk-heading">
         <div>
-          <p class="storage-bulk-title">Seleção em massa</p>
-          <p class="storage-bulk-copy">${eligible.length} Digimon${eligible.length === 1 ? " disponível" : "s disponíveis"} para sacrifício.</p>
+          <p class="storage-bulk-title" data-i18n="play.selecao.em.massa">${escapeHtml(gameT("play.selecao.em.massa"))}</p>
+          <p class="storage-bulk-copy">${escapeHtml(gameT("play.storage.eligible", {count:eligible.length}))}</p>
         </div>
         <button type="button" class="storage-select-all-button" onclick="storageSelectAllUnlocked()" ${eligible.length === 0 ? "disabled" : ""}>
-          Selecionar todos
+          ${escapeHtml(gameT("play.selecionar.todos"))}
         </button>
       </div>
       ${selectionActions}
@@ -567,7 +567,7 @@ async function storageToggleLock(digimonId) {
     const locked = updated?.locked === true;
     digimon.locked = locked;
     if (locked) storageSelectedDigimonIds.delete(id);
-    showToast(locked ? "Digimon bloqueado contra sacrifício." : "Digimon desbloqueado.");
+    showToast(locked ? gameT("play.storage.digimon.bloqueado.contra.sacrificio") : gameT("play.storage.digimon.desbloqueado"));
     storageRenderList();
   } catch (err) {
     showToast(err.message, "error");
@@ -603,7 +603,7 @@ function storageCompareDigimons(a, b) {
   let comparison = 0;
 
   if (sort === "name-asc" || sort === "name-desc") {
-    comparison = aName.localeCompare(bName, "pt-BR", { sensitivity: "base" });
+    comparison = aName.localeCompare(bName, getGameLocale(), { sensitivity: "base" });
     return sort === "name-desc" ? -comparison : comparison;
   }
 
@@ -618,7 +618,7 @@ function storageCompareDigimons(a, b) {
     if (sort === "rarity-desc") comparison = -comparison;
   }
 
-  return comparison || aName.localeCompare(bName, "pt-BR", { sensitivity: "base" });
+  return comparison || aName.localeCompare(bName, getGameLocale(), { sensitivity: "base" });
 }
 
 function storageStageRank(stage) {
@@ -672,24 +672,24 @@ async function storageSacrifice(digimonId, encodedDigimonName) {
   const digimon = storageDigimons.find(item => String(item.id) === String(digimonId));
   if (!storageCanSacrifice(digimon)) {
     showToast(storageTeamMemberIds.has(String(digimonId))
-      ? "Remova o Digimon do time antes de sacrificá-lo."
-      : "Este Digimon não está disponível para sacrifício.", "error");
+      ? gameT("play.storage.remova.o.digimon.do.time.antes.de.sacrifica.lo")
+      : gameT("play.storage.este.digimon.nao.esta.disponivel.para.sacrificio"), "error");
     return;
   }
   const digimonName = decodeURIComponent(encodedDigimonName || "Digimon");
   const confirmed = await showConfirm(
-    `Sacrificar ${digimonName}? Esta ação é permanente e não pode ser desfeita.`,
+    gameT("play.storage.sacrifice.confirm", {name:digimonName}),
     {
-      title: "Sacrificar Digimon",
-      confirmText: "Sacrificar",
-      cancelText: "Cancelar",
+      title: gameT("play.sacrifice.title"),
+      confirmText: gameT("play.sacrifice"),
+      cancelText: gameT("play.cancelar"),
       danger: true
     }
   );
   if (!confirmed) return;
   try {
     const result = await apiPost(`/digimon/${digimonId}/sacrifice`, {});
-    showToast(`Digimon sacrificado. +${result.digitalDataReceived} Dados Digitais.`);
+    showToast(gameT("play.sacrifice.done",{count:1,value:result.digitalDataReceived}));
     renderStoragePage();
   } catch (err) {
     showToast(err.message, "error");
@@ -702,11 +702,11 @@ async function storageSacrificeSelected() {
 
   const totalReward = selected.reduce((sum, digimon) => sum + calculateDigitalDataPreview(digimon), 0);
   const confirmed = await showConfirm(
-    `Sacrificar ${selected.length} Digimons? Esta ação é permanente e não pode ser desfeita.\n\nTotal estimado: +${totalReward.toLocaleString()} Dados Digitais.`,
+    gameT("play.storage.sacrifice.batch",{count:selected.length,value:totalReward.toLocaleString(getGameLocale())}),
     {
-      title: "Sacrificar Digimons em lote",
-      confirmText: "Sacrificar selecionados",
-      cancelText: "Cancelar",
+      title: gameT("play.sacrifice.batch.title"),
+      confirmText: gameT("play.sacrificar.selecionados"),
+      cancelText: gameT("play.cancelar"),
       danger: true
     }
   );
@@ -717,7 +717,7 @@ async function storageSacrificeSelected() {
       digimonIds: selected.map(digimon => digimon.id)
     });
     storageSelectedDigimonIds.clear();
-    showToast(`${result.sacrificedCount} Digimon${result.sacrificedCount === 1 ? " sacrificado" : "sacrificados"}. +${result.digitalDataReceived} Dados Digitais.`);
+    showToast(gameT("play.sacrifice.done",{count:result.sacrificedCount,value:result.digitalDataReceived}));
     await renderStoragePage();
   } catch (err) {
     showToast(err.message, "error");
@@ -727,7 +727,7 @@ async function storageSacrificeSelected() {
 async function storageRetrieve(digimonId) {
   try {
     await apiPost(`/digimon/${digimonId}/retrieve`, {});
-    showToast("Digimon agora é o parceiro ativo!");
+    showToast(gameT("play.storage.digimon.agora.e.o.parceiro.ativo"));
     renderStoragePage();
   } catch (err) {
     showToast(err.message, "error");
