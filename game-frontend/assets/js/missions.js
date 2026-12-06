@@ -117,7 +117,7 @@ async function loadActiveMissions() {
       return `
         <article class="missions-slot-card missions-slot-card-locked" data-mp-slot="${slotNumber}">
           <div class="missions-slot-card-header">
-            <div class="missions-slot-card-info"><span class="missions-slot-card-icon" aria-hidden="true">🔒</span><div class="missions-slot-card-copy"><p class="missions-active-label">Slot ${slotNumber}</p><p class="missions-slot-card-title" data-i18n="play.slot.bloqueado">${escapeHtml(gameT("play.slot.bloqueado"))}</p></div></div>
+            <div class="missions-slot-card-info"><span class="missions-slot-card-icon" aria-hidden="true">🔒</span><div class="missions-slot-card-copy"><p class="missions-active-label">${escapeHtml(gameT("rest.6b7e59af8275", {v1:(slotNumber)}))}</p><p class="missions-slot-card-title" data-i18n="play.slot.bloqueado">${escapeHtml(gameT("play.slot.bloqueado"))}</p></div></div>
             <span class="missions-active-badge" data-i18n="play.bloqueado">${escapeHtml(gameT("play.bloqueado"))}</span>
           </div>
           <p class="missions-slot-card-description" data-i18n="play.use.um.expansor.de.slot.de.missao.no.inventario.para.liberar.este.espaco">${escapeHtml(gameT("play.use.um.expansor.de.slot.de.missao.no.inventario.para.liberar.este.espaco"))}</p>
@@ -128,7 +128,7 @@ async function loadActiveMissions() {
       return `
         <article class="missions-slot-card missions-slot-card-empty" data-mp-slot="${slotNumber}">
           <div class="missions-slot-card-header">
-            <div class="missions-slot-card-info"><span class="missions-slot-card-icon" aria-hidden="true">✦</span><div class="missions-slot-card-copy"><p class="missions-active-label">Slot ${slotNumber}</p><p class="missions-slot-card-title" data-i18n="play.slot.livre">${escapeHtml(gameT("play.slot.livre"))}</p></div></div>
+            <div class="missions-slot-card-info"><span class="missions-slot-card-icon" aria-hidden="true">✦</span><div class="missions-slot-card-copy"><p class="missions-active-label">${escapeHtml(gameT("rest.6b7e59af8275", {v1:(slotNumber)}))}</p><p class="missions-slot-card-title" data-i18n="play.slot.livre">${escapeHtml(gameT("play.slot.livre"))}</p></div></div>
             <span class="missions-active-badge" data-i18n="play.disponivel">${escapeHtml(gameT("play.disponivel"))}</span>
           </div>
           <p class="missions-slot-card-description" data-i18n="play.escolha.uma.missao.e.envie.um.time.para.ocupar.este.slot">${escapeHtml(gameT("play.escolha.uma.missao.e.envie.um.time.para.ocupar.este.slot"))}</p>
@@ -168,7 +168,7 @@ function formatMissionName(mission) {
   const friendlyName = mission.name || mission.missionName;
   if (!friendlyName) return gameT("play.missao");
 
-  return String(friendlyName)
+  return String(gameServerText(friendlyName))
     .replace(/Gear Savanna/g, gameT("play.savana.gear"))
     .replace(/Factorial Town/g, gameT("play.cidade.fatorial"))
     .replace(/Freezeland/g, gameT("play.terra.congelada"))
@@ -195,9 +195,9 @@ function renderActiveMissionCard(m, vipExpiresAt) {
     <article class="missions-active-card ${done ? "missions-active-card-ready" : ""}" data-mp-instance="${m.missionInstanceId}" data-mp-ends-at="${m.endsAt}" data-mp-vip-expires-at="${escapeAttr(vipExpiresAt || "")}" data-mp-auto-claim="${vipActive && m.autoClaimEnabled ? "true" : "false"}">
       <div class="missions-active-icon" aria-hidden="true">✦</div>
       <div class="missions-active-main">
-        <p class="missions-active-label">Objetivo em campo${m.slotNumber ? ` · Slot ${m.slotNumber}` : ""}</p>
+        <p class="missions-active-label">${escapeHtml(gameT("rest.553830fee4ed", {v5:(m.slotNumber ? gameT("rest.375fdca7304b", {v0:(m.slotNumber)}) : "")}))}</p>
         <p class="missions-active-name">${escapeHtml(formatMissionName(m))}</p>
-        <p class="missions-active-team">${escapeHtml(m.teamName || (m.teamId ? gameT("play.time.de.missao") : gameT("play.missao.legada")))}${m.teamId ? " · 3 Digimons" : ""}</p>
+        <p class="missions-active-team">${escapeHtml(m.teamName || (m.teamId ? gameT("play.time.de.missao") : gameT("play.missao.legada")))}${m.teamId ? "· 3 Digimons" : ""}</p>
         <div class="missions-active-state"><span class="missions-active-dot ${done ? "missions-active-dot-ready" : ""}"></span><span class="mp-timer">${done ? gameT("play.concluida") : gameT("play.return.in",{time:formatTime(remaining)})}</span></div>
         ${automationLocked ? `
           <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -268,11 +268,11 @@ const MISSION_AUTO_CLAIM_MAX_ATTEMPTS = 4;
 const MISSION_AUTO_CLAIM_RETRY_DELAY_MS = 1000;
 
 function isMissionNotCompletedError(err) {
-  return /missão ainda não foi concluída/i.test(String(err && err.message || ""));
+  return /missão ainda não foi concluída/i.test(gameMessageSource(err));
 }
 
 function isMissionAlreadyClaimedError(err) {
-  return /missão já foi resgatada|mission already claimed/i.test(String(err && err.message || ""));
+  return /missão já foi resgatada|mission already claimed/i.test(gameMessageSource(err));
 }
 
 function waitForMissionAutoClaimRetry(attempt) {
@@ -294,7 +294,7 @@ async function claimMissionWithRetry(instanceId) {
 }
 
 function isInventoryStackLimitError(err) {
-  return /stack limit exceeded|maximum stack|limite.*stack/i.test(String(err && err.message || ""));
+  return /stack limit exceeded|maximum stack|limite.*stack/i.test(gameMessageSource(err));
 }
 
 async function pauseMissionAutomation(instanceId) {
@@ -305,12 +305,12 @@ async function pauseMissionAutomation(instanceId) {
 }
 
 function getMissionStackLimitItemName(err) {
-  const message = String(err && err.message || "");
+  const message = gameMessageSource(err);
   const match = message.match(/Item stack limit exceeded for item ['"](.+?)['"]\. Maximum stack/i);
-  return match ? match[1] : "o item recebido";
+  return match ? match[1] : gameT("rest.dcbb38abf3d1");
 }
 
-function showMissionStackLimitModal(itemName = "o item recebido") {
+function showMissionStackLimitModal(itemName = gameT("rest.dcbb38abf3d1")) {
   const existing = document.getElementById("mission-stack-limit-modal");
   if (existing) existing.remove();
 
@@ -394,7 +394,7 @@ function missionRewardLabel(reward) {
     INCUBATOR_LEGENDARY: gameT("play.incubadora.lendaria"),
     LOOT_CHEST: gameT("play.bau")
   };
-  return labels[reward && reward.item] || (reward && reward.item) || "Recompensa";
+  return labels[reward && reward.item] || (reward && reward.item) || gameT("play.recompensa");
 }
 
 function missionRewardChestCode(reward) {
@@ -436,7 +436,7 @@ function missionLootItemLabel(item) {
   }
   if (itemCode === "EVOLUTION_MATERIAL") return gameT("play.material.de.evolucao.85bab8");
   if (itemCode === "LOOT_CHEST") return gameT("play.bau");
-  return missionFriendlyCode(itemCode) || "Recompensa";
+  return missionFriendlyCode(itemCode) || gameT("play.recompensa");
 }
 
 function missionLootItemIcon(item) {
@@ -469,7 +469,7 @@ function missionLootItemMarkup(item, includeWeight = false) {
   const isEquipment = String(item && item.itemType || "") === "EQUIPMENT";
   const displayRarity = isEquipment ? item.equipmentRarity : item && item.rarity;
   const weightMarkup = includeWeight && Number(item && item.weight) > 0
-    ? `<span class="text-xs text-slate-500">Peso ${Number(item.weight)}</span>`
+    ? `<span class="text-xs text-slate-500">${escapeHtml(gameT("rest.7017a1746688", {v0:(Number(item.weight))}))}</span>`
     : "";
   const rarityMarkup = isEquipment
     ? `<span class="badge ${displayRarity ? missionLootRarityClass(displayRarity) : "badge-common"}">${displayRarity ? escapeHtml(missionLootRarityLabel(displayRarity)) : gameT("play.aleatoria")}</span><span class="text-xs text-slate-500" data-i18n="play.raridade.do.equipamento">${escapeHtml(gameT("play.raridade.do.equipamento"))}</span>`
@@ -502,7 +502,7 @@ async function loadChestLootPreview(chestCode) {
 function modeLootPreviewMarkup(previews, title = gameT("play.possiveis.drops")) {
   const validPreviews = (previews || []).filter(preview => preview && Array.isArray(preview.items));
   if (!validPreviews.length) return "";
-  return `<section class="card mt-3 mode-loot-preview"><div class="flex items-center justify-between gap-3 mb-3"><div><p class="text-xs uppercase tracking-wide text-cyan-400 font-bold" data-i18n="play.recompensas">${escapeHtml(gameT("play.recompensas"))}</p><h3 class="font-bold">${escapeHtml(title)}</h3></div><span class="text-xs text-slate-400" data-i18n="play.clique.em.cada.bau.para.ver.o.conteudo">${escapeHtml(gameT("play.clique.em.cada.bau.para.ver.o.conteudo"))}</span></div>${validPreviews.map((preview, index) => `<details class="mode-loot-chest border-t border-slate-700 py-3"${index === 0 ? "" : ""}><summary class="flex cursor-pointer list-none items-center justify-between gap-3"><span class="min-w-0"><span class="block text-sm font-semibold text-slate-100">${escapeHtml(preview.name || preview.code || gameT("play.bau"))}</span><span class="mt-1 block text-xs text-slate-500">${Number(preview.minItems) === Number(preview.maxItems) ? gameT("play.loot.draw.fixed",{count:Number(preview.minItems)||0}) : gameT("play.loot.draw.range",{min:Number(preview.minItems)||0,max:Number(preview.maxItems)||0})}</span></span><span class="text-xs font-bold text-cyan-300">${escapeHtml(gameT("play.ver.drops"))} <span aria-hidden="true">▾</span></span></summary><div class="grid grid-cols-1 gap-2 mt-3">${preview.items.map(item => missionLootItemMarkup(item, true)).join("")}</div></details>`).join("")}</section>`;
+  return `<section class="card mt-3 mode-loot-preview"><div class="flex items-center justify-between gap-3 mb-3"><div><p class="text-xs uppercase tracking-wide text-cyan-400 font-bold" data-i18n="play.recompensas">${escapeHtml(gameT("play.recompensas"))}</p><h3 class="font-bold">${escapeHtml(title)}</h3></div><span class="text-xs text-slate-400" data-i18n="play.clique.em.cada.bau.para.ver.o.conteudo">${escapeHtml(gameT("play.clique.em.cada.bau.para.ver.o.conteudo"))}</span></div>${validPreviews.map((preview, index) => `<details class="mode-loot-chest border-t border-slate-700 py-3"${index === 0 ? "" : ""}><summary class="flex cursor-pointer list-none items-center justify-between gap-3"><span class="min-w-0"><span class="block text-sm font-semibold text-slate-100">${escapeHtml(gameContentField(preview, "name") || preview.code || gameT("play.bau"))}</span><span class="mt-1 block text-xs text-slate-500">${Number(preview.minItems) === Number(preview.maxItems) ? gameT("play.loot.draw.fixed",{count:Number(preview.minItems)||0}) : gameT("play.loot.draw.range",{min:Number(preview.minItems)||0,max:Number(preview.maxItems)||0})}</span></span><span class="text-xs font-bold text-cyan-300">${escapeHtml(gameT("play.ver.drops"))} <span aria-hidden="true">▾</span></span></summary><div class="grid grid-cols-1 gap-2 mt-3">${preview.items.map(item => missionLootItemMarkup(item, true)).join("")}</div></details>`).join("")}</section>`;
 }
 
 function missionRaritySort(a, b) {
@@ -540,8 +540,8 @@ function missionRenderLootPreview(preview) {
           <div class="flex items-start gap-3">
             ${renderChestIcon("w-14 h-14")}
             <div class="min-w-0">
-              <h4 class="font-bold text-cyan-200">${escapeHtml(chest.name || gameT("play.bau.da.missao"))}</h4>
-              ${chest.description ? `<p class="text-xs text-cyan-100/70 mt-1">${escapeHtml(chest.description)}</p>` : ""}
+              <h4 class="font-bold text-cyan-200">${escapeHtml(gameContentField(chest, "name") || gameT("play.bau.da.missao"))}</h4>
+              ${chest.description ? `<p class="text-xs text-cyan-100/70 mt-1">${escapeHtml(gameContentField(chest, "description"))}</p>` : ""}
               <p class="text-xs text-cyan-300 mt-2">${escapeHtml(gameT("play.chest.contents.count", {min:Number(chest.minItems)||0,max:Number(chest.maxItems)||0}))}</p>
             </div>
           </div>
@@ -592,9 +592,9 @@ function missionRenderLootPreview(preview) {
       <div class="flex items-start justify-between gap-4 mb-5">
         <div>
           <p class="text-xs uppercase tracking-wider text-cyan-400 font-bold" data-i18n="play.recompensas.possiveis">${escapeHtml(gameT("play.recompensas.possiveis"))}</p>
-          <h3 id="mission-loot-title" class="text-xl font-bold mt-1">${escapeHtml(preview && preview.missionName || gameT("play.missao"))}</h3>
+          <h3 id="mission-loot-title" class="text-xl font-bold mt-1">${escapeHtml(preview && gameContentField(preview, "missionName") || gameT("play.missao"))}</h3>
         </div>
-        <button type="button" class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="document.getElementById('mission-loot-modal')?.remove()">&times;</button>
+        <button type="button" class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="document.getElementById('mission-loot-modal')?.remove()">${escapeHtml("×")}</button>
       </div>
 
       <div class="grid grid-cols-2 gap-3 mb-5">
@@ -631,7 +631,7 @@ async function missionShowLootPreview(missionId, button) {
   const originalText = button ? button.textContent : gameT("play.ver.recompensas");
   if (button) {
     button.disabled = true;
-    button.textContent = "Carregando...";
+    button.textContent = gameT("rest.9e0a4030b889");
   }
 
   try {
@@ -673,7 +673,7 @@ async function repeatMissionFromReward(missionId, teamId = null) {
   const button = document.getElementById("mission-repeat-button");
   if (!missionId || !button) return;
   button.disabled = true;
-  button.textContent = "Enviando...";
+  button.textContent = gameT("cycle.enviando");
   try {
     if (teamId) {
       await apiPost("/missions/start", { missionId, teamId });
@@ -719,7 +719,7 @@ function missionRewardBreakdownMarkup(title, breakdown, unit, digimonLabel) {
   const value = "text-xs font-semibold text-slate-200 whitespace-nowrap";
   return `
     <details class="mt-3 rounded-lg border border-slate-700 bg-slate-900/40 px-2.5 py-2">
-      <summary class="cursor-pointer select-none text-xs font-semibold text-slate-300">Detalhes de ${title}</summary>
+      <summary class="cursor-pointer select-none text-xs font-semibold text-slate-300">${escapeHtml(gameT("rest.2736e09a51c3", {v0:(title)}))}</summary>
       <div class="mt-3 space-y-3">
         <section>
           <h5 class="mb-1.5 border-b border-slate-700/80 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="play.composicao">${escapeHtml(gameT("play.composicao"))}</h5>
@@ -744,7 +744,7 @@ function missionRewardBreakdownMarkup(title, breakdown, unit, digimonLabel) {
         <section class="border-t border-slate-700/80 pt-3">
           <h5 class="mb-1.5 border-b border-slate-700/80 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="play.conferencia">${escapeHtml(gameT("play.conferencia"))}</h5>
           <div class="rounded-md border border-purple-700/80 bg-purple-950/40 px-2.5 py-2 text-center">
-            <p class="text-xs font-semibold text-purple-100">${base} × ${missionMultiplierLabel(effective)} ≈ ${total} ${unit}</p>
+            <p class="text-xs font-semibold text-purple-100">${escapeHtml(gameT("rest.863ebc1fe53c", {v46:(base),v47:(missionMultiplierLabel(effective)),v48:(total),v49:(unit)}))}</p>
             <p class="mt-0.5 text-[10px] text-purple-200/70" data-i18n="play.valor.base.multiplicador.efetivo.total.aplicado">${escapeHtml(gameT("play.valor.base.multiplicador.efetivo.total.aplicado"))}</p>
           </div>
         </section>
@@ -767,7 +767,7 @@ function missionDigimonExperienceMarkup(result) {
     const isMaxLevel = Number(member.experienceToNextLevel) <= 0;
     const xpLabel = isMaxLevel
       ? gameT("play.nivel.maximo")
-      : `${Number(member.experience) || 0} / ${Number(member.experienceToNextLevel) || 0} XP`;
+      : gameT("rest.34e4423380d4", {v0:(Number(member.experience) || 0),v1:(Number(member.experienceToNextLevel) || 0)});
     return `
       <article class="rounded-xl border border-purple-800/70 bg-purple-950/20 p-3">
         <div class="flex items-center gap-3">
@@ -776,17 +776,17 @@ function missionDigimonExperienceMarkup(result) {
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-2">
-              <p class="truncate font-bold text-slate-100">${escapeHtml(member.name || "Digimon")}</p>
+              <p class="truncate font-bold text-slate-100">${escapeHtml(gameContentField(member, "name") || "Digimon")}</p>
               <div class="flex items-center gap-2">
                 ${levelUpMarkup}
-                <span class="whitespace-nowrap text-xs font-bold text-purple-200">Nv. ${Number(member.level) || 0}</span>
+                <span class="whitespace-nowrap text-xs font-bold text-purple-200">${escapeHtml(gameT("rest.9c189c637d69", {v3:(Number(member.level) || 0)}))}</span>
               </div>
             </div>
             <div class="mt-2 flex items-center justify-between gap-2 text-[0.68rem]">
               <span class="text-slate-400">${xpLabel}</span>
               <strong class="text-purple-200">${percentLabel}</strong>
             </div>
-            <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-800" role="progressbar" aria-label="XP de ${escapeAttr(member.name || "Digimon")}" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
+            <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-800" role="progressbar" aria-label="${escapeAttr(gameT("rest.0b5ca6d1f06b", {v6:(gameContentField(member, "name") || "Digimon")}))}" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
               <div class="h-full rounded-full bg-gradient-to-r from-purple-500 to-cyan-400 transition-all" style="width:${percent}%"></div>
             </div>
           </div>
@@ -829,7 +829,7 @@ function showMissionClaimModal(result) {
               ${isChest ? `<p class="text-xs text-cyan-400 mt-1" data-i18n="play.abra.aqui.ou.pelo.inventario.para.revelar.o.loot">${escapeHtml(gameT("play.abra.aqui.ou.pelo.inventario.para.revelar.o.loot"))}</p>` : ""}
             </div>
             <div class="flex flex-col items-end gap-2">
-              <span class="font-bold text-cyan-300">x${Number(reward.quantity) || 0}</span>
+              <span class="font-bold text-cyan-300">${escapeHtml(gameT("rest.a5bd427b6b77", {v5:(Number(reward.quantity) || 0)}))}</span>
               ${chestCode ? `<button type="button" class="btn-sm btn-secondary whitespace-nowrap" onclick="missionOpenRewardChest('${escapeAttr(chestCode)}', ${chestQuantity}, this)">${chestQuantity > 1 ? gameT("play.open.chests",{count:chestQuantity}) : gameT("play.abrir.bau")}</button>` : ""}
             </div>
           </div>
@@ -851,16 +851,16 @@ function showMissionClaimModal(result) {
           <h3 id="mission-claim-title" class="text-xl font-bold mt-1" data-i18n="play.missao.concluida">${escapeHtml(gameT("play.missao.concluida"))}</h3>
           ${hasFriendlyMissionName ? `<p class="text-sm text-slate-400 mt-1">${escapeHtml(missionName)}</p>` : ""}
         </div>
-        <button class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="document.getElementById('mission-claim-modal')?.remove()">&times;</button>
+        <button class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="document.getElementById('mission-claim-modal')?.remove()">${escapeHtml("×")}</button>
       </div>
 
       <div class="grid grid-cols-2 gap-3 mb-5">
         <div class="rounded-lg border border-purple-800 bg-purple-950/40 px-3 py-3 text-center">
           <p class="text-xs text-purple-300" data-i18n="play.experiencia">${escapeHtml(gameT("play.experiencia"))}</p>
-          <p class="text-xl font-bold text-purple-200 mt-1">+${Number(result && result.xpGained) || 0} XP</p>
+          <p class="text-xl font-bold text-purple-200 mt-1">${escapeHtml(gameT("rest.aa38d8e333e2", {v5:(Number(result && result.xpGained) || 0)}))}</p>
         </div>
         <div class="rounded-lg border border-yellow-800 bg-yellow-950/40 px-3 py-3 text-center">
-          <p class="text-xs text-yellow-300">Bits</p>
+          <p class="text-xs text-yellow-300">${escapeHtml("Bits")}</p>
           <p class="text-xl font-bold text-yellow-200 mt-1">+${Number(result && result.bitsGained) || 0}</p>
         </div>
       </div>
@@ -918,12 +918,12 @@ function startMissionsPageTimers() {
       if (remaining <= 0) {
         if (new Date(el.dataset.mpVipExpiresAt).getTime() > Date.now() && el.dataset.mpAutoClaim === "true" && el.dataset.mpAutoClaiming !== "true") {
           el.dataset.mpAutoClaiming = "true";
-          timerEl.textContent = "Resgatando...";
+          timerEl.textContent = gameT("rest.e591f49e96f2");
           claimMissionAutomatically(el.dataset.mpInstance)
             .then(() => loadActiveMissions())
             .catch(async err => {
               el.dataset.mpAutoClaiming = "false";
-              if (isMissionAlreadyClaimedError(err) || /VIP ativo|Resgate automático desativado/.test(err.message)) {
+              if (isMissionAlreadyClaimedError(err) || /VIP ativo|Resgate automático desativado/.test(gameMessageSource(err))) {
                 await loadActiveMissions();
                 return;
               }
@@ -947,7 +947,7 @@ function startMissionsPageTimers() {
           badge.outerHTML = `<button class="btn-sm btn-primary" onclick="claimMissionFromList('${el.dataset.mpInstance}')" data-i18n="play.resgatar">${escapeHtml(gameT("play.resgatar"))}</button>`;
         }
       } else {
-        timerEl.textContent = `Retorno em ${formatTime(remaining)}`;
+        timerEl.textContent = gameT("rest.6f0550a84984", {v0:(formatTime(remaining))});
       }
     });
   }, 1000);
@@ -1017,7 +1017,7 @@ function renderAreaCards(areas) {
     }),
     renderMissionAreaGroup({
       id: "mission-areas-locked",
-      title: "Áreas bloqueadas",
+      title: gameT("rest.a8e998d94043"),
       description: gameT("play.desbloqueie.com.um.estagio.mais.avancado"),
       areas: locked,
       expanded: available.length === 0
@@ -1084,7 +1084,7 @@ function getMissionArea(mission) {
 function missionDurationComparison(seconds) {
   const regularDuration = formatTime(seconds);
   const vipDuration = formatTime(Math.ceil(seconds / 2));
-  return `⏱️ ${regularDuration} · ${vipDuration} com VIP`;
+  return gameT("rest.8c6ddde253d6", {v0:(regularDuration),v1:(vipDuration)});
 }
 
 function renderMissionCards(missions, area) {
@@ -1115,11 +1115,11 @@ function renderMissionCards(missions, area) {
     <article class="mission-detail-card">
       <div class="mission-detail-topline"><p class="progression-eyebrow progression-eyebrow-cyan">${escapeHtml(gameT("play.mission.number", {number:String(progressionNumbers.get(missionIdentity(m))||index+1).padStart(2,"0")}))}</p><span class="mission-detail-code">${escapeHtml(missionFriendlyCode(m.id || "OPS"))}</span></div>
       <div class="mission-detail-heading"><div><h3 class="mission-detail-title">${escapeHtml(formatMissionName(m))}</h3><span class="mission-detail-status"><span></span> ${escapeHtml(gameT("play.operacao.disponivel"))}</span></div><span class="mission-detail-arrow" aria-hidden="true">✦</span></div>
-      <p class="mission-detail-description">${escapeHtml(m.description) || gameT("play.sem.descricao.disponivel")}</p>
+      <p class="mission-detail-description">${escapeHtml(gameContentField(m, "description")) || gameT("play.sem.descricao.disponivel")}</p>
       <div class="mission-detail-reward-row"><span class="mission-detail-reward-label" data-i18n="play.retorno.previsto">${escapeHtml(gameT("play.retorno.previsto"))}</span><span class="mission-detail-reward-xp">+${m.xpReward} ${escapeHtml(gameT("play.xp.base"))}</span>${m.bitsReward > 0 ? `<span class="mission-detail-reward-bits">+${m.bitsReward} ${escapeHtml(gameT("play.bits.base"))}</span>` : ""}</div>
       <div class="mission-detail-meta">
         <span><small data-i18n="play.requisito">${escapeHtml(gameT("play.requisito"))}</small>⚡ ${escapeHtml(gameT("play.level.value", {level:m.requiredLevel}))}</span>
-        <span><small data-i18n="play.custo">${escapeHtml(gameT("play.custo"))}</small>🔋 ${m.energyCost} energia</span>
+        <span><small data-i18n="play.custo">${escapeHtml(gameT("play.custo"))}</small>${escapeHtml(gameT("rest.12f6bbc9096c", {v12:(m.energyCost)}))}</span>
         <span><small data-i18n="play.duracao">${escapeHtml(gameT("play.duracao"))}</small>${missionDurationComparison(m.durationSeconds)}</span>
       </div>
       <div class="mission-detail-actions">

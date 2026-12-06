@@ -466,7 +466,7 @@ async function incubClaim(incubationId) {
       throw new Error(gameT("cycle.o.servidor.nao.retornou.o.digimon.chocado"));
     }
 
-    showToast(gameT("cycle.hatched", {name:digimon.name,rarity:formatRarity(digimon.rarity)}));
+    showToast(gameT("cycle.hatched", {name:gameContentField(digimon, "name"),rarity:formatRarity(digimon.rarity)}));
     renderIncubationPage();
     incubShowHatchResult(digimon);
   } catch (err) {
@@ -507,7 +507,7 @@ function incubShowHatchResult(digimon) {
       <div class="flex justify-center mb-3">
         ${renderDigimonVisual(digimon.imageUrl, digimon.stage, "w-28 h-28", "text-6xl")}
       </div>
-      <h3 id="incub-hatch-result-title" class="text-xl font-bold">${escapeHtml(digimon.name || gameT("cycle.novo.digimon"))} nasceu!</h3>
+      <h3 id="incub-hatch-result-title" class="text-xl font-bold">${escapeHtml(gameT("rest.7c9cc589f8b1", {v2:(gameContentField(digimon, "name") || gameT("cycle.novo.digimon"))}))}</h3>
 
       <p class="text-sm text-slate-400 mt-2" data-i18n="cycle.o.digimon.foi.adicionado.a.sua.colecao">${escapeHtml(gameT("cycle.o.digimon.foi.adicionado.a.sua.colecao"))}</p>
       <div class="mt-4 rounded-lg bg-slate-900/70 p-3 text-left text-xs text-slate-300">
@@ -517,7 +517,7 @@ function incubShowHatchResult(digimon) {
       <div class="grid gap-2 mt-5">
         <button class="hatch-choice-btn hatch-choice-primary" id="incub-select-hatched-btn" onclick="incubSelectHatched('${escapeAttr(String(digimon.id))}')" data-i18n="play.tornar.ativo">${escapeHtml(gameT("play.tornar.ativo"))}</button>
         <button class="hatch-choice-btn hatch-choice-secondary" id="incub-store-hatched-btn" onclick="incubStoreHatched('${escapeAttr(String(digimon.id))}')" data-i18n="cycle.enviar.para.storage">${escapeHtml(gameT("cycle.enviar.para.storage"))}</button>
-        <button class="hatch-choice-btn" id="incub-sacrifice-hatched-btn" style="background:#7f1d1d;color:#fecaca" onclick="incubSacrificeHatched('${escapeAttr(String(digimon.id))}', '${escapeAttr(encodeURIComponent(digimon.name || gameT("more.group.digimon.title")))}')" data-i18n="play.sacrifice">${escapeHtml(gameT("play.sacrifice"))}</button>
+        <button class="hatch-choice-btn" id="incub-sacrifice-hatched-btn" style="background:#7f1d1d;color:#fecaca" onclick="incubSacrificeHatched('${escapeAttr(String(digimon.id))}', '${escapeAttr(encodeURIComponent(gameContentField(digimon, "name") || "Digimon"))}')" data-i18n="play.sacrifice">${escapeHtml(gameT("play.sacrifice"))}</button>
       </div>
     </div>
   `;
@@ -549,7 +549,7 @@ async function incubSelectHatched(digimonId) {
 }
 
 async function incubSacrificeHatched(digimonId, encodedDigimonName) {
-  const digimonName = decodeURIComponent(encodedDigimonName || gameT("more.group.digimon.title"));
+  const digimonName = decodeURIComponent(encodedDigimonName || "Digimon");
   const confirmed = await showConfirm(
     gameT("play.storage.sacrifice.confirm",{name:digimonName}),
     {
@@ -660,7 +660,7 @@ function incubShowDigitamaPicker(incubatorType, slotNumber, digitamas) {
           <h3 id="incub-digitama-picker-title" class="text-xl font-bold mt-1" data-i18n="cycle.escolha.a.digitama">${escapeHtml(gameT("cycle.escolha.a.digitama"))}</h3>
           <p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("cycle.digitama.picker.slot",{number:Number(slotNumber)}))}</p>
         </div>
-        <button type="button" class="text-2xl text-slate-500 hover:text-slate-200" onclick="incubCloseDigitamaPicker()" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar">×</button>
+        <button type="button" class="text-2xl text-slate-500 hover:text-slate-200" onclick="incubCloseDigitamaPicker()" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar">${escapeHtml("×")}</button>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
         ${digitamas.length > 0
@@ -766,7 +766,7 @@ async function incubRenderStart(response) {
 
   if (digitamas.length === 0 || incubators.length === 0) {
     const itemLabel = digitamas.length === 0 && incubators.length === 0
-      ? "digitamas nem incubadoras"
+      ? gameT("rest.ba2530c9d839")
       : digitamas.length === 0 ? "digitamas" : "incubadoras";
     form.innerHTML = `
       <div class="card text-center">
@@ -800,7 +800,7 @@ async function incubRenderStart(response) {
         `).join("")}
       </div>
 
-      <h4 class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2" data-i18n="cycle.digitamas.label">${escapeHtml(gameT("cycle.digitamas.label"))}</h4>
+      <h4 class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2" data-i18n="cycle.digitamas.label">${escapeHtml("Digitamas")}</h4>
       <div class="flex flex-col gap-2 mb-4" id="incub-digitamas">
         ${digitamas.map(d => {
           const def = d.itemDefinition;

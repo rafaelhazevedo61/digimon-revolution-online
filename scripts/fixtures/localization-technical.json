@@ -1,0 +1,257 @@
+{
+  "base": "6244580",
+  "files": {
+    "achievements.js": {
+      "requests": "d521e204079094fd0837882ea48549af4640136cd44beb292e507a7b9a4cfa7c",
+      "identifiers": "84da91ae2b9eda6d7db189f4eecd0970204ec4456ffb3c207a42aea33215155c",
+      "requestCount": 2,
+      "identifierCount": 18
+    },
+    "activity-calendar.js": {
+      "requests": "999a78d748604d44faaa0e4f2013216471a596b2284bb8d3d093dc77f5f5c5d0",
+      "identifiers": "479d048cb54fd9e88196979c42c0a130c6739d5c9899406071becb5354a2b36b",
+      "requestCount": 3,
+      "identifierCount": 5
+    },
+    "activity-history.js": {
+      "requests": "b7315fffae7605f19618688dc2afa4e2bb4c9b8dc90addbc5154c70d7a25419c",
+      "identifiers": "969626130b6fc947f8bbbbc51c074c61fc2dc9635d86b6bc901fe33f6a251cea",
+      "requestCount": 1,
+      "identifierCount": 14
+    },
+    "api.js": {
+      "requests": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identifiers": "021e9754a955b5324f2eb18f99b52e8906b5c6197e901ce352fd0bdd166bdada",
+      "requestCount": 0,
+      "identifierCount": 6
+    },
+    "arena.js": {
+      "requests": "0677efb69bfa6d0ae6e3e1d1cd660c6d320355f67dff7fe49f9a2a35d3b92293",
+      "identifiers": "7d81666c820728c94ff5bc12df32db3337095031c6931198c570270913d531aa",
+      "requestCount": 8,
+      "identifierCount": 26
+    },
+    "auction-house.js": {
+      "requests": "4da954fef2438b3fb407cabe4a113702a8a27cc25e42df981a8eb4cc263e3a55",
+      "identifiers": "f8e10795ae0f039e42c3f18a4c5d4a500d28828f76963a0289c957bcb3bcbaf8",
+      "requestCount": 10,
+      "identifierCount": 60
+    },
+    "auth.js": {
+      "requests": "13a4e36af84dbeb80c205dada9d398402e7b6d6bc0baca6247e521869a038323",
+      "identifiers": "273047bb8aad683f40d971ed623a0d7149b4df8b34bf7fdaf1884e7a5e1f0f38",
+      "requestCount": 4,
+      "identifierCount": 23
+    },
+    "bosses.js": {
+      "requests": "9c4aff7274bf7bd8abcd412c04b04650d9fed089429ced4fbf0126b57a34dd9a",
+      "identifiers": "b43b2fdae731f69389602287bba6fa78bfe72ccbb338214cbb66fff550a915bb",
+      "requestCount": 4,
+      "identifierCount": 14
+    },
+    "clan.js": {
+      "requests": "7ee97b0e6a28a701a944e5fe288aa9751c07615d1a61b6b7dadb094dbd6107f2",
+      "identifiers": "e04a7991079037abca00780b909e393267b2d4ed6a2fba0bfe91d73a27698040",
+      "requestCount": 29,
+      "identifierCount": 49
+    },
+    "collection-auto-ui.js": {
+      "requests": "38ebe19cb6d4bbfe643f079e0f4f8a79fe48f8e0f590ce3541e8c9a1fb028aa6",
+      "identifiers": "7ae5b385da2dc81658324ee84a0825d425dc45856df0c3c32a60e1ddce97b6f1",
+      "requestCount": 2,
+      "identifierCount": 7
+    },
+    "collection.js": {
+      "requests": "65da9607d2a27696ea854c64f162dd4e5d91ba56701fff01ca502f40f092eb8f",
+      "identifiers": "c57c9005710f7e9670b2400e81d819058ddd13311c9ea0869a229c64fd91cf43",
+      "requestCount": 11,
+      "identifierCount": 37
+    },
+    "config.js": {
+      "requests": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identifiers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requestCount": 0,
+      "identifierCount": 0
+    },
+    "dashboard.js": {
+      "requests": "3e0de52a3d4f8414f7b301f910e0b771f6079ca6c36df52ef0cc5e32ceccb2db",
+      "identifiers": "e0c5ce01a75e04f4622d79dade3a16769987ba3270e34c3c42220e0f507116b7",
+      "requestCount": 8,
+      "identifierCount": 31
+    },
+    "equipment-collection.js": {
+      "requests": "c1ac863adef1075b84452344ce00422b9599ee3998a98a209bd59e45dc23b54f",
+      "identifiers": "424485040523b1ec9dfbda04923cc4868a552869ea34c6044baa98cb2a946623",
+      "requestCount": 1,
+      "identifierCount": 12
+    },
+    "evolution.js": {
+      "requests": "1021ebe25dc1bdc6527f10eb00661a9f31715217729c6786e5fcd6be23c56635",
+      "identifiers": "b001aab6036f1703a10b3f3c03e5850384bae1af0aba8556271ea7448e18f73a",
+      "requestCount": 5,
+      "identifierCount": 19
+    },
+    "expeditions.js": {
+      "requests": "0cfd427c4134eebec9578dd1d15ed60689c5dfca56223b15a69176ffd148fed9",
+      "identifiers": "6979e3cd69e95e3e51006bc42692bd8337024841a8638bead41514d1e8d15379",
+      "requestCount": 4,
+      "identifierCount": 22
+    },
+    "forge.js": {
+      "requests": "ed2a4b17ef49b676dbcf22d728d165f53b0f7b4d7300ca6c9fbf47fa4205bfbb",
+      "identifiers": "0e0b802fcca90d90cea51e40b4d5800750d2752bf56d7bd4433fcafec51f1f61",
+      "requestCount": 11,
+      "identifierCount": 32
+    },
+    "incubation.js": {
+      "requests": "aed43703b2be1ec48a3ccef340640369dd0a1ac16c3e481028a651664d6e69e0",
+      "identifiers": "5fdae3f6913f4c00c946caed88c5908b7ed6a3abf30e340d4d746a471d130748",
+      "requestCount": 13,
+      "identifierCount": 27
+    },
+    "inventory.js": {
+      "requests": "a76f1b729f258b31e7241f0475385d381463a8c6b60968b48b55282aa10370ed",
+      "identifiers": "7a016424aab9635cdf62bd788eb330f2540987201a04bc8104e4f728a57aed26",
+      "requestCount": 20,
+      "identifierCount": 75
+    },
+    "mail.js": {
+      "requests": "7d7b9f61ca53e7f0047a70f4bf205de11a04346ac5653886cebd0afbb3ba4209",
+      "identifiers": "c3d5aaa80b79d5e04c813ce3380c025941630787d335a2f4387acf672047dfd8",
+      "requestCount": 9,
+      "identifierCount": 32
+    },
+    "mission-teams.js": {
+      "requests": "7dc88dfefceb5d83e9097c4204b5f5440e313de3306411e6b54c2b9d24f3e1b2",
+      "identifiers": "9df7648eff3a23f3f7ffc263921eb688070edde3ffefc0bf44e6f94c889815a0",
+      "requestCount": 10,
+      "identifierCount": 47
+    },
+    "missions.js": {
+      "requests": "f9a0e6eab149c73ad3966a449079fee4dc6001f7cdd73ea14280d4c1fce146e4",
+      "identifiers": "bd9add9799bc45b2c4989338077091162d70b0f6025a84e4187db921fdbe32a7",
+      "requestCount": 14,
+      "identifierCount": 31
+    },
+    "more.js": {
+      "requests": "c4bb00cb174bc3bcd6fc8761757866b5bdb02a956a5c249556cda5bd22889c07",
+      "identifiers": "98f2bc63d17072cd8ab1523867631b47f3a488b0c79f04612695da8b2dea6b2d",
+      "requestCount": 1,
+      "identifierCount": 2
+    },
+    "pokedex.js": {
+      "requests": "10ff0832d80470defbbfdff10d5a9c8a6fbbf90622f80471e67c9f977f8f39c5",
+      "identifiers": "a0a20f7c149c58644fd58bc5a0426bdf041ac1a1c72a56d7a0c908ae15a2d666",
+      "requestCount": 3,
+      "identifierCount": 13
+    },
+    "ranking.js": {
+      "requests": "abad681805abb858e79c71ac46f456973af18ecab1f743a50e92201d405f65f6",
+      "identifiers": "682c777931b1f9a0aefc0e5f3ea840faa9e675f88993b40409b8cbffa5f323e1",
+      "requestCount": 5,
+      "identifierCount": 17
+    },
+    "rebirth.js": {
+      "requests": "96cbc371d197d2b7859e3a589349c29cfdcb2e761785a05424d2c783e9bca2fc",
+      "identifiers": "c4e5f16038a2875d5d3608a305b3f3e91428b42653ca7513a221c999be0becc1",
+      "requestCount": 4,
+      "identifierCount": 9
+    },
+    "router.js": {
+      "requests": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identifiers": "e45d55d9e8eea4d7e2817cbde3b4d1ce9ebf87bd989c4651516b67cd117cddc0",
+      "requestCount": 0,
+      "identifierCount": 1
+    },
+    "settings.js": {
+      "requests": "f3d80a701f78ef253af9547838d6742ab9604547413593ba09644e30f16a9a47",
+      "identifiers": "465b3ecfc9ccad610b428915f2f297bc379fc3a3fef3e819936cef703c491d49",
+      "requestCount": 5,
+      "identifierCount": 39
+    },
+    "shop.js": {
+      "requests": "3da4a3f59ea158eb740174c3feb75e0dbe2e074a9be48ac0bdf481dbb346a43c",
+      "identifiers": "5076187196d6173c87a46628dc0eebac7f0b9a7eabdd7ffbc0f31d5890bdb84b",
+      "requestCount": 10,
+      "identifierCount": 37
+    },
+    "skills.js": {
+      "requests": "b5617aa8be36dff82fed80fa91e689ff595211788a9033944f898a4b1dcbc03f",
+      "identifiers": "ef0a74cd7eb36d337a43e01ae88b6ba96c19d0fe43bae9668eda89d65a0b29a2",
+      "requestCount": 5,
+      "identifierCount": 22
+    },
+    "starter.js": {
+      "requests": "afcbd227ebd690cd0e21af2a13080f3247137db2cd398743b27a521c5fd7a228",
+      "identifiers": "27461e9d9e9da122e51be8666b32f673a6d3f6d2b167b38ac4878e5d84d215fa",
+      "requestCount": 10,
+      "identifierCount": 19
+    },
+    "storage-batch-use.js": {
+      "requests": "40b028317f3a053daf57668eb1c3fddfab4ea0f665ee2dffe6c6e17c66ffcbe2",
+      "identifiers": "7621bae4408ff49d0b88df69caaaae5d2d76feb6307ee68fac5fc1a16dc5e348",
+      "requestCount": 1,
+      "identifierCount": 11
+    },
+    "storage-filtered-selection.js": {
+      "requests": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identifiers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requestCount": 0,
+      "identifierCount": 0
+    },
+    "storage.js": {
+      "requests": "1d53f84ae92d3438f764dd14df6b2ecd833ff0af0a78cbb9e8aeca141a235d01",
+      "identifiers": "a1de59c18901c007e693dc3e6767778d17202cfc38f97b437a80c78fc14ca5af",
+      "requestCount": 8,
+      "identifierCount": 35
+    },
+    "tower.js": {
+      "requests": "d0e01ba2e0ce16d41e68e74057dcd9e0228199b7d5ab92ac99f86bc0d2261a52",
+      "identifiers": "d355af20b435044e23c354725eb7aa785401b29e31c5e70597d23940b3c03863",
+      "requestCount": 5,
+      "identifierCount": 11
+    },
+    "trainer-guide.js": {
+      "requests": "a8726dd3e4c845aa534b13a6f5a2950e39d19bc2c0351943f5c5b4bdfb13a6ab",
+      "identifiers": "1b26574f8efac7144587f4b352656b39c5025df2f8d9e4e5b8a782cd957985ff",
+      "requestCount": 2,
+      "identifierCount": 10
+    },
+    "trainer-ranking.js": {
+      "requests": "c087082dad4e3622625820cf0813259e3d8e9e70af89ef061db4bc8ed4ae7a4b",
+      "identifiers": "475579b0aaa4a886c392fea2c5217354d4f5a7b2d97cccbb39ba3092964545ad",
+      "requestCount": 1,
+      "identifierCount": 5
+    },
+    "traveling-merchant.js": {
+      "requests": "fdbc52d6a8b99b6dd6284d45386dd6133cb5729d26a954893e52385777a58e84",
+      "identifiers": "7aa18bfacaaa475984e1875c35f83d025fe48aa5f927178e8d834d4f919ebbad",
+      "requestCount": 2,
+      "identifierCount": 16
+    },
+    "tutorial.js": {
+      "requests": "309ba1e863db5a2985e3a127193215ec34e5ba53c9fbc33f04fd346077948f0f",
+      "identifiers": "6ed9340084cef7b328f2418538438d4392affbe26734f48c1f865a27998ea566",
+      "requestCount": 3,
+      "identifierCount": 6
+    },
+    "ui.js": {
+      "requests": "e97b92714731a7418e615565d42783a77e6a007d8061f706de6a1ef86af3ba8a",
+      "identifiers": "1a8ad70999fcba89382d3541f28b5cf199f93121e2e59e4658ecf8f80e596600",
+      "requestCount": 2,
+      "identifierCount": 16
+    },
+    "vip.js": {
+      "requests": "236a13336f4f2f4776c28abe70ec209611539052b96d942d56c108999b829b0e",
+      "identifiers": "cc9e596e2b8bf574fbbf18fc51a7336cb4466515ea3e8f043df2ab8c5b941841",
+      "requestCount": 4,
+      "identifierCount": 6
+    },
+    "world-boss.js": {
+      "requests": "eb2237b0f2c74da1c490bfa081f4ffc208069b21d7f2e059577c8b842c9e0e13",
+      "identifiers": "58fc555e7ee76a4f5a03b8bddff9bbfc422b325daa3584c64f640119e6c9ba5b",
+      "requestCount": 2,
+      "identifierCount": 8
+    }
+  }
+}

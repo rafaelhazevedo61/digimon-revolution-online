@@ -21,26 +21,26 @@ let playerShortcutPreferenceLoading = false;
 let playerShortcutResizeBound = false;
 
 const PLAYER_SHORTCUT_CATALOG = [
-  { route: "dashboard", label: "Home", icon: "🏠" },
-  { route: "activity-calendar", label: "Atividades", image: "assets/img/calendario-atividades.webp" },
+  { route: "dashboard", get label(){return gameT("rest.70f8bb9a8a53");}, icon: "🏠" },
+  { route: "activity-calendar", get label(){return gameT("shortcut.activity-calendar");}, image: "assets/img/calendario-atividades.webp" },
   { route: "missions", get label(){return gameT("play.missoes");}, image: "assets/img/missoes.webp" },
-  { route: "mission-teams", label: "Times", icon: "◈" },
+  { route: "mission-teams", get label(){return gameT("shortcut.mission-teams");}, icon: "◈" },
   { route: "shop", get label(){return gameT("play.loja");}, image: "assets/img/loja.webp" },
-  { route: "forge", label: "Ferreiro", icon: "🔨" },
-  { route: "auction-house", label: "Leilão", icon: "🔨" },
+  { route: "forge", get label(){return gameT("shortcut.forge");}, icon: "🔨" },
+  { route: "auction-house", get label(){return gameT("shortcut.auction-house");}, icon: "🔨" },
   { route: "mail", get label(){return gameT("play.correio");}, icon: "✉️" },
   { route: "inventory", get label(){return gameT("play.mochila");}, image: "assets/img/mochila.webp", imageClass: "nav-backpack" },
-  { route: "evolution", label: "Digimon", icon: "🧬" },
-  { route: "rebirth", label: "Renascimento", icon: "↻" },
+  { route: "evolution", get label(){return "Digimon";}, icon: "🧬" },
+  { route: "rebirth", get label(){return gameT("shortcut.rebirth");}, icon: "↻" },
   { route: "incubation", get label(){return gameT("play.incubacao");}, image: "assets/img/incubacao.webp" },
-  { route: "pokedex", label: "Biblioteca", image: "assets/img/bibliotecadigimon.webp" },
-  { route: "bosses", label: "Chefes", image: "assets/img/batalhadochefe.webp" },
-  { route: "arena", label: "Arena", image: "assets/img/arena.webp" },
-  { route: "ranking", label: "Ranking", image: "assets/img/ranking.webp" },
+  { route: "pokedex", get label(){return gameT("shortcut.pokedex");}, image: "assets/img/bibliotecadigimon.webp" },
+  { route: "bosses", get label(){return gameT("shortcut.bosses");}, image: "assets/img/batalhadochefe.webp" },
+  { route: "arena", get label(){return "Arena";}, image: "assets/img/arena.webp" },
+  { route: "ranking", get label(){return gameT("rest.3937bb62377e");}, image: "assets/img/ranking.webp" },
   { route: "storage", get label(){return gameT("play.armazem");}, image: "assets/img/armazemdigimon.webp" },
-  { route: "collection", label: "Coleção", icon: "📚" },
-  { route: "clans", label: "Clãs", image: "assets/img/cla.webp" },
-  { route: "world-boss", label: "Chefe mundial", image: "assets/img/chefe-mundial.webp" }
+  { route: "collection", get label(){return gameT("shortcut.collection");}, icon: "📚" },
+  { route: "clans", get label(){return gameT("shortcut.clans");}, image: "assets/img/cla.webp" },
+  { route: "world-boss", get label(){return gameT("shortcut.world-boss");}, image: "assets/img/chefe-mundial.webp" }
 ];
 
 function getPlayerShortcutCatalog() {
@@ -62,7 +62,7 @@ function renderShortcutBar(activeRoute) {
   const routes = normalizePlayerShortcutRoutes(playerShortcutRoutes || PLAYER_SHORTCUT_DEFAULTS);
   const visibleRoutes = routes.slice(0, isShortcutMobileViewport() ? PLAYER_SHORTCUT_MOBILE_LIMIT : PLAYER_SHORTCUT_DESKTOP_LIMIT);
   const items = visibleRoutes.map(route => PLAYER_SHORTCUT_CATALOG.find(item => item.route === route)).filter(Boolean);
-  items.push({ route: "more", label: "Mais", icon: "⋯", required: true });
+  items.push({ route: "more", label: gameT("shortcut.more"), icon: "⋯", required: true });
   nav.innerHTML = `<div class="bottom-nav-inner">${items.map(shortcutNavItem).join("")}</div>`;
   nav.classList.remove("hidden");
   nav.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.route === activeRoute));
@@ -108,7 +108,7 @@ async function savePlayerShortcutPreference(routes) {
   try {
     localStorage.setItem(PLAYER_SHORTCUT_STORAGE_KEY, JSON.stringify(normalized));
   } catch (_) {
-    throw new Error("Não foi possível salvar os atalhos neste navegador.");
+    throw new Error(gameT("rest.4b16124617ef"));
   }
   playerShortcutRoutes = normalized;
   try {
@@ -130,7 +130,7 @@ function showBottomNav(activeRoute) {
 
 function localizeGameMessage(message) {
   const translations = {
-    "The world boss has already been defeated today": "O Chefe Mundial foi derrotado. O próximo renascimento ocorrerá uma hora após a derrota."
+    "The world boss has already been defeated today": gameT("rest.9ce7b7cc11ea")
   };
   return translations[String(message || "")] || message;
 }
@@ -158,7 +158,7 @@ async function savePlayerPaginationPreference(enabled) {
 }
 
 function showToast(message, type = "success") {
-  message = localizeGameMessage(message);
+  message = gameServerText(localizeGameMessage(message));
   const existing = document.querySelector(".toast");
   if (existing) existing.remove();
 
@@ -193,16 +193,16 @@ function showNewlyUnlockedContent(content) {
   const existing = document.getElementById("newly-unlocked-content-modal");
   if (existing) existing.remove();
   const areaNames = { NATIVE_FOREST: gameT("play.floresta.nativa"), GEAR_SAVANNA: gameT("play.savana.gear"), FACTORIAL_TOWN: gameT("play.cidade.fatorial"), FREEZELAND: gameT("play.terra.congelada"), SERVER_DESERT: gameT("play.deserto.server"), INFINITY_MOUNTAIN: gameT("play.montanha.infinita") };
-  const areaLabel = area => areaNames[String(area || "")] || String(area || "Área desconhecida");
-  const stageLabel = stage => typeof formatStage === "function" ? formatStage(stage) : String(stage || "não informado");
-  const missionRows = missions.map(m => `<div class="rounded-lg border border-cyan-800 bg-cyan-950/40 px-3 py-2"><p class="font-semibold text-cyan-100">${escapeHtml(m.name || m.id)}</p><p class="text-xs text-cyan-300 mt-1">${escapeHtml(areaLabel(m.area))} · Disponível no nível ${Number(m.requiredLevel) || 0}</p></div>`).join("");
-  const areaRows = areas.map(a => `<div class="rounded-lg border border-purple-800 bg-purple-950/40 px-3 py-2"><p class="font-semibold text-purple-100">${escapeHtml(areaLabel(a.area))}</p><p class="text-xs text-purple-300 mt-1">Área liberada · Stage mínimo: ${escapeHtml(stageLabel(a.requiredStage))}</p></div>`).join("");
+  const areaLabel = area => areaNames[String(area || "")] || String(area || gameT("rest.b47e92e6f093"));
+  const stageLabel = stage => typeof formatStage === "function" ? formatStage(stage) : String(stage || gameT("rest.94d1bf086ef4"));
+  const missionRows = missions.map(m => `<div class="rounded-lg border border-cyan-800 bg-cyan-950/40 px-3 py-2"><p class="font-semibold text-cyan-100">${escapeHtml(gameContentField(m, "name") || m.id)}</p><p class="text-xs text-cyan-300 mt-1">${escapeHtml(gameT("rest.0d2517ffc124", {v1:(areaLabel(m.area)),v2:(Number(m.requiredLevel) || 0)}))}</p></div>`).join("");
+  const areaRows = areas.map(a => `<div class="rounded-lg border border-purple-800 bg-purple-950/40 px-3 py-2"><p class="font-semibold text-purple-100">${escapeHtml(areaLabel(a.area))}</p><p class="text-xs text-purple-300 mt-1">${escapeHtml(gameT("rest.dfc9d388f183", {v1:(stageLabel(a.requiredStage))}))}</p></div>`).join("");
   const overlay = document.createElement("div");
   overlay.id = "newly-unlocked-content-modal";
   overlay.className = "fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75";
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
-  overlay.innerHTML = `<div class="card w-full max-w-lg max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()"><div class="flex items-start justify-between gap-4 mb-5"><div><p class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Novo conteúdo disponível</p><h3 class="text-xl font-bold mt-1">Você desbloqueou novidades!</h3><p class="text-sm text-slate-400 mt-1">Confira o que ficou disponível após o avanço do seu Digimon.</p></div><button class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" onclick="document.getElementById('newly-unlocked-content-modal')?.remove()">&times;</button></div>${areas.length ? `<h4 class="text-sm font-bold text-purple-300 mb-2">Novas áreas</h4><div class="space-y-2 mb-5">${areaRows}</div>` : ""}${missions.length ? `<h4 class="text-sm font-bold text-cyan-300 mb-2">Novas missões</h4><div class="space-y-2">${missionRows}</div>` : ""}<button class="btn-primary w-full mt-5" onclick="document.getElementById('newly-unlocked-content-modal')?.remove()">${escapeHtml(gameT("play.continuar"))}</button></div>`;
+  overlay.innerHTML = `<div class="card w-full max-w-lg max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()"><div class="flex items-start justify-between gap-4 mb-5"><div><p class="text-xs uppercase tracking-wider text-emerald-400 font-bold">${escapeHtml(gameT("rest.64595a1e4e45"))}</p><h3 class="text-xl font-bold mt-1">${escapeHtml(gameT("rest.f8a02782e86f"))}</h3><p class="text-sm text-slate-400 mt-1">${escapeHtml(gameT("rest.eea10cc3e28e"))}</p></div><button class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" onclick="document.getElementById('newly-unlocked-content-modal')?.remove()">${escapeHtml("×")}</button></div>${areas.length ? `<h4 class="text-sm font-bold text-purple-300 mb-2">${escapeHtml(gameT("rest.3d0b05e42c6d"))}</h4><div class="space-y-2 mb-5">${areaRows}</div>` : ""}${missions.length ? `<h4 class="text-sm font-bold text-cyan-300 mb-2">${escapeHtml(gameT("rest.185a01672ece"))}</h4><div class="space-y-2">${missionRows}</div>` : ""}<button class="btn-primary w-full mt-5" onclick="document.getElementById('newly-unlocked-content-modal')?.remove()">${escapeHtml(gameT("play.continuar"))}</button></div>`;
   overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
   document.body.appendChild(overlay);
 }
@@ -264,13 +264,13 @@ function formatRarity(rarity) {
 function formatDigimonType(type) {
   const normalized = String(type || "UNKNOWN").toUpperCase();
   return {
-    STARTER: "Starter",
-    BASIC: "Basic",
-    WATER: "Water",
-    FIRE: "Fire",
-    EARTH: "Earth",
-    WIND: "Wind",
-    UNKNOWN: "Unknown"
+    STARTER: gameT("rest.438226dccf6d"),
+    BASIC: gameT("rest.aa2c96dacf00"),
+    WATER: gameT("rest.de9b1be49dae"),
+    FIRE: gameT("rest.78baebfcb4b5"),
+    EARTH: gameT("rest.a074430f352b"),
+    WIND: gameT("rest.142b5758f344"),
+    UNKNOWN: gameT("rest.bc7819b34ff8")
   }[normalized] || type || gameT("play.desconhecido");
 }
 
@@ -278,10 +278,10 @@ function formatAttribute(attribute) {
   const normalized = String(attribute || "UNKNOWN").toUpperCase();
   return {
     DATA: "Data",
-    NONE: "None",
+    NONE: gameT("rest.6eef6648406c"),
     VACCINE: "Vaccine",
     VIRUS: "Virus",
-    UNKNOWN: "Unknown"
+    UNKNOWN: gameT("rest.bc7819b34ff8")
   }[normalized] || attribute || gameT("play.desconhecido");
 }
 
@@ -316,7 +316,7 @@ function renderDigimonVisual(imageUrl, stage, sizeClass = "w-14 h-14", emojiClas
   }
   return `
     <div class="${sizeClass} shrink-0 rounded-xl overflow-hidden bg-slate-900/60 flex items-center justify-center">
-      <img src="${escapeAttr(imageUrl)}" alt="Digimon" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+      <img src="${escapeAttr(imageUrl)}" alt="${escapeAttr("Digimon")}" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
       <span class="w-full h-full items-center justify-center ${emojiClass}" style="display:none">${emoji}</span>
     </div>
   `;
@@ -324,16 +324,16 @@ function renderDigimonVisual(imageUrl, stage, sizeClass = "w-14 h-14", emojiClas
 
 function renderRarityDieIndicator(digimon) {
   if (!digimon?.rarityChangedByDie) return "";
-  const original = digimon.originalRarityBeforeDie ? formatRarity(digimon.originalRarityBeforeDie) : "não registrada";
-  const date = digimon.rarityChangedByDieAt ? new Date(digimon.rarityChangedByDieAt).toLocaleDateString("pt-BR") : "data não registrada";
-  return `<span class="rarity-die-indicator" title="Raridade alterada pelo Dado de Raridade. Original: ${escapeHtml(original)}. Data: ${date}. IVs e atributos originais não foram recalculados." aria-label="Raridade alterada pelo Dado de Raridade">🎲</span>`;
+  const original = digimon.originalRarityBeforeDie ? formatRarity(digimon.originalRarityBeforeDie) : gameT("rest.7b2b259d0549");
+  const date = digimon.rarityChangedByDieAt ? new Date(digimon.rarityChangedByDieAt).toLocaleDateString(getGameLocale()) : gameT("rest.c6267472375e");
+  return `<span class="rarity-die-indicator" title="${escapeAttr(gameT("rest.bbeef1772a05", {v0:(original),v1:(date)}))}" aria-label="${escapeAttr(gameT("rest.077d65ae969e"))}">🎲</span>`;
 }
 
 function renderRarityDieDetails(digimon) {
   if (!digimon?.rarityChangedByDie) return "";
-  const original = digimon.originalRarityBeforeDie ? formatRarity(digimon.originalRarityBeforeDie) : "Não registrada";
-  const date = digimon.rarityChangedByDieAt ? new Date(digimon.rarityChangedByDieAt).toLocaleString(getGameLocale()) : "Não registrada";
-  return `<div class="rarity-die-details mt-3" role="note"><p class="font-semibold text-amber-200">🎲 Raridade alterada pelo Dado de Raridade</p><p class="mt-1">Raridade original: <strong>${escapeHtml(original)}</strong></p><p>Alterada em: <strong>${escapeHtml(date)}</strong></p><p class="mt-1 text-slate-400">Os IVs e atributos definidos no nascimento não foram recalculados.</p></div>`;
+  const original = digimon.originalRarityBeforeDie ? formatRarity(digimon.originalRarityBeforeDie) : gameT("rest.fbfd1f7bfa9f");
+  const date = digimon.rarityChangedByDieAt ? new Date(digimon.rarityChangedByDieAt).toLocaleString(getGameLocale()) : gameT("rest.fbfd1f7bfa9f");
+  return `<div class="rarity-die-details mt-3" role="note"><p class="font-semibold text-amber-200">${escapeHtml(gameT("rest.7a214cee0e07"))}</p><p class="mt-1">${escapeHtml(gameT("rest.4447613c5d7d"))} <strong>${escapeHtml(original)}</strong></p><p>${escapeHtml(gameT("rest.753108372c3e"))} <strong>${escapeHtml(date)}</strong></p><p class="mt-1 text-slate-400">${escapeHtml(gameT("rest.d64d80e2e662"))}</p></div>`;
 }
 
 function rarityDieIndicator(digimon) {

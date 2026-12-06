@@ -9,7 +9,7 @@ function setup({languages=['pt-BR'],stored={},blocked=false}={}){
  if(blocked)Object.defineProperty(w,'localStorage',{get(){throw Error('blocked')}});
  w.user=null;w.token=null;w.getToken=()=>w.token;w.getPlayerId=()=>w.user;w.isTokenExpired=()=>false;w.isLoggedIn=()=>Boolean(w.token);w.navigateTo=()=>{};w.CONFIG={API_BASE_URL:'https://api.test'};
  w.fetch=async()=>({ok:true,json:async()=>({registrationInviteRequired:true,appVersion:'test'})});w.apiGet=async()=>({count:0});w.apiPut=async(url,body)=>({language:body.language});w.apiPost=async()=>({});
- w.eval(read('game-frontend/assets/js/i18n-messages.js')+'\nwindow.testMessages=GAME_MESSAGES;\n'+read('game-frontend/assets/js/i18n.js')+'\n'+read('game-frontend/assets/js/ui.js')+'\n'+read('game-frontend/assets/js/auth.js')+'\n'+read('game-frontend/assets/js/more.js')+'\n'+read('game-frontend/assets/js/settings.js'));
+ w.eval(read('game-frontend/assets/js/i18n-messages.js')+'\nwindow.testMessages=GAME_MESSAGES;\n'+read('game-frontend/assets/js/i18n.js')+'\n'+read('game-frontend/assets/js/i18n-content-messages.js')+'\n'+read('game-frontend/assets/js/i18n-content.js')+'\n'+read('game-frontend/assets/js/ui.js')+'\n'+read('game-frontend/assets/js/auth.js')+'\n'+read('game-frontend/assets/js/more.js')+'\n'+read('game-frontend/assets/js/settings.js'));
  return dom;
 }
 test('locale detection, manual choice, fallback, interpolation and dictionary parity',async()=>{
@@ -39,7 +39,7 @@ test('auth changes language in place without clearing credentials, registration 
 test('navigation, more and settings landing update translated text without losing unread badge',async()=>{
  const dom=setup();const w=dom.window;try{
  w.apiGet=async()=>({count:2});await w.renderMorePage();await flush();await w.saveGameLanguage('en');
- assert.ok(w.document.body.textContent.includes('Infinite Tower'));assert.ok(w.document.body.textContent.includes('still appear in Portuguese'));assert.equal(w.document.getElementById('mail-more-unread').textContent,'2');
+ assert.ok(w.document.body.textContent.includes('Infinite Tower'));assert.ok(w.document.body.textContent.includes('Proper names and custom text are preserved'));assert.equal(w.document.getElementById('mail-more-unread').textContent,'2');
  assert.ok(w.document.querySelector('[onclick="navigateTo(\'tower\')"]').getAttribute('aria-label').includes('Infinite Tower'));
  assert.ok(w.document.querySelector('#bottom-nav').textContent.includes('Inventory'));w.renderSettingsPage();assert.ok(w.document.body.textContent.includes('Game language'));assert.ok(w.document.body.textContent.includes('Change password'));
  await w.saveGameLanguage('es');assert.ok(w.document.body.textContent.includes('Cambiar contraseña'));
@@ -126,7 +126,7 @@ test('mission area requirements and loot labels translate without changing missi
  }finally{w.close();}
 });
 test('all literal translation keys used in gameplay exist in every dictionary',()=>{
- const dom=setup();try{for(const name of ['dashboard','inventory','missions','shop','storage','ui','i18n','starter','incubation','evolution','rebirth','skills']){
+ const dom=setup();try{for(const name of fs.readdirSync(path.join(root,'game-frontend/assets/js')).filter(n=>n.endsWith('.js')&&!['i18n-messages.js','i18n-content-messages.js'].includes(n)).map(n=>n.slice(0,-3))){
  for(const match of read('game-frontend/assets/js/'+name+'.js').matchAll(/gameT\(["']([^"']+)["']\s*[,)]/g))for(const language of ['pt','en','es'])assert.ok(Object.hasOwn(dom.window.testMessages[language],match[1]),name+': '+language+': '+match[1]);
  }}finally{dom.window.close();}
 });
@@ -174,4 +174,40 @@ test('technique descriptions, training states and loadout keep formulas and skil
  w.document.getElementById('app').innerHTML=w.renderSkillTrainButton(skill,5000);assert.equal(w.document.querySelector('button').disabled,false);assert.ok(w.document.body.textContent.includes('Train'));w.document.getElementById('app').innerHTML=w.renderSkillTrainButton(skill,0);assert.equal(w.document.querySelector('button').disabled,true);assert.ok(w.document.body.textContent.includes('Insufficient Bits'));w.document.getElementById('app').innerHTML=w.renderSkillTrainButton({...skill,nextCost:0},5000);assert.ok(w.document.body.textContent.includes('Current cap reached'));
  const data={digimonId:'d',bits:5000,cap:5,rebirths:0,skills:[skill]};w.apiGet=async url=>url==='/digimon-skills'?[{id:'d',name:'Meu Agumon',stage:'ROOKIE',level:10,active:true}]:data;let request;w.apiPut=async(url,body)=>{request={url,body};return data};await w.renderSkillsPage();assert.ok(w.document.body.textContent.includes('Técnica personalizada'));w.document.querySelector('[data-skills-equip]').click();await flush();assert.equal(request.url,'/digimon-skills/d/loadout');assert.deepEqual(JSON.parse(JSON.stringify(request.body)),{skills:['SPECIES_TEST']});
  }finally{w.close();}
+});
+function loadAllPlayerScreens(w){const files=[...read('game-frontend/index.html').matchAll(/<script src="assets\/js\/([^"/]+)\.js"/g)].map(m=>m[1]).filter(n=>!n.startsWith('i18n')&&!['config','api','auth'].includes(n));w.eval(files.map(n=>read('game-frontend/assets/js/'+n+'.js')).join('\n'));}
+test('canonical catalog projections translate without mutating API data or custom names',async()=>{
+ const dom=setup();const w=dom.window;try{
+ const snapshot={code:'SPECIES_BOTAMON',name:'Bolhas Ácidas',kind:'DAMAGE',species:'Botamon',description:'Fragmento para evoluir para Agumon.'};const copy=JSON.stringify(snapshot);w.gameRememberContentContext(snapshot,'/digimon-skills/d');
+ await w.saveGameLanguage('en');assert.equal(w.gameContentField(snapshot,'name'),'Acid Bubbles');assert.equal(w.gameContentField(snapshot,'description'),'Fragment used to evolve into Agumon.');assert.equal(JSON.stringify(snapshot),copy);
+ const user={id:'uuid',name:'Bolhas Ácidas',digimonInfoId:1,status:'ACTIVE'};w.gameRememberContentContext(user,'/expeditions');assert.equal(w.gameContentField(user,'name'),'Bolhas Ácidas');
+ const clan={id:'clan-id',tag:'DRO',name:'Primeiro companheiro',description:'Choque seu primeiro Digitama.'};w.gameRememberContentContext(clan,'/clans/me');assert.equal(w.gameContentField(clan,'description'),clan.description);assert.equal(w.gameContentField(clan,'name'),clan.name);
+ await w.saveGameLanguage('es');assert.equal(w.gameContentField(snapshot,'name'),'Burbujas ácidas');assert.equal(w.gameServerText('Linha evolutiva inicial focada em fogo e dragão.'),'Línea inicial centrada en fuego y dragones.');assert.equal(w.gameServerText('conteúdo personalizado não catalogado'),'conteúdo personalizado não catalogado');
+ }finally{w.close();}
+});
+test('all remaining player scripts boot together and guide acknowledgement preserves topic code',async()=>{
+ const dom=setup();const w=dom.window;try{loadAllPlayerScreens(w);await w.saveGameLanguage('en');const response={initial:{finished:true},readTopics:0,totalTopics:12,topics:[{code:'COLLECTION',group:'Seu progresso',title:'Conheça a coleção',description:'Choque seu primeiro Digitama.',available:true,read:false,route:'collection'}]};let request;
+ w.apiGet=async path=>w.gameRememberContentContext(response,path);w.apiPost=async(url,body)=>{request={url,body};return w.gameRememberContentContext({...response,readTopics:1,topics:[{...response.topics[0],read:true}]},url)};
+ await w.renderTrainerGuidePage();assert.ok(w.document.body.textContent.includes('Explore the collection'));assert.ok(w.document.body.textContent.includes('Hatch your first Digitama.'));assert.ok(w.document.body.textContent.includes('Got it'));w.document.querySelector('[data-guide-read]').click();await flush();assert.equal(request.url,'/tutorial/guide/COLLECTION/acknowledge');assert.equal(request.body,undefined);assert.ok(w.document.body.textContent.includes('✓ Read'));
+ }finally{w.close();}
+});
+test('tower combat details translate effects while preserving fighter names and HP',async()=>{
+ const dom=setup();const w=dom.window;try{loadAllPlayerScreens(w);await w.saveGameLanguage('es');const fight={order:['a','b'],fighters:[{id:'a',name:'Bolhas Ácidas',ally:true,skills:[{name:'Bolhas Ácidas',level:1}]},{id:'b',name:'Koromon',ally:false,skills:[]}],health:[{id:'a',remainingHp:'50',maxHp:'100'}],decision:'KO',events:[{round:1,actorId:'a',targetId:'b',technique:'Bolhas Ácidas',effect:'Proteção de 20% por 2 ataques recebidos',level:1,amount:'0',details:['restam 2 ataques recebidos'],actorHp:'50',targetHp:'30'}]};w.gameRememberContentContext(fight,'/players/me/tower');w.document.getElementById('app').innerHTML=w.towerCombatDetails(fight);assert.ok(w.document.body.textContent.includes('Bolhas Ácidas'));assert.ok(w.document.body.textContent.includes('Burbujas ácidas'));assert.ok(w.document.body.textContent.includes('Protección del 20%'));assert.ok(w.document.body.textContent.includes('quedan 2 ataques recibidos'));assert.ok(w.document.body.textContent.includes('50'));
+ }finally{w.close();}
+});
+test('localized API errors preserve canonical messages for retry and validation logic',async()=>{
+ const dom=setup();const w=dom.window;try{loadCycle(w);await w.saveGameLanguage('es');w.eval(read('game-frontend/assets/js/api.js'));w.fetch=async()=>({ok:false,status:400,json:async()=>({message:'Missão já foi resgatada'})});let error;try{await w.apiGet('/missions/x/claim')}catch(e){error=e}assert.equal(error.rawMessage,'Missão já foi resgatada');assert.ok(error.message.includes('recogida'));assert.equal(w.isMissionAlreadyClaimedError(error),true);assert.ok(w.gameTranslateError('Digimon must be level 100 to perform Rebirth').includes('nivel 100'));assert.ok(w.gameTranslateError('new unknown error',500).includes('servidor'));assert.ok(w.gameTranslateError('__proto__').length);
+ }finally{w.close();}
+});
+test('player mail remains verbatim while automatic notices are localized',async()=>{
+ const dom=setup();const w=dom.window;try{loadAllPlayerScreens(w);await w.saveGameLanguage('en');const mail={messageType:'PLAYER',sourceType:'PLAYER',subject:'Compra realizada na Casa de Leilões',body:'Bolhas Ácidas'};assert.equal(w.gameMailText(mail,'subject'),mail.subject);assert.equal(w.gameMailText(mail,'body'),mail.body);assert.equal(w.gameMailText({...mail,messageType:'AUCTION',sourceType:'AUCTION'},'subject'),'Auction House Purchase');assert.equal(w.gameServerText('Parceiro: Bolhas Ácidas'),'Partner: Bolhas Ácidas');
+ }finally{w.close();}
+});
+test('shipping catalog covers every fixture source and PWA precaches content assets',()=>{
+ const context={};require('node:vm').runInNewContext(read('game-frontend/assets/js/i18n-content-messages.js')+';this.rows=GAME_CONTENT_ROWS',context);const entries=new Map(context.rows.map(r=>[r[0],r]));for(const source of JSON.parse(read('scripts/fixtures/localization-content.json')).sources){const row=entries.get(source);assert.ok(row,source);assert.ok(row[1]&&row[2]&&row[3]);}
+ for(const asset of ['i18n-content-messages.js','i18n-content.js']){assert.ok(read('game-frontend/index.html').includes('assets/js/'+asset));assert.ok(read('game-frontend/service-worker.js').includes('/assets/js/'+asset));}
+});
+
+test('expedition encounters and prerequisite hints use catalog translations',async()=>{
+ const dom=setup();const w=dom.window;try{await w.saveGameLanguage('en');const data={name:'Patrulha da entrada'};w.gameRememberContentContext(data,'/expeditions/rooms/x');assert.equal(w.gameContentField(data,'name'),'Entrance patrol');assert.equal(w.gameServerText('Disponível após: Coleção'),'Available after Collection');}finally{w.close();}
 });

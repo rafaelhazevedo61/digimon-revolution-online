@@ -71,7 +71,7 @@ function renderStarterCards(pools) {
       : "opacity-50 cursor-not-allowed";
     const lockedMarkup = selectable ? "" : `
       <span class="inline-block badge badge-common mt-2" data-i18n="play.bloqueado">${escapeHtml(gameT("play.bloqueado"))}</span>
-      <p class="text-xs text-slate-500 mt-1">${escapeHtml(pool && pool.lockedReason || gameT("cycle.sem.digimon.baby.elegivel"))}</p>
+      <p class="text-xs text-slate-500 mt-1">${escapeHtml(pool && gameContentField(pool, "lockedReason") || gameT("cycle.sem.digimon.baby.elegivel"))}</p>
     `;
 
     return `
@@ -135,7 +135,7 @@ function renderHatchingAnimation(digimon, type) {
           <div class="hatch-reveal-digimon">
             ${renderDigimonVisual(digimon.imageUrl, digimon.stage, "w-28 h-28", "text-6xl")}
           </div>
-          <h2 class="text-2xl font-bold text-cyan-400 mt-6">${escapeHtml(digimon.name)}</h2>
+          <h2 class="text-2xl font-bold text-cyan-400 mt-6">${escapeHtml(gameContentField(digimon, "name"))}</h2>
           <p class="text-slate-400 text-sm mt-1">${escapeHtml(digimon.type)}</p>
           <div class="flex justify-center gap-2 mt-3">
             <span class="badge badge-${digimon.stage ? digimon.stage.toLowerCase() : 'baby'}">${escapeHtml(digimon.stage)}</span>
@@ -143,15 +143,15 @@ function renderHatchingAnimation(digimon, type) {
           </div>
           <div class="grid grid-cols-3 gap-3 mt-4">
             <div class="card-sm text-center">
-              <p class="text-xs text-slate-400">HP</p>
+              <p class="text-xs text-slate-400">${escapeHtml("HP")}</p>
               <p class="text-sm font-bold text-green-400">${digimon.hp}</p>
             </div>
             <div class="card-sm text-center">
-              <p class="text-xs text-slate-400">ATK</p>
+              <p class="text-xs text-slate-400">${escapeHtml("ATK")}</p>
               <p class="text-sm font-bold text-red-400">${digimon.attack}</p>
             </div>
             <div class="card-sm text-center">
-              <p class="text-xs text-slate-400">DEF</p>
+              <p class="text-xs text-slate-400">${escapeHtml("DEF")}</p>
               <p class="text-sm font-bold text-blue-400">${digimon.defense}</p>
             </div>
           </div>
@@ -273,7 +273,7 @@ async function renderDigimonSelectPage() {
       const noticeEl = document.getElementById("digimon-new-notice");
       if (noticeEl) {
         noticeEl.innerHTML = newDigimon
-          ? `<div class="card-sm mb-3 border-emerald-700 bg-emerald-950/30 text-center"><p class="text-emerald-300 font-bold text-sm">${escapeHtml(gameT("cycle.collection.added", {name:newDigimon.name}))}</p><p class="text-xs text-slate-400 mt-1" data-i18n="cycle.escolha.entre.tornar.ativo.ou.enviar.para.storage">${escapeHtml(gameT("cycle.escolha.entre.tornar.ativo.ou.enviar.para.storage"))}</p></div>`
+          ? `<div class="card-sm mb-3 border-emerald-700 bg-emerald-950/30 text-center"><p class="text-emerald-300 font-bold text-sm">${escapeHtml(gameT("cycle.collection.added", {name:gameContentField(newDigimon, "name")}))}</p><p class="text-xs text-slate-400 mt-1" data-i18n="cycle.escolha.entre.tornar.ativo.ou.enviar.para.storage">${escapeHtml(gameT("cycle.escolha.entre.tornar.ativo.ou.enviar.para.storage"))}</p></div>`
           : `<div class="card-sm mb-3 border-amber-700 bg-amber-950/30 text-center"><p class="text-amber-300 font-bold text-sm" data-i18n="cycle.o.digimon.chocado.nao.foi.localizado.na.sua.colecao">${escapeHtml(gameT("cycle.o.digimon.chocado.nao.foi.localizado.na.sua.colecao"))}</p><p class="text-xs text-slate-400 mt-1" data-i18n="cycle.atualize.a.pagina.ou.verifique.o.storage">${escapeHtml(gameT("cycle.atualize.a.pagina.ou.verifique.o.storage"))}</p></div>`;
       }
     }
@@ -314,16 +314,16 @@ function renderDigimonSelectCards(digimons, dashboard, newDigimonId = null) {
     <div id="digimon-card-${escapeAttr(String(d.id))}" class="card flex items-center gap-4 text-left ${isActive ? 'border-cyan-700' : isHatched ? 'border-amber-700 ring-1 ring-amber-500/30' : isNew ? 'border-emerald-600 ring-1 ring-emerald-500/40' : ''}">
       ${renderDigimonVisual(d.imageUrl, d.stage, "w-14 h-14", "text-4xl")}
       <div class="flex-1 min-w-0">
-        <h3 class="font-bold text-sm truncate">${escapeHtml(d.name)} ${isActive ? `<span class="text-cyan-400 text-xs" data-i18n="cycle.ativo">${escapeHtml(gameT("cycle.ativo"))}</span>` : isHatched ? `<span class="text-amber-400 text-xs" data-i18n="cycle.aguardando.escolha">${escapeHtml(gameT("cycle.aguardando.escolha"))}</span>` : isNew ? `<span class="text-emerald-400 text-xs" data-i18n="cycle.recem.chocado">${escapeHtml(gameT("cycle.recem.chocado"))}</span>` : ''}</h3>
+        <h3 class="font-bold text-sm truncate">${escapeHtml(gameContentField(d, "name"))} ${isActive ? `<span class="text-cyan-400 text-xs" data-i18n="cycle.ativo">${escapeHtml(gameT("cycle.ativo"))}</span>` : isHatched ? `<span class="text-amber-400 text-xs" data-i18n="cycle.aguardando.escolha">${escapeHtml(gameT("cycle.aguardando.escolha"))}</span>` : isNew ? `<span class="text-emerald-400 text-xs" data-i18n="cycle.recem.chocado">${escapeHtml(gameT("cycle.recem.chocado"))}</span>` : ''}</h3>
         <div class="flex gap-2 mt-1">
           <span class="badge badge-${d.stage ? d.stage.toLowerCase() : 'baby'}">${escapeHtml(d.stage)}</span>
           <span class="badge badge-${d.rarity ? d.rarity.toLowerCase() : 'common'}">${escapeHtml(formatRarity(d.rarity))}</span>
-          <span class="badge-xs">Lv.${d.level}</span>
+          <span class="badge-xs">${escapeHtml(gameT("rest.c756764b2feb", {v9:(d.level)}))}</span>
         </div>
         <div class="flex gap-3 mt-2 text-xs text-slate-400">
-          <span class="text-green-400">HP ${d.hp}</span>
-          <span class="text-red-400">ATK ${d.attack}</span>
-          <span class="text-blue-400">DEF ${d.defense}</span>
+          <span class="text-green-400">${escapeHtml(gameT("rest.173307abbe3f", {v10:(d.hp)}))}</span>
+          <span class="text-red-400">${escapeHtml(gameT("rest.c0ee4cb0683f", {v11:(d.attack)}))}</span>
+          <span class="text-blue-400">${escapeHtml(gameT("rest.689e218cacfa", {v12:(d.defense)}))}</span>
         </div>
       </div>
       <div class="flex flex-col gap-1">

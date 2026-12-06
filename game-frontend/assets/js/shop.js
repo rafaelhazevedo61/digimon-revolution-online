@@ -17,7 +17,7 @@ const SHOP_CATEGORY_LABELS = {
   get MATERIAL(){return gameT("play.materiais");},
   get EVOLUTION_MATERIAL(){return gameT("play.evolucao");},
   get FRAGMENT(){return gameT("play.fragmentos");},
-  DIGITAMA: "Digitamas",
+  get DIGITAMA(){return "Digitamas";},
   get INCUBATOR(){return gameT("play.incubadoras");},
   get CHEST(){return gameT("play.baus");},
   get OTHER(){return gameT("play.outros");},
@@ -46,7 +46,7 @@ async function renderShopPage() {
         <div class="shop-balance-card" aria-label="${escapeAttr(gameT("play.saldo.atual.de.bits"))}" data-i18n-aria="play.saldo.atual.de.bits">
           <span class="shop-balance-label" data-i18n="play.saldo.atual">${escapeHtml(gameT("play.saldo.atual"))}</span>
           <strong class="shop-balance-value" id="shop-bits">--</strong>
-          <span class="shop-balance-currency">Bits</span>
+          <span class="shop-balance-currency">${escapeHtml("Bits")}</span>
         </div>
       </header>
 
@@ -138,7 +138,7 @@ function shopRenderBuyMode() {
       </div>
       <div class="shop-search-row">
         <span class="shop-search-icon" aria-hidden="true">⌕</span>
-        <input id="shop-search" class="input shop-search-input" type="search" placeholder="${escapeAttr(gameT("play.buscar.no.catalogo"))}" data-i18n-placeholder="play.buscar.no.catalogo" value="${escapeHtml(shopSearchQuery)}" oninput="shopSearchUpdate(this.value)" aria-label="${escapeAttr(gameT("play.buscar.produtos"))}" data-i18n-aria="play.buscar.produtos">
+        <input id="shop-search" class="input shop-search-input" type="search" placeholder="${escapeAttr(gameT("play.buscar.no.catalogo"))}" data-i18n-placeholder="${escapeAttr("play.buscar.no.catalogo")}" value="${escapeHtml(shopSearchQuery)}" oninput="shopSearchUpdate(this.value)" aria-label="${escapeAttr(gameT("play.buscar.produtos"))}" data-i18n-aria="play.buscar.produtos">
       </div>
       <nav class="shop-category-nav" id="shop-tabs" aria-label="${escapeAttr(gameT("play.categorias.da.loja"))}" data-i18n-aria="play.categorias.da.loja">
         ${shopCategoryButtons()}
@@ -255,10 +255,10 @@ function shopSwitchTab(cat) {
       <div class="shop-product-icon" aria-hidden="true">${shopItemEmoji(p)}</div>
       <div class="shop-product-body">
         <div class="shop-product-heading">
-          <p class="shop-product-name">${escapeHtml(gameItemName(p.itemDefinitionCode || p.code, p.name))}</p>
+          <p class="shop-product-name">${escapeHtml(gameItemName(p.itemDefinitionCode || p.code, gameContentField(p, "name")))}</p>
           ${p.productType === "EQUIPMENT" ? `<span class="shop-product-type" data-i18n="play.equipamento">${escapeHtml(gameT("play.equipamento"))}</span>` : ""}
         </div>
-        <p class="shop-product-description">${escapeHtml(p.description || "")}</p>
+        <p class="shop-product-description">${escapeHtml(gameContentField(p, "description") || "")}</p>
         <div class="shop-product-meta">
           <span class="shop-product-price">${shopFormatBits(p.price)}</span>
           ${p.sellPrice > 0 ? `<span class="shop-product-resale">${escapeHtml(gameT("play.resale", {value:shopFormatBits(p.sellPrice)}))}</span>` : ""}
@@ -310,11 +310,11 @@ function shopOpenBuy(code) {
       <div class="shop-modal-heading">
         <div>
           <p class="shop-modal-kicker shop-modal-kicker-buy" data-i18n="play.comprar.recurso">${escapeHtml(gameT("play.comprar.recurso"))}</p>
-          <h3 class="shop-modal-title">${escapeHtml(gameItemName(product.itemDefinitionCode || product.code, product.name))}</h3>
+          <h3 class="shop-modal-title">${escapeHtml(gameItemName(product.itemDefinitionCode || product.code, gameContentField(product, "name")))}</h3>
         </div>
         <span class="shop-modal-mark shop-modal-mark-buy" aria-hidden="true">＋</span>
       </div>
-      <p class="shop-modal-description">${escapeHtml(product.description || "")}</p>
+      <p class="shop-modal-description">${escapeHtml(gameContentField(product, "description") || "")}</p>
       <div class="shop-modal-summary">
         <div class="shop-modal-row">
           <span data-i18n="play.preco.unitario">${escapeHtml(gameT("play.preco.unitario"))}</span>
@@ -331,7 +331,7 @@ function shopOpenBuy(code) {
             <button class="btn-sm btn-primary" onclick="shopQtyChange(-1)" aria-label="${escapeAttr(gameT("play.diminuir.quantidade"))}" data-i18n-aria="play.diminuir.quantidade">−</button>
             <input type="number" id="shop-qty" class="input text-center" value="${initialQuantity}" min="1" max="${maxQty}" oninput="shopQtyUpdate()" ${purchaseUnavailable ? "disabled" : ""}>
             <button class="btn-sm btn-primary" onclick="shopQtyChange(1)" aria-label="${escapeAttr(gameT("play.aumentar.quantidade"))}" data-i18n-aria="play.aumentar.quantidade" ${purchaseUnavailable ? "disabled" : ""}>+</button>
-            <button class="btn-sm btn-primary" onclick="shopBuyMax()" aria-label="${escapeAttr(gameT("play.comprar.quantidade.maxima"))}" data-i18n-aria="play.comprar.quantidade.maxima" title="${escapeAttr(gameT("play.comprar.maximo"))}" ${purchaseUnavailable ? "disabled" : ""}>MAX</button>
+            <button class="btn-sm btn-primary" onclick="shopBuyMax()" aria-label="${escapeAttr(gameT("play.comprar.quantidade.maxima"))}" data-i18n-aria="play.comprar.quantidade.maxima" title="${escapeAttr(gameT("play.comprar.maximo"))}" ${purchaseUnavailable ? "disabled" : ""}>${escapeHtml("MAX")}</button>
           </div>
           <p class="text-xs text-slate-500 mt-2">${escapeHtml(gameT("play.stock.summary", {owned:shopFormatNumber(inventoryQuantity),limit:SHOP_MAX_BUY_QUANTITY,remaining:shopFormatNumber(remainingStackQuantity)}))}</p>
           ${purchaseUnavailable ? `<p class="text-xs text-red-400 mt-2">${purchaseUnavailableMessage}</p>` : ""}
@@ -346,7 +346,7 @@ function shopOpenBuy(code) {
           <strong id="shop-bits-remaining" class="shop-modal-value-buy">${shopFormatBits(Math.max(0, shopModalStartingBits - initialTotal))}</strong>
         </div>
         <div class="shop-modal-total shop-modal-total-buy">
-          <span>Total</span>
+          <span>${escapeHtml("Total")}</span>
           <strong id="shop-total">${shopFormatBits(initialTotal)}</strong>
         </div>
       </div>
@@ -415,7 +415,7 @@ async function shopConfirmBuy(code, unitPrice) {
     shopPlayerBits = result.remainingBits;
     document.getElementById("shop-bits").textContent = shopFormatNumber(shopPlayerBits);
     shopCloseModal();
-    showToast(gameT("play.purchase.done", {name:gameItemName(result.itemDefinitionCode || result.itemType || code,result.name),count:result.quantity,total:shopFormatBits(result.totalPrice)}));
+    showToast(gameT("play.purchase.done", {name:gameItemName(result.itemDefinitionCode || result.itemType || code,gameContentField(result, "name")),count:result.quantity,total:shopFormatBits(result.totalPrice)}));
     try {
       shopInventoryItems = (await apiGet("/inventory")) || [];
     } catch (_) {
@@ -479,7 +479,7 @@ function shopRenderSellLayout() {
       </div>
       <div class="shop-search-row">
         <span class="shop-search-icon" aria-hidden="true">⌕</span>
-        <input id="shop-search" class="input shop-search-input" type="search" placeholder="${escapeAttr(gameT("play.buscar.no.inventario"))}" data-i18n-placeholder="play.buscar.no.inventario" value="${escapeHtml(shopSearchQuery)}" oninput="shopSearchUpdate(this.value)" aria-label="${escapeAttr(gameT("play.buscar.itens.para.vender"))}" data-i18n-aria="play.buscar.itens.para.vender">
+        <input id="shop-search" class="input shop-search-input" type="search" placeholder="${escapeAttr(gameT("play.buscar.no.inventario"))}" data-i18n-placeholder="${escapeAttr("play.buscar.no.inventario")}" value="${escapeHtml(shopSearchQuery)}" oninput="shopSearchUpdate(this.value)" aria-label="${escapeAttr(gameT("play.buscar.itens.para.vender"))}" data-i18n-aria="play.buscar.itens.para.vender">
       </div>
       <nav class="shop-category-nav" id="shop-tabs" aria-label="${escapeAttr(gameT("play.categorias.do.inventario"))}" data-i18n-aria="play.categorias.do.inventario">
         ${shopCategoryButtons()}
@@ -573,11 +573,11 @@ function shopSwitchSellTab(category) {
         <div class="shop-product-icon" aria-hidden="true">${shopSellItemEmoji(def.category)}</div>
         <div class="shop-product-body">
           <div class="shop-product-heading">
-            <p class="shop-product-name">${escapeHtml(gameItemName(def.itemDefinitionCode || def.code, def.name))}</p>
+            <p class="shop-product-name">${escapeHtml(gameItemName(def.itemDefinitionCode || def.code, gameContentField(def, "name")))}</p>
             <span class="shop-product-type">${escapeHtml(gameT("play.available.count", {count:item.quantity}))}</span>
           </div>
           <div class="shop-product-meta">
-            <span class="shop-product-resale">+${shopFormatBits(def.sellPrice)} / un.</span>
+            <span class="shop-product-resale">${escapeHtml(gameT("rest.c2650f4d0c04", {v3:(shopFormatBits(def.sellPrice))}))}</span>
           </div>
         </div>
         <button class="shop-action-button shop-action-sell" onclick="shopOpenSell('${escapeHtml(def.code)}', ${item.quantity}, ${def.sellPrice})" data-i18n="play.vender">${escapeHtml(gameT("play.vender"))}</button>
@@ -591,7 +591,7 @@ function shopSwitchSellTab(category) {
         <div class="shop-product-icon shop-equipment-icon" aria-hidden="true">⚔️</div>
         <div class="shop-product-body">
           <div class="shop-product-heading">
-            <p class="shop-product-name">${escapeHtml(eq.name)}</p>
+            <p class="shop-product-name">${escapeHtml(gameContentField(eq, "name"))}</p>
             <span class="shop-product-type">${escapeHtml(shopRarityLabel(eq.rarity))}</span>
           </div>
           <div class="shop-product-meta">
@@ -661,11 +661,11 @@ function shopRenderSellList() {
         <div class="shop-product-icon" aria-hidden="true">${shopSellItemEmoji(def.category)}</div>
         <div class="shop-product-body">
           <div class="shop-product-heading">
-            <p class="shop-product-name">${escapeHtml(gameItemName(def.itemDefinitionCode || def.code, def.name))}</p>
+            <p class="shop-product-name">${escapeHtml(gameItemName(def.itemDefinitionCode || def.code, gameContentField(def, "name")))}</p>
             <span class="shop-product-type">${escapeHtml(gameT("play.available.count", {count:item.quantity}))}</span>
           </div>
           <div class="shop-product-meta">
-            <span class="shop-product-resale">+${shopFormatBits(def.sellPrice)} / un.</span>
+            <span class="shop-product-resale">${escapeHtml(gameT("rest.c2650f4d0c04", {v3:(shopFormatBits(def.sellPrice))}))}</span>
           </div>
         </div>
         <button class="shop-action-button shop-action-sell" onclick="shopOpenSell('${escapeHtml(def.code)}', ${item.quantity}, ${def.sellPrice})" data-i18n="play.vender">${escapeHtml(gameT("play.vender"))}</button>
@@ -680,7 +680,7 @@ function shopRenderSellList() {
         <div class="shop-product-icon shop-equipment-icon" aria-hidden="true">⚔️</div>
         <div class="shop-product-body">
           <div class="shop-product-heading">
-            <p class="shop-product-name">${escapeHtml(eq.name)}</p>
+            <p class="shop-product-name">${escapeHtml(gameContentField(eq, "name"))}</p>
             <span class="shop-product-type">${escapeHtml(shopRarityLabel(eq.rarity))}</span>
           </div>
           <div class="shop-product-meta">
@@ -727,7 +727,7 @@ function shopOpenSell(itemDefCode, maxQty, sellPrice) {
           </div>
         </div>
         <div class="shop-modal-total shop-modal-total-sell">
-          <span>Total</span>
+          <span>${escapeHtml("Total")}</span>
           <strong id="shop-total">+${shopFormatBits(sellPrice)}</strong>
         </div>
       </div>
@@ -769,7 +769,7 @@ async function shopConfirmSellItem(itemDefCode) {
     shopPlayerBits = result.remainingBits;
     document.getElementById("shop-bits").textContent = shopFormatNumber(shopPlayerBits);
     shopCloseModal();
-    showToast(gameT("play.sale.done", {name:gameItemName(itemDefCode,result.name),count:result.quantity,total:shopFormatBits(result.totalSellPrice)}));
+    showToast(gameT("play.sale.done", {name:gameItemName(itemDefCode,gameContentField(result, "name")),count:result.quantity,total:shopFormatBits(result.totalSellPrice)}));
     shopRenderSellMode();
   } catch (err) {
     showToast(err.message, "error");
@@ -787,7 +787,7 @@ function shopFormatNumber(value) {
 }
 
 function shopFormatBits(value) {
-  return `${shopFormatNumber(value)} Bits`;
+  return gameT("rest.030abd1ae229", {v0:(shopFormatNumber(value))});
 }
 
 async function shopConfirmSellEquipment(equipmentId) {
@@ -795,7 +795,7 @@ async function shopConfirmSellEquipment(equipmentId) {
     const result = await apiPost("/shop/sell", { equipmentId: equipmentId, quantity: 1 });
     shopPlayerBits = result.remainingBits;
     document.getElementById("shop-bits").textContent = shopFormatNumber(shopPlayerBits);
-    showToast(gameT("play.equipment.sale.done", {name:result.name,total:shopFormatBits(result.totalSellPrice)}));
+    showToast(gameT("play.equipment.sale.done", {name:gameContentField(result, "name"),total:shopFormatBits(result.totalSellPrice)}));
     shopRenderSellMode();
   } catch (err) {
     showToast(err.message, "error");

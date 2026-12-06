@@ -142,4 +142,4 @@ const GAME_ITEM_NAME_KEYS={
   "ADVANCED_CORE": "play.nucleo.avancado",
   "SUPREME_CORE": "play.nucleo.supremo"
 };
-function gameItemName(code,fallback){const key=Object.hasOwn(GAME_ITEM_NAME_KEYS,code)?GAME_ITEM_NAME_KEYS[code]:null;return key?gameT(key):String(fallback||code||"");}
+function gameItemName(code,fallback){const key=Object.hasOwn(GAME_ITEM_NAME_KEYS,code)?GAME_ITEM_NAME_KEYS[code]:null;return key?gameT(key):String(typeof gameServerText === "function" && GAME_CONTENT_CODES.has(code) ? gameServerText(fallback||code||"") : fallback||code||"");}

@@ -10,47 +10,47 @@ function renderMailPage() {
     <div class="page-container mail-page-container">
       <header class="mail-page-header">
         <div class="mail-header-copy">
-          <button class="mail-back-link" onclick="navigateTo('more')"><span aria-hidden="true">←</span> Voltar ao menu</button>
-          <p class="mail-eyebrow">Comunicação · Mundo Digital</p>
-          <h1 class="mail-page-title">Correio</h1>
-          <p class="mail-page-subtitle">Centralize comunicados, convites e mensagens importantes da sua jornada.</p>
+          <button class="mail-back-link" onclick="navigateTo('more')"><span aria-hidden="true">←</span> ${escapeHtml(gameT("rest.509aa0e86030"))}</button>
+          <p class="mail-eyebrow">${escapeHtml(gameT("rest.507eb9c1300e"))}</p>
+          <h1 class="mail-page-title">${escapeHtml(gameT("play.correio"))}</h1>
+          <p class="mail-page-subtitle">${escapeHtml(gameT("rest.2778ab85ddc7"))}</p>
         </div>
         <div class="mail-header-actions">
-          <button class="mail-compose-button" type="button" onclick="mailOpenCompose()"><span aria-hidden="true">＋</span> Nova mensagem</button>
+          <button class="mail-compose-button" type="button" onclick="mailOpenCompose()"><span aria-hidden="true">＋</span> ${escapeHtml(gameT("rest.0da972441712"))}</button>
         </div>
       </header>
 
       <div class="mail-layout">
         <aside class="mail-sidebar">
           <section class="mail-side-card">
-            <div class="mail-side-heading"><p class="mail-section-eyebrow">Atalhos</p><span class="mail-side-mark" aria-hidden="true">⌁</span></div>
-            <button class="mail-side-link" type="button" onclick="mailOpenCompose()"><span>＋</span> Escrever mensagem <b>→</b></button>
+            <div class="mail-side-heading"><p class="mail-section-eyebrow">${escapeHtml(gameT("rest.c7f81ce86305"))}</p><span class="mail-side-mark" aria-hidden="true">⌁</span></div>
+            <button class="mail-side-link" type="button" onclick="mailOpenCompose()"><span>＋</span> ${escapeHtml(gameT("rest.1eeb65c7adb1"))} <b>→</b></button>
           </section>
           <section class="mail-side-card mail-side-highlight">
-            <div class="mail-side-heading"><p class="mail-section-eyebrow mail-section-eyebrow-cyan">Visão geral</p><span class="mail-side-mark" aria-hidden="true">✦</span></div>
-            <div class="mail-side-stat"><strong id="mail-unread-side">--</strong><span>mensagens não lidas</span></div>
-            <p>Abra uma mensagem para marcar como lida e manter sua central sempre organizada.</p>
+            <div class="mail-side-heading"><p class="mail-section-eyebrow mail-section-eyebrow-cyan">${escapeHtml(gameT("play.visao.geral"))}</p><span class="mail-side-mark" aria-hidden="true">✦</span></div>
+            <div class="mail-side-stat"><strong id="mail-unread-side">--</strong><span>${escapeHtml(gameT("play.mensagens.nao.lidas"))}</span></div>
+            <p>${escapeHtml(gameT("rest.b061b2f83037"))}</p>
           </section>
         </aside>
 
         <main class="mail-main-column">
           <section class="mail-inbox-surface">
             <div class="mail-toolbar">
-              <div class="mail-folder-tabs" id="mail-folder-tabs" role="tablist" aria-label="Pastas do correio">
-                <button class="mail-folder-tab ${mailFolder === "inbox" ? "is-active" : ""}" data-folder="inbox" role="tab" aria-selected="${mailFolder === "inbox"}" onclick="mailSetFolder('inbox')"><span class="mail-folder-icon" aria-hidden="true">⌑</span><span>Entrada</span></button>
-                <button class="mail-folder-tab ${mailFolder === "sent" ? "is-active" : ""}" data-folder="sent" role="tab" aria-selected="${mailFolder === "sent"}" onclick="mailSetFolder('sent')"><span class="mail-folder-icon" aria-hidden="true">↗</span><span>Enviadas</span></button>
+              <div class="mail-folder-tabs" id="mail-folder-tabs" role="tablist" aria-label="${escapeAttr(gameT("rest.e71269a80f5e"))}">
+                <button class="mail-folder-tab ${mailFolder === "inbox" ? "is-active" : ""}" data-folder="inbox" role="tab" aria-selected="${mailFolder === "inbox"}" onclick="mailSetFolder('inbox')"><span class="mail-folder-icon" aria-hidden="true">⌑</span><span>${escapeHtml(gameT("rest.73f83108cf33"))}</span></button>
+                <button class="mail-folder-tab ${mailFolder === "sent" ? "is-active" : ""}" data-folder="sent" role="tab" aria-selected="${mailFolder === "sent"}" onclick="mailSetFolder('sent')"><span class="mail-folder-icon" aria-hidden="true">↗</span><span>${escapeHtml(gameT("rest.422b6c14f240"))}</span></button>
               </div>
               <div class="mail-bulk-actions" id="mail-bulk-actions">
-                <button id="mail-mark-all-read" class="mail-action-button" type="button" onclick="mailMarkAllRead()"><span aria-hidden="true">✓</span> Marcar como lidas</button>
-                <button id="mail-delete-all" class="mail-action-button mail-action-danger" type="button" onclick="mailAskDeleteAll()"><span aria-hidden="true">⌫</span> Apagar todas</button>
+                <button id="mail-mark-all-read" class="mail-action-button" type="button" onclick="mailMarkAllRead()"><span aria-hidden="true">✓</span> ${escapeHtml(gameT("rest.c785fbae83ba"))}</button>
+                <button id="mail-delete-all" class="mail-action-button mail-action-danger" type="button" onclick="mailAskDeleteAll()"><span aria-hidden="true">⌫</span> ${escapeHtml(gameT("rest.4800ee04dcf0"))}</button>
               </div>
             </div>
             <div class="mail-list-heading">
-              <div><p class="mail-section-eyebrow">${mailFolder === "inbox" ? "Recebidas" : "Histórico de envio"}</p><h2 id="mail-list-title">${mailFolder === "inbox" ? "Sua caixa de entrada" : "Mensagens enviadas"}</h2></div>
-              <span class="mail-list-count" id="mail-list-count">Carregando...</span>
+              <div><p class="mail-section-eyebrow">${mailFolder === "inbox" ? gameT("rest.88adb0e2fc58") : gameT("rest.7c508dfe15a6")}</p><h2 id="mail-list-title">${mailFolder === "inbox" ? gameT("rest.6ed2ed94cfa8") : gameT("rest.8344e62a276c")}</h2></div>
+              <span class="mail-list-count" id="mail-list-count">${escapeHtml(gameT("rest.9e0a4030b889"))}</span>
             </div>
             <div id="mail-list" class="mail-list">
-              <div class="mail-loading-state"><span class="mail-loading-orb"></span><span>Carregando mensagens...</span></div>
+              <div class="mail-loading-state"><span class="mail-loading-orb"></span><span>${escapeHtml(gameT("rest.b022ac3fb252"))}</span></div>
             </div>
           </section>
           <div id="mail-pagination" class="mail-pagination"></div>
@@ -77,14 +77,14 @@ async function mailMarkAllRead() {
   const button = document.getElementById("mail-mark-all-read");
   if (!button || mailFolder !== "inbox") return;
   button.disabled = true;
-  button.textContent = "Marcando...";
+  button.textContent = gameT("rest.83a40a6b375a");
   try {
     const result = await apiPost("/mail/read-all", {});
     const markedCount = Number(result.markedCount || 0);
     showToast(
       markedCount > 0
-        ? `${markedCount} mensagem(ns) marcada(s) como lida(s).`
-        : "Nenhuma mensagem elegível foi encontrada. Recompensas com loot pendente foram preservadas.",
+        ? gameT("rest.b3bd574f9fe5", {v0:(markedCount)})
+        : gameT("rest.8e2fda34aaca"),
       "success"
     );
     await mailLoadFolder();
@@ -94,7 +94,7 @@ async function mailMarkAllRead() {
   } finally {
     if (button) {
       button.disabled = false;
-      button.textContent = "Marcar todas como lidas";
+      button.textContent = gameT("rest.5dacc5980c5c");
     }
   }
 }
@@ -128,8 +128,8 @@ function mailSetFolder(folder) {
   });
   const heading = document.getElementById("mail-list-title");
   const eyebrow = heading?.previousElementSibling;
-  if (heading) heading.textContent = mailFolder === "inbox" ? "Sua caixa de entrada" : "Mensagens enviadas";
-  if (eyebrow) eyebrow.textContent = mailFolder === "inbox" ? "Recebidas" : "Histórico de envio";
+  if (heading) heading.textContent = mailFolder === "inbox" ? gameT("rest.6ed2ed94cfa8") : gameT("rest.8344e62a276c");
+  if (eyebrow) eyebrow.textContent = mailFolder === "inbox" ? gameT("rest.88adb0e2fc58") : gameT("rest.7c508dfe15a6");
   mailLoadFolder();
 }
 
@@ -160,9 +160,9 @@ function mailRenderList(result) {
     list.innerHTML = `
       <div class="mail-empty-state">
         <span class="mail-empty-icon" aria-hidden="true">⌁</span>
-        <strong>${mailFolder === "inbox" ? "Sua caixa de entrada está vazia." : "Você ainda não enviou mensagens."}</strong>
-        <p>${mailFolder === "inbox" ? "Novos comunicados, convites e recompensas aparecerão aqui." : "As mensagens que você enviar ficarão disponíveis neste histórico."}</p>
-        ${mailFolder === "sent" ? `<button class="mail-empty-action" type="button" onclick="mailOpenCompose()">＋ Escrever mensagem</button>` : ""}
+        <strong>${mailFolder === "inbox" ? gameT("rest.9bf5f7832e9d") : gameT("rest.43c346249341")}</strong>
+        <p>${mailFolder === "inbox" ? gameT("rest.7d236d3ee835") : gameT("rest.7d4042f7a491")}</p>
+        ${mailFolder === "sent" ? `<button class="mail-empty-action" type="button" onclick="mailOpenCompose()">${escapeHtml(gameT("rest.c96eb43249a4"))}</button>` : ""}
       </div>
     `;
   } else {
@@ -175,24 +175,24 @@ function mailRenderList(result) {
 function mailRenderSummary(message) {
   const isUnread = mailFolder === "inbox" && !message.read;
   const otherPlayer = mailFolder === "inbox" ? message.senderUsername : message.recipientUsername;
-  const messageTypeLabels = { PLAYER: "Jogador", SYSTEM: "Sistema", AUCTION: "Leilão", CLAN: "Clã", EVENT: "Evento", ADMIN: "Administração" };
-  const originLabel = messageTypeLabels[message.messageType] || "Mensagem";
+  const messageTypeLabels = { PLAYER: gameT("rest.a87c0c205c1d"), SYSTEM: gameT("rest.c004160342cd"), AUCTION: gameT("shortcut.auction-house"), CLAN: gameT("rest.6bdd17e9215f"), EVENT: gameT("rest.9383be4ba104"), ADMIN: gameT("rest.855dc3dcbe0a") };
+  const originLabel = messageTypeLabels[message.messageType] || gameT("rest.eaffb6306dc5");
   const isSystem = message.messageType === "SYSTEM";
   const systemClass = isSystem ? "is-system" : "";
   const actionLabel = message.actionType === "CLAN_INVITE" || message.actionType === "EVENT_REWARD_CLAIM"
-    ? `<span class="mail-message-action">Ação pendente</span>`
+    ? `<span class="mail-message-action">${escapeHtml(gameT("rest.e37bd0d78f55"))}</span>`
     : "";
   const icon = isUnread ? "✉" : message.actionType ? "!" : message.messageType === "PLAYER" ? "↗" : "✦";
-  const subject = message.subject || "(Sem assunto)";
+  const subject = gameMailText(message,"subject") || gameT("rest.ea31011324e9");
 
   return `
-    <button class="mail-message-card ${isUnread ? "is-unread" : ""} ${systemClass}" type="button" onclick="mailOpen('${message.id}')" aria-label="Abrir mensagem: ${escapeHtml(subject)}">
+    <button class="mail-message-card ${isUnread ? "is-unread" : ""} ${systemClass}" type="button" onclick="mailOpen('${message.id}')" aria-label="${escapeAttr(gameT("rest.1c7671f50304", {v3:(subject)}))}">
       <span class="mail-message-icon ${isUnread ? "is-unread" : ""} ${systemClass}" aria-hidden="true">${icon}</span>
       <span class="mail-message-content">
         <span class="mail-message-topline"><span class="mail-message-origin">${originLabel}</span><time>${mailFormatDate(message.createdAt)}</time></span>
-        <span class="mail-message-title-row"><strong class="mail-message-subject">${escapeHtml(subject)}</strong>${isUnread ? `<span class="mail-message-unread">Nova</span>` : ""}</span>
-        <span class="mail-message-participant"><span>${mailFolder === "inbox" ? "De" : "Para"}</span> ${escapeHtml(otherPlayer || "Sistema")}</span>
-        <span class="mail-message-footer">${actionLabel}<span class="mail-message-open">Abrir mensagem <b aria-hidden="true">→</b></span></span>
+        <span class="mail-message-title-row"><strong class="mail-message-subject">${escapeHtml(subject)}</strong>${isUnread ? `<span class="mail-message-unread">${escapeHtml(gameT("rest.419e4009477c"))}</span>` : ""}</span>
+        <span class="mail-message-participant"><span>${mailFolder === "inbox" ? gameT("rest.6b98c9b52824") : gameT("rest.9dd38294a0c6")}</span> ${escapeHtml(otherPlayer || gameT("rest.c004160342cd"))}</span>
+        <span class="mail-message-footer">${actionLabel}<span class="mail-message-open">${escapeHtml(gameT("rest.b4812b59a33b"))} <b aria-hidden="true">→</b></span></span>
       </span>
     </button>
   `;
@@ -208,9 +208,9 @@ function mailRenderPagination(result) {
   }
 
   pagination.innerHTML = `
-    <button class="mail-pagination-button ${mailPage <= 0 ? "is-disabled" : ""}" type="button" onclick="mailChangePage(-1)" ${mailPage <= 0 ? "disabled" : ""}>← Anterior</button>
-    <span class="mail-pagination-label">Página ${mailPage + 1} de ${totalPages}</span>
-    <button class="mail-pagination-button ${mailPage >= totalPages - 1 ? "is-disabled" : ""}" type="button" onclick="mailChangePage(1)" ${mailPage >= totalPages - 1 ? "disabled" : ""}>Próxima →</button>
+    <button class="mail-pagination-button ${mailPage <= 0 ? "is-disabled" : ""}" type="button" onclick="mailChangePage(-1)" ${mailPage <= 0 ? "disabled" : ""}>${escapeHtml(gameT("rest.87b0f80933cd"))}</button>
+    <span class="mail-pagination-label">${escapeHtml(gameT("rest.175addb90496", {v3:(mailPage + 1),v4:(totalPages)}))}</span>
+    <button class="mail-pagination-button ${mailPage >= totalPages - 1 ? "is-disabled" : ""}" type="button" onclick="mailChangePage(1)" ${mailPage >= totalPages - 1 ? "disabled" : ""}>${escapeHtml(gameT("rest.55175a216b97"))}</button>
   `;
 }
 
@@ -239,17 +239,17 @@ function mailAuctionBodyMarkup(message) {
   if (!isPurchase && !isSale) return escapeHtml(message.body).replace(/\n/g, "<br>");
 
   return String(message.body || "").split("\n").map(line => {
-    const escaped = escapeHtml(line);
+    const escaped = escapeHtml(message.messageType === "PLAYER" ? line : gameContentDetail(line));
     if (!line.trim()) return "<br>";
     if (line.startsWith("A compra")) return `<p class="font-bold text-cyan-300">${escaped}</p>`;
     if (line.startsWith("A venda")) return `<p class="font-bold text-emerald-300">${escaped}</p>`;
-    if (line.startsWith("Item: ")) return `<p><span class="text-slate-400">Item:</span> <strong class="text-violet-200">${escapeHtml(line.slice(6))}</strong></p>`;
-    if (line.startsWith("Quantidade: ")) return `<p><span class="text-slate-400">Quantidade:</span> <strong class="text-slate-200">${escapeHtml(line.slice(12))}</strong></p>`;
-    if (line.startsWith("Comprador: ")) return `<p><span class="text-slate-400">Comprador:</span> <strong class="text-amber-200">${escapeHtml(line.slice(11))}</strong></p>`;
-    if (line.startsWith("Valor total: ")) return `<p><span class="text-slate-400">Valor total:</span> <strong class="text-red-300">${escapeHtml(line.slice(12))}</strong></p>`;
-    if (line.startsWith("Valor bruto: ")) return `<p><span class="text-slate-400">Valor bruto:</span> <strong class="text-emerald-300">${escapeHtml(line.slice(12))}</strong></p>`;
-    if (line.startsWith("Comissão: ")) return `<p><span class="text-slate-400">Comissão:</span> <strong class="text-red-300">${escapeHtml(line.slice(9))}</strong></p>`;
-    if (line.startsWith("Valor líquido recebido: ")) return `<p><span class="text-slate-400">Valor líquido recebido:</span> <strong class="text-emerald-300">${escapeHtml(line.slice(24))}</strong></p>`;
+    if (line.startsWith("Item: ")) return `<p><span class="text-slate-400">${escapeHtml(gameT("rest.ab12e73f5e9f"))}</span> <strong class="text-violet-200">${escapeHtml(line.slice(6))}</strong></p>`;
+    if (line.startsWith("Quantidade: ")) return `<p><span class="text-slate-400">${escapeHtml(gameT("rest.8afb81ca3099"))}</span> <strong class="text-slate-200">${escapeHtml(line.slice(12))}</strong></p>`;
+    if (line.startsWith("Comprador: ")) return `<p><span class="text-slate-400">${escapeHtml(gameT("rest.e88f8428a858"))}</span> <strong class="text-amber-200">${escapeHtml(line.slice(11))}</strong></p>`;
+    if (line.startsWith("Valor total: ")) return `<p><span class="text-slate-400">${escapeHtml(gameT("rest.c3d4d6a53ac7"))}</span> <strong class="text-red-300">${escapeHtml(line.slice(12))}</strong></p>`;
+    if (line.startsWith("Valor bruto: ")) return `<p><span class="text-slate-400">${escapeHtml(gameT("rest.4992adbc4f97"))}</span> <strong class="text-emerald-300">${escapeHtml(line.slice(12))}</strong></p>`;
+    if (line.startsWith("Comissão: ")) return `<p><span class="text-slate-400">${escapeHtml(gameT("rest.fd8cf17fcc20"))}</span> <strong class="text-red-300">${escapeHtml(line.slice(9))}</strong></p>`;
+    if (line.startsWith("Valor líquido recebido: ")) return `<p><span class="text-slate-400">${escapeHtml(gameT("rest.8505d58b8561"))}</span> <strong class="text-emerald-300">${escapeHtml(line.slice(24))}</strong></p>`;
     if (line.startsWith("O item já foi")) return `<p class="text-cyan-200">${escaped}</p>`;
     return `<p>${escaped}</p>`;
   }).join("");
@@ -261,26 +261,26 @@ function mailSystemBodyMarkup(message) {
   const isMission = actionType === "MISSION_AUTOMATION_RESUME" || subject.includes("missão");
   const isIncubation = actionType === "INCUBATION_AUTOMATION_RESUME" || subject.includes("incubação");
   if (!isMission && !isIncubation) return escapeHtml(message.body || "").replace(/\n/g, "<br>");
-  const title = isMission ? "Automação de missão interrompida" : "Automação de incubação interrompida";
+  const title = isMission ? gameT("rest.3d65b5033ff4") : gameT("rest.e66fba9c40b3");
   const rawBody = String(message.body || "");
   const itemMatch = rawBody.match(/item [\"'](.+?)[\"'] atingiu/i);
   const itemName = itemMatch ? itemMatch[1] : null;
   const reason = isMission
     ? (itemName
-      ? `O item <strong class="mail-system-highlight-item">${escapeHtml(itemName)}</strong> atingiu o limite máximo permitido no inventário.`
-      : "Um item recebido atingiu o limite máximo permitido no inventário.")
-    : "O armazém de Digimons atingiu a capacidade máxima.";
+      ? escapeHtml(gameT("errors.stack.item",{name:itemName}))
+      : gameT("rest.4299476c6be8"))
+    : gameT("rest.03a56cc78532");
   const impact = isMission
-    ? "O resgate automático e a repetição da missão foram pausados para evitar novos itens excedentes."
-    : "A coleta automática e a repetição da incubação foram pausadas. Nenhum novo item será consumido enquanto o espaço não for liberado.";
+    ? gameT("rest.e6871de0861d")
+    : gameT("rest.d2470502afae");
   const action = isMission
-    ? "Libere espaço ou ajuste a quantidade do item no inventário e reative a automação na tela de Missões."
-    : "Libere um espaço no Armazém de Digimons e reative a automação na tela de Incubação.";
+    ? gameT("rest.e66083ae1ae1")
+    : gameT("rest.056cd9603082");
   return `
-    <div class="mail-system-alert-heading"><span class="mail-system-alert-icon" aria-hidden="true">⚠</span><div><p class="mail-system-kicker">Atenção necessária</p><h4>${title}</h4></div></div>
-    <div class="mail-system-message-section mail-system-message-reason"><span class="mail-system-section-label">Motivo</span><p>${reason}</p></div>
-    <div class="mail-system-message-section mail-system-message-impact"><span class="mail-system-section-label">O que aconteceu</span><p>${impact}</p></div>
-    <div class="mail-system-message-section mail-system-message-action"><span class="mail-system-section-label">Como continuar</span><p>${action}</p></div>
+    <div class="mail-system-alert-heading"><span class="mail-system-alert-icon" aria-hidden="true">⚠</span><div><p class="mail-system-kicker">${escapeHtml(gameT("play.atencao.necessaria"))}</p><h4>${title}</h4></div></div>
+    <div class="mail-system-message-section mail-system-message-reason"><span class="mail-system-section-label">${escapeHtml(gameT("rest.cbeec536b2f8"))}</span><p>${reason}</p></div>
+    <div class="mail-system-message-section mail-system-message-impact"><span class="mail-system-section-label">${escapeHtml(gameT("rest.a74fa41b65ce"))}</span><p>${impact}</p></div>
+    <div class="mail-system-message-section mail-system-message-action"><span class="mail-system-section-label">${escapeHtml(gameT("rest.3c4257198e67"))}</span><p>${action}</p></div>
   `;
 }
 
@@ -291,16 +291,16 @@ function mailShowMessageModal(message) {
   const modalClass = isSystem ? "mail-system-message-modal" : "";
   const actionMarkup = message.actionType === "CLAN_INVITE" ? `
     <div class="card-sm mt-4 border-cyan-800 bg-cyan-950/20">
-      <p class="text-xs text-slate-400 mb-2">Este convite ainda precisa de uma decisão.</p>
+      <p class="text-xs text-slate-400 mb-2">${escapeHtml(gameT("rest.7fc13262232e"))}</p>
       <div class="grid grid-cols-2 gap-2">
-        <button class="btn-secondary w-full" onclick="mailProcessAction('${message.id}', 'DECLINE')">Recusar</button>
-        <button class="btn-primary w-full" onclick="mailProcessAction('${message.id}', 'ACCEPT')">Aceitar</button>
+        <button class="btn-secondary w-full" onclick="mailProcessAction('${message.id}', 'DECLINE')">${escapeHtml(gameT("rest.34d9f2bda1ac"))}</button>
+        <button class="btn-primary w-full" onclick="mailProcessAction('${message.id}', 'ACCEPT')">${escapeHtml(gameT("rest.bb569b964b47"))}</button>
       </div>
     </div>
   ` : message.actionType === "EVENT_REWARD_CLAIM" ? `
     <div class="card-sm mt-4 border-amber-800 bg-amber-950/20">
-      <p class="text-xs text-slate-400 mb-2">Esta premiação está disponível para resgate.</p>
-      <button class="btn-primary w-full" onclick="mailProcessAction('${message.id}', 'CLAIM')">Resgatar prêmio</button>
+      <p class="text-xs text-slate-400 mb-2">${escapeHtml(gameT("rest.e54f0702f52c"))}</p>
+      <button class="btn-primary w-full" onclick="mailProcessAction('${message.id}', 'CLAIM')">${escapeHtml(gameT("rest.7ba5bc4e1875"))}</button>
     </div>
   ` : "";
   root.innerHTML = `
@@ -308,22 +308,22 @@ function mailShowMessageModal(message) {
       <div class="card w-full max-w-lg max-h-[85vh] overflow-y-auto ${modalClass}" role="dialog" aria-modal="true" aria-labelledby="mail-message-title">
         <div class="flex items-start justify-between gap-3 mb-4">
           <div>
-            <p class="text-xs uppercase tracking-wider ${isSystem ? "text-violet-300" : "text-cyan-300"}">${isSystem ? "✦ Mensagem do sistema" : "Correio"}</p>
-            <h3 class="text-lg font-bold ${isSystem ? "text-violet-100" : ""}" id="mail-message-title">${escapeHtml(message.subject)}</h3>
+            <p class="text-xs uppercase tracking-wider ${isSystem ? "text-violet-300" : "text-cyan-300"}">${isSystem ? gameT("rest.f8d10d3f2a47") : gameT("play.correio")}</p>
+            <h3 class="text-lg font-bold ${isSystem ? "text-violet-100" : ""}" id="mail-message-title">${escapeHtml(gameMailText(message,"subject"))}</h3>
           </div>
-          <button class="text-slate-400 text-xl" aria-label="Fechar" onclick="mailCloseModal()">×</button>
+          <button class="text-slate-400 text-xl" aria-label="${escapeAttr(gameT("play.fechar"))}" onclick="mailCloseModal()">${escapeHtml("×")}</button>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs text-slate-400 mb-4">
-          <p>De: <strong class="text-slate-200">${escapeHtml(message.senderUsername || "Sistema")}</strong></p>
-          <p>Para: <strong class="text-slate-200">${escapeHtml(message.recipientUsername || "Você")}</strong></p>
+          <p>${escapeHtml(gameT("rest.c17818b3180d"))} <strong class="text-slate-200">${escapeHtml(message.senderUsername || gameT("rest.c004160342cd"))}</strong></p>
+          <p>${escapeHtml(gameT("rest.38a283d47d21"))} <strong class="text-slate-200">${escapeHtml(message.recipientUsername || gameT("rest.281007a88312"))}</strong></p>
           <p class="col-span-2">${mailFormatDate(message.createdAt)}</p>
         </div>
         <div class="rounded-lg ${isSystem ? "mail-system-message-body" : "bg-slate-900/70 border border-slate-700"} p-4 text-sm text-slate-200 break-words space-y-1">${isSystem ? mailSystemBodyMarkup(message) : mailAuctionBodyMarkup(message)}</div>
-        <p class="text-xs text-slate-500 mt-3">O MVP ainda não possui respostas diretas. Para escrever novamente, use “Nova mensagem”.</p>
+        <p class="text-xs text-slate-500 mt-3">${escapeHtml(gameT("rest.4da5007270cb"))}</p>
         ${actionMarkup}
         <div class="grid grid-cols-2 gap-2 mt-4">
-          <button class="btn-sm w-full" onclick="mailCloseModal()">Fechar</button>
-          <button class="btn-sm w-full text-red-300" onclick="mailAskDelete('${message.id}')">Excluir</button>
+          <button class="btn-sm w-full" onclick="mailCloseModal()">${escapeHtml(gameT("play.fechar"))}</button>
+          <button class="btn-sm w-full text-red-300" onclick="mailAskDelete('${message.id}')">${escapeHtml(gameT("rest.8e7c1314fe0b"))}</button>
         </div>
       </div>
     </div>
@@ -341,28 +341,28 @@ function mailOpenCompose() {
       <div class="card w-full max-w-lg" role="dialog" aria-modal="true" aria-labelledby="mail-compose-title">
         <div class="flex items-start justify-between gap-3 mb-4">
           <div>
-            <p class="text-xs uppercase tracking-wider text-cyan-300">Correio</p>
-            <h3 class="text-lg font-bold" id="mail-compose-title">Nova mensagem</h3>
+            <p class="text-xs uppercase tracking-wider text-cyan-300">${escapeHtml(gameT("play.correio"))}</p>
+            <h3 class="text-lg font-bold" id="mail-compose-title">${escapeHtml(gameT("rest.0da972441712"))}</h3>
           </div>
-          <button class="text-slate-400 text-xl" aria-label="Fechar" onclick="mailCloseModal()">×</button>
+          <button class="text-slate-400 text-xl" aria-label="${escapeAttr(gameT("play.fechar"))}" onclick="mailCloseModal()">${escapeHtml("×")}</button>
         </div>
         <form onsubmit="mailSubmitCompose(event)" class="space-y-3">
           <label class="block text-sm">
-            <span class="text-slate-300">Destinatário</span>
-            <input id="mail-recipient" class="w-full mt-1 px-3 py-2 rounded-lg text-sm text-white" style="background:#1e293b;border:1px solid #334155" maxlength="30" required placeholder="Nome do jogador" oninput="mailClearRecipientError()">
+            <span class="text-slate-300">${escapeHtml(gameT("rest.1df205431903"))}</span>
+            <input id="mail-recipient" class="w-full mt-1 px-3 py-2 rounded-lg text-sm text-white" style="background:#1e293b;border:1px solid #334155" maxlength="30" required placeholder="${escapeAttr(gameT("rest.b644477e0672"))}" oninput="mailClearRecipientError()">
             <p id="mail-recipient-error" class="hidden text-xs text-red-300 mt-1" role="alert"></p>
           </label>
           <label class="block text-sm">
-            <span class="text-slate-300">Assunto</span>
-            <input id="mail-subject" class="w-full mt-1 px-3 py-2 rounded-lg text-sm text-white" style="background:#1e293b;border:1px solid #334155" maxlength="80" required placeholder="Assunto da mensagem">
+            <span class="text-slate-300">${escapeHtml(gameT("rest.5e8204224348"))}</span>
+            <input id="mail-subject" class="w-full mt-1 px-3 py-2 rounded-lg text-sm text-white" style="background:#1e293b;border:1px solid #334155" maxlength="80" required placeholder="${escapeAttr(gameT("rest.f1c52655b90a"))}">
           </label>
           <label class="block text-sm">
-            <span class="text-slate-300">Mensagem</span>
-            <textarea id="mail-body" class="w-full mt-1 px-3 py-2 rounded-lg text-sm text-white min-h-32" style="background:#1e293b;border:1px solid #334155" maxlength="1000" required placeholder="Escreva sua mensagem"></textarea>
+            <span class="text-slate-300">${escapeHtml(gameT("rest.eaffb6306dc5"))}</span>
+            <textarea id="mail-body" class="w-full mt-1 px-3 py-2 rounded-lg text-sm text-white min-h-32" style="background:#1e293b;border:1px solid #334155" maxlength="1000" required placeholder="${escapeAttr(gameT("rest.a4f2a96c97e0"))}"></textarea>
           </label>
           <div class="grid grid-cols-2 gap-2 pt-2">
-            <button type="button" class="btn-sm w-full" onclick="mailCloseModal()">Cancelar</button>
-            <button type="submit" class="btn-primary w-full" id="mail-send-button">Enviar</button>
+            <button type="button" class="btn-sm w-full" onclick="mailCloseModal()">${escapeHtml(gameT("play.cancelar"))}</button>
+            <button type="submit" class="btn-primary w-full" id="mail-send-button">${escapeHtml(gameT("rest.a91a95517c03"))}</button>
           </div>
         </form>
       </div>
@@ -383,13 +383,13 @@ async function mailSubmitCompose(event) {
   };
   if (button) {
     button.disabled = true;
-    button.textContent = "Enviando...";
+    button.textContent = gameT("cycle.enviando");
   }
 
   try {
     await apiPost("/mail", payload);
     mailCloseModal();
-    showToast("Mensagem enviada!");
+    showToast(gameT("rest.8467e9971be4"));
     if (mailFolder === "sent") mailLoadFolder();
   } catch (err) {
     const message = mailTranslateError(err);
@@ -401,7 +401,7 @@ async function mailSubmitCompose(event) {
     showToast(message.text, "error");
     if (button) {
       button.disabled = false;
-      button.textContent = "Enviar";
+      button.textContent = gameT("rest.a91a95517c03");
     }
   }
 }
@@ -410,7 +410,7 @@ async function mailProcessAction(messageId, action) {
   try {
     const result = await apiPost(`/mail/${messageId}/action`, { action });
     mailCloseModal();
-    showToast(result.message || "Ação processada.", result.completed ? "success" : "error");
+    showToast(result.message || gameT("rest.bc8acfd4780f"), result.completed ? "success" : "error");
     await mailLoadFolder();
     await mailRefreshUnreadCount();
     if (result.completed && action === "CLAIM") {
@@ -427,12 +427,12 @@ function mailAskDelete(messageId) {
   root.insertAdjacentHTML("beforeend", `
     <div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70" id="mail-delete-modal">
       <div class="card w-full max-w-sm" role="dialog" aria-modal="true" aria-labelledby="mail-delete-title">
-        <p class="text-xs uppercase tracking-wider text-amber-300">Confirmação</p>
-        <h3 class="text-lg font-bold mt-1" id="mail-delete-title">Excluir mensagem?</h3>
-        <p class="text-sm text-slate-400 mt-2">A mensagem será removida da sua caixa. Essa ação não pode ser desfeita.</p>
+        <p class="text-xs uppercase tracking-wider text-amber-300">${escapeHtml(gameT("play.confirmation"))}</p>
+        <h3 class="text-lg font-bold mt-1" id="mail-delete-title">${escapeHtml(gameT("rest.7d5a6254f8ab"))}</h3>
+        <p class="text-sm text-slate-400 mt-2">${escapeHtml(gameT("rest.53bef018e733"))}</p>
         <div class="grid grid-cols-2 gap-2 mt-4">
-          <button class="btn-sm w-full" onclick="mailCloseDeleteModal()">Cancelar</button>
-          <button class="btn-sm w-full text-red-300" onclick="mailDelete('${messageId}')">Excluir</button>
+          <button class="btn-sm w-full" onclick="mailCloseDeleteModal()">${escapeHtml(gameT("play.cancelar"))}</button>
+          <button class="btn-sm w-full text-red-300" onclick="mailDelete('${messageId}')">${escapeHtml(gameT("rest.8e7c1314fe0b"))}</button>
         </div>
       </div>
     </div>
@@ -448,7 +448,7 @@ async function mailDelete(messageId) {
   try {
     await apiDelete(`/mail/${messageId}`);
     mailCloseModal();
-    showToast("Mensagem excluída.");
+    showToast(gameT("rest.328725c615c9"));
     mailLoadFolder();
     mailRefreshUnreadCount();
   } catch (err) {
@@ -457,20 +457,20 @@ async function mailDelete(messageId) {
 }
 
 async function mailAskDeleteAll() {
-  const confirmed = await showConfirm("Todas as mensagens visíveis da Entrada e de Enviadas serão apagadas. Mensagens da Entrada com recompensas pendentes serão preservadas.", { title: "Apagar todas as mensagens?", confirmText: "Apagar todas", danger: true });
+  const confirmed = await showConfirm(gameT("rest.4d16c90473eb"), { title: gameT("rest.ce647b91489b"), confirmText: gameT("rest.4800ee04dcf0"), danger: true });
   if (!confirmed) return;
   const button = document.getElementById("mail-delete-all");
-  if (button) { button.disabled = true; button.textContent = "Apagando..."; }
+  if (button) { button.disabled = true; button.textContent = gameT("rest.979251ace2b3"); }
   try {
     const result = await apiDelete("/mail/all");
     const preserved = Number(result.preservedCount || 0);
-    showToast(preserved > 0 ? `${result.deletedCount || 0} mensagem(ns) apagada(s). ${preserved} mensagem(ns) com recompensa pendente foram preservadas.` : `${result.deletedCount || 0} mensagem(ns) apagada(s).`);
+    showToast(preserved > 0 ? gameT("rest.3db91a74dc91", {v0:(result.deletedCount || 0),v1:(preserved)}) : gameT("rest.73a35efd20ca", {v0:(result.deletedCount || 0)}));
     await mailLoadFolder();
     await mailRefreshUnreadCount();
   } catch (err) {
     showToast(err.message, "error");
   } finally {
-    if (button) { button.disabled = false; button.textContent = "Apagar todas"; }
+    if (button) { button.disabled = false; button.textContent = gameT("rest.4800ee04dcf0"); }
   }
 }
 
@@ -495,20 +495,20 @@ function mailClearRecipientError() {
 }
 
 function mailTranslateError(error) {
-  const rawMessage = String(error?.message || "");
+  const rawMessage = gameMessageSource(error);
   if (/recipient player not found|jogador destinatário não encontrado/i.test(rawMessage)) {
     return {
       code: "recipient-not-found",
-      text: "Não encontramos esse jogador. Confira o nome exatamente como aparece no jogo e tente novamente."
+      text: gameT("rest.bf01ed1bbe61")
     };
   }
   if (/you cannot send a message to yourself|você não pode enviar uma mensagem para si mesmo/i.test(rawMessage)) {
     return {
       code: "self-recipient",
-      text: "Você não pode enviar uma mensagem para si mesmo."
+      text: gameT("rest.8ee80477273a")
     };
   }
-  return { code: "generic", text: rawMessage || "Não foi possível enviar a mensagem." };
+  return { code: "generic", text: error?.message || gameT("rest.68d4023eb835") };
 }
 
 function mailCloseModal() {
@@ -520,7 +520,7 @@ function mailFormatDate(value) {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString("pt-BR", {
+  return date.toLocaleString(getGameLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

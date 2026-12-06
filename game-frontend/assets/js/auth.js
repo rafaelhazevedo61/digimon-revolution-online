@@ -13,8 +13,8 @@ function renderLoginPage() {
       <div class="w-full max-w-sm">
         ${gameLanguagePicker("auth-language",true)}
         <div class="text-center mb-8">
-          <h1 class="text-3xl font-bold text-cyan-400 mb-1">DRO</h1>
-          <p class="text-slate-400 text-sm">Digimon Revolution Online</p>
+          <h1 class="text-3xl font-bold text-cyan-400 mb-1">${escapeHtml("DRO")}</h1>
+          <p class="text-slate-400 text-sm">${escapeHtml("Digimon Revolution Online")}</p>
         </div>
 
         <div class="card">
@@ -24,7 +24,7 @@ function renderLoginPage() {
               class="tab-btn active"
               onclick="authSwitchTab('login')"
             >
-              Entrar
+              ${escapeHtml(gameT("auth.signIn"))}
             </button>
 
             <button
@@ -32,7 +32,7 @@ function renderLoginPage() {
               class="tab-btn"
               onclick="authSwitchTab('register')"
             >
-              Criar Conta
+              ${escapeHtml(gameT("auth.register"))}
             </button>
           </div>
 
@@ -44,20 +44,20 @@ function renderLoginPage() {
           <!-- Login form -->
           <form id="login-form" onsubmit="authLogin(event)">
             <div class="mb-4">
-              <label class="label" for="login-identifier" data-i18n="auth.identifier">E-mail ou nome de usuário</label>
+              <label class="label" for="login-identifier" data-i18n="auth.identifier">${escapeHtml(gameT("auth.identifier"))}</label>
 
               <input
-                id="login-identifier" data-i18n-placeholder="auth.identifierPlaceholder"
+                id="login-identifier" data-i18n-placeholder="${escapeAttr("auth.identifierPlaceholder")}"
                 type="text"
                 autocomplete="username"
                 class="input"
-                placeholder="Seu e-mail ou nome de usuário"
+                placeholder="${escapeAttr(gameT("auth.identifierPlaceholder"))}"
                 required
               />
             </div>
 
             <div class="mb-6">
-              <label class="label" for="login-password" data-i18n="auth.password">Senha</label>
+              <label class="label" for="login-password" data-i18n="auth.password">${escapeHtml(gameT("auth.password"))}</label>
 
               <div class="relative">
                 <input style="padding-inline-end: 3rem;"
@@ -67,7 +67,7 @@ function renderLoginPage() {
                   placeholder="••••••••"
                   required
                 />
-                <button type="button" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-slate-400 hover:text-cyan-300 focus-visible:text-cyan-300" aria-controls="login-password" aria-label="Mostrar senha" data-i18n-aria="auth.showPassword"
+                <button type="button" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-slate-400 hover:text-cyan-300 focus-visible:text-cyan-300" aria-controls="login-password" aria-label="${escapeAttr(gameT("auth.showPassword"))}" data-i18n-aria="auth.showPassword"
                   onclick="authTogglePassword(this)">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                   <svg class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.2 5.4A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.7M6.1 6.1A18 18 0 0 0 2 12s3.6 7 10 7a11 11 0 0 0 4.2-.9"/></svg>
@@ -80,7 +80,7 @@ function renderLoginPage() {
               class="btn-primary w-full"
               id="login-btn" data-i18n="auth.signIn"
             >
-              Entrar
+              ${escapeHtml(gameT("auth.signIn"))}
             </button>
           </form>
 
@@ -91,32 +91,32 @@ function renderLoginPage() {
             onsubmit="authRegister(event)"
           >
             <div class="mb-4">
-              <label class="label" for="reg-username" data-i18n="auth.username">Nome de usuário</label>
+              <label class="label" for="reg-username" data-i18n="auth.username">${escapeHtml(gameT("auth.username"))}</label>
 
               <input
                 id="reg-username"
                 type="text"
                 class="input"
-                placeholder="Tamer123"
+                placeholder="${escapeAttr("Tamer123")}"
                 required
                 minlength="3"
               />
             </div>
 
             <div class="mb-4">
-              <label class="label" for="reg-email" data-i18n="auth.email">E-mail</label>
+              <label class="label" for="reg-email" data-i18n="auth.email">${escapeHtml(gameT("auth.email"))}</label>
 
               <input
-                id="reg-email" data-i18n-placeholder="auth.emailPlaceholder"
+                id="reg-email" data-i18n-placeholder="${escapeAttr("auth.emailPlaceholder")}"
                 type="email"
                 class="input"
-                placeholder="seu@email.com"
+                placeholder="${escapeAttr(gameT("auth.emailPlaceholder"))}"
                 required
               />
             </div>
 
             <div class="mb-4">
-              <label class="label" for="reg-password" data-i18n="auth.password">Senha</label>
+              <label class="label" for="reg-password" data-i18n="auth.password">${escapeHtml(gameT("auth.password"))}</label>
 
               <input
                 id="reg-password"
@@ -129,7 +129,7 @@ function renderLoginPage() {
               />
 
               <p class="text-xs text-slate-500 mt-1" data-i18n="auth.passwordHelp">
-                A senha deve ter entre 8 e 60 caracteres.
+                ${escapeHtml(gameT("auth.passwordHelp"))}
               </p>
             </div>
 
@@ -138,19 +138,19 @@ function renderLoginPage() {
               class="hidden mb-6"
             >
               <label class="label" for="reg-invite-code" data-i18n="auth.invite">
-                Código de convite da Alpha
+                ${escapeHtml(gameT("auth.invite"))}
               </label>
 
               <input
                 id="reg-invite-code"
                 type="text"
                 class="input uppercase"
-                placeholder="DRO-ALPHA-XXXX-XXXX-XXXX-XXXX"
+                placeholder="${escapeAttr("DRO-ALPHA-XXXX-XXXX-XXXX-XXXX")}"
                 autocomplete="off"
               />
 
               <p class="text-xs text-slate-500 mt-1" data-i18n="auth.inviteHelp">
-                O acesso à Alpha fechada requer um convite válido.
+                ${escapeHtml(gameT("auth.inviteHelp"))}
               </p>
             </div>
 
@@ -159,7 +159,7 @@ function renderLoginPage() {
               class="btn-primary w-full"
               id="reg-btn" data-i18n="auth.register"
             >
-              Criar Conta
+              ${escapeHtml(gameT("auth.register"))}
             </button>
           </form>
         </div>

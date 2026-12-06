@@ -1,4 +1,4 @@
-const CACHE_NAME = "dro-cache-v111";
+const CACHE_NAME = "dro-cache-v112";
 const STATIC_ASSETS = [
   "/assets/js/skills.js",
   "/assets/css/skills.css",
@@ -11,6 +11,8 @@ const STATIC_ASSETS = [
   "/assets/js/config.js",
   "/assets/js/i18n-messages.js",
   "/assets/js/i18n.js",
+  "/assets/js/i18n-content-messages.js",
+  "/assets/js/i18n-content.js",
   "/assets/css/i18n.css",
   "/assets/js/api.js",
   "/assets/js/router.js",

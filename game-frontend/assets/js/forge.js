@@ -38,24 +38,24 @@ async function renderForgePage() {
   app.innerHTML = `
     <div class="page-container pb-24">
       <div class="flex items-center gap-3 mb-4 px-1">
-        <button class="text-xs text-cyan-400" onclick="navigateTo('more')">← Voltar</button>
+        <button class="text-xs text-cyan-400" onclick="navigateTo('more')">${escapeHtml(gameT("rest.d9001543d9bc"))}</button>
         <div>
-          <h2 class="text-xl font-bold">Ferreiro</h2>
-          <p class="text-xs text-slate-400 mt-1">Aprimore seus equipamentos e prepare-se para novos desafios.</p>
+          <h2 class="text-xl font-bold">${escapeHtml(gameT("shortcut.forge"))}</h2>
+          <p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("rest.806ed63f15ae"))}</p>
         </div>
       </div>
       <div class="card mb-4 border-amber-900/60 bg-gradient-to-br from-amber-950/40 to-slate-900">
         <div class="flex items-center gap-3">
           <span class="text-4xl">🔨</span>
           <div>
-            <p class="font-bold text-amber-200">Oficina de equipamentos</p>
-            <p class="text-xs text-slate-400 mt-1">Selecione um equipamento para consultar o próximo refinamento.</p>
+            <p class="font-bold text-amber-200">${escapeHtml(gameT("rest.61a24c468fe9"))}</p>
+            <p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("rest.b36e512a7ef6"))}</p>
           </div>
         </div>
       </div>
-      <div class="grid grid-cols-2 gap-2 mb-4" role="tablist" aria-label="Funções do Ferreiro">
-        <button id="forge-tab-refine" class="btn-primary py-2" role="tab" aria-selected="true" onclick="forgeSelectTab('refine')">🔨 Refinamento</button>
-        <button id="forge-tab-craft" class="py-2 rounded-lg font-bold text-sm bg-slate-800 text-slate-400 hover:bg-slate-700" role="tab" aria-selected="false" onclick="forgeSelectTab('craft')">⚒️ Forja</button>
+      <div class="grid grid-cols-2 gap-2 mb-4" role="tablist" aria-label="${escapeAttr(gameT("rest.9b78ad4ddfe8"))}">
+        <button id="forge-tab-refine" class="btn-primary py-2" role="tab" aria-selected="true" onclick="forgeSelectTab('refine')">${escapeHtml(gameT("rest.5109d9d34ce1"))}</button>
+        <button id="forge-tab-craft" class="py-2 rounded-lg font-bold text-sm bg-slate-800 text-slate-400 hover:bg-slate-700" role="tab" aria-selected="false" onclick="forgeSelectTab('craft')">${escapeHtml(gameT("rest.33e6db43dafe"))}</button>
       </div>
       <div id="forge-content"><div class="card animate-pulse"><div class="h-24"></div></div></div>
     </div>
@@ -86,15 +86,15 @@ function renderForgeCraftTab() {
   const container = document.getElementById("forge-content");
   if (!container) return;
   const recipes = [
-    { name: "Placa de Aprimoramento", icon: "🛡️", result: "1x Placa de Aprimoramento", materials: ["3x Fragmento de Metal", "1x Núcleo Digital", "500 Bits"] },
-    { name: "Lâmina do Tamer", icon: "⚔️", result: "1x Lâmina do Tamer", materials: ["5x Fragmento de Metal", "2x Núcleo Digital", "1.500 Bits"] },
-    { name: "Anel de Energia", icon: "💍", result: "1x Anel de Energia", materials: ["4x Fragmento de Metal", "3x Núcleo Digital", "2.000 Bits"] }
+    { name: gameT("rest.4f2fbb9049b9"), icon: "🛡️", result: gameT("rest.e946e74ec635"), materials: [gameT("rest.5fb4c105041e"), gameT("rest.fdfc516cb8d7"), "500 Bits"] },
+    { name: gameT("rest.196b2856d282"), icon: "⚔️", result: gameT("rest.3a80b5a6e690"), materials: [gameT("rest.b90278cc0ac6"), gameT("rest.95d6de4f5366"), gameT("rest.c7a779c481f0")] },
+    { name: gameT("rest.06c3601a0a63"), icon: "💍", result: gameT("rest.2df7ba537de5"), materials: [gameT("rest.9211d5f08416"), gameT("rest.89f4337d52d4"), gameT("rest.60d3bdc0b93a")] }
   ];
   container.innerHTML = `
-    <div class="card border-cyan-900/60 bg-cyan-950/10 mb-3"><p class="text-xs text-cyan-300 font-semibold">Prévia do sistema</p><p class="text-xs text-slate-400 mt-1">As receitas abaixo são apenas visuais. A forja ainda não consome materiais nem Bits.</p></div>
-    <div class="flex items-center justify-between mb-2 px-1"><h3 class="text-sm font-bold text-slate-300">Receitas disponíveis</h3><span class="badge text-amber-300">Em breve</span></div>
+    <div class="card border-cyan-900/60 bg-cyan-950/10 mb-3"><p class="text-xs text-cyan-300 font-semibold">${escapeHtml(gameT("rest.ebb82320e93c"))}</p><p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("rest.0056d038a478"))}</p></div>
+    <div class="flex items-center justify-between mb-2 px-1"><h3 class="text-sm font-bold text-slate-300">${escapeHtml(gameT("rest.81b347341f54"))}</h3><span class="badge text-amber-300">${escapeHtml(gameT("rest.0f6dfca7d303"))}</span></div>
     <div class="flex flex-col gap-2">
-      ${recipes.map(recipe => `<div class="card-sm flex items-start gap-3 opacity-80"><span class="text-3xl">${recipe.icon}</span><div class="flex-1 min-w-0"><p class="font-bold text-sm">${recipe.name}</p><p class="text-xs text-emerald-300 mt-1">Resultado: ${recipe.result}</p><div class="flex flex-wrap gap-1 mt-2">${recipe.materials.map(material => `<span class="badge text-[10px]">${material}</span>`).join("")}</div></div><button class="btn-sm shrink-0 opacity-60" disabled title="O craft será habilitado futuramente">Criar</button></div>`).join("")}
+      ${recipes.map(recipe => `<div class="card-sm flex items-start gap-3 opacity-80"><span class="text-3xl">${recipe.icon}</span><div class="flex-1 min-w-0"><p class="font-bold text-sm">${recipe.name}</p><p class="text-xs text-emerald-300 mt-1">${escapeHtml(gameT("rest.3253eb008a6c", {v2:(recipe.result)}))}</p><div class="flex flex-wrap gap-1 mt-2">${recipe.materials.map(material => `<span class="badge text-[10px]">${material}</span>`).join("")}</div></div><button class="btn-sm shrink-0 opacity-60" disabled title="${escapeAttr(gameT("rest.6a0bead74ece"))}">${escapeHtml(gameT("rest.af3d3c69e687"))}</button></div>`).join("")}
     </div>
   `;
 }
@@ -104,11 +104,11 @@ function renderForgeEquipmentList() {
   if (!container) return;
   container.innerHTML = `
     <div class="flex items-center justify-between gap-2 mb-3 rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2">
-      <span class="text-xs text-slate-300">Mostrar maximizados</span>
+      <span class="text-xs text-slate-300">${escapeHtml(gameT("rest.f8b6473f07dc"))}</span>
       <button id="forge-maximized-toggle" type="button" role="switch" aria-checked="${forgeShowMaximized()}" data-active="${forgeShowMaximized()}" class="forge-support-toggle ${forgeShowMaximized() ? "is-active" : ""}" onclick="forgeToggleMaximized()">${forgeShowMaximized() ? "ON" : "OFF"}</button>
     </div>
     <div class="flex items-center gap-2 mb-3">
-      <input id="forge-search" class="input flex-1" type="search" value="${escapeAttr(forgeSearchQuery)}" placeholder="Buscar equipamento por nome..." aria-label="Buscar equipamento por nome" oninput="forgeSearchQuery=this.value; renderForgeEquipmentCards()">
+      <input id="forge-search" class="input flex-1" type="search" value="${escapeAttr(forgeSearchQuery)}" placeholder="${escapeAttr(gameT("rest.35dc857374e3"))}" aria-label="${escapeAttr(gameT("rest.68793ff89727"))}" oninput="forgeSearchQuery=this.value; renderForgeEquipmentCards()">
       <span id="forge-count" class="text-xs text-slate-500 whitespace-nowrap"></span>
     </div>
     <div id="forge-equipment-items" class="flex flex-col gap-2"></div>
@@ -120,13 +120,13 @@ function renderForgeEquipmentCards() {
   const container = document.getElementById("forge-equipment-items");
   const count = document.getElementById("forge-count");
   if (!container || !count) return;
-  const query = forgeSearchQuery.trim().toLocaleLowerCase("pt-BR");
+  const query = forgeSearchQuery.trim().toLocaleLowerCase(getGameLocale());
   const visibleEquipments = forgeEquipments.filter(eq => forgeShowMaximized() || Number(eq.refinementLevel || 0) < 11);
-  const filteredEquipments = visibleEquipments.filter(eq => !query || String(eq.name || "").toLocaleLowerCase("pt-BR").includes(query));
+  const filteredEquipments = visibleEquipments.filter(eq => !query || String(eq.name || "").toLocaleLowerCase(getGameLocale()).includes(query));
   count.textContent = `${filteredEquipments.length}/${forgeEquipments.length}`;
   if (!filteredEquipments.length) {
-    const emptyMessage = forgeEquipments.length && !visibleEquipments.length ? "Todos os equipamentos estão maximizados" : forgeEquipments.length ? "Nenhum equipamento encontrado" : "Nenhum equipamento no inventário";
-    const emptyHint = forgeEquipments.length && !visibleEquipments.length ? "Ative Mostrar maximizados para visualizá-los." : forgeEquipments.length ? "Tente buscar por outro nome." : "Equipamentos não equipados aparecerão aqui.";
+    const emptyMessage = forgeEquipments.length && !visibleEquipments.length ? gameT("rest.925587339410") : forgeEquipments.length ? gameT("rest.19e51ddcb4fb") : gameT("rest.5f99ee615ec1");
+    const emptyHint = forgeEquipments.length && !visibleEquipments.length ? gameT("rest.beebfafb4136") : forgeEquipments.length ? gameT("rest.6c54522d6fdc") : gameT("rest.73255c067e68");
     container.innerHTML = `<div class="card text-center py-8"><div class="text-4xl mb-3">🧰</div><p class="font-semibold text-slate-300">${emptyMessage}</p><p class="text-xs text-slate-500 mt-1">${emptyHint}</p></div>`;
     return;
   }
@@ -139,10 +139,10 @@ function renderForgeEquipmentCards() {
           <div class="card-sm flex items-center gap-3 border-${rarity === "legendary" ? "yellow" : rarity === "epic" ? "purple" : rarity === "rare" ? "blue" : "slate"}-500/60">
             <span class="text-2xl">${slotEmoji[eq.slot] || "⚙️"}</span>
             <div class="flex-1 min-w-0">
-              <p class="font-bold text-sm truncate">${escapeHtml(eq.name)}${ref > 0 ? ` +${ref}` : ""}</p>
-              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(eq.slot || "Equipamento")} · ${escapeHtml(eq.rarity || "COMMON")} · T${eq.tier || "?"}</p>
+              <p class="font-bold text-sm truncate">${escapeHtml(gameContentField(eq, "name"))}${ref > 0 ? ` +${ref}` : ""}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(gameT("rest.91ba9f5e9c84", {v4:(eq.slot || gameT("play.equipamento")),v5:(eq.rarity || "COMMON"),v6:(eq.tier || "?")}))}</p>
             </div>
-            ${ref >= 11 ? `<span class="btn-sm shrink-0 opacity-60 text-center" style="background:#334155;color:#cbd5e1" title="Este equipamento já atingiu o nível máximo">Maximizado</span>` : `<button class="btn-sm shrink-0" style="background:#4a2800;color:#f59e0b" onclick="forgeShowRefine('${eq.id}')">🔨 Refinar</button>`}
+            ${ref >= 11 ? `<span class="btn-sm shrink-0 opacity-60 text-center" style="background:#334155;color:#cbd5e1" title="${escapeAttr(gameT("rest.e9c8b9dcfa01"))}">${escapeHtml(gameT("rest.68d169343f83"))}</span>` : `<button class="btn-sm shrink-0" style="background:#4a2800;color:#f59e0b" onclick="forgeShowRefine('${eq.id}')">${escapeHtml(gameT("rest.b38a3002bd88"))}</button>`}
           </div>
         `;
       }).join("")}
@@ -171,7 +171,7 @@ async function forgeShowRefine(equipmentId) {
     return;
   }
   if (preview.currentRefinementLevel >= preview.nextRefinementLevel) {
-    showToast("Este equipamento já está no nível máximo de refinamento (+11).", "error");
+    showToast(gameT("rest.14d580ca30ba"), "error");
     return;
   }
   eq.refinementLevel = preview.currentRefinementLevel;
@@ -202,48 +202,48 @@ async function forgeShowRefine(equipmentId) {
     <div class="card" style="max-width:420px;width:100%;max-height:85vh;overflow-y:auto;border-radius:1rem 1rem 0 0;margin:0 auto;">
       <div class="text-center mb-3">
         <div class="text-3xl mb-1">${emoji}</div>
-        <h3 class="text-lg font-bold">${escapeHtml(eq.name)}${refLabel}</h3>
-        <span class="badge badge-${forgeRarityBadge(eq.rarity)}">T${eq.tier || "?"}</span>
+        <h3 class="text-lg font-bold">${escapeHtml(gameContentField(eq, "name"))}${refLabel}</h3>
+        <span class="badge badge-${forgeRarityBadge(eq.rarity)}">${escapeHtml(gameT("rest.1bf598f0a17b", {v4:(eq.tier || "?")}))}</span>
       </div>
       <div class="card-sm mb-3">
-        <p class="text-xs text-slate-400 mb-2">Refinamento: +${preview.currentRefinementLevel} → +${nextLevel}</p>
+        <p class="text-xs text-slate-400 mb-2">${escapeHtml(gameT("rest.91f5b6b711d3", {v5:(preview.currentRefinementLevel),v6:(nextLevel)}))}</p>
         <div class="grid grid-cols-3 gap-2 text-center text-sm">
-          ${eq.bonusHp > 0 ? `<div><span class="text-slate-400">HP</span><br><span class="text-red-400 font-bold">${eq.effectiveBonusHp} → ${nextHp}</span></div>` : ""}
-          ${eq.bonusAttack > 0 ? `<div><span class="text-slate-400">ATK</span><br><span class="text-orange-400 font-bold">${eq.effectiveBonusAttack} → ${nextAtk}</span></div>` : ""}
-          ${eq.bonusDefense > 0 ? `<div><span class="text-slate-400">DEF</span><br><span class="text-blue-400 font-bold">${eq.effectiveBonusDefense} → ${nextDef}</span></div>` : ""}
+          ${eq.bonusHp > 0 ? `<div><span class="text-slate-400">${escapeHtml("HP")}</span><br><span class="text-red-400 font-bold">${eq.effectiveBonusHp} → ${nextHp}</span></div>` : ""}
+          ${eq.bonusAttack > 0 ? `<div><span class="text-slate-400">${escapeHtml("ATK")}</span><br><span class="text-orange-400 font-bold">${eq.effectiveBonusAttack} → ${nextAtk}</span></div>` : ""}
+          ${eq.bonusDefense > 0 ? `<div><span class="text-slate-400">${escapeHtml("DEF")}</span><br><span class="text-blue-400 font-bold">${eq.effectiveBonusDefense} → ${nextDef}</span></div>` : ""}
         </div>
       </div>
       <div class="card-sm mb-3">
-        <p class="text-xs text-slate-400 mb-2">Custo e chance</p>
+        <p class="text-xs text-slate-400 mb-2">${escapeHtml(gameT("rest.684dec8e5eff"))}</p>
         <div class="flex justify-around text-sm">
-          <div class="text-center"><span class="text-yellow-400 font-bold">${Number(preview.costBits).toLocaleString("pt-BR")}</span><span class="text-slate-400"> Bits</span><br><span class="text-xs ${preview.currentBits >= preview.costBits ? "text-green-400" : "text-red-400"}">(tem: ${Number(preview.currentBits).toLocaleString("pt-BR")})</span></div>
-          <div class="text-center"><span class="text-purple-400 font-bold">${preview.costStones}</span><span class="text-slate-400"> Pedra</span><br><span class="text-xs ${preview.currentStones >= preview.costStones ? "text-green-400" : "text-red-400"}">(tem: ${preview.currentStones})</span></div>
-          <div class="text-center"><span id="forge-success-rate" data-base-rate="${preview.baseSuccessRate ?? preview.successRate}" class="font-bold ${forgeSuccessRateClass(preview.successRate)}">${preview.successRate}%</span><span class="text-slate-400"> Chance</span></div>
+          <div class="text-center"><span class="text-yellow-400 font-bold">${Number(preview.costBits).toLocaleString(getGameLocale())}</span><span class="text-slate-400"> ${escapeHtml("Bits")}</span><br><span class="text-xs ${preview.currentBits >= preview.costBits ? "text-green-400" : "text-red-400"}">${escapeHtml(gameT("rest.d0ea1f01aaee", {v14:(Number(preview.currentBits).toLocaleString(getGameLocale()))}))}</span></div>
+          <div class="text-center"><span class="text-purple-400 font-bold">${preview.costStones}</span><span class="text-slate-400"> ${escapeHtml(gameT("rest.40526c888d7c"))}</span><br><span class="text-xs ${preview.currentStones >= preview.costStones ? "text-green-400" : "text-red-400"}">${escapeHtml(gameT("rest.bd29e4cdd080", {v18:(preview.currentStones)}))}</span></div>
+          <div class="text-center"><span id="forge-success-rate" data-base-rate="${preview.baseSuccessRate ?? preview.successRate}" class="font-bold ${forgeSuccessRateClass(preview.successRate)}">${preview.successRate}%</span><span class="text-slate-400"> ${escapeHtml(gameT("rest.826b07e8e3ae"))}</span></div>
         </div>
       </div>
       <div class="card-sm mb-3">
-        <p class="text-xs text-slate-400 mb-2">Itens de suporte</p>
+        <p class="text-xs text-slate-400 mb-2">${escapeHtml(gameT("rest.88df4d6d95e4"))}</p>
         <div class="flex items-center justify-between gap-2 text-xs ${forgeFindItemCount("REFINEMENT_SUCCESS_BOOST") > 0 ? "text-slate-300" : "text-slate-600"}">
-          <span>Pergaminho de Refinamento <span class="text-[10px] text-slate-500">(+10%)</span></span>
+          <span>${escapeHtml(gameT("rest.e780c51d10ba"))} <span class="text-[10px] text-slate-500">(+10%)</span></span>
           <button id="forge-success-boost" type="button" role="switch" aria-checked="${successBoostActive}" data-active="${successBoostActive}" class="forge-support-toggle ${successBoostActive ? "is-active" : ""}" onclick="forgeToggleSupport('success-boost')" ${forgeFindItemCount("REFINEMENT_SUCCESS_BOOST") < 1 ? "disabled" : ""}>${successBoostActive ? "ON" : "OFF"}</button>
         </div>
         <div class="flex items-center justify-between gap-2 text-xs mt-2 ${forgeFindItemCount("REFINEMENT_PROTECTION") > 0 && preview.breakChance > 0 ? "text-slate-300" : "text-slate-600"}">
-          <span>Cristal de Proteção <span class="text-[10px] text-slate-500">(${forgeFindItemCount("REFINEMENT_PROTECTION")} disponível(is))</span></span>
+          <span>${escapeHtml(gameT("rest.77d8a397f864"))} <span class="text-[10px] text-slate-500">${escapeHtml(gameT("rest.03f124757299", {v33:(forgeFindItemCount("REFINEMENT_PROTECTION"))}))}</span></span>
           <button id="forge-protection" type="button" role="switch" aria-checked="${protectionActive}" data-active="${protectionActive}" class="forge-support-toggle ${protectionActive ? "is-active" : ""}" onclick="forgeToggleSupport('protection')" ${forgeFindItemCount("REFINEMENT_PROTECTION") < 1 || preview.breakChance < 1 ? "disabled" : ""}>${protectionActive ? "ON" : "OFF"}</button>
         </div>
-        ${preview.breakChance > 0 ? `<p class="text-[10px] text-red-300 mt-2">Atenção: esta tentativa tem ${preview.breakChance}% de chance de quebrar o equipamento.</p>` : ""}
+        ${preview.breakChance > 0 ? `<p class="text-[10px] text-red-300 mt-2">${escapeHtml(gameT("rest.f2f6a238b4e5", {v0:(preview.breakChance)}))}</p>` : ""}
       </div>
       <div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2 mb-3">
-        <span class="text-xs text-slate-300">Tentativa automática <span class="block text-[10px] text-slate-500">Repete enquanto houver recursos</span></span>
-        <button id="forge-auto-toggle" type="button" role="switch" aria-checked="false" data-active="false" class="forge-support-toggle" onclick="forgeToggleAuto('${equipmentId}', ${Boolean(preview.canRefine)})">OFF</button>
+        <span class="text-xs text-slate-300">${escapeHtml(gameT("rest.73de29c0f681"))} <span class="block text-[10px] text-slate-500">${escapeHtml(gameT("rest.f5ea718adbe5"))}</span></span>
+        <button id="forge-auto-toggle" type="button" role="switch" aria-checked="false" data-active="false" class="forge-support-toggle" onclick="forgeToggleAuto('${equipmentId}', ${Boolean(preview.canRefine)})">${escapeHtml("OFF")}</button>
       </div>
       <div class="flex items-center justify-between gap-2 rounded-lg border border-red-950/60 bg-red-950/10 px-3 py-2 mb-3 ${preview.breakChance > 0 ? "" : "opacity-50"}">
-        <span class="text-xs text-slate-300">Continuar com risco de quebra <span class="block text-[10px] text-red-300/70">Autoriza o automático a tentar +10 → +11</span></span>
-        <button id="forge-break-risk-toggle" type="button" role="switch" aria-checked="false" data-active="false" class="forge-support-toggle" onclick="forgeToggleBreakRisk()" ${preview.breakChance < 1 ? "disabled" : ""}>OFF</button>
+        <span class="text-xs text-slate-300">${escapeHtml(gameT("rest.3ee8dd757407"))} <span class="block text-[10px] text-red-300/70">${escapeHtml(gameT("rest.d7b7fddaab29"))}</span></span>
+        <button id="forge-break-risk-toggle" type="button" role="switch" aria-checked="false" data-active="false" class="forge-support-toggle" onclick="forgeToggleBreakRisk()" ${preview.breakChance < 1 ? "disabled" : ""}>${escapeHtml("OFF")}</button>
       </div>
       ${forgeRenderAutoSummary()}
-      <button id="forge-refine-btn" data-next-level="${nextLevel}" class="btn-primary w-full py-3 text-base font-bold ${!preview.canRefine ? "opacity-60" : ""}" onclick="forgeDoRefine('${equipmentId}', ${Boolean(preview.canRefine)})">🔨 Refinar para +${nextLevel} (<span id="forge-refine-button-rate">${preview.successRate}%</span>)</button>
-      ${!preview.canRefine ? `<p class="text-red-400 text-xs text-center mt-2">Recursos insuficientes</p>` : ""}
+      <button id="forge-refine-btn" data-next-level="${nextLevel}" class="btn-primary w-full py-3 text-base font-bold ${!preview.canRefine ? "opacity-60" : ""}" onclick="forgeDoRefine('${equipmentId}', ${Boolean(preview.canRefine)})">${escapeHtml(gameT("rest.ea8ba57d1154", {v53:(nextLevel)}))}<span id="forge-refine-button-rate">${preview.successRate}%</span>)</button>
+      ${!preview.canRefine ? `<p class="text-red-400 text-xs text-center mt-2">${escapeHtml(gameT("rest.31dd0bd48b95"))}</p>` : ""}
     </div>
   `;
   document.body.appendChild(overlay);
@@ -256,23 +256,23 @@ async function forgeDoRefine(equipmentId, canRefine = true) {
     const preview = await apiGet(`/equipment/${equipmentId}/refine-preview`).catch(() => null);
     if (preview) {
       const missing = [];
-      if (preview.currentBits < preview.costBits) missing.push(`Bits: ${preview.currentBits}/${preview.costBits}`);
-      if (preview.currentStones < preview.costStones) missing.push(`Pedras: ${preview.currentStones}/${preview.costStones}`);
-      showToast(missing.length ? `Recursos insuficientes — ${missing.join(" · ")}` : "Este equipamento não pode ser refinado agora.", "error");
+      if (preview.currentBits < preview.costBits) missing.push(gameT("rest.00c6002fda51", {v0:(preview.currentBits),v1:(preview.costBits)}));
+      if (preview.currentStones < preview.costStones) missing.push(gameT("rest.da800fc6964a", {v0:(preview.currentStones),v1:(preview.costStones)}));
+      showToast(missing.length ? gameT("rest.aec73f4214c0", {v0:(missing.join(" · "))}) : gameT("rest.344e3d5b022e"), "error");
     } else {
-      showToast("Não foi possível verificar os recursos para o refinamento.", "error");
+      showToast(gameT("rest.8540a83483a2"), "error");
     }
     return;
   }
   const button = document.getElementById("forge-refine-btn");
-  if (button) { button.disabled = true; button.textContent = "Refinando..."; }
+  if (button) { button.disabled = true; button.textContent = gameT("rest.9201665b0bbe"); }
   try {
     const result = await apiPost("/equipment/refine", {
       equipmentId,
       successBoostItemCode: document.getElementById("forge-success-boost")?.dataset.active === "true" ? "REFINEMENT_SUCCESS_BOOST" : null,
       protectionItemCode: document.getElementById("forge-protection")?.dataset.active === "true" ? "REFINEMENT_PROTECTION" : null
     });
-    showToast(result.success ? (result.message || "Refinamento bem-sucedido!") : (result.message || "Refinamento falhou!"), result.success ? "success" : "error");
+    showToast(result.success ? (result.message || gameT("rest.ebe6af3fc17f")) : (result.message || gameT("rest.8a0a9697d6d9")), result.success ? "success" : "error");
     if (result.equipmentDestroyed) {
       document.getElementById("forge-refine-overlay")?.remove();
       await renderForgePage();
@@ -288,7 +288,7 @@ async function forgeDoRefine(equipmentId, canRefine = true) {
     await forgeShowRefine(equipmentId);
   } catch (err) {
     showToast(err.message, "error");
-    if (button) { button.disabled = false; button.textContent = "🔨 Refinar"; }
+    if (button) { button.disabled = false; button.textContent = gameT("rest.b38a3002bd88"); }
   }
 }
 
@@ -333,13 +333,13 @@ function forgeFindItemCount(code) {
 
 function forgeRenderAutoSummary() {
   const stats = forgeAutoSessionStats || { attempts: 0, bits: 0, stones: 0, boosts: 0, protections: 0 };
-  return `<div class="card-sm mb-3 border-cyan-900/50 bg-cyan-950/10"><p class="text-xs text-cyan-300 font-semibold mb-2">Resumo da tentativa automática</p><div class="grid grid-cols-2 gap-y-1 text-xs text-slate-400"><span>Tentativas</span><strong id="forge-summary-attempts" class="text-slate-200 text-right">${stats.attempts}</strong><span>Bits gastos</span><strong id="forge-summary-bits" class="text-yellow-300 text-right">${Number(stats.bits).toLocaleString("pt-BR")}</strong><span>Pedras gastas</span><strong id="forge-summary-stones" class="text-purple-300 text-right">${stats.stones}</strong><span>Pergaminhos usados</span><strong id="forge-summary-boosts" class="text-cyan-300 text-right">${stats.boosts}</strong><span>Cristais consumidos</span><strong id="forge-summary-protections" class="text-emerald-300 text-right">${stats.protections}</strong></div></div>`;
+  return `<div class="card-sm mb-3 border-cyan-900/50 bg-cyan-950/10"><p class="text-xs text-cyan-300 font-semibold mb-2">${escapeHtml(gameT("rest.92978e028dfd"))}</p><div class="grid grid-cols-2 gap-y-1 text-xs text-slate-400"><span>${escapeHtml(gameT("rest.b717dbcf983b"))}</span><strong id="forge-summary-attempts" class="text-slate-200 text-right">${stats.attempts}</strong><span>${escapeHtml(gameT("rest.9b4f0f6062b0"))}</span><strong id="forge-summary-bits" class="text-yellow-300 text-right">${Number(stats.bits).toLocaleString(getGameLocale())}</strong><span>${escapeHtml(gameT("rest.f94997417138"))}</span><strong id="forge-summary-stones" class="text-purple-300 text-right">${stats.stones}</strong><span>${escapeHtml(gameT("rest.8937abeac0a1"))}</span><strong id="forge-summary-boosts" class="text-cyan-300 text-right">${stats.boosts}</strong><span>${escapeHtml(gameT("rest.196b7c2edbeb"))}</span><strong id="forge-summary-protections" class="text-emerald-300 text-right">${stats.protections}</strong></div></div>`;
 }
 
 function forgeUpdateAutoSummary() {
   const stats = forgeAutoSessionStats;
   if (!stats) return;
-  const values = { "forge-summary-attempts": stats.attempts, "forge-summary-bits": Number(stats.bits).toLocaleString("pt-BR"), "forge-summary-stones": stats.stones, "forge-summary-boosts": stats.boosts, "forge-summary-protections": stats.protections };
+  const values = { "forge-summary-attempts": stats.attempts, "forge-summary-bits": Number(stats.bits).toLocaleString(getGameLocale()), "forge-summary-stones": stats.stones, "forge-summary-boosts": stats.boosts, "forge-summary-protections": stats.protections };
   Object.entries(values).forEach(([id, value]) => { const element = document.getElementById(id); if (element) element.textContent = value; });
 }
 
@@ -358,7 +358,7 @@ function forgeToggleAuto(equipmentId, canRefine) {
   if (!toggle) return;
   const active = toggle.dataset.active !== "true";
   if (active && !canRefine) {
-    showToast("Não há recursos suficientes para iniciar as tentativas automáticas.", "error");
+    showToast(gameT("rest.0fdef140c5b9"), "error");
     return;
   }
   toggle.dataset.active = String(active);
@@ -370,7 +370,7 @@ function forgeToggleAuto(equipmentId, canRefine) {
     forgeAutoAttempts = 0;
     forgeAutoSessionStats = { equipmentId, attempts: 0, bits: 0, stones: 0, boosts: 0, protections: 0 };
     const button = document.getElementById("forge-refine-btn");
-    if (button) { button.disabled = true; button.textContent = "Refinando automaticamente..."; }
+    if (button) { button.disabled = true; button.textContent = gameT("rest.09d83b4c2691"); }
     forgeAutoStep();
   } else {
     forgeStopAutoRefine();
@@ -400,7 +400,7 @@ async function forgeAutoStep() {
   if (!equipmentId || !document.getElementById("forge-refine-btn")) return;
   if (forgeAutoAttempts >= 50) {
     forgeStopAutoRefine();
-    showToast("Tentativa automática interrompida após 50 tentativas.", "error");
+    showToast(gameT("rest.d56988a7e29f"), "error");
     return;
   }
   try {
@@ -408,7 +408,7 @@ async function forgeAutoStep() {
     if (preview.currentRefinementLevel >= preview.nextRefinementLevel || !preview.canRefine) {
       forgeStopAutoRefine();
       const maxed = preview.currentRefinementLevel >= preview.nextRefinementLevel;
-      showToast(maxed ? "Equipamento maximizado em +11." : "Tentativa automática interrompida: recursos insuficientes.", "error");
+      showToast(maxed ? gameT("rest.c3cb1f1a0ee3") : gameT("rest.92dabe3049b4"), "error");
       if (maxed) {
         await renderForgePage();
       } else {
@@ -420,7 +420,7 @@ async function forgeAutoStep() {
     }
     if (preview.breakChance > 0 && document.getElementById("forge-break-risk-toggle")?.dataset.active !== "true") {
       forgeStopAutoRefine();
-      showToast("Tentativa automática pausada antes de uma tentativa com risco de quebra. Ative o toggle de segurança para continuar.", "error");
+      showToast(gameT("rest.8610240d4b09"), "error");
       forgeInventory = await apiGet("/inventory").catch(() => forgeInventory);
       document.getElementById("forge-refine-overlay")?.remove();
       await forgeShowRefine(equipmentId);
@@ -444,16 +444,16 @@ async function forgeAutoStep() {
     if (result.equipmentDestroyed) {
       forgeStopAutoRefine();
       document.getElementById("forge-refine-overlay")?.remove();
-      showToast(result.message || "O equipamento foi destruído.", "error");
+      showToast(result.message || gameT("rest.393b9e30614b"), "error");
       await renderForgePage();
       return;
     }
     const button = document.getElementById("forge-refine-btn");
-    if (button) button.textContent = `Tentativa automática · +${result.newRefinementLevel}`;
+    if (button) button.textContent = gameT("rest.474a04640426", {v0:(result.newRefinementLevel)});
     if (result.newRefinementLevel >= 11) {
       forgeStopAutoRefine();
       document.getElementById("forge-refine-overlay")?.remove();
-      showToast(result.message || "Equipamento maximizado em +11.");
+      showToast(result.message || gameT("rest.c3cb1f1a0ee3"));
       await renderForgePage();
       return;
     }

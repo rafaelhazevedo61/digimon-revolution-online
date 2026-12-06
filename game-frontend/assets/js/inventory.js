@@ -79,7 +79,7 @@ async function renderInventoryPage() {
               <option value="MATERIAL" data-i18n="play.materiais">${escapeHtml(gameT("play.materiais"))}</option>
               <option value="EVOLUTION_MATERIAL" data-i18n="play.evolucao">${escapeHtml(gameT("play.evolucao"))}</option>
               <option value="FRAGMENT" data-i18n="play.fragmentos">${escapeHtml(gameT("play.fragmentos"))}</option>
-              <option value="DIGITAMA">Digitamas</option>
+              <option value="DIGITAMA">${escapeHtml("Digitamas")}</option>
               <option value="INCUBATOR" data-i18n="play.incubadoras">${escapeHtml(gameT("play.incubadoras"))}</option>
               <option value="CHEST" data-i18n="play.baus">${escapeHtml(gameT("play.baus"))}</option>
               <option value="OTHER" data-i18n="play.outros">${escapeHtml(gameT("play.outros"))}</option>
@@ -89,11 +89,11 @@ async function renderInventoryPage() {
             <span class="min-h-8 leading-4 flex items-start" data-i18n="play.estagio.do.fragmento">${escapeHtml(gameT("play.estagio.do.fragmento"))}</span>
             <select id="inv-fragment-stage-filter" class="input mt-1" aria-label="${escapeAttr(gameT("play.filtrar.fragmentos.por.estagio"))}" data-i18n-aria="play.filtrar.fragmentos.por.estagio">
               <option value="ALL" data-i18n="play.todos.os.estagios">${escapeHtml(gameT("play.todos.os.estagios"))}</option>
-              <option value="BABY_II">Baby II</option>
-              <option value="ROOKIE">Rookie</option>
-              <option value="CHAMPION">Champion</option>
-              <option value="ULTIMATE">Ultimate</option>
-              <option value="MEGA">Mega</option>
+              <option value="BABY_II">${escapeHtml("Baby II")}</option>
+              <option value="ROOKIE">${escapeHtml("Rookie")}</option>
+              <option value="CHAMPION">${escapeHtml("Champion")}</option>
+              <option value="ULTIMATE">${escapeHtml("Ultimate")}</option>
+              <option value="MEGA">${escapeHtml("Mega")}</option>
             </select>
           </label>
           <label class="text-xs text-slate-400 flex flex-col min-w-0">
@@ -144,7 +144,7 @@ async function renderInventoryPage() {
         <button class="inventory-category-button" data-category="MATERIAL" onclick="invSwitchCategory('MATERIAL')" data-i18n="play.materiais">${escapeHtml(gameT("play.materiais"))}</button>
         <button class="inventory-category-button" data-category="EVOLUTION_MATERIAL" onclick="invSwitchCategory('EVOLUTION_MATERIAL')" data-i18n="play.evolucao">${escapeHtml(gameT("play.evolucao"))}</button>
         <button class="inventory-category-button" data-category="FRAGMENT" onclick="invSwitchCategory('FRAGMENT')" data-i18n="play.fragmentos">${escapeHtml(gameT("play.fragmentos"))}</button>
-        <button class="inventory-category-button" data-category="DIGITAMA" onclick="invSwitchCategory('DIGITAMA')">Digitamas</button>
+        <button class="inventory-category-button" data-category="DIGITAMA" onclick="invSwitchCategory('DIGITAMA')">${escapeHtml("Digitamas")}</button>
         <button class="inventory-category-button" data-category="INCUBATOR" onclick="invSwitchCategory('INCUBATOR')" data-i18n="play.incubadoras">${escapeHtml(gameT("play.incubadoras"))}</button>
         <button class="inventory-category-button" data-category="CHEST" onclick="invSwitchCategory('CHEST')" data-i18n="play.baus">${escapeHtml(gameT("play.baus"))}</button>
         <button class="inventory-category-button" data-category="OTHER" onclick="invSwitchCategory('OTHER')" data-i18n="play.outros">${escapeHtml(gameT("play.outros"))}</button>
@@ -160,7 +160,7 @@ async function renderInventoryPage() {
           class="input inventory-search-input flex-1"
           type="search"
           value="${escapeHtml(invFilterState.search)}"
-          placeholder="${escapeAttr(gameT("play.pesquisar.item.ou.equipamento"))}" data-i18n-placeholder="play.pesquisar.item.ou.equipamento"
+          placeholder="${escapeAttr(gameT("play.pesquisar.item.ou.equipamento"))}" data-i18n-placeholder="${escapeAttr("play.pesquisar.item.ou.equipamento")}"
           aria-label="${escapeAttr(gameT("play.pesquisar.no.inventario"))}" data-i18n-aria="play.pesquisar.no.inventario"
         />
         <div class="flex gap-2">
@@ -544,7 +544,7 @@ function invRenderItems() {
         <div class="inventory-item-body">
           <div class="inventory-item-heading">
             <p class="inventory-item-name" title="${escapeAttr(name)}" aria-label="${escapeAttr(name)}">${escapeHtml(name)}</p>
-            <span class="inventory-quantity-badge">x${item.quantity}</span>
+            <span class="inventory-quantity-badge">${escapeHtml(gameT("rest.a5bd427b6b77", {v5:(item.quantity)}))}</span>
           </div>
           <div class="inventory-item-meta">
             <span class="badge badge-${catBadge}">${escapeHtml(catName)}</span>
@@ -691,10 +691,10 @@ function invCategoryEmoji(category) {
 
 function invCategoryLabel(category) {
   const map = {
-    CONSUMABLE: gameT("play.consumivel"), MATERIAL: gameT("play.material"), FRAGMENT: "Fragmento",
-    EVOLUTION_MATERIAL: gameT("play.evolucao"), DIGITAMA: "Digitama", INCUBATOR: "Incubadora", CHEST: gameT("play.bau")
+    CONSUMABLE: gameT("play.consumivel"), MATERIAL: "Material", FRAGMENT: gameT("rest.6d73a0a0f7b6"),
+    EVOLUTION_MATERIAL: gameT("play.evolucao"), DIGITAMA: "Digitama", INCUBATOR: gameT("rest.6ee3551d1fda"), CHEST: gameT("play.bau")
   };
-  return map[category] || "Item";
+  return map[category] || gameT("rest.ecdda59aea5e");
 }
 
 function invCategoryBadge(category) {
@@ -711,16 +711,16 @@ async function invReloadItems() {
 }
 
 function invStackLimitDetails(err) {
-  const message = String(err && err.message || "");
+  const message = gameMessageSource(err);
   const portugueseMatch = message.match(/limite máximo de (\d+) unidades para o item (.+?)\.\s*$/i);
   if (portugueseMatch) return { itemName: portugueseMatch[2], maxStack: portugueseMatch[1] };
   const englishMatch = message.match(/stack limit exceeded for item ['"](.+?)['"]\. Maximum stack: (\d+)/i);
   if (englishMatch) return { itemName: englishMatch[1], maxStack: englishMatch[2] };
-  return { itemName: "o item recebido", maxStack: "999" };
+  return { itemName: gameT("rest.dcbb38abf3d1"), maxStack: "999" };
 }
 
 function invIsStackLimitError(err) {
-  return /stack limit exceeded|limite máximo de|limite de stack/i.test(String(err && err.message || ""));
+  return /stack limit exceeded|limite máximo de|limite de stack/i.test(gameMessageSource(err));
 }
 
 function invShowStackLimitModal(err, options = {}) {
@@ -746,7 +746,7 @@ function invShowStackLimitModal(err, options = {}) {
           <h3 id="inventory-stack-limit-title" class="text-xl font-bold mt-1">${onIgnore ? gameT("play.item.no.limite.maximo") : gameT("play.nao.foi.possivel.concluir")}</h3>
         </div>
       </div>
-      <p class="mt-4 text-sm leading-relaxed text-slate-200">${escapeHtml(gameT("play.item.limit", {name:details.itemName,limit:details.maxStack}))}</p>
+      <p class="mt-4 text-sm leading-relaxed text-slate-200">${escapeHtml(gameT("play.item.limit", {name:gameContentField(details, "itemName"),limit:details.maxStack}))}</p>
       <p class="mt-3 text-sm leading-relaxed text-slate-400">${bodyText}</p>
       ${onIgnore ? `<button id="inventory-stack-limit-ignore" class="btn-primary mt-6 w-full" data-i18n="play.abrir.mesmo.assim.descartar.excedente">${escapeHtml(gameT("play.abrir.mesmo.assim.descartar.excedente"))}</button><button id="inventory-stack-limit-confirm" class="btn-secondary mt-2 w-full" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button>` : `<button id="inventory-stack-limit-confirm" class="btn-primary mt-6 w-full" data-i18n="play.entendi">${escapeHtml(gameT("play.entendi"))}</button>`}
     </div>
@@ -882,7 +882,7 @@ function invShowChestOpeningResult(result) {
       <div class="text-center mb-4 shrink-0">
         <div class="flex justify-center mb-2">${renderChestIcon("w-24 h-24")}</div>
         <h3 class="text-xl font-bold">${escapeHtml(title)}</h3>
-        <p class="text-sm text-slate-400 mt-1">${escapeHtml(result && result.chestName || gameT("play.bau"))} · ${chestQuantity} ${gameT(chestQuantity===1 ? "play.chest.singular" : "play.chest.plural")}</p>
+        <p class="text-sm text-slate-400 mt-1">${escapeHtml(result && gameContentField(result, "chestName") || gameT("play.bau"))} · ${chestQuantity} ${gameT(chestQuantity===1 ? "play.chest.singular" : "play.chest.plural")}</p>
         <p class="text-xs text-slate-500 mt-2" data-i18n="play.own.rarity">${escapeHtml(gameT("play.own.rarity"))}</p>
       </div>
       <div class="card-sm mb-4 flex min-h-0 max-h-[52vh] flex-col overflow-hidden shrink-0">
@@ -891,8 +891,8 @@ function invShowChestOpeningResult(result) {
         ${items.length > 0 ? items.map(item => {
           const isEquipment = String(item.itemType || "") === "EQUIPMENT";
           const effectiveRarity = isEquipment ? item.equipmentRarity : item.rarity;
-          const rarityLabel = effectiveRarity ? formatRarity(effectiveRarity) : "Indefinida";
-          const itemName = item.itemName || item.equipmentTemplateName || item.materialCode || invItemName(item.itemType);
+          const rarityLabel = effectiveRarity ? formatRarity(effectiveRarity) : gameT("rest.e3aa5e34589f");
+          const itemName = gameServerText(item.itemName || item.equipmentTemplateName || item.materialCode || invItemName(item.itemType));
           return `
           <div class="flex items-center justify-between py-3 border-b border-slate-800 last:border-0">
             <div class="min-w-0">
@@ -900,9 +900,9 @@ function invShowChestOpeningResult(result) {
                 <p class="font-semibold text-sm truncate">${escapeHtml(itemName)}</p>
                 ${effectiveRarity ? `<span class="badge badge-${String(effectiveRarity).toLowerCase()}">${escapeHtml(rarityLabel)}</span>` : ""}
               </div>
-              ${isEquipment ? `<p class="text-xs font-semibold text-slate-300 mt-1">Raridade do equipamento: ${escapeHtml(rarityLabel)}</p><p class="text-xs text-slate-500 mt-1">Template: ${escapeHtml(item.equipmentTemplateName || item.itemCode || itemName)}</p>` : item.materialCode ? `<p class="text-xs text-slate-500" data-i18n="play.material.de.evolucao">${escapeHtml(gameT("play.material.de.evolucao"))}</p>` : ""}
+              ${isEquipment ? `<p class="text-xs font-semibold text-slate-300 mt-1">${escapeHtml(gameT("rest.a1f0ee246f0b", {v0:(rarityLabel)}))}</p><p class="text-xs text-slate-500 mt-1">${escapeHtml(gameT("rest.29e9406314c5", {v1:(item.equipmentTemplateName || item.itemCode || itemName)}))}</p>` : item.materialCode ? `<p class="text-xs text-slate-500" data-i18n="play.material.de.evolucao">${escapeHtml(gameT("play.material.de.evolucao"))}</p>` : ""}
             </div>
-            <span class="font-bold text-cyan-300 ml-3">x${item.quantity}</span>
+            <span class="font-bold text-cyan-300 ml-3">${escapeHtml(gameT("rest.9c45f727f583", {v3:(item.quantity)}))}</span>
           </div>
         `;
         }).join("") : `<p class="text-sm text-slate-400" data-i18n="play.nenhum.item.foi.informado">${escapeHtml(gameT("play.nenhum.item.foi.informado"))}</p>`}
@@ -948,15 +948,15 @@ function invItemName(itemType) {
     INCUBATOR_LEGENDARY: gameT("play.incubadora.lendaria"),
     INCUBATION_SLOT_UNLOCK: gameT("play.expansor.de.slot.de.incubacao"),
     MISSION_SLOT_UNLOCK: gameT("play.expansor.de.slot.de.missao"),
-    STORAGE_SLOT_1: "+1 Storage",
-    STORAGE_SLOT_5: "+5 Storage",
-    STORAGE_SLOT_10: "+10 Storage",
-    XP_DISC_1: "Disco de XP +1%",
-    XP_DISC_3: "Disco de XP +3%",
-    XP_DISC_5: "Disco de XP +5%",
-    XP_DISC_10: "Disco de XP +10%",
-    XP_DISC_15: "Disco de XP +15%",
-    XP_DISC_20: "Disco de XP +20%",
+    STORAGE_SLOT_1: gameT("rest.dd9bc84b481c"),
+    STORAGE_SLOT_5: gameT("rest.2a135a118f55"),
+    STORAGE_SLOT_10: gameT("rest.cd6bff078710"),
+    XP_DISC_1: gameT("play.xp.disc.1"),
+    XP_DISC_3: gameT("play.xp.disc.3"),
+    XP_DISC_5: gameT("play.xp.disc.5"),
+    XP_DISC_10: gameT("play.xp.disc.10"),
+    XP_DISC_15: gameT("play.xp.disc.15"),
+    XP_DISC_20: gameT("play.xp.disc.20"),
     FRAGMENT_ROOKIE: gameT("play.fragmento.rookie"),
     FRAGMENT_CHAMPION: gameT("play.fragmento.champion"),
     FRAGMENT_ULTIMATE: gameT("play.fragmento.ultimate"),
@@ -1013,16 +1013,16 @@ function invItemCategoryName(itemType) {
   if (itemType === "POTION_SMALL") return gameT("play.pocao");
   if (itemType === "INCUBATION_SLOT_UNLOCK") return gameT("play.incubacao");
   if (itemType === "MISSION_SLOT_UNLOCK") return gameT("play.missoes");
-  if (itemType.startsWith("STORAGE_SLOT_")) return "Storage";
+  if (itemType.startsWith("STORAGE_SLOT_")) return gameT("rest.9e092dda4f0e");
   if (itemType.startsWith("XP_DISC_")) return gameT("play.experiencia");
-  if (itemType === "TRAINING_STONE" || itemType === "DATA_CORE") return gameT("play.material");
+  if (itemType === "TRAINING_STONE" || itemType === "DATA_CORE") return "Material";
   if (itemType.startsWith("DIGITAMA_")) return "Digitama";
-  if (itemType.startsWith("INCUBATOR_")) return "Incubadora";
-  if (itemType.startsWith("FRAGMENT_")) return "Fragmento";
+  if (itemType.startsWith("INCUBATOR_")) return gameT("rest.6ee3551d1fda");
+  if (itemType.startsWith("FRAGMENT_")) return gameT("rest.6d73a0a0f7b6");
   if (itemType === "EVOLUTION_MATERIAL") return gameT("play.evolucao");
   if (itemType === "LOOT_CHEST") return gameT("play.bau");
   if (itemType === "RARITY_REROLL") return gameT("play.raridade");
-  return "Item";
+  return gameT("rest.ecdda59aea5e");
 }
 
 async function invStartRarityReroll() {
@@ -1073,7 +1073,7 @@ function invShowRarityRerollModal(result) {
   overlay.id = "rarity-reroll-overlay";
   overlay.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:70;display:flex;align-items:center;justify-content:center;padding:1rem;";
   overlay.innerHTML = `<div class="card w-full max-w-md" role="dialog" aria-modal="true"><div class="flex justify-between items-start gap-4 mb-5"><div><p class="text-xs uppercase tracking-wider text-fuchsia-400 font-bold" data-i18n="play.dado.de.raridade">${escapeHtml(gameT("play.dado.de.raridade"))}</p>
-<h3 class="text-xl font-bold mt-1" data-i18n="play.escolha.o.destino">${escapeHtml(gameT("play.escolha.o.destino"))}</h3></div><button class="text-slate-400 hover:text-white text-2xl" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="document.getElementById('rarity-reroll-overlay')?.remove()">&times;</button></div><div class="grid grid-cols-2 gap-3 mb-4"><div class="rarity-box ${currentRarityBoxClass} p-4 text-center"><p class="rarity-box-label text-xs" data-i18n="play.raridade.atual">${escapeHtml(gameT("play.raridade.atual"))}</p><p class="mt-2"><span class="badge ${currentRarityClass}">${formatRarity(result.currentRarity)}</span></p></div><div class="rarity-box ${newRarityBoxClass} p-4 text-center"><p class="rarity-box-label text-xs" data-i18n="play.nova.raridade">${escapeHtml(gameT("play.nova.raridade"))}</p><p class="mt-2"><span class="badge ${newRarityClass}">${newRarityLabel}</span></p></div></div><p class="text-sm text-slate-300 mb-5">${escapeHtml(gameT("play.rarity.keep.cost"))} <strong class="text-amber-300">${Number(result.keepCostBits).toLocaleString(getGameLocale())} Bits</strong>.</p>${actionButtons}</div>`;
+<h3 class="text-xl font-bold mt-1" data-i18n="play.escolha.o.destino">${escapeHtml(gameT("play.escolha.o.destino"))}</h3></div><button class="text-slate-400 hover:text-white text-2xl" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="document.getElementById('rarity-reroll-overlay')?.remove()">${escapeHtml("×")}</button></div><div class="grid grid-cols-2 gap-3 mb-4"><div class="rarity-box ${currentRarityBoxClass} p-4 text-center"><p class="rarity-box-label text-xs" data-i18n="play.raridade.atual">${escapeHtml(gameT("play.raridade.atual"))}</p><p class="mt-2"><span class="badge ${currentRarityClass}">${formatRarity(result.currentRarity)}</span></p></div><div class="rarity-box ${newRarityBoxClass} p-4 text-center"><p class="rarity-box-label text-xs" data-i18n="play.nova.raridade">${escapeHtml(gameT("play.nova.raridade"))}</p><p class="mt-2"><span class="badge ${newRarityClass}">${newRarityLabel}</span></p></div></div><p class="text-sm text-slate-300 mb-5">${escapeHtml(gameT("play.rarity.keep.cost"))} <strong class="text-amber-300">${escapeHtml(gameT("rest.67cfc8a3c18d", {v12:(Number(result.keepCostBits).toLocaleString(getGameLocale()))}))}</strong>.</p>${actionButtons}</div>`;
   overlay.onclick = (event) => { if (event.target === overlay) overlay.remove(); };
   document.body.appendChild(overlay);
 }
@@ -1095,7 +1095,7 @@ async function invResolveRarityReroll(id, action, retry = false) {
 function invSetLabel(setCode) {
   const map = {
     BERSERKER: "Berserker", GUARDIAN: gameT("play.guardian"),
-    VITALITY: gameT("play.vitalidade"), BALANCED: "Equilibrado"
+    VITALITY: gameT("play.vitalidade"), BALANCED: gameT("rest.091f0ddfeb9d")
   };
   return map[setCode] || setCode;
 }
@@ -1205,7 +1205,7 @@ async function invOpenEnhancementModal(equipmentId) {
   const overlay = document.createElement("div");
   overlay.id = "inventory-enhancement-modal";
   overlay.className = "fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80";
-  overlay.innerHTML = `<div class="card w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="inventory-enhancement-title"><div class="flex items-start justify-between gap-3 mb-4"><div><p class="text-xs uppercase tracking-wider text-cyan-300 font-bold" data-i18n="play.aprimoramento.de.equipamento">${escapeHtml(gameT("play.aprimoramento.de.equipamento"))}</p><h3 id="inventory-enhancement-title" class="font-bold text-xl mt-1">${escapeHtml(freshTarget.name)} → T${nextTier}</h3><p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("play.enhance.copies", {count:requiredMaterials}))}</p></div><button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseEnhancementModal()">&times;</button></div><div class="rounded-xl border border-cyan-900/60 bg-cyan-950/20 p-3 mb-4"><div class="flex justify-between text-sm"><span class="text-slate-400" data-i18n="play.equipamentos.necessarios">${escapeHtml(gameT("play.equipamentos.necessarios"))}</span><strong class="text-cyan-200">${escapeHtml(gameT("play.copies.total", {count:requiredCopies}))}</strong></div><div class="flex justify-between text-sm mt-2"><span class="text-slate-400" data-i18n="play.equipamento.principal">${escapeHtml(gameT("play.equipamento.principal"))}</span><strong class="text-cyan-200">T${targetTier} · ${escapeHtml(formatRarity(freshTarget.rarity))}</strong></div><div class="flex justify-between text-sm mt-2"><span class="text-slate-400" data-i18n="play.nucleo.necessario">${escapeHtml(gameT("play.nucleo.necessario"))}</span><strong class="${coreQuantity > 0 ? "text-emerald-300" : "text-red-300"}">${escapeHtml(core.label)} · ${coreQuantity}/1</strong></div></div><p class="text-xs uppercase tracking-wider text-slate-500 mb-2">${escapeHtml(gameT("play.copies.compatible", {count:candidates.length}))}</p><div id="inventory-enhancement-materials" class="flex flex-col gap-2 mb-4">${candidates.length ? candidates.map(candidate => `<label class="flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-950/50 p-3 cursor-pointer hover:border-cyan-700"><input type="checkbox" class="inventory-enhancement-material h-4 w-4 accent-cyan-500" value="${candidate.id}"><span class="flex-1"><strong class="text-sm text-slate-200">${escapeHtml(candidate.name)}</strong><span class="block text-xs text-slate-500">T${candidate.tier} · ${escapeHtml(formatRarity(candidate.rarity))} · ${escapeHtml(invSetLabel(candidate.setCode))}</span></span><span class="text-xs text-slate-500" data-i18n="play.material">${escapeHtml(gameT("play.material"))}</span></label>`).join("") : `<div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3 text-sm text-amber-200" data-i18n="play.voce.nao.possui.copias.compativeis.disponiveis">${escapeHtml(gameT("play.voce.nao.possui.copias.compativeis.disponiveis"))}</div>`}</div><p id="inventory-enhancement-selection" class="text-xs text-slate-500 mb-4">${escapeHtml(gameT("play.copies.selected", {selected:0,total:requiredMaterials}))}</p><div class="flex gap-2"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:.7rem" onclick="invCloseEnhancementModal()" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button><button id="inventory-enhancement-submit" class="btn-sm flex-1" style="background:#0e7490;color:#ecfeff;padding:.7rem" disabled data-i18n="play.aprimorar">${escapeHtml(gameT("play.aprimorar"))}</button></div></div>`;
+  overlay.innerHTML = `<div class="card w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="inventory-enhancement-title"><div class="flex items-start justify-between gap-3 mb-4"><div><p class="text-xs uppercase tracking-wider text-cyan-300 font-bold" data-i18n="play.aprimoramento.de.equipamento">${escapeHtml(gameT("play.aprimoramento.de.equipamento"))}</p><h3 id="inventory-enhancement-title" class="font-bold text-xl mt-1">${escapeHtml(gameT("rest.a658eeb75abc", {v1:(gameContentField(freshTarget, "name")),v2:(nextTier)}))}</h3><p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("play.enhance.copies", {count:requiredMaterials}))}</p></div><button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseEnhancementModal()">${escapeHtml("×")}</button></div><div class="rounded-xl border border-cyan-900/60 bg-cyan-950/20 p-3 mb-4"><div class="flex justify-between text-sm"><span class="text-slate-400" data-i18n="play.equipamentos.necessarios">${escapeHtml(gameT("play.equipamentos.necessarios"))}</span><strong class="text-cyan-200">${escapeHtml(gameT("play.copies.total", {count:requiredCopies}))}</strong></div><div class="flex justify-between text-sm mt-2"><span class="text-slate-400" data-i18n="play.equipamento.principal">${escapeHtml(gameT("play.equipamento.principal"))}</span><strong class="text-cyan-200">${escapeHtml(gameT("rest.da33f0df231a", {v8:(targetTier),v9:(formatRarity(freshTarget.rarity))}))}</strong></div><div class="flex justify-between text-sm mt-2"><span class="text-slate-400" data-i18n="play.nucleo.necessario">${escapeHtml(gameT("play.nucleo.necessario"))}</span><strong class="${coreQuantity > 0 ? "text-emerald-300" : "text-red-300"}">${escapeHtml(core.label)} · ${coreQuantity}/1</strong></div></div><p class="text-xs uppercase tracking-wider text-slate-500 mb-2">${escapeHtml(gameT("play.copies.compatible", {count:candidates.length}))}</p><div id="inventory-enhancement-materials" class="flex flex-col gap-2 mb-4">${candidates.length ? candidates.map(candidate => `<label class="flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-950/50 p-3 cursor-pointer hover:border-cyan-700"><input type="checkbox" class="inventory-enhancement-material h-4 w-4 accent-cyan-500" value="${candidate.id}"><span class="flex-1"><strong class="text-sm text-slate-200">${escapeHtml(gameContentField(candidate, "name"))}</strong><span class="block text-xs text-slate-500">${escapeHtml(gameT("rest.a8475f737cc9", {v2:(candidate.tier),v3:(formatRarity(candidate.rarity)),v4:(invSetLabel(candidate.setCode))}))}</span></span><span class="text-xs text-slate-500" data-i18n="play.material">${escapeHtml("Material")}</span></label>`).join("") : `<div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3 text-sm text-amber-200" data-i18n="play.voce.nao.possui.copias.compativeis.disponiveis">${escapeHtml(gameT("play.voce.nao.possui.copias.compativeis.disponiveis"))}</div>`}</div><p id="inventory-enhancement-selection" class="text-xs text-slate-500 mb-4">${escapeHtml(gameT("play.copies.selected", {selected:0,total:requiredMaterials}))}</p><div class="flex gap-2"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:.7rem" onclick="invCloseEnhancementModal()" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button><button id="inventory-enhancement-submit" class="btn-sm flex-1" style="background:#0e7490;color:#ecfeff;padding:.7rem" disabled data-i18n="play.aprimorar">${escapeHtml(gameT("play.aprimorar"))}</button></div></div>`;
   overlay.onclick = event => { if (event.target === overlay) invCloseEnhancementModal(); };
   document.body.appendChild(overlay);
   const updateSelection = () => {
@@ -1219,11 +1219,11 @@ async function invOpenEnhancementModal(equipmentId) {
   overlay.querySelector("#inventory-enhancement-submit")?.addEventListener("click", async event => {
     const button = event.currentTarget;
     const materialEquipmentIds = [...overlay.querySelectorAll(".inventory-enhancement-material:checked")].map(input => input.value);
-    button.disabled = true; button.textContent = "Aprimorando...";
+    button.disabled = true; button.textContent = gameT("rest.f9645f7784f9");
     try {
       const result = await apiPost("/equipment/enhance", { equipmentId, materialEquipmentIds });
       invCloseEnhancementModal();
-      showToast(result.message || `Equipamento aprimorado para T${result.currentTier || nextTier}!`);
+      showToast(result.message || gameT("rest.9aba228ab470", {v0:(result.currentTier || nextTier)}));
       await invReloadEquipment();
     } catch (err) { showToast(err.message, "error"); button.disabled = false; button.textContent = gameT("play.aprimorar"); }
   });
@@ -1240,11 +1240,11 @@ function invOpenDismantleModal(equipmentId) {
   const overlay = document.createElement("div");
   overlay.id = "inventory-dismantle-modal";
   overlay.className = "fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80";
-  overlay.innerHTML = `<div class="card w-full max-w-md" onclick="event.stopPropagation()" role="dialog" aria-modal="true"><div class="flex items-start justify-between gap-3"><div><p class="text-xs uppercase tracking-wider text-amber-300 font-bold" data-i18n="play.desmontagem">${escapeHtml(gameT("play.desmontagem"))}</p><h3 class="font-bold text-xl mt-1" data-i18n="play.converter.equipamento.em.nucleos">${escapeHtml(gameT("play.converter.equipamento.em.nucleos"))}</h3></div><button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseDismantleModal()">&times;</button></div><div class="rounded-xl border border-amber-900/60 bg-amber-950/20 p-4 my-4"><p class="font-bold text-slate-100">${escapeHtml(equipment.name)}</p><p class="text-sm text-slate-400 mt-1">T${tier} · ${escapeHtml(formatRarity(equipment.rarity))} · ${escapeHtml(invSetLabel(equipment.setCode))}</p><p class="text-sm text-amber-200 mt-3">${escapeHtml(gameT("play.voce.recebera"))} <strong>${reward.quantity}x ${escapeHtml(reward.label)}</strong>.</p></div><p class="text-xs leading-relaxed text-slate-500 mb-5" data-i18n="play.esta.acao.e.permanente.o.equipamento.sera.removido.e.a.raridade.nao.alte">${escapeHtml(gameT("play.esta.acao.e.permanente.o.equipamento.sera.removido.e.a.raridade.nao.alte"))}</p><div class="flex gap-2"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:.7rem" onclick="invCloseDismantleModal()" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button><button id="inventory-dismantle-submit" class="btn-sm flex-1" style="background:#92400e;color:#fef3c7;padding:.7rem" data-i18n="play.desmontar">${escapeHtml(gameT("play.desmontar"))}</button></div></div>`;
+  overlay.innerHTML = `<div class="card w-full max-w-md" onclick="event.stopPropagation()" role="dialog" aria-modal="true"><div class="flex items-start justify-between gap-3"><div><p class="text-xs uppercase tracking-wider text-amber-300 font-bold" data-i18n="play.desmontagem">${escapeHtml(gameT("play.desmontagem"))}</p><h3 class="font-bold text-xl mt-1" data-i18n="play.converter.equipamento.em.nucleos">${escapeHtml(gameT("play.converter.equipamento.em.nucleos"))}</h3></div><button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseDismantleModal()">${escapeHtml("×")}</button></div><div class="rounded-xl border border-amber-900/60 bg-amber-950/20 p-4 my-4"><p class="font-bold text-slate-100">${escapeHtml(gameContentField(equipment, "name"))}</p><p class="text-sm text-slate-400 mt-1">${escapeHtml(gameT("rest.69e71eafe557", {v4:(tier),v5:(formatRarity(equipment.rarity)),v6:(invSetLabel(equipment.setCode))}))}</p><p class="text-sm text-amber-200 mt-3">${escapeHtml(gameT("play.voce.recebera"))} <strong>${escapeHtml(gameT("rest.4bb65a21a23c", {v8:(reward.quantity),v9:(reward.label)}))}</strong>.</p></div><p class="text-xs leading-relaxed text-slate-500 mb-5" data-i18n="play.esta.acao.e.permanente.o.equipamento.sera.removido.e.a.raridade.nao.alte">${escapeHtml(gameT("play.esta.acao.e.permanente.o.equipamento.sera.removido.e.a.raridade.nao.alte"))}</p><div class="flex gap-2"><button class="btn-sm flex-1" style="background:#334155;color:#cbd5e1;padding:.7rem" onclick="invCloseDismantleModal()" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button><button id="inventory-dismantle-submit" class="btn-sm flex-1" style="background:#92400e;color:#fef3c7;padding:.7rem" data-i18n="play.desmontar">${escapeHtml(gameT("play.desmontar"))}</button></div></div>`;
   overlay.onclick = event => { if (event.target === overlay) invCloseDismantleModal(); };
   document.body.appendChild(overlay);
   overlay.querySelector("#inventory-dismantle-submit")?.addEventListener("click", async event => {
-    const button = event.currentTarget; button.disabled = true; button.textContent = "Desmontando...";
+    const button = event.currentTarget; button.disabled = true; button.textContent = gameT("rest.3ad9356036bb");
     try {
       const result = await apiPost("/equipment/dismantle", { equipmentId });
       invCloseDismantleModal();
@@ -1309,14 +1309,14 @@ async function invDismantleSelected() {
   );
   if (!confirmed) return;
   const button = document.getElementById("inventory-dismantle-batch-button");
-  if (button) { button.disabled = true; button.textContent = "Desmontando..."; }
+  if (button) { button.disabled = true; button.textContent = gameT("rest.3ad9356036bb"); }
   try {
     const result = await apiPost("/equipment/dismantle/batch", { equipmentIds });
     invSelectedDismantleIds.clear();
-    const summary = Object.entries(result.coresGranted || {}).map(([code, quantity]) => `${quantity}x ${invEnhancementCoreLabel(code)}`).join(", ");
+    const summary = Object.entries(result.coresGranted || {}).map(([code, quantity]) => gameT("rest.6e78cb32af63", {v0:(quantity),v1:(invEnhancementCoreLabel(code))})).join(", ");
     showToast(gameT("play.dismantle.done", {summary:summary||gameT("play.equipment.count",{count:result.dismantledCount})}));
     await Promise.all([invReloadEquipment(), invReloadItems()]);
-  } catch (err) { showToast(err.message, "error"); if (button) { button.disabled = false; button.textContent = "Desmontar selecionados"; } }
+  } catch (err) { showToast(err.message, "error"); if (button) { button.disabled = false; button.textContent = gameT("play.dismantle.selected"); } }
 }
 function invRenderEquipment() {
   const content = document.getElementById("inv-content");
@@ -1340,30 +1340,30 @@ function invRenderEquipment() {
   const dismantleToolbar = `<div class="inventory-bulk-toolbar"><div><p class="text-xs uppercase tracking-wider text-orange-300 font-bold" data-i18n="play.desmontagem.em.lote">${escapeHtml(gameT("play.desmontagem.em.lote"))}</p><p class="text-xs text-slate-500 mt-1">${escapeHtml(gameT("play.dismantle.help", {limit:INVENTORY_DISMANTLE_BATCH_LIMIT}))}</p></div><div class="flex gap-2"><button class="btn-sm inventory-action-enhance" onclick="invSelectAllDismantlable()">${allPageSelected ? gameT("play.limpar.selecao") : gameT("play.selecionar.todos")}</button><button id="inventory-dismantle-batch-button" class="btn-sm inventory-action-dismantle" onclick="invDismantleSelected()" ${invSelectedDismantleIds.size === 0 ? "disabled" : ""}>${escapeHtml(gameT("play.dismantle.selected"))} (<span id="inventory-dismantle-selected-count">${invSelectedDismantleIds.size}</span>/${INVENTORY_DISMANTLE_BATCH_LIMIT})</button></div></div>`;
   content.innerHTML = dismantleToolbar + equipments.map(eq => {
     const slotEmoji = { WEAPON: "⚔️", ARMOR: "🛡️", ACCESSORY: "💍" };
-    const slotName = { WEAPON: "Arma", ARMOR: "Armadura", ACCESSORY: gameT("play.acessorio") };
+    const slotName = { WEAPON: gameT("rest.c60602de050f"), ARMOR: gameT("rest.504cc3a1ede4"), ACCESSORY: gameT("play.acessorio") };
     const emoji = slotEmoji[eq.slot] || "⚔️";
     const refLabel = eq.refinementLevel > 0 ? ` +${eq.refinementLevel}` : "";
     const ascensionLevel = Number(eq.ascensionLevel) || 0;
     const ascensionLabel = ascensionLevel > 0 ? `<span class="badge badge-legendary">${escapeHtml(gameT("play.ascension.value", {level:ascensionLevel}))}</span>` : "";
-    const lockLabel = eq.locked ? '<span class="badge badge-rare">Trancado</span>' : '';
+    const lockLabel = eq.locked ? `<span class="badge badge-rare">${escapeHtml(gameT("play.trancado"))}</span>` : '';
     const canAscend = !eq.equipped && ascensionLevel < 3 && Number(eq.refinementLevel) >= 11;
 
     const stats = [];
-    if (eq.effectiveBonusHp > 0) stats.push(`<span class="text-red-400">HP+${eq.effectiveBonusHp}</span>`);
-    if (eq.effectiveBonusAttack > 0) stats.push(`<span class="text-orange-400">ATK+${eq.effectiveBonusAttack}</span>`);
-    if (eq.effectiveBonusDefense > 0) stats.push(`<span class="text-blue-400">DEF+${eq.effectiveBonusDefense}</span>`);
+    if (eq.effectiveBonusHp > 0) stats.push(`<span class="text-red-400">${escapeHtml(gameT("rest.cc2180cda1e4", {v0:(eq.effectiveBonusHp)}))}</span>`);
+    if (eq.effectiveBonusAttack > 0) stats.push(`<span class="text-orange-400">${escapeHtml(gameT("rest.2a850713c9a8", {v0:(eq.effectiveBonusAttack)}))}</span>`);
+    if (eq.effectiveBonusDefense > 0) stats.push(`<span class="text-blue-400">${escapeHtml(gameT("rest.48f2cce682eb", {v0:(eq.effectiveBonusDefense)}))}</span>`);
 
     return `
       <article class="inventory-equipment-card ${eq.equipped ? "inventory-equipment-card-equipped" : ""}">
         <div class="inventory-equipment-icon" aria-hidden="true">${emoji}</div>
         <div class="inventory-equipment-body">
           <div class="inventory-equipment-heading">
-            <p class="inventory-item-name" title="${escapeAttr(`${eq.name}${refLabel}`)}" aria-label="${escapeAttr(`${eq.name}${refLabel}`)}">${escapeHtml(eq.name)}${refLabel}</p>
-            ${eq.equipped ? '<span class="badge badge-success">Equipado</span>' : `<span class="inventory-equipment-state" data-i18n="play.disponivel">${escapeHtml(gameT("play.disponivel"))}</span>${lockLabel}`}
+            <p class="inventory-item-name" title="${escapeAttr(`${gameContentField(eq, "name")}${refLabel}`)}" aria-label="${escapeAttr(`${gameContentField(eq, "name")}${refLabel}`)}">${escapeHtml(gameContentField(eq, "name"))}${refLabel}</p>
+            ${eq.equipped ? `<span class="badge badge-success">${escapeHtml(gameT("play.equipado"))}</span>` : `<span class="inventory-equipment-state" data-i18n="play.disponivel">${escapeHtml(gameT("play.disponivel"))}</span>${lockLabel}`}
           </div>
           <div class="inventory-equipment-meta">
             ${eq.setCode ? `<span class="badge badge-${invSetBadge(eq.setCode)}">${escapeHtml(invSetLabel(eq.setCode))}</span>` : ''}
-            <span class="badge badge-${eq.rarity ? eq.rarity.toLowerCase() : 'common'}">T${eq.tier || '?'}</span>
+            <span class="badge badge-${eq.rarity ? eq.rarity.toLowerCase() : 'common'}">${escapeHtml(gameT("rest.1b94cb229678", {v9:(eq.tier || '?')}))}</span>
             ${ascensionLabel}
             <span class="inventory-equipment-slot">${slotName[eq.slot] || eq.slot}</span>
           </div>
@@ -1376,8 +1376,8 @@ function invRenderEquipment() {
             <button class="btn-sm btn-primary" onclick="invEquip('${eq.id}')" data-i18n="play.equipar">${escapeHtml(gameT("play.equipar"))}</button>
             ${canAscend ? `<button class="btn-sm inventory-action-ascend" onclick="invOpenAscensionPreview('${eq.id}')" data-i18n="play.ascender">${escapeHtml(gameT("play.ascender"))}</button>` : ''}
             ${!eq.locked && Number(eq.tier) < 10 ? `<button class="btn-sm inventory-action-enhance" onclick="invOpenEnhancementModal('${eq.id}')" data-i18n="play.aprimorar">${escapeHtml(gameT("play.aprimorar"))}</button><button class="btn-sm inventory-action-dismantle" onclick="invOpenDismantleModal('${eq.id}')" data-i18n="play.desmontar">${escapeHtml(gameT("play.desmontar"))}</button>` : ''}
-            <button class="btn-sm inventory-action-lock" onclick="invToggleEquipmentLock('${eq.id}', ${!eq.locked})">${eq.locked ? "Destrancar" : "Trancar"}</button>
-            ${!eq.locked && Number(eq.tier) < 10 ? `<label class="inventory-dismantle-check" title="${escapeAttr(gameT("play.selecionar.para.desmontagem"))}"><input type="checkbox" ${invSelectedDismantleIds.has(eq.id) ? "checked" : ""} onchange="invToggleDismantleSelection('${eq.id}', this.checked)"> Lote</label>` : ''}
+            <button class="btn-sm inventory-action-lock" onclick="invToggleEquipmentLock('${eq.id}', ${!eq.locked})">${eq.locked ? gameT("rest.84e0dd8e9b66") : gameT("rest.7a6890755b81")}</button>
+            ${!eq.locked && Number(eq.tier) < 10 ? `<label class="inventory-dismantle-check" title="${escapeAttr(gameT("play.selecionar.para.desmontagem"))}"><input type="checkbox" ${invSelectedDismantleIds.has(eq.id) ? "checked" : ""} onchange="invToggleDismantleSelection('${eq.id}', this.checked)"> ${escapeHtml(gameT("rest.7530a3cd736d"))}</label>` : ''}
           `}
         </div>
       </article>
@@ -1431,8 +1431,8 @@ function invRenderAscensionPreview(preview) {
   overlay.innerHTML = `
     <div class="card w-full max-w-md max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
       <div class="flex items-start justify-between gap-3 mb-4">
-        <div><p class="text-xs uppercase tracking-wider text-amber-400 font-bold" data-i18n="play.evolucao.de.equipamento">${escapeHtml(gameT("play.evolucao.de.equipamento"))}</p><h3 class="font-bold text-lg">${escapeHtml(gameT("play.ascension.preview", {level:preview.nextAscensionLevel}))}</h3><p class="text-xs text-slate-400 mt-1">${escapeHtml(preview.equipment.name)} +${preview.equipment.refinementLevel} <span class="text-amber-300">${escapeHtml(gameT("play.ascension.stats", {value:ascensionBonus}))}</span></p></div>
-        <button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseAscensionPreview()">&times;</button>
+        <div><p class="text-xs uppercase tracking-wider text-amber-400 font-bold" data-i18n="play.evolucao.de.equipamento">${escapeHtml(gameT("play.evolucao.de.equipamento"))}</p><h3 class="font-bold text-lg">${escapeHtml(gameT("play.ascension.preview", {level:preview.nextAscensionLevel}))}</h3><p class="text-xs text-slate-400 mt-1">${escapeHtml(gameContentField(preview.equipment, "name"))} +${preview.equipment.refinementLevel} <span class="text-amber-300">${escapeHtml(gameT("play.ascension.stats", {value:ascensionBonus}))}</span></p></div>
+        <button class="text-slate-400 text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" onclick="invCloseAscensionPreview()">${escapeHtml("×")}</button>
       </div>
       <div class="rounded-xl border border-amber-900/60 bg-amber-950/20 p-3 mb-4"><p class="text-xs uppercase tracking-wider text-slate-500 mb-2" data-i18n="play.status.do.equipamento">${escapeHtml(gameT("play.status.do.equipamento"))}</p><div class="grid grid-cols-2 gap-2 text-center"><div class="rounded-lg bg-slate-900/70 p-2"><p class="text-[10px] text-slate-500" data-i18n="play.atual">${escapeHtml(gameT("play.atual"))}</p><p class="font-black text-lg">${escapeHtml(gameT("play.ascension.value",{level:preview.equipment.ascensionLevel||0}))}</p><p class="text-xs text-slate-400">${preview.equipment.refinementLevel >= preview.requiredRefinementLevel ? gameT("play.refinamento.maximo") : gameT("play.refinement.value", {level:preview.equipment.refinementLevel})}</p></div><div class="rounded-lg bg-amber-900/30 p-2"><p class="text-[10px] text-amber-300" data-i18n="play.depois">${escapeHtml(gameT("play.depois"))}</p><p class="font-black text-lg text-amber-200">${escapeHtml(gameT("play.ascension.value",{level:preview.nextAscensionLevel}))}</p><p class="text-xs text-slate-400" data-i18n="play.mesmo.cap.de.refinamento">${escapeHtml(gameT("play.mesmo.cap.de.refinamento"))}</p></div></div></div>
       <div class="mb-4"><p class="text-xs uppercase tracking-wider text-slate-500 mb-2" data-i18n="play.atributos.efetivos">${escapeHtml(gameT("play.atributos.efetivos"))}</p><div class="flex flex-col gap-2">${statRow("HP", preview.beforeHp, preview.afterHp, "text-red-300")}${statRow("ATK", preview.beforeAttack, preview.afterAttack, "text-orange-300")}${statRow("DEF", preview.beforeDefense, preview.afterDefense, "text-blue-300")}</div></div>
@@ -1450,7 +1450,7 @@ function invCloseAscensionPreview() {
 
 async function invSubmitAscension(equipmentId, targetLevel) {
   const button = document.getElementById("inventory-ascend-submit");
-  if (button) { button.disabled = true; button.textContent = "Ascendendo..."; }
+  if (button) { button.disabled = true; button.textContent = gameT("rest.3a2340f38962"); }
   try {
     const result = await apiPost("/equipment/ascend", { equipmentId });
     invCloseAscensionPreview();
