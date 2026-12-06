@@ -28,7 +28,8 @@ test('auth changes language in place without clearing credentials, registration 
  const dom=setup();const w=dom.window;try{
  w.renderLoginPage();await flush();w.authSwitchTab('register');w.document.getElementById('reg-username').value='MeuTamer';w.document.getElementById('reg-password').value='secret123';
  w.document.getElementById('login-identifier').value='rafael';const toggle=w.document.querySelector('[aria-controls="login-password"]');w.authTogglePassword(toggle);
- const selector=w.document.getElementById('auth-language');selector.value='es';selector.dispatchEvent(new w.Event('change'));await flush();
+ const selector=w.document.querySelector('[data-language-choice="es"]');selector.click();await flush();
+ assert.equal(selector.getAttribute('aria-pressed'),'true');assert.equal(w.document.querySelector('[data-language-choice="pt"]').getAttribute('aria-pressed'),'false');assert.equal(w.document.querySelectorAll('#auth-language svg').length,3);assert.equal(selector.type,'button');
  assert.equal(w.document.getElementById('reg-username').value,'MeuTamer');assert.equal(w.document.getElementById('reg-password').value,'secret123');assert.equal(w.document.getElementById('register-form').classList.contains('hidden'),false);
  assert.equal(w.document.getElementById('login-identifier').value,'rafael');assert.equal(w.document.getElementById('login-password').type,'text');assert.equal(toggle.getAttribute('aria-label'),'Ocultar contraseña');assert.equal(w.document.getElementById('login-identifier').placeholder,'Tu correo electrónico o nombre de usuario');
  w.document.getElementById('reg-password').value='123';await w.authRegister({preventDefault(){}});assert.ok(w.document.getElementById('auth-error').textContent.includes('contraseña'));

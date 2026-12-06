@@ -16,7 +16,7 @@ Traduzidos: login, cadastro, labels/placeholders, estados dos botões, mensagens
 
 ## Fluxo do jogador
 
-- Antes de entrar, use o seletor no login/cadastro. A alteração atualiza os textos sem recriar o formulário: dados preenchidos, aba selecionada e estado de exibição da senha são preservados.
+- Antes de entrar, use os três botões com bandeiras (Brasil, Estados Unidos e Espanha) e nomes dos idiomas no login/cadastro. A opção ativa fica destacada, com estado acessível aria-pressed e navegação por teclado. As bandeiras são SVG locais, sem depender de emojis ou serviços externos. A alteração atualiza os textos sem recriar o formulário: dados preenchidos, aba selecionada e estado de exibição da senha são preservados.
 - Autenticado, abra **Mais → Configurações → Idioma do jogo**, escolha e salve. A preferência vale para a conta, em outros dispositivos após nova consulta ao servidor.
 - Ao entrar/recarregar, uma preferência já salva na conta prevalece sobre a do navegador. O cache local por conta permite exibir textos sem bloquear a navegação enquanto a consulta ocorre.
 - Sem preferência na conta, o cliente inicializa a escolha atual: preferência pública do navegador ou primeiro idioma suportado em `navigator.languages`/`navigator.language`. Regiões são normalizadas, por exemplo en-US → en e es-MX → es. Nenhum idioma suportado resulta em português.
@@ -31,7 +31,7 @@ A sincronização de preferência ocorre em segundo plano, sem bloquear o startu
 - `game-frontend/assets/js/i18n-messages.js`: dicionários pt/en/es, com chaves estáveis. Não usar nomes de usuários, Digimons, itens ou conteúdos dinâmicos como chaves.
 - `game-frontend/assets/js/i18n.js`: seleção, detecção, fallback, interpolação, cache, sincronização e tela de idioma.
 - `game-frontend/assets/css/i18n.css`: seletor, tela de preferência e aviso de cobertura.
-- Scripts carregados antes das telas. Arquivos incluídos no precache PWA v108; APIs autenticadas continuam sem cache no service worker.
+- Scripts carregados antes das telas. Arquivos incluídos no precache PWA v109; APIs autenticadas continuam sem cache no service worker.
 
 `gameT(key, params, fallback)` resolve idioma selecionado → português → fallback explícito/chave. Exemplo: `gameT('common.open', {name: 'Arena'})`. A interpolação é texto simples; **não retorna HTML confiável**. Em templates, aplique `escapeHtml`/`escapeAttr`, ou use `textContent`.
 

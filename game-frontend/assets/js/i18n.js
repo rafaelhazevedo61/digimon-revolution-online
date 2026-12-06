@@ -25,6 +25,7 @@ function applyGameTranslations(root=document){
     const selector='[data-'+data.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())+']';
     root.querySelectorAll(selector).forEach(el=>{const params=el.dataset.i18nNameKey?{name:gameT(el.dataset.i18nNameKey)}:{};const text=gameT(el.dataset[data],params,el.dataset.i18nFallback||el.textContent);if(attribute)el.setAttribute(attribute,text);else el.textContent=text;});
   }
+  root.querySelectorAll('[data-language-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.languageChoice===gameLanguage)));
   root.querySelectorAll('[data-language-selector]').forEach(select=>{if(select.dataset.languageDirty!=='true')select.value=gameLanguage;});
 }
 function applyGameLanguage(language,remember=true){
@@ -65,10 +66,20 @@ function syncGameLanguagePreference(){
   })();
   gameLanguageSync={key,promise};return promise;
 }
+function gameLanguageFlag(code){
+  const flags={
+    pt:'<rect width="28" height="20" fill="#009739"/><path d="M14 2 26 10 14 18 2 10Z" fill="#ffdf00"/><circle cx="14" cy="10" r="5" fill="#002776"/><path d="M9.5 8.5Q14 7.5 18.5 11" fill="none" stroke="white" stroke-width="1"/>',
+    en:'<rect width="28" height="20" fill="white"/><path d="M0 1.4H28M0 4.3H28M0 7.2H28M0 10.1H28M0 13H28M0 15.9H28M0 18.8H28" stroke="#b22234" stroke-width="1.5"/><rect width="12" height="11" fill="#3c3b6e"/><path d="M2 2H10M2 5H10M2 8H10" stroke="white" stroke-width="1" stroke-dasharray="1 2"/>',
+    es:'<rect width="28" height="20" fill="#aa151b"/><rect y="5" width="28" height="10" fill="#f1bf00"/><path d="M8 8H11V12Q9.5 14 8 12Z" fill="#aa151b"/>'
+  };
+  return `<svg class="language-flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">${flags[code]}</svg>`;
+}
 function gameLanguagePicker(id,instant=false){
+  if(instant)return `<div id="${escapeAttr(id)}" class="language-picker"><span id="${escapeAttr(id)}-label" data-i18n="language.label">${escapeHtml(gameT('language.label'))}</span><div class="language-toggle" role="group" aria-labelledby="${escapeAttr(id)}-label">${[['pt','Português'],['en','English'],['es','Español']].map(([code,name])=>`<button type="button" data-language-choice="${code}" aria-pressed="${code===gameLanguage}">${gameLanguageFlag(code)}<span lang="${GAME_LOCALES[code]}">${name}</span></button>`).join('')}</div></div>`;
   return `<label class="language-picker"><span data-i18n="language.label">${escapeHtml(gameT('language.label'))}</span><select id="${escapeAttr(id)}" data-language-selector ${instant?'data-language-instant':''}><option value="pt">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></label>`;
 }
 function bindGameLanguagePickers(root=document){
+  root.querySelectorAll('[data-language-choice]').forEach(button=>{button.onclick=async()=>{const buttons=[...button.parentElement.querySelectorAll('button')];buttons.forEach(item=>item.disabled=true);try{await saveGameLanguage(button.dataset.languageChoice);}catch{/* A preferência local já foi aplicada. */}finally{buttons.forEach(item=>item.disabled=false);}};});
   root.querySelectorAll('[data-language-instant]').forEach(select=>{select.onchange=async()=>{select.disabled=true;try{await saveGameLanguage(select.value);}catch{/* A escolha local continua válida; persistência pode ser tentada na tela Idioma. */}finally{if(select.isConnected)select.disabled=false;}};});
   applyGameTranslations(root);
 }
