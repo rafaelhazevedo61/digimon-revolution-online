@@ -1,8 +1,8 @@
-# Internacionalização — etapas 1 e 2
+# Internacionalização — etapas 1, 2 e 3
 
 ## Idiomas e escopo
 
-O jogo passa a oferecer seleção de **português, inglês e espanhol**. As etapas 1 e 2 criam a estrutura e traduzem a interface de acesso e os fluxos principais; ainda não representam a tradução completa do jogo.
+O jogo passa a oferecer seleção de **português, inglês e espanhol**. As etapas 1, 2 e 3 criam a estrutura e traduzem a interface de acesso e os fluxos principais; ainda não representam a tradução completa do jogo.
 
 | Código salvo | Locale da interface | Opção |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ O jogo passa a oferecer seleção de **português, inglês e espanhol**. As etap
 
 Traduzidos: login, cadastro, labels/placeholders, estados dos botões, mensagens de validação do cliente, credenciais inválidas no login, erros de rede/sessão, barra de atalhos, títulos/descrições/grupos do menu Mais, tela inicial de Configurações e tela Idioma. Labels acessíveis e `html.lang` acompanham a seleção.
 
-**Permanecem para outras etapas:** seleção inicial de Digitama, evolução/renascimento/técnicas em suas telas próprias, incubação, coleção, conquistas, tutorial, demais modos de combate, resultados/históricos, notificações, painéis internos de configurações e mensagens de negócio arbitrárias do servidor. Também permanecem os nomes/descrições de conteúdo sem tradução cadastrada, conforme o detalhamento da etapa 2 abaixo. O admin permanece em português. Traduzir o link de uma funcionalidade no menu não traduz seu conteúdo interno. Login, Mais e Idioma exibem um aviso sobre essa cobertura parcial.
+**Permanecem para outras etapas:** coleção, conquistas, tutorial, demais modos de combate, resultados/históricos completos, notificações, painéis internos de configurações e mensagens de negócio arbitrárias do servidor. Também permanecem os nomes/descrições de conteúdo sem tradução cadastrada, conforme os detalhamentos das etapas 2 e 3 abaixo. O admin permanece em português. Traduzir o link de uma funcionalidade no menu não traduz seu conteúdo interno. Login, Mais e Idioma exibem um aviso sobre essa cobertura parcial.
 
 ## Fluxo do jogador
 
@@ -31,7 +31,7 @@ A sincronização de preferência ocorre em segundo plano, sem bloquear o startu
 - `game-frontend/assets/js/i18n-messages.js`: dicionários pt/en/es, com chaves estáveis. Não usar nomes de usuários, Digimons, itens ou conteúdos dinâmicos como chaves.
 - `game-frontend/assets/js/i18n.js`: seleção, detecção, fallback, interpolação, cache, sincronização e tela de idioma.
 - `game-frontend/assets/css/i18n.css`: seletor, tela de preferência e aviso de cobertura.
-- Scripts carregados antes das telas. Arquivos incluídos no precache PWA v110; APIs autenticadas continuam sem cache no service worker.
+- Scripts carregados antes das telas. Arquivos incluídos no precache PWA v111; APIs autenticadas continuam sem cache no service worker.
 
 `gameT(key, params, fallback)` resolve idioma selecionado → português → fallback explícito/chave. Exemplo: `gameT('common.open', {name: 'Arena'})`. A interpolação é texto simples; **não retorna HTML confiável**. Em templates, aplique `escapeHtml`/`escapeAttr`, ou use `textContent`.
 
@@ -58,7 +58,7 @@ No navegador: `dro_language_guest_v1` para escolha pública; `dro_language_user_
 
 ## Próximas etapas
 
-1. Ampliar as interfaces para evolução, renascimento, incubação e técnicas; concluir a localização de conteúdo dinâmico de missões e loja.
+1. Concluir a localização de conteúdo dinâmico de missões, loja e técnicas; ampliar as interfaces para coleções, conquistas e guia do treinador.
 2. Traduzir o conteúdo dinâmico por códigos estáveis, preservando nomes de referência e ajustes do admin. Não duplicar itens/técnicas por idioma.
 3. Representar mensagens e efeitos de combate por códigos/eventos e parâmetros, em vez de depender da frase em português. Preservar a compatibilidade dos históricos já gravados.
 4. Localizar notificações, erros de negócio e demais fluxos; ampliar a cobertura do tutorial e avaliar o admin separadamente.
@@ -89,3 +89,24 @@ As chaves `play.*` são explícitas nos templates e funções de apresentação.
 Não há nova migration nesta etapa. A V273 continua sendo a única alteração de persistência da internacionalização. IDs, códigos, valores, requisitos, custos, limites, horários de reinício e payloads das ações permanecem iguais.
 
 Validação adicional em DOM cobre compra com payload original, nome localizado de item, preservação de conteúdo personalizado, filtros do inventário, paginação, escaping de avisos, atributos do parceiro, armazém e requisitos das áreas. Um teste verifica a existência das chaves literais utilizadas nos três dicionários. A homologação visual em desktop/mobile e a execução contra uma conta real continuam recomendadas.
+
+
+## Etapa 3 — ciclo do Digimon
+
+| Tela | Cobertura |
+| --- | --- |
+| Seleção inicial | Elementos, disponibilidade, seleção do Digitama, animação de nascimento e escolha do parceiro ativo/armazém |
+| Incubação | Slots livres/bloqueados/em andamento/prontos, seleção de itens conhecidos, automação, coleta, armazém cheio e ações do Digimon recém-nascido |
+| Evolução | Rotas, requisitos, materiais conhecidos, disponibilidade, confirmação e troca de fragmentos |
+| Renascimento | Prévia, custos, bônus, IV, alocação de Código Infinito, preservação de raridade e bloqueios por equipamentos/missões pendentes |
+| Técnicas | Busca e seleção de parceiro, prioridades, níveis treinado/efetivo/cap, recargas, descrição de cada tipo de efeito, prévia de treino e estados dos botões |
+
+As novas chaves `cycle.*` e as chaves já existentes são usadas diretamente nos templates. A interpolação mantém frases completas nos dicionários; parâmetros usados em HTML passam por escaping. Labels estáticos usam data-i18n para acompanhar a sincronização da conta sem reconstruir os formulários. IDs, tipos de Digitama/incubadora, códigos das técnicas, requestId e payloads mantêm os formatos originais.
+
+Descrições dos efeitos das técnicas são localizadas por tipo (`DAMAGE`, `HEAL`, `GUARD`, `BREAK`) com as mesmas fórmulas de potência, crescimento, limite de 60%, duração e recarga. Não é feita tradução de frases livres dos logs. O componente compartilhado do histórico traduz títulos, rodada, ator e resumos de HP; nomes de técnica, textos de efeito e detalhes persistidos pelo servidor permanecem no idioma de origem até uma próxima etapa.
+
+**Limitações:** nomes de técnicas configurados no servidor, nomes específicos de fragmentos/baús e materiais não mapeados, motivos de bloqueio e demais mensagens de negócio do backend ainda podem vir em português. Conteúdo personalizado e nomes dos Digimons são preservados. Não há nova migration nem alteração das regras de combate, horários de reinício ou limites diários de troca. O bypass de administrador continua vindo do servidor por limites nulos.
+
+Ao testar a tela foi identificado e corrigido um problema anterior: os atalhos “Focar HP/ATK/DEF” podiam alocar mais de 100 Códigos Infinitos em um atributo quando o saldo era maior. Eles agora respeitam o máximo de 100 por atributo, já exigido pelo backend. A distribuição equilibrada e o saldo disponível mantêm o comportamento existente.
+
+Os testes adicionais verificam os três idiomas na seleção inicial, payload de incubação, bloqueio por armazém cheio, limite de troca/bypass de admin, payload e alocação do renascimento, fórmulas e estados de treino das técnicas e códigos enviados no loadout. A checagem de chaves cobre também as cinco telas desta etapa. Homologar visualmente em desktop/mobile e validar os fluxos com conta real antes do merge.

@@ -9,11 +9,11 @@ async function renderEvolutionPage() {
     <div class="page-container">
       <header class="progression-page-header mb-4">
         <div>
-          <p class="progression-eyebrow progression-eyebrow-cyan">Sistema de progressão</p>
-          <h2 class="progression-page-title">Evolução</h2>
-          <p class="progression-page-subtitle">Escolha o próximo estágio e prepare seu Digimon para o salto.</p>
+          <p class="progression-eyebrow progression-eyebrow-cyan" data-i18n="cycle.sistema.de.progressao">${escapeHtml(gameT("cycle.sistema.de.progressao"))}</p>
+          <h2 class="progression-page-title" data-i18n="play.evolucao">${escapeHtml(gameT("play.evolucao"))}</h2>
+          <p class="progression-page-subtitle" data-i18n="cycle.escolha.o.proximo.estagio.e.prepare.seu.digimon.para.o.salto">${escapeHtml(gameT("cycle.escolha.o.proximo.estagio.e.prepare.seu.digimon.para.o.salto"))}</p>
         </div>
-        <button class="progression-back-button" onclick="navigateTo('dashboard')"><span aria-hidden="true">←</span> Voltar</button>
+        <button class="progression-back-button" onclick="navigateTo('dashboard')"><span aria-hidden="true">←</span> ${escapeHtml(gameT("common.back"))}</button>
       </header>
       <div id="evo-content">
         <div class="card animate-pulse"><div class="h-32"></div></div>
@@ -26,7 +26,7 @@ async function renderEvolutionPage() {
     const d = dashboard.activeDigimon;
     if (!d) {
       document.getElementById("evo-content").innerHTML = `
-        <div class="card"><p class="text-slate-400 text-center">Nenhum Digimon ativo.</p></div>
+        <div class="card"><p class="text-slate-400 text-center" data-i18n="cycle.nenhum.digimon.ativo">${escapeHtml(gameT("cycle.nenhum.digimon.ativo"))}</p></div>
       `;
       return;
     }
@@ -50,7 +50,7 @@ function evoRender(digimon) {
   // Current digimon summary
   let html = `
     <section class="progression-hero progression-hero-cyan mb-4">
-      <div class="progression-hero-topline"><span class="progression-hero-kicker">Digimon selecionado</span><span class="progression-hero-status">Estágio atual</span></div>
+      <div class="progression-hero-topline"><span class="progression-hero-kicker" data-i18n="cycle.digimon.selecionado">${escapeHtml(gameT("cycle.digimon.selecionado"))}</span><span class="progression-hero-status" data-i18n="cycle.estagio.atual">${escapeHtml(gameT("cycle.estagio.atual"))}</span></div>
       <div class="flex items-center gap-3">
         <div class="progression-hero-visual">${renderDigimonVisual(digimon.imageUrl, digimon.stage, "w-14 h-14", "text-4xl")}</div>
         <div class="flex-1 min-w-0">
@@ -74,13 +74,13 @@ function evoRender(digimon) {
     html += `
       <section class="evolution-empty-state">
         <div class="evolution-empty-icon" aria-hidden="true">🏆</div>
-        <p class="evolution-empty-title">Estágio máximo alcançado</p>
-        <p class="evolution-empty-copy">Seu Digimon já chegou ao fim desta linha evolutiva. Use Rebirth para abrir um novo ciclo.</p>
-        <button class="progression-button progression-button-amber mt-3" onclick="navigateTo('rebirth')">↻ Ir para Rebirth</button>
+        <p class="evolution-empty-title" data-i18n="cycle.estagio.maximo.alcancado">${escapeHtml(gameT("cycle.estagio.maximo.alcancado"))}</p>
+        <p class="evolution-empty-copy" data-i18n="cycle.seu.digimon.ja.chegou.ao.fim.desta.linha.evolutiva.use.rebirth.para.abrir.um.n">${escapeHtml(gameT("cycle.seu.digimon.ja.chegou.ao.fim.desta.linha.evolutiva.use.rebirth.para.abrir.um.n"))}</p>
+        <button class="progression-button progression-button-amber mt-3" onclick="navigateTo('rebirth')" data-i18n="cycle.ir.para.rebirth">${escapeHtml(gameT("cycle.ir.para.rebirth"))}</button>
       </section>
     `;
   } else {
-    html += `<section class="evolution-options-section"><div class="dashboard-section-heading"><div><p class="progression-eyebrow progression-eyebrow-cyan">Próximo passo</p><h3 class="progression-panel-title">Opções de evolução</h3></div><span class="evolution-option-count">${options.length} ${options.length === 1 ? "rota" : "rotas"}</span></div><p class="dashboard-section-note">Compare atributos e requisitos antes de confirmar.</p><div class="evolution-options-list">${options.map(opt => evoRenderOption(opt, digimon)).join("")}</div></section>`;
+    html += `<section class="evolution-options-section"><div class="dashboard-section-heading"><div><p class="progression-eyebrow progression-eyebrow-cyan" data-i18n="cycle.proximo.passo">${escapeHtml(gameT("cycle.proximo.passo"))}</p><h3 class="progression-panel-title" data-i18n="cycle.opcoes.de.evolucao">${escapeHtml(gameT("cycle.opcoes.de.evolucao"))}</h3></div><span class="evolution-option-count">${escapeHtml(gameT("cycle.routes", {count:options.length}))}</span></div><p class="dashboard-section-note" data-i18n="cycle.compare.atributos.e.requisitos.antes.de.confirmar">${escapeHtml(gameT("cycle.compare.atributos.e.requisitos.antes.de.confirmar"))}</p><div class="evolution-options-list">${options.map(opt => evoRenderOption(opt, digimon)).join("")}</div></section>`;
   }
 
   content.innerHTML = html;
@@ -110,15 +110,15 @@ function evoRenderOption(opt, digimon) {
   // Requirements list
   let reqHtml = `
     <div class="evolution-requirements">
-      <div class="evolution-requirements-heading"><p>Requisitos para evoluir</p><span class="${canEvolve ? "evolution-requirements-ready" : ""}">${canEvolve ? "Pronto" : "Verifique"}</span></div>
+      <div class="evolution-requirements-heading"><p data-i18n="cycle.requisitos.para.evoluir">${escapeHtml(gameT("cycle.requisitos.para.evoluir"))}</p><span class="${canEvolve ? "evolution-requirements-ready" : ""}">${canEvolve ? gameT("cycle.pronto.eb72a6") : gameT("cycle.verifique")}</span></div>
       <div class="evolution-requirements-list">
-        <div class="evolution-requirement-row"><span>Nível ${req.level}</span><span class="${levelMet ? 'evolution-check' : 'evolution-missing'}">${levelMet ? '✓' : `Lv.${digimon.level}/${req.level}`}</span></div>
+        <div class="evolution-requirement-row"><span>${escapeHtml(gameT("play.level.value",{level:req.level}))}</span><span class="${levelMet ? 'evolution-check' : 'evolution-missing'}">${levelMet ? '✓' : `Lv.${digimon.level}/${req.level}`}</span></div>
   `;
 
   materials.forEach(m => {
     const met = m.playerHas >= m.quantity;
     reqHtml += `
-      <div class="evolution-requirement-row"><span>${escapeHtml(m.description || m.materialCode)}</span><span class="${met ? 'evolution-check' : 'evolution-missing'}">${m.playerHas}/${m.quantity}</span></div>
+      <div class="evolution-requirement-row"><span>${escapeHtml(gameItemName(m.materialCode,m.description || m.materialCode))}</span><span class="${met ? 'evolution-check' : 'evolution-missing'}">${m.playerHas}/${m.quantity}</span></div>
     `;
   });
 
@@ -131,7 +131,7 @@ function evoRenderOption(opt, digimon) {
 
   return `
     <article class="evolution-option-card ${canEvolve ? 'evolution-option-card-ready' : ''}">
-      <div class="evolution-option-heading"><div><p class="progression-eyebrow progression-eyebrow-cyan">${canEvolve ? 'Rota disponível' : 'Rota bloqueada'}</p><p class="evolution-option-title">Próximo estágio</p></div><span class="evolution-option-arrow" aria-hidden="true">→</span></div>
+      <div class="evolution-option-heading"><div><p class="progression-eyebrow progression-eyebrow-cyan">${canEvolve ? gameT("cycle.rota.disponivel") : gameT("cycle.rota.bloqueada")}</p><p class="evolution-option-title" data-i18n="cycle.proximo.estagio">${escapeHtml(gameT("cycle.proximo.estagio"))}</p></div><span class="evolution-option-arrow" aria-hidden="true">→</span></div>
       <div class="flex items-center gap-3">
         ${renderDigimonVisual(next.imageUrl, next.stage, "w-12 h-12", "text-3xl")}
         <div class="flex-1 min-w-0">
@@ -148,12 +148,12 @@ function evoRenderOption(opt, digimon) {
       ${reasonHtml}
       <div class="mt-3 space-y-2">
         ${["BABY_II", "ROOKIE", "CHAMPION", "ULTIMATE", "MEGA"].includes(next.stage) && materials.some(material => material.playerHas < material.quantity)
-          ? `<button type="button" class="btn-secondary w-full" onclick="evoOpenFragmentExchange(${opt.evolutionLineId})">Trocar fragmentos</button>`
+          ? `<button type="button" class="btn-secondary w-full" onclick="evoOpenFragmentExchange(${opt.evolutionLineId})" data-i18n="cycle.trocar.fragmentos">${escapeHtml(gameT("cycle.trocar.fragmentos"))}</button>`
           : ""}
         <button class="progression-button progression-button-cyan w-full ${!canEvolve ? 'opacity-50 cursor-not-allowed' : ''}"
           ${canEvolve ? `onclick="evoEvolve(${opt.evolutionLineId})"` : 'disabled'}
           id="evo-btn-${opt.evolutionLineId}">
-          ${canEvolve ? 'Evoluir!' : 'Requisitos não atendidos'}
+          ${canEvolve ? gameT("cycle.evoluir") : gameT("cycle.requisitos.nao.atendidos")}
         </button>
       </div>
     </article>
@@ -171,10 +171,10 @@ async function evoOpenFragmentExchange(lineId) {
   dialog.setAttribute("aria-labelledby", "evo-fragment-title");
   dialog.innerHTML = `
     <div class="flex items-center justify-between gap-2">
-      <h3 id="evo-fragment-title" class="font-bold">Trocar fragmentos</h3>
-      <button type="button" aria-label="Fechar" class="btn-sm" data-close>×</button>
+      <h3 id="evo-fragment-title" class="font-bold" data-i18n="cycle.trocar.fragmentos">${escapeHtml(gameT("cycle.trocar.fragmentos"))}</h3>
+      <button type="button" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" class="btn-sm" data-close>×</button>
     </div>
-    <div data-offer class="mt-3">Carregando fragmentos…</div>`;
+    <div data-offer class="mt-3" data-i18n="cycle.carregando.fragmentos">${escapeHtml(gameT("cycle.carregando.fragmentos"))}</div>`;
   dialog.querySelector("[data-close]").onclick = () => dialog.close();
   dialog.addEventListener("close", () => dialog.remove());
   document.body.appendChild(dialog);
@@ -189,19 +189,19 @@ async function evoOpenFragmentExchange(lineId) {
     }
     const available = inputs.reduce((total, item) => total + item.quantity, 0);
     offer.innerHTML = `
-      <p class="text-sm text-slate-300">Entregue ${rate} fragmentos de outras formas ${escapeHtml(evoFormatStage(targetStage))} para receber 1 <strong>${escapeHtml(targetName)}</strong>.</p>
-      <p class="mt-2 text-sm text-slate-400">${dailyLimit == null ? "Administrador: sem limite diário." : `Limite diário: ${dailyLimit} recebidos · Restam ${remainingToday}. Reinicia às 00h UTC.`}</p>
-      ${remainingToday === 0 ? '<p class="mt-3 text-sm text-amber-300">Limite diário deste estágio atingido.</p>' : available < rate ? '<p class="mt-3 text-sm text-amber-300">Você ainda não tem fragmentos suficientes para uma troca.</p>' : `
+      <p class="text-sm text-slate-300">${escapeHtml(gameT("cycle.exchange.offer", {rate,stage:evoFormatStage(targetStage),name:targetName}))}</p>
+      <p class="mt-2 text-sm text-slate-400">${dailyLimit == null ? gameT("cycle.administrador.sem.limite.diario") : gameT("cycle.exchange.daily", {limit:dailyLimit,remaining:remainingToday})}</p>
+      ${remainingToday === 0 ? `<p class="mt-3 text-sm text-amber-300" data-i18n="cycle.limite.diario.deste.estagio.atingido">${escapeHtml(gameT("cycle.limite.diario.deste.estagio.atingido"))}</p>` : available < rate ? `<p class="mt-3 text-sm text-amber-300" data-i18n="cycle.voce.ainda.nao.tem.fragmentos.suficientes.para.uma.troca">${escapeHtml(gameT("cycle.voce.ainda.nao.tem.fragmentos.suficientes.para.uma.troca"))}</p>` : `
         <form class="mt-3 space-y-3">
           <div class="max-h-60 space-y-2 overflow-auto">
             ${inputs.map(item => `<label class="flex items-center justify-between gap-3 text-sm">
-              <span>${escapeHtml(item.name)} <small class="text-slate-400">(${item.quantity} disponíveis)</small></span>
+              <span>${escapeHtml(item.name)} <small class="text-slate-400">(${escapeHtml(gameT("play.available.count",{count:item.quantity}))})</small></span>
               <input class="input w-20 shrink-0" name="${escapeAttr(item.code)}" type="number" min="0" max="${item.quantity}" step="1" value="0" />
             </label>`).join("")}
           </div>
           <p data-total class="text-sm text-slate-300" aria-live="polite"></p>
           <p data-error class="text-sm text-red-300" role="alert"></p>
-          <button type="submit" class="btn-primary w-full" disabled>Confirmar troca</button>
+          <button type="submit" class="btn-primary w-full" disabled data-i18n="cycle.confirmar.troca">${escapeHtml(gameT("cycle.confirmar.troca"))}</button>
         </form>`}`;
     const form = offer.querySelector("form");
     if (!form) return;
@@ -219,8 +219,8 @@ async function evoOpenFragmentExchange(lineId) {
       const valid = fields.every(field => field.validity.valid) && total >= rate && total % rate === 0 && total <= 2997 && (remainingToday == null || total / rate <= remainingToday);
       submit.disabled = submitting || !valid;
       form.querySelector("[data-total]").textContent = valid
-        ? `Entregar ${total} · Receber ${total / rate}`
-        : `${total} selecionados · Escolha um múltiplo de ${rate}, até ${remainingToday == null ? 2997 : Math.min(2997, remainingToday * rate)}.`;
+        ? gameT("cycle.exchange.total", {total,received:total/rate})
+        : gameT("cycle.exchange.invalid", {total,rate,max:remainingToday==null?2997:Math.min(2997,remainingToday*rate)});
       return valid;
     }
 
@@ -239,7 +239,7 @@ async function evoOpenFragmentExchange(lineId) {
       try {
         const result = await apiPost(endpoint, { inputs: selection });
         dialog.close();
-        showToast(`Troca concluída. Você recebeu ${result.quantity} × ${result.targetName}.`);
+        showToast(gameT("cycle.exchange.done", {count:result.quantity,name:result.targetName}));
         if (content.isConnected) await renderEvolutionPage();
       } catch (err) {
         error.textContent = err.message;
@@ -256,16 +256,16 @@ async function evoOpenFragmentExchange(lineId) {
 
 async function evoEvolve(evolutionLineId) {
   const btn = document.getElementById(`evo-btn-${evolutionLineId}`);
-  if (btn) { btn.disabled = true; btn.textContent = "Evoluindo..."; }
+  if (btn) { btn.disabled = true; btn.textContent = gameT("cycle.evoluindo"); }
 
   try {
     await apiPost("/digimon/evolve", { evolutionLineId: evolutionLineId });
-    showToast("Digimon evoluiu com sucesso!");
+    showToast(gameT("cycle.digimon.evoluiu.com.sucesso"));
     // Reload to show new state
     renderEvolutionPage();
   } catch (err) {
     showToast(err.message, "error");
-    if (btn) { btn.disabled = false; btn.textContent = "Evoluir!"; }
+    if (btn) { btn.disabled = false; btn.textContent = gameT("cycle.evoluir"); }
   }
 }
 

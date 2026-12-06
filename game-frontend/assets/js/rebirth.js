@@ -16,11 +16,11 @@ async function renderRebirthPage() {
     <div class="page-container">
       <header class="progression-page-header mb-4">
         <div>
-          <p class="progression-eyebrow progression-eyebrow-amber">Sistema de progressão</p>
-          <h2 class="progression-page-title">Renascimento</h2>
-          <p class="progression-page-subtitle">Recomece com mais potencial e preserve o legado do seu Digimon.</p>
+          <p class="progression-eyebrow progression-eyebrow-amber" data-i18n="cycle.sistema.de.progressao">${escapeHtml(gameT("cycle.sistema.de.progressao"))}</p>
+          <h2 class="progression-page-title" data-i18n="shortcut.rebirth">${escapeHtml(gameT("shortcut.rebirth"))}</h2>
+          <p class="progression-page-subtitle" data-i18n="cycle.recomece.com.mais.potencial.e.preserve.o.legado.do.seu.digimon">${escapeHtml(gameT("cycle.recomece.com.mais.potencial.e.preserve.o.legado.do.seu.digimon"))}</p>
         </div>
-        <button class="progression-back-button" onclick="navigateTo('dashboard')"><span aria-hidden="true">←</span> Voltar</button>
+        <button class="progression-back-button" onclick="navigateTo('dashboard')"><span aria-hidden="true">←</span> ${escapeHtml(gameT("common.back"))}</button>
       </header>
       <div id="rebirth-content">
         <div class="card animate-pulse"><div class="h-32"></div></div>
@@ -33,7 +33,7 @@ async function renderRebirthPage() {
     const d = dashboard.activeDigimon;
     if (!d) {
       document.getElementById("rebirth-content").innerHTML = `
-        <div class="card"><p class="text-slate-400 text-center">Nenhum Digimon ativo.</p></div>
+        <div class="card"><p class="text-slate-400 text-center" data-i18n="cycle.nenhum.digimon.ativo">${escapeHtml(gameT("cycle.nenhum.digimon.ativo"))}</p></div>
       `;
       return;
     }
@@ -88,13 +88,13 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
 
   const stageMap = { BABY: "Baby", BABY_II: "Baby II", ROOKIE: "Rookie", CHAMPION: "Champion", ULTIMATE: "Ultimate", MEGA: "Mega" };
   const formatStg = s => stageMap[s] || s;
-  const rarityMap = { COMMON: "Comum", RARE: "Rara", EPIC: "Épica", LEGENDARY: "Lendária" };
+  const rarityMap = { COMMON: gameT("play.comum"), RARE: gameT("play.rara"), EPIC: gameT("play.epica"), LEGENDARY: gameT("play.lendaria") };
   const currentRarity = p.currentRarity || digimon.rarity;
-  const currentRarityLabel = rarityMap[currentRarity] || currentRarity || "Não informada";
+  const currentRarityLabel = rarityMap[currentRarity] || currentRarity || gameT("cycle.nao.informada");
 
   let html = `
     <section class="progression-hero progression-hero-amber mb-4">
-      <div class="progression-hero-topline"><span class="progression-hero-kicker">Digimon selecionado</span><span class="progression-hero-status">Ciclo atual</span></div>
+      <div class="progression-hero-topline"><span class="progression-hero-kicker" data-i18n="cycle.digimon.selecionado">${escapeHtml(gameT("cycle.digimon.selecionado"))}</span><span class="progression-hero-status" data-i18n="cycle.ciclo.atual">${escapeHtml(gameT("cycle.ciclo.atual"))}</span></div>
       <div class="flex items-center gap-3">
         <div class="progression-hero-visual">${renderDigimonVisual(digimon.imageUrl, digimon.stage, "w-14 h-14", "text-4xl")}</div>
         <div class="flex-1 min-w-0">
@@ -104,64 +104,64 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
           </div>
           <div class="flex gap-2 mt-1 flex-wrap">
             <span class="badge badge-${digimon.stage.toLowerCase()}">${formatStg(digimon.stage)}</span>
-            ${digimon.attribute ? `<span class="badge badge-common">${escapeHtml(digimon.attribute)}</span>` : ""}
-            ${digimon.element ? `<span class="badge badge-common">${escapeHtml(digimon.element)}</span>` : ""}
+            ${digimon.attribute ? `<span class="badge badge-common">${escapeHtml(formatAttribute(digimon.attribute))}</span>` : ""}
+            ${digimon.element ? `<span class="badge badge-common">${escapeHtml(formatElement(digimon.element))}</span>` : ""}
           </div>
-          ${p.currentRebirthCount > 0 ? `<p class="text-xs text-amber-400 mt-1">🔄 Renascimento x${p.currentRebirthCount}</p>` : ""}
+          ${p.currentRebirthCount > 0 ? `<p class="text-xs text-amber-400 mt-1">${escapeHtml(gameT("cycle.rebirth.count", {count:p.currentRebirthCount}))}</p>` : ""}
         </div>
       </div>
     </section>
 
     <section class="rebirth-panel mb-4">
-      <div class="rebirth-panel-heading"><div><p class="progression-eyebrow progression-eyebrow-amber">Ritual de renascimento</p><h3 class="progression-panel-title">Renascimento #${p.newRebirthCount}</h3></div><span class="rebirth-level-badge">+${Math.round((p.statMultiplier - 1) * 100)}% stats</span></div>
-      <p class="text-xs text-slate-400 mb-4">O Digimon renasce como um novo ovo, mantendo bônus de IV e stats acumulados.</p>
+      <div class="rebirth-panel-heading"><div><p class="progression-eyebrow progression-eyebrow-amber" data-i18n="cycle.ritual.de.renascimento">${escapeHtml(gameT("cycle.ritual.de.renascimento"))}</p><h3 class="progression-panel-title">${escapeHtml(gameT("cycle.rebirth.number", {count:p.newRebirthCount}))}</h3></div><span class="rebirth-level-badge">${escapeHtml(gameT("cycle.stat.bonus", {percent:Math.round((p.statMultiplier-1)*100)}))}</span></div>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="cycle.o.digimon.renasce.como.um.novo.ovo.mantendo.bonus.de.iv.e.stats.acumulados">${escapeHtml(gameT("cycle.o.digimon.renasce.como.um.novo.ovo.mantendo.bonus.de.iv.e.stats.acumulados"))}</p>
 
       <div class="mb-4">
-        <div class="rebirth-block-heading"><p class="rebirth-block-title">Custo do ritual</p><span class="rebirth-block-note">Recursos necessários</span></div>
+        <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.custo.do.ritual">${escapeHtml(gameT("cycle.custo.do.ritual"))}</p><span class="rebirth-block-note" data-i18n="cycle.recursos.necessarios">${escapeHtml(gameT("cycle.recursos.necessarios"))}</span></div>
         <div class="grid grid-cols-3 gap-2">
           <div class="rebirth-cost-card">
             <p class="text-xs text-slate-500">Bits</p>
-            <p class="font-bold ${p.currentBits >= p.costBits ? 'text-yellow-400' : 'text-red-400'}">${p.costBits.toLocaleString()}</p>
-            <p class="text-xs ${p.currentBits >= p.costBits ? 'text-slate-500' : 'text-red-400'}">Você tem: ${p.currentBits.toLocaleString()}</p>
+            <p class="font-bold ${p.currentBits >= p.costBits ? 'text-yellow-400' : 'text-red-400'}">${p.costBits.toLocaleString(getGameLocale())}</p>
+            <p class="text-xs ${p.currentBits >= p.costBits ? 'text-slate-500' : 'text-red-400'}">${escapeHtml(gameT("cycle.owned", {count:p.currentBits.toLocaleString(getGameLocale())}))}</p>
           </div>
           <div class="rebirth-cost-card">
-            <p class="text-xs text-slate-500">Núcleo de Dados</p>
+            <p class="text-xs text-slate-500" data-i18n="play.nucleo.de.dados">${escapeHtml(gameT("play.nucleo.de.dados"))}</p>
             <p class="font-bold ${p.currentDataCore >= p.costDataCore ? 'text-purple-400' : 'text-red-400'}">${p.costDataCore}</p>
-            <p class="text-xs ${p.currentDataCore >= p.costDataCore ? 'text-slate-500' : 'text-red-400'}">Você tem: ${p.currentDataCore}</p>
+            <p class="text-xs ${p.currentDataCore >= p.costDataCore ? 'text-slate-500' : 'text-red-400'}">${escapeHtml(gameT("cycle.owned",{count:p.currentDataCore}))}</p>
           </div>
           <div class="rebirth-cost-card">
-            <p class="text-xs text-slate-500">Dados Digitais</p>
+            <p class="text-xs text-slate-500" data-i18n="play.dados.digitais.fb1bb5">${escapeHtml(gameT("play.dados.digitais.fb1bb5"))}</p>
             <p class="font-bold ${p.currentDigitalData >= p.costDigitalData ? 'text-cyan-400' : 'text-red-400'}">${p.costDigitalData}</p>
-            <p class="text-xs text-slate-500">Você tem: ${p.currentDigitalData}</p>
+            <p class="text-xs text-slate-500">${escapeHtml(gameT("cycle.owned",{count:p.currentDigitalData}))}</p>
           </div>
         </div>
       </div>
 
       <div class="mb-4">
-        <div class="rebirth-block-heading"><p class="rebirth-block-title">Bônus de atributos</p><span class="rebirth-block-note">Impacto permanente</span></div>
+        <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.bonus.de.atributos">${escapeHtml(gameT("cycle.bonus.de.atributos"))}</p><span class="rebirth-block-note" data-i18n="cycle.impacto.permanente">${escapeHtml(gameT("cycle.impacto.permanente"))}</span></div>
         <div class="rebirth-bonus-card text-center">
-          <p class="text-xs text-slate-500">Multiplicador</p>
+          <p class="text-xs text-slate-500" data-i18n="cycle.multiplicador">${escapeHtml(gameT("cycle.multiplicador"))}</p>
           <p class="font-bold text-green-400">x${p.statMultiplier.toFixed(2)}</p>
-          <p class="text-xs text-slate-500">+${Math.round((p.statMultiplier - 1) * 100)}% em HP, ATK e DEF</p>
+          <p class="text-xs text-slate-500">${escapeHtml(gameT("cycle.stat.bonus.details", {percent:Math.round((p.statMultiplier-1)*100)}))}</p>
         </div>
       </div>
 
       <div class="rebirth-code-section mb-4">
         <div class="rebirth-block-heading">
-          <div><p class="rebirth-block-title">Refinar IV</p><p class="rebirth-block-note mt-1">Invista Código Infinito nos atributos</p></div>
-          <span class="rebirth-code-available">${availableCodeInfinite} disponíveis</span>
+          <div><p class="rebirth-block-title" data-i18n="cycle.refinar.iv">${escapeHtml(gameT("cycle.refinar.iv"))}</p><p class="rebirth-block-note mt-1" data-i18n="cycle.invista.codigo.infinito.nos.atributos">${escapeHtml(gameT("cycle.invista.codigo.infinito.nos.atributos"))}</p></div>
+          <span class="rebirth-code-available">${escapeHtml(gameT("play.available.count",{count:availableCodeInfinite}))}</span>
         </div>
         <div class="flex justify-between items-center mb-2 hidden">
-          <p class="text-xs font-bold text-slate-300">Refinar IV com Código Infinito</p>
-          <span class="text-xs font-bold text-violet-300">Disponíveis: ${availableCodeInfinite}</span>
+          <p class="text-xs font-bold text-slate-300" data-i18n="cycle.refinar.iv.com.codigo.infinito">${escapeHtml(gameT("cycle.refinar.iv.com.codigo.infinito"))}</p>
+          <span class="text-xs font-bold text-violet-300">${escapeHtml(gameT("cycle.available", {count:availableCodeInfinite}))}</span>
         </div>
-        <p class="text-xs text-slate-500 mb-3">A cada 10 códigos investidos, o IV mínimo do atributo sobe 1 ponto. Limite: 100 por atributo.</p>
+        <p class="text-xs text-slate-500 mb-3" data-i18n="cycle.a.cada.10.codigos.investidos.o.iv.minimo.do.atributo.sobe.1.ponto.limite.100.p">${escapeHtml(gameT("cycle.a.cada.10.codigos.investidos.o.iv.minimo.do.atributo.sobe.1.ponto.limite.100.p"))}</p>
 
         <div class="grid grid-cols-2 gap-2 mb-3">
-          <button class="btn-secondary text-xs" ${codeInfiniteDisabled} onclick="rebirthDistributeCodes('balanced')">Equilibrar</button>
-          <button class="btn-secondary text-xs" ${codeInfiniteDisabled} onclick="rebirthDistributeCodes('hp')">Focar HP</button>
-          <button class="btn-secondary text-xs" ${codeInfiniteDisabled} onclick="rebirthDistributeCodes('attack')">Focar ATK</button>
-          <button class="btn-secondary text-xs" ${codeInfiniteDisabled} onclick="rebirthDistributeCodes('defense')">Focar DEF</button>
+          <button class="btn-secondary text-xs" ${codeInfiniteDisabled} onclick="rebirthDistributeCodes('balanced')" data-i18n="cycle.equilibrar">${escapeHtml(gameT("cycle.equilibrar"))}</button>
+          <button class="btn-secondary text-xs" ${codeInfiniteDisabled} onclick="rebirthDistributeCodes('hp')" data-i18n="cycle.focar.hp">${escapeHtml(gameT("cycle.focar.hp"))}</button>
+          <button class="btn-secondary text-xs" ${codeInfiniteDisabled} onclick="rebirthDistributeCodes('attack')" data-i18n="cycle.focar.atk">${escapeHtml(gameT("cycle.focar.atk"))}</button>
+          <button class="btn-secondary text-xs" ${codeInfiniteDisabled} onclick="rebirthDistributeCodes('defense')" data-i18n="cycle.focar.def">${escapeHtml(gameT("cycle.focar.def"))}</button>
         </div>
 
         <div class="grid grid-cols-1 gap-2">
@@ -171,29 +171,29 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         </div>
 
         <div class="rebirth-code-summary mt-3 text-center">
-          <p id="code-allocation-summary" class="text-xs text-slate-400">Nenhum Código Infinito será usado</p>
-          <p class="text-xs text-slate-500 mt-1">Restantes: <span id="code-infinite-remaining" class="font-bold text-violet-300">${availableCodeInfinite}</span></p>
+          <p id="code-allocation-summary" class="text-xs text-slate-400" data-i18n="cycle.nenhum.codigo.infinito.sera.usado">${escapeHtml(gameT("cycle.nenhum.codigo.infinito.sera.usado"))}</p>
+          <p class="text-xs text-slate-500 mt-1">${escapeHtml(gameT("cycle.restantes"))} <span id="code-infinite-remaining" class="font-bold text-violet-300">${availableCodeInfinite}</span></p>
         </div>
-        ${availableCodeInfinite === 0 ? '<p class="text-xs text-amber-400 mt-2">Você não possui Códigos Infinitos disponíveis para investir.</p>' : ''}
+        ${availableCodeInfinite === 0 ? `<p class="text-xs text-amber-400 mt-2" data-i18n="cycle.voce.nao.possui.codigos.infinitos.disponiveis.para.investir">${escapeHtml(gameT("cycle.voce.nao.possui.codigos.infinitos.disponiveis.para.investir"))}</p>` : ''}
       </div>
 
       <div class="mb-4">
-        <div class="rebirth-block-heading"><p class="rebirth-block-title">IVs após renascer</p><span class="rebirth-block-note">mínimo — máximo</span></div>
+        <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.ivs.apos.renascer">${escapeHtml(gameT("cycle.ivs.apos.renascer"))}</p><span class="rebirth-block-note" data-i18n="cycle.minimo.maximo">${escapeHtml(gameT("cycle.minimo.maximo"))}</span></div>
         <div class="grid grid-cols-3 gap-2">
           <div class="rebirth-result-card text-center">
             <p class="text-xs text-slate-500">HP</p>
             <p class="text-sm font-bold text-red-400"><span id="rebirth-hp-min">${p.hpIvRange.min}</span> — ${p.hpIvRange.max}</p>
-            <p class="text-xs text-slate-600">Atual: ${digimon.ivHp}</p>
+            <p class="text-xs text-slate-600">${escapeHtml(gameT("cycle.current.value", {value:digimon.ivHp}))}</p>
           </div>
           <div class="rebirth-result-card text-center">
             <p class="text-xs text-slate-500">ATK</p>
             <p class="text-sm font-bold text-orange-400"><span id="rebirth-attack-min">${p.attackIvRange.min}</span> — ${p.attackIvRange.max}</p>
-            <p class="text-xs text-slate-600">Atual: ${digimon.ivAttack}</p>
+            <p class="text-xs text-slate-600">${escapeHtml(gameT("cycle.current.value",{value:digimon.ivAttack}))}</p>
           </div>
           <div class="rebirth-result-card text-center">
             <p class="text-xs text-slate-500">DEF</p>
             <p class="text-sm font-bold text-blue-400"><span id="rebirth-defense-min">${p.defenseIvRange.min}</span> — ${p.defenseIvRange.max}</p>
-            <p class="text-xs text-slate-600">Atual: ${digimon.ivDefense}</p>
+            <p class="text-xs text-slate-600">${escapeHtml(gameT("cycle.current.value",{value:digimon.ivDefense}))}</p>
           </div>
         </div>
       </div>
@@ -201,8 +201,8 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
       ${p.eligible ? `
       <div class="mb-4">
         <div class="flex justify-between text-xs text-slate-400">
-          <span>Bits restantes após Renascimento:</span>
-          <span class="text-yellow-400 font-bold">${p.remainingBitsAfterRebirth.toLocaleString()}</span>
+          <span data-i18n="cycle.bits.restantes.apos.renascimento">${escapeHtml(gameT("cycle.bits.restantes.apos.renascimento"))}</span>
+          <span class="text-yellow-400 font-bold">${p.remainingBitsAfterRebirth.toLocaleString(getGameLocale())}</span>
         </div>
       </div>
       ` : ""}
@@ -212,39 +212,39 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
       <label class="card-sm rebirth-preserve-card flex items-start gap-3 mb-3 cursor-pointer ${rarityPreservationQuantity === 0 ? "opacity-60" : ""}">
         <input id="rebirth-preserve-rarity" type="checkbox" class="mt-1 h-4 w-4 accent-cyan-500" ${rebirthPreserveRarity ? "checked" : ""} ${rarityPreservationQuantity === 0 ? "disabled" : ""} onchange="rebirthTogglePreserveRarity(this.checked)">
         <span class="flex-1">
-          <span class="block text-sm font-bold text-cyan-300">Preservar raridade</span>
-          <span class="inline-flex items-center rounded-md border border-cyan-700 bg-cyan-950/60 px-2 py-1 mt-2 text-xs font-bold text-cyan-200">Raridade atual: ${currentRarityLabel}</span>
-          <span class="block text-xs text-slate-400 mt-2">Usa 1 Cristal de Preservação e garante que o Digimon renascido mantenha esta raridade.</span>
-          <span class="block text-xs ${rarityPreservationQuantity > 0 ? "text-slate-500" : "text-amber-400"} mt-1">Disponíveis: ${rarityPreservationQuantity}</span>
+          <span class="block text-sm font-bold text-cyan-300" data-i18n="cycle.preservar.raridade">${escapeHtml(gameT("cycle.preservar.raridade"))}</span>
+          <span class="inline-flex items-center rounded-md border border-cyan-700 bg-cyan-950/60 px-2 py-1 mt-2 text-xs font-bold text-cyan-200">${escapeHtml(gameT("cycle.current.rarity", {rarity:currentRarityLabel}))}</span>
+          <span class="block text-xs text-slate-400 mt-2" data-i18n="cycle.usa.1.cristal.de.preservacao.e.garante.que.o.digimon.renascido.mantenha.esta.r">${escapeHtml(gameT("cycle.usa.1.cristal.de.preservacao.e.garante.que.o.digimon.renascido.mantenha.esta.r"))}</span>
+          <span class="block text-xs ${rarityPreservationQuantity > 0 ? "text-slate-500" : "text-amber-400"} mt-1">${escapeHtml(gameT("cycle.available",{count:rarityPreservationQuantity}))}</span>
         </span>
       </label>
       ${equippedEquipmentCount > 0 ? `
         <div class="rebirth-block-alert">
-          <p class="font-semibold">Renascimento bloqueado</p>
-          <p class="text-xs text-red-200/80 mt-1">Este Digimon possui ${equippedEquipmentCount} equipamento(s) equipado(s). Desequipe todos antes de realizar o Renascimento para não sacrificá-los junto com o Digimon.</p>
+          <p class="font-semibold" data-i18n="cycle.renascimento.bloqueado">${escapeHtml(gameT("cycle.renascimento.bloqueado"))}</p>
+          <p class="text-xs text-red-200/80 mt-1">${escapeHtml(gameT("cycle.rebirth.equipped.block", {count:equippedEquipmentCount}))}</p>
         </div>
       ` : ""}
       ${pendingCompletedMissionCount > 0 ? `
         <div class="rebirth-block-alert">
-          <p class="font-semibold">Renascimento bloqueado</p>
-          <p class="text-xs text-red-200/80 mt-1">Este Digimon possui ${pendingCompletedMissionCount} missão${pendingCompletedMissionCount === 1 ? "" : "ões"} concluída${pendingCompletedMissionCount === 1 ? "" : "s"} com recompensa pendente. Resgate ${pendingCompletedMissionCount === 1 ? "a recompensa" : "as recompensas"} antes de realizar o Renascimento.</p>
+          <p class="font-semibold" data-i18n="cycle.renascimento.bloqueado">${escapeHtml(gameT("cycle.renascimento.bloqueado"))}</p>
+          <p class="text-xs text-red-200/80 mt-1">${escapeHtml(gameT("cycle.rebirth.missions.block", {count:pendingCompletedMissionCount}))}</p>
         </div>
       ` : ""}
       ${equippedEquipmentCount > 0 ? `
         <button class="btn-primary w-full opacity-50 cursor-not-allowed py-3" disabled>
-          Desequipe os equipamentos para continuar
+          ${escapeHtml(gameT("cycle.desequipe.os.equipamentos.para.continuar"))}
         </button>
       ` : pendingCompletedMissionCount > 0 ? `
         <button class="btn-primary w-full opacity-50 cursor-not-allowed py-3" disabled>
-          Resgate as missões antes de continuar
+          ${escapeHtml(gameT("cycle.resgate.as.missoes.antes.de.continuar"))}
         </button>
       ` : p.eligible ? `
         <button class="btn-primary w-full text-lg py-3" id="rebirth-btn" onclick="rebirthExecute()">
-          Renascer Digimon
+          ${escapeHtml(gameT("cycle.renascer.digimon"))}
         </button>
       ` : `
         <button class="btn-primary w-full opacity-50 cursor-not-allowed py-3" disabled>
-          Requisitos não atendidos
+          ${escapeHtml(gameT("cycle.requisitos.nao.atendidos"))}
         </button>
         <p class="text-xs text-red-400 text-center mt-2">${escapeHtml(p.reason)}</p>
       `}
@@ -260,16 +260,16 @@ function rebirthCodeAttributeCard(attribute, label, color, baseMinimum, disabled
     <div class="card-sm">
       <div class="flex justify-between items-center mb-2">
         <span class="font-bold text-${color}-300">${label}</span>
-        <span class="text-xs text-slate-400"><span id="code-alloc-${attribute}">0</span> códigos</span>
+        <span class="text-xs text-slate-400"><span id="code-alloc-${attribute}">0</span> ${escapeHtml(gameT("cycle.codigos"))}</span>
       </div>
       <div class="flex items-center justify-between gap-2">
-        <span class="text-xs text-slate-500">IV mínimo: <span id="code-iv-${attribute}" class="font-bold text-${color}-300">${baseMinimum}</span></span>
+        <span class="text-xs text-slate-500">${escapeHtml(gameT("cycle.iv.minimo"))} <span id="code-iv-${attribute}" class="font-bold text-${color}-300">${baseMinimum}</span></span>
         <div class="flex gap-1">
           <button class="btn-sm px-2" ${disabled} onclick="rebirthAdjustCode('${attribute}', -10)">−10</button>
           <button class="btn-sm px-2" ${disabled} onclick="rebirthAdjustCode('${attribute}', -1)">−1</button>
           <button class="btn-sm px-2" ${disabled} onclick="rebirthAdjustCode('${attribute}', 1)">+1</button>
           <button class="btn-sm px-2" ${disabled} onclick="rebirthAdjustCode('${attribute}', 10)">+10</button>
-          <button class="btn-sm px-2" ${disabled} onclick="rebirthFocusCode('${attribute}')">Tudo</button>
+          <button class="btn-sm px-2" ${disabled} onclick="rebirthFocusCode('${attribute}')" data-i18n="cycle.tudo">${escapeHtml(gameT("cycle.tudo"))}</button>
         </div>
       </div>
       <div class="mt-2 h-1.5 rounded bg-slate-800 overflow-hidden">
@@ -321,7 +321,7 @@ function rebirthDistributeCodes(mode) {
     rebirthCodeAllocation = allocation;
   } else if (Object.prototype.hasOwnProperty.call(rebirthCodeAllocation, mode)) {
     rebirthCodeAllocation = { hp: 0, attack: 0, defense: 0 };
-    rebirthCodeAllocation[mode] = maximum;
+    rebirthCodeAllocation[mode] = Math.min(100, maximum);
   }
   rebirthUpdateCodeUI();
 }
@@ -353,16 +353,16 @@ function rebirthUpdateCodeUI() {
 
   const summary = document.getElementById("code-allocation-summary");
   const remainingElement = document.getElementById("code-infinite-remaining");
-  if (summary) summary.textContent = used > 0 ? `Serão usados ${used} Código${used === 1 ? "" : "s"} Infinito${used === 1 ? "" : "s"}` : "Nenhum Código Infinito será usado";
+  if (summary) summary.textContent = used > 0 ? gameT("cycle.codes.used", {count:used}) : gameT("cycle.nenhum.codigo.infinito.sera.usado");
   if (remainingElement) remainingElement.textContent = remaining;
 
   const button = document.getElementById("rebirth-btn");
-  if (button) button.textContent = "Renascer Digimon";
+  if (button) button.textContent = gameT("cycle.renascer.digimon");
 }
 
 async function rebirthExecute() {
   const btn = document.getElementById("rebirth-btn");
-  if (btn) { btn.disabled = true; btn.textContent = "Renascendo..."; }
+  if (btn) { btn.disabled = true; btn.textContent = gameT("cycle.renascendo"); }
 
   try {
     await apiPost("/digimon/rebirth", {
@@ -372,7 +372,7 @@ async function rebirthExecute() {
       codeInfiniteDefense: rebirthCodeAllocation.defense,
       preserveRarity: rebirthPreserveRarity
     });
-    showToast("Renascimento realizado com sucesso! Seu Digimon renasceu.");
+    showToast(gameT("cycle.renascimento.realizado.com.sucesso.seu.digimon.renasceu"));
     navigateTo("dashboard");
   } catch (err) {
     showToast(err.message, "error");
