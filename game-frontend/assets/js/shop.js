@@ -12,23 +12,23 @@ let shopBuyCategory = "ALL";
 let shopSellCategory = "ALL";
 
 const SHOP_CATEGORY_LABELS = {
-  ALL: "Todos",
-  CONSUMABLE: "Consumíveis",
-  MATERIAL: "Materiais",
-  EVOLUTION_MATERIAL: "Evolução",
-  FRAGMENT: "Fragmentos",
+  get ALL(){return gameT("play.todos");},
+  get CONSUMABLE(){return gameT("play.consumiveis");},
+  get MATERIAL(){return gameT("play.materiais");},
+  get EVOLUTION_MATERIAL(){return gameT("play.evolucao");},
+  get FRAGMENT(){return gameT("play.fragmentos");},
   DIGITAMA: "Digitamas",
-  INCUBATOR: "Incubadoras",
-  CHEST: "Baús",
-  OTHER: "Outros",
-  EQUIPMENT: "Equipamentos"
+  get INCUBATOR(){return gameT("play.incubadoras");},
+  get CHEST(){return gameT("play.baus");},
+  get OTHER(){return gameT("play.outros");},
+  get EQUIPMENT(){return gameT("play.equipamentos");}
 };
 
 const SHOP_RARITY_LABELS = {
-  COMMON: "Comum",
-  RARE: "Rara",
-  EPIC: "Épica",
-  LEGENDARY: "Lendária"
+  get COMMON(){return gameT("play.comum");},
+  get RARE(){return gameT("play.rara");},
+  get EPIC(){return gameT("play.epica");},
+  get LEGENDARY(){return gameT("play.lendaria");}
 };
 
 async function renderShopPage() {
@@ -39,12 +39,12 @@ async function renderShopPage() {
     <div class="page-container shop-page">
       <header class="progression-page-header shop-page-header">
         <div>
-          <p class="progression-eyebrow progression-eyebrow-cyan">Economia do servidor</p>
-          <h2 class="progression-page-title">Loja</h2>
-          <p class="progression-page-subtitle">Compre recursos, venda equipamentos e mantenha seu Digimon pronto para a próxima missão.</p>
+          <p class="progression-eyebrow progression-eyebrow-cyan" data-i18n="play.economia.do.servidor">${escapeHtml(gameT("play.economia.do.servidor"))}</p>
+          <h2 class="progression-page-title" data-i18n="play.loja">${escapeHtml(gameT("play.loja"))}</h2>
+          <p class="progression-page-subtitle" data-i18n="play.compre.recursos.venda.equipamentos.e.mantenha.seu.digimon.pronto.para.a.">${escapeHtml(gameT("play.compre.recursos.venda.equipamentos.e.mantenha.seu.digimon.pronto.para.a."))}</p>
         </div>
-        <div class="shop-balance-card" aria-label="Saldo atual de Bits">
-          <span class="shop-balance-label">Saldo atual</span>
+        <div class="shop-balance-card" aria-label="${escapeAttr(gameT("play.saldo.atual.de.bits"))}" data-i18n-aria="play.saldo.atual.de.bits">
+          <span class="shop-balance-label" data-i18n="play.saldo.atual">${escapeHtml(gameT("play.saldo.atual"))}</span>
           <strong class="shop-balance-value" id="shop-bits">--</strong>
           <span class="shop-balance-currency">Bits</span>
         </div>
@@ -52,14 +52,14 @@ async function renderShopPage() {
 
       <section class="progression-hero progression-hero-cyan shop-hero mb-4">
         <div class="progression-hero-topline">
-          <span class="progression-hero-kicker">Central de comércio</span>
-          <span class="progression-hero-status">Mercado ativo</span>
+          <span class="progression-hero-kicker" data-i18n="play.central.de.comercio">${escapeHtml(gameT("play.central.de.comercio"))}</span>
+          <span class="progression-hero-status" data-i18n="play.mercado.ativo">${escapeHtml(gameT("play.mercado.ativo"))}</span>
         </div>
         <div class="flex items-center gap-3">
           <div class="progression-hero-visual shop-hero-visual" aria-hidden="true">🛒</div>
           <div class="min-w-0">
-            <h3 class="progression-panel-title">Recursos para sua jornada</h3>
-            <p class="shop-hero-copy">Use seus Bits com estratégia ou transforme equipamentos parados em novas oportunidades.</p>
+            <h3 class="progression-panel-title" data-i18n="play.recursos.para.sua.jornada">${escapeHtml(gameT("play.recursos.para.sua.jornada"))}</h3>
+            <p class="shop-hero-copy" data-i18n="play.use.seus.bits.com.estrategia.ou.transforme.equipamentos.parados.em.novas">${escapeHtml(gameT("play.use.seus.bits.com.estrategia.ou.transforme.equipamentos.parados.em.novas"))}</p>
           </div>
         </div>
       </section>
@@ -67,14 +67,14 @@ async function renderShopPage() {
       <div class="shop-workspace">
         <aside class="shop-context-column">
           <div class="shop-context-card">
-            <span class="progression-eyebrow progression-eyebrow-cyan">Operações</span>
-            <strong>Central de comércio</strong>
-            <p>Escolha um modo para administrar seus recursos.</p>
+            <span class="progression-eyebrow progression-eyebrow-cyan" data-i18n="play.operacoes">${escapeHtml(gameT("play.operacoes"))}</span>
+            <strong data-i18n="play.central.de.comercio">${escapeHtml(gameT("play.central.de.comercio"))}</strong>
+            <p data-i18n="play.escolha.um.modo.para.administrar.seus.recursos">${escapeHtml(gameT("play.escolha.um.modo.para.administrar.seus.recursos"))}</p>
           </div>
 
-      <div class="shop-mode-switch" id="shop-mode-tabs" role="tablist" aria-label="Modo da loja">
-        <button class="shop-mode-button active" data-mode="buy" role="tab" aria-selected="true" onclick="shopSetMode('buy')"><span aria-hidden="true">＋</span> Comprar</button>
-        <button class="shop-mode-button" data-mode="sell" role="tab" aria-selected="false" onclick="shopSetMode('sell')"><span aria-hidden="true">↗</span> Vender</button>
+      <div class="shop-mode-switch" id="shop-mode-tabs" role="tablist" aria-label="${escapeAttr(gameT("play.modo.da.loja"))}" data-i18n-aria="play.modo.da.loja">
+        <button class="shop-mode-button active" data-mode="buy" role="tab" aria-selected="true" onclick="shopSetMode('buy')"><span aria-hidden="true">＋</span> ${escapeHtml(gameT("play.comprar"))}</button>
+        <button class="shop-mode-button" data-mode="sell" role="tab" aria-selected="false" onclick="shopSetMode('sell')"><span aria-hidden="true">↗</span> ${escapeHtml(gameT("play.vender"))}</button>
       </div>
 
         </aside>
@@ -131,20 +131,20 @@ function shopRenderBuyMode() {
     <section class="shop-section">
       <div class="shop-section-heading">
         <div>
-          <p class="progression-eyebrow progression-eyebrow-cyan">Catálogo</p>
-          <h3 class="shop-section-title">Comprar recursos</h3>
+          <p class="progression-eyebrow progression-eyebrow-cyan" data-i18n="play.catalogo">${escapeHtml(gameT("play.catalogo"))}</p>
+          <h3 class="shop-section-title" data-i18n="play.comprar.recursos">${escapeHtml(gameT("play.comprar.recursos"))}</h3>
         </div>
-        <span class="shop-section-note">Escolha uma categoria</span>
+        <span class="shop-section-note" data-i18n="play.escolha.uma.categoria">${escapeHtml(gameT("play.escolha.uma.categoria"))}</span>
       </div>
       <div class="shop-search-row">
         <span class="shop-search-icon" aria-hidden="true">⌕</span>
-        <input id="shop-search" class="input shop-search-input" type="search" placeholder="Buscar no catálogo..." value="${escapeHtml(shopSearchQuery)}" oninput="shopSearchUpdate(this.value)" aria-label="Buscar produtos">
+        <input id="shop-search" class="input shop-search-input" type="search" placeholder="${escapeAttr(gameT("play.buscar.no.catalogo"))}" data-i18n-placeholder="play.buscar.no.catalogo" value="${escapeHtml(shopSearchQuery)}" oninput="shopSearchUpdate(this.value)" aria-label="${escapeAttr(gameT("play.buscar.produtos"))}" data-i18n-aria="play.buscar.produtos">
       </div>
-      <nav class="shop-category-nav" id="shop-tabs" aria-label="Categorias da loja">
+      <nav class="shop-category-nav" id="shop-tabs" aria-label="${escapeAttr(gameT("play.categorias.da.loja"))}" data-i18n-aria="play.categorias.da.loja">
         ${shopCategoryButtons()}
       </nav>
       <div class="shop-list-heading">
-        <p class="shop-list-title" id="shop-list-title">Todos os produtos</p>
+        <p class="shop-list-title" id="shop-list-title" data-i18n="play.todos.os.produtos">${escapeHtml(gameT("play.todos.os.produtos"))}</p>
         <span class="shop-list-count" id="shop-list-count"></span>
       </div>
       <div id="shop-list"></div>
@@ -230,21 +230,21 @@ function shopSwitchTab(cat) {
   });
   const query = shopSearchQuery.toLowerCase();
   const items = shopProductsForCategory(cat).filter(product => shopMatchesSearch([
-    product.code, product.name, product.description, product.itemType, product.category, product.equipmentTemplateName
+    product.code, gameItemName(product.itemDefinitionCode || product.code,product.name), product.name, product.description, product.itemType, product.category, product.equipmentTemplateName
   ], query));
   const container = document.getElementById("shop-list");
   const listTitle = document.getElementById("shop-list-title");
   const listCount = document.getElementById("shop-list-count");
-  const categoryName = SHOP_CATEGORY_LABELS[cat] || "Produtos";
+  const categoryName = SHOP_CATEGORY_LABELS[cat] || gameT("play.produtos");
   if (listTitle) listTitle.textContent = categoryName;
-  if (listCount) listCount.textContent = `${items.length} ${items.length === 1 ? "produto" : "produtos"}`;
+  if (listCount) listCount.textContent = `${items.length} ${items.length === 1 ? gameT("play.produto") : gameT("play.produtos.27abfd")}`;
 
   if (items.length === 0) {
     container.innerHTML = `
       <div class="shop-empty-state">
         <span class="shop-empty-icon" aria-hidden="true">⌁</span>
-        <p>Nenhum produto nesta categoria.</p>
-        <span>Volte ao catálogo para explorar outras opções.</span>
+        <p data-i18n="play.nenhum.produto.nesta.categoria">${escapeHtml(gameT("play.nenhum.produto.nesta.categoria"))}</p>
+        <span data-i18n="play.volte.ao.catalogo.para.explorar.outras.opcoes">${escapeHtml(gameT("play.volte.ao.catalogo.para.explorar.outras.opcoes"))}</span>
       </div>
     `;
     return;
@@ -255,16 +255,16 @@ function shopSwitchTab(cat) {
       <div class="shop-product-icon" aria-hidden="true">${shopItemEmoji(p)}</div>
       <div class="shop-product-body">
         <div class="shop-product-heading">
-          <p class="shop-product-name">${escapeHtml(p.name)}</p>
-          ${p.productType === "EQUIPMENT" ? `<span class="shop-product-type">Equipamento</span>` : ""}
+          <p class="shop-product-name">${escapeHtml(gameItemName(p.itemDefinitionCode || p.code, p.name))}</p>
+          ${p.productType === "EQUIPMENT" ? `<span class="shop-product-type" data-i18n="play.equipamento">${escapeHtml(gameT("play.equipamento"))}</span>` : ""}
         </div>
         <p class="shop-product-description">${escapeHtml(p.description || "")}</p>
         <div class="shop-product-meta">
           <span class="shop-product-price">${shopFormatBits(p.price)}</span>
-          ${p.sellPrice > 0 ? `<span class="shop-product-resale">Venda: ${shopFormatBits(p.sellPrice)}</span>` : ""}
+          ${p.sellPrice > 0 ? `<span class="shop-product-resale">${escapeHtml(gameT("play.resale", {value:shopFormatBits(p.sellPrice)}))}</span>` : ""}
         </div>
       </div>
-      <button class="shop-action-button shop-action-buy" onclick="shopOpenBuy('${escapeHtml(p.code)}')">Comprar</button>
+      <button class="shop-action-button shop-action-buy" onclick="shopOpenBuy('${escapeHtml(p.code)}')" data-i18n="play.comprar">${escapeHtml(gameT("play.comprar"))}</button>
     </article>
   `).join("")}</div>`;
 }
@@ -295,8 +295,8 @@ function shopOpenBuy(code) {
   const maxQty = isEquip ? 1 : Math.min(purchaseLimit, remainingStackQuantity, affordableQuantity);
   const purchaseUnavailable = maxQty < 1 || shopPlayerBits < product.price;
   const purchaseUnavailableMessage = remainingStackQuantity < 1
-    ? "Limite de stack atingido para este item."
-    : "Bits insuficientes para comprar este recurso.";
+    ? gameT("play.limite.de.stack.atingido.para.este.item")
+    : gameT("play.bits.insuficientes.para.comprar.este.recurso");
   const initialQuantity = purchaseUnavailable ? 0 : 1;
   const initialTotal = initialQuantity * product.price;
   shopModalStartingBits = shopPlayerBits;
@@ -309,40 +309,40 @@ function shopOpenBuy(code) {
     <div class="shop-modal">
       <div class="shop-modal-heading">
         <div>
-          <p class="shop-modal-kicker shop-modal-kicker-buy">Comprar recurso</p>
-          <h3 class="shop-modal-title">${escapeHtml(product.name)}</h3>
+          <p class="shop-modal-kicker shop-modal-kicker-buy" data-i18n="play.comprar.recurso">${escapeHtml(gameT("play.comprar.recurso"))}</p>
+          <h3 class="shop-modal-title">${escapeHtml(gameItemName(product.itemDefinitionCode || product.code, product.name))}</h3>
         </div>
         <span class="shop-modal-mark shop-modal-mark-buy" aria-hidden="true">＋</span>
       </div>
       <p class="shop-modal-description">${escapeHtml(product.description || "")}</p>
       <div class="shop-modal-summary">
         <div class="shop-modal-row">
-          <span>Preço unitário</span>
+          <span data-i18n="play.preco.unitario">${escapeHtml(gameT("play.preco.unitario"))}</span>
           <strong class="shop-modal-value-buy">${shopFormatBits(product.price)}</strong>
         </div>
         <div class="shop-modal-row">
-          <span>Bits atuais</span>
+          <span data-i18n="play.bits.atuais">${escapeHtml(gameT("play.bits.atuais"))}</span>
           <strong id="shop-bits-current" class="shop-modal-value-buy">${shopFormatBits(shopModalStartingBits)}</strong>
         </div>
         ${!isEquip ? `
         <div class="shop-modal-quantity">
-          <label class="label" for="shop-qty">Quantidade</label>
+          <label class="label" for="shop-qty" data-i18n="play.quantidade">${escapeHtml(gameT("play.quantidade"))}</label>
           <div class="shop-buy-quantity-controls">
-            <button class="btn-sm btn-primary" onclick="shopQtyChange(-1)" aria-label="Diminuir quantidade">−</button>
+            <button class="btn-sm btn-primary" onclick="shopQtyChange(-1)" aria-label="${escapeAttr(gameT("play.diminuir.quantidade"))}" data-i18n-aria="play.diminuir.quantidade">−</button>
             <input type="number" id="shop-qty" class="input text-center" value="${initialQuantity}" min="1" max="${maxQty}" oninput="shopQtyUpdate()" ${purchaseUnavailable ? "disabled" : ""}>
-            <button class="btn-sm btn-primary" onclick="shopQtyChange(1)" aria-label="Aumentar quantidade" ${purchaseUnavailable ? "disabled" : ""}>+</button>
-            <button class="btn-sm btn-primary" onclick="shopBuyMax()" aria-label="Comprar quantidade máxima" title="Comprar máximo" ${purchaseUnavailable ? "disabled" : ""}>MAX</button>
+            <button class="btn-sm btn-primary" onclick="shopQtyChange(1)" aria-label="${escapeAttr(gameT("play.aumentar.quantidade"))}" data-i18n-aria="play.aumentar.quantidade" ${purchaseUnavailable ? "disabled" : ""}>+</button>
+            <button class="btn-sm btn-primary" onclick="shopBuyMax()" aria-label="${escapeAttr(gameT("play.comprar.quantidade.maxima"))}" data-i18n-aria="play.comprar.quantidade.maxima" title="${escapeAttr(gameT("play.comprar.maximo"))}" ${purchaseUnavailable ? "disabled" : ""}>MAX</button>
           </div>
-          <p class="text-xs text-slate-500 mt-2">No inventário: ${shopFormatNumber(inventoryQuantity)} / ${SHOP_MAX_BUY_QUANTITY} · Restante: ${shopFormatNumber(remainingStackQuantity)}</p>
+          <p class="text-xs text-slate-500 mt-2">${escapeHtml(gameT("play.stock.summary", {owned:shopFormatNumber(inventoryQuantity),limit:SHOP_MAX_BUY_QUANTITY,remaining:shopFormatNumber(remainingStackQuantity)}))}</p>
           ${purchaseUnavailable ? `<p class="text-xs text-red-400 mt-2">${purchaseUnavailableMessage}</p>` : ""}
         </div>
         ` : ""}
         <div class="shop-modal-row">
-          <span>Bits a debitar</span>
+          <span data-i18n="play.bits.a.debitar">${escapeHtml(gameT("play.bits.a.debitar"))}</span>
           <strong id="shop-bits-debit" class="shop-modal-value-buy">${shopFormatBits(initialTotal)}</strong>
         </div>
         <div class="shop-modal-row">
-          <span>Saldo após a transação</span>
+          <span data-i18n="play.saldo.apos.a.transacao">${escapeHtml(gameT("play.saldo.apos.a.transacao"))}</span>
           <strong id="shop-bits-remaining" class="shop-modal-value-buy">${shopFormatBits(Math.max(0, shopModalStartingBits - initialTotal))}</strong>
         </div>
         <div class="shop-modal-total shop-modal-total-buy">
@@ -351,8 +351,8 @@ function shopOpenBuy(code) {
         </div>
       </div>
       <div class="shop-modal-actions">
-        <button class="btn-primary flex-1" onclick="shopConfirmBuy('${escapeHtml(code)}', ${product.price})" id="shop-buy-btn" ${purchaseUnavailable ? "disabled" : ""}>Confirmar</button>
-        <button class="btn-sm flex-1" style="background:#334155;color:#94a3b8" onclick="shopCloseModal()">Cancelar</button>
+        <button class="btn-primary flex-1" onclick="shopConfirmBuy('${escapeHtml(code)}', ${product.price})" id="shop-buy-btn" ${purchaseUnavailable ? "disabled" : ""} data-i18n="play.confirmar">${escapeHtml(gameT("play.confirmar"))}</button>
+        <button class="btn-sm flex-1" style="background:#334155;color:#94a3b8" onclick="shopCloseModal()" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button>
       </div>
     </div>
   `;
@@ -408,14 +408,14 @@ async function shopConfirmBuy(code, unitPrice) {
   const max = qtyInput ? Math.min(SHOP_MAX_BUY_QUANTITY, parseInt(qtyInput.max, 10) || SHOP_MAX_BUY_QUANTITY) : 1;
   const qty = qtyInput ? Math.max(1, Math.min(max, parseInt(qtyInput.value, 10) || 1)) : 1;
   const btn = document.getElementById("shop-buy-btn");
-  if (btn) { btn.disabled = true; btn.textContent = "Comprando..."; }
+  if (btn) { btn.disabled = true; btn.textContent = gameT("play.comprando"); }
 
   try {
     const result = await apiPost("/shop/buy", { productCode: code, quantity: qty });
     shopPlayerBits = result.remainingBits;
     document.getElementById("shop-bits").textContent = shopFormatNumber(shopPlayerBits);
     shopCloseModal();
-    showToast(`${escapeHtml(result.name)} x${result.quantity} comprado! -${shopFormatBits(result.totalPrice)}`);
+    showToast(gameT("play.purchase.done", {name:gameItemName(result.itemDefinitionCode || result.itemType || code,result.name),count:result.quantity,total:shopFormatBits(result.totalPrice)}));
     try {
       shopInventoryItems = (await apiGet("/inventory")) || [];
     } catch (_) {
@@ -424,7 +424,7 @@ async function shopConfirmBuy(code, unitPrice) {
     shopSwitchTab(shopBuyCategory);
   } catch (err) {
     showToast(err.message, "error");
-    if (btn) { btn.disabled = false; btn.textContent = "Confirmar"; }
+    if (btn) { btn.disabled = false; btn.textContent = gameT("play.confirmar"); }
   }
 }
 
@@ -472,20 +472,20 @@ function shopRenderSellLayout() {
     <section class="shop-section shop-sell-section">
       <div class="shop-section-heading">
         <div>
-          <p class="progression-eyebrow progression-eyebrow-amber">Inventário</p>
-          <h3 class="shop-section-title">Vender itens</h3>
+          <p class="progression-eyebrow progression-eyebrow-amber" data-i18n="play.inventario">${escapeHtml(gameT("play.inventario"))}</p>
+          <h3 class="shop-section-title" data-i18n="play.vender.itens">${escapeHtml(gameT("play.vender.itens"))}</h3>
         </div>
-        <span class="shop-section-note">Filtre e encontre rapidamente</span>
+        <span class="shop-section-note" data-i18n="play.filtre.e.encontre.rapidamente">${escapeHtml(gameT("play.filtre.e.encontre.rapidamente"))}</span>
       </div>
       <div class="shop-search-row">
         <span class="shop-search-icon" aria-hidden="true">⌕</span>
-        <input id="shop-search" class="input shop-search-input" type="search" placeholder="Buscar no inventário..." value="${escapeHtml(shopSearchQuery)}" oninput="shopSearchUpdate(this.value)" aria-label="Buscar itens para vender">
+        <input id="shop-search" class="input shop-search-input" type="search" placeholder="${escapeAttr(gameT("play.buscar.no.inventario"))}" data-i18n-placeholder="play.buscar.no.inventario" value="${escapeHtml(shopSearchQuery)}" oninput="shopSearchUpdate(this.value)" aria-label="${escapeAttr(gameT("play.buscar.itens.para.vender"))}" data-i18n-aria="play.buscar.itens.para.vender">
       </div>
-      <nav class="shop-category-nav" id="shop-tabs" aria-label="Categorias do inventário">
+      <nav class="shop-category-nav" id="shop-tabs" aria-label="${escapeAttr(gameT("play.categorias.do.inventario"))}" data-i18n-aria="play.categorias.do.inventario">
         ${shopCategoryButtons()}
       </nav>
       <div class="shop-list-heading">
-        <p class="shop-list-title" id="shop-list-title">Todos</p>
+        <p class="shop-list-title" id="shop-list-title" data-i18n="play.todos">${escapeHtml(gameT("play.todos"))}</p>
         <span class="shop-list-count" id="shop-list-count"></span>
       </div>
       <div id="shop-sell-list"></div>
@@ -526,7 +526,7 @@ function shopSwitchSellTab(category) {
     .filter(item => item.quantity > 0 && item.itemDefinition && item.itemDefinition.sellable && item.itemDefinition.sellPrice > 0)
     .filter(item => shopSellCategoryMatches(item, category))
     .filter(item => shopMatchesSearch([
-      item.itemDefinition.code, item.itemDefinition.name, item.itemDefinition.description, item.itemDefinition.category
+      item.itemDefinition.code, gameItemName(item.itemDefinition.code,item.itemDefinition.name), item.itemDefinition.name, item.itemDefinition.description, item.itemDefinition.category
     ], query));
 
   const allShopProducts = [
@@ -549,15 +549,15 @@ function shopSwitchSellTab(category) {
   const totalItems = sellableItems.length + sellableEquipments.length;
   const listTitle = document.getElementById("shop-list-title");
   const listCount = document.getElementById("shop-list-count");
-  if (listTitle) listTitle.textContent = SHOP_CATEGORY_LABELS[category] || "Todos";
-  if (listCount) listCount.textContent = `${totalItems} ${totalItems === 1 ? "item" : "itens"}`;
+  if (listTitle) listTitle.textContent = SHOP_CATEGORY_LABELS[category] || gameT("play.todos");
+  if (listCount) listCount.textContent = gameT("play.item.count",{count:totalItems});
 
   if (totalItems === 0) {
     list.innerHTML = `
       <div class="shop-empty-state">
         <span class="shop-empty-icon" aria-hidden="true">⌕</span>
-        <p>Nenhum item encontrado.</p>
-        <span>Tente outra categoria ou ajuste o termo da busca.</span>
+        <p data-i18n="play.nenhum.item.encontrado">${escapeHtml(gameT("play.nenhum.item.encontrado"))}</p>
+        <span data-i18n="play.tente.outra.categoria.ou.ajuste.o.termo.da.busca">${escapeHtml(gameT("play.tente.outra.categoria.ou.ajuste.o.termo.da.busca"))}</span>
       </div>
     `;
     return;
@@ -565,7 +565,7 @@ function shopSwitchSellTab(category) {
 
   let html = "";
   if (sellableItems.length > 0) {
-    html += `<div class="shop-subsection-heading"><span>Itens do inventário</span><strong>${sellableItems.length}</strong></div>`;
+    html += `<div class="shop-subsection-heading"><span data-i18n="play.itens.do.inventario">${escapeHtml(gameT("play.itens.do.inventario"))}</span><strong>${sellableItems.length}</strong></div>`;
     html += `<div class="shop-product-list">${sellableItems.map(item => {
       const def = item.itemDefinition;
       return `
@@ -573,19 +573,19 @@ function shopSwitchSellTab(category) {
         <div class="shop-product-icon" aria-hidden="true">${shopSellItemEmoji(def.category)}</div>
         <div class="shop-product-body">
           <div class="shop-product-heading">
-            <p class="shop-product-name">${escapeHtml(def.name)}</p>
-            <span class="shop-product-type">${item.quantity} disponíveis</span>
+            <p class="shop-product-name">${escapeHtml(gameItemName(def.itemDefinitionCode || def.code, def.name))}</p>
+            <span class="shop-product-type">${escapeHtml(gameT("play.available.count", {count:item.quantity}))}</span>
           </div>
           <div class="shop-product-meta">
             <span class="shop-product-resale">+${shopFormatBits(def.sellPrice)} / un.</span>
           </div>
         </div>
-        <button class="shop-action-button shop-action-sell" onclick="shopOpenSell('${escapeHtml(def.code)}', ${item.quantity}, ${def.sellPrice})">Vender</button>
+        <button class="shop-action-button shop-action-sell" onclick="shopOpenSell('${escapeHtml(def.code)}', ${item.quantity}, ${def.sellPrice})" data-i18n="play.vender">${escapeHtml(gameT("play.vender"))}</button>
       </article>
     `;}).join("")}</div>`;
   }
   if (sellableEquipments.length > 0) {
-    html += `<div class="shop-subsection-heading ${sellableItems.length > 0 ? "shop-subsection-heading-spaced" : ""}"><span>Equipamentos disponíveis</span><strong>${sellableEquipments.length}</strong></div>`;
+    html += `<div class="shop-subsection-heading ${sellableItems.length > 0 ? "shop-subsection-heading-spaced" : ""}"><span data-i18n="play.equipamentos.disponiveis">${escapeHtml(gameT("play.equipamentos.disponiveis"))}</span><strong>${sellableEquipments.length}</strong></div>`;
     html += `<div class="shop-product-list">${sellableEquipments.map(eq => `
       <article class="shop-product-card shop-product-card-sell">
         <div class="shop-product-icon shop-equipment-icon" aria-hidden="true">⚔️</div>
@@ -598,7 +598,7 @@ function shopSwitchSellTab(category) {
             <span class="shop-product-resale">+${shopFormatBits(eq.shopProduct.sellPrice)}</span>
           </div>
         </div>
-        <button class="shop-action-button shop-action-sell" onclick="shopConfirmSellEquipment('${eq.id}')">Vender</button>
+        <button class="shop-action-button shop-action-sell" onclick="shopConfirmSellEquipment('${eq.id}')" data-i18n="play.vender">${escapeHtml(gameT("play.vender"))}</button>
       </article>
     `).join("")}</div>`;
   }
@@ -633,8 +633,8 @@ function shopRenderSellList() {
       <section class="shop-section shop-sell-section">
         <div class="shop-empty-state">
           <span class="shop-empty-icon" aria-hidden="true">↗</span>
-          <p>Nenhum item vendível no inventário.</p>
-          <span>Equipamentos equipados não podem ser vendidos.</span>
+          <p data-i18n="play.nenhum.item.vendivel.no.inventario">${escapeHtml(gameT("play.nenhum.item.vendivel.no.inventario"))}</p>
+          <span data-i18n="play.equipamentos.equipados.nao.podem.ser.vendidos">${escapeHtml(gameT("play.equipamentos.equipados.nao.podem.ser.vendidos"))}</span>
         </div>
       </section>
     `;
@@ -645,15 +645,15 @@ function shopRenderSellList() {
     <section class="shop-section shop-sell-section">
       <div class="shop-section-heading">
         <div>
-          <p class="progression-eyebrow progression-eyebrow-amber">Inventário</p>
-          <h3 class="shop-section-title">Vender itens</h3>
+          <p class="progression-eyebrow progression-eyebrow-amber" data-i18n="play.inventario">${escapeHtml(gameT("play.inventario"))}</p>
+          <h3 class="shop-section-title" data-i18n="play.vender.itens">${escapeHtml(gameT("play.vender.itens"))}</h3>
         </div>
-        <span class="shop-section-note">Converta excessos em Bits</span>
+        <span class="shop-section-note" data-i18n="play.converta.excessos.em.bits">${escapeHtml(gameT("play.converta.excessos.em.bits"))}</span>
       </div>
   `;
 
   if (sellableItems.length > 0) {
-    html += `<div class="shop-subsection-heading"><span>Itens do inventário</span><strong>${sellableItems.length}</strong></div>`;
+    html += `<div class="shop-subsection-heading"><span data-i18n="play.itens.do.inventario">${escapeHtml(gameT("play.itens.do.inventario"))}</span><strong>${sellableItems.length}</strong></div>`;
     html += `<div class="shop-product-list">${sellableItems.map(item => {
       const def = item.itemDefinition;
       return `
@@ -661,20 +661,20 @@ function shopRenderSellList() {
         <div class="shop-product-icon" aria-hidden="true">${shopSellItemEmoji(def.category)}</div>
         <div class="shop-product-body">
           <div class="shop-product-heading">
-            <p class="shop-product-name">${escapeHtml(def.name)}</p>
-            <span class="shop-product-type">${item.quantity} disponíveis</span>
+            <p class="shop-product-name">${escapeHtml(gameItemName(def.itemDefinitionCode || def.code, def.name))}</p>
+            <span class="shop-product-type">${escapeHtml(gameT("play.available.count", {count:item.quantity}))}</span>
           </div>
           <div class="shop-product-meta">
             <span class="shop-product-resale">+${shopFormatBits(def.sellPrice)} / un.</span>
           </div>
         </div>
-        <button class="shop-action-button shop-action-sell" onclick="shopOpenSell('${escapeHtml(def.code)}', ${item.quantity}, ${def.sellPrice})">Vender</button>
+        <button class="shop-action-button shop-action-sell" onclick="shopOpenSell('${escapeHtml(def.code)}', ${item.quantity}, ${def.sellPrice})" data-i18n="play.vender">${escapeHtml(gameT("play.vender"))}</button>
       </article>
     `;}).join("")}</div>`;
   }
 
   if (sellableEquipments.length > 0) {
-    html += `<div class="shop-subsection-heading ${sellableItems.length > 0 ? "shop-subsection-heading-spaced" : ""}"><span>Equipamentos disponíveis</span><strong>${sellableEquipments.length}</strong></div>`;
+    html += `<div class="shop-subsection-heading ${sellableItems.length > 0 ? "shop-subsection-heading-spaced" : ""}"><span data-i18n="play.equipamentos.disponiveis">${escapeHtml(gameT("play.equipamentos.disponiveis"))}</span><strong>${sellableEquipments.length}</strong></div>`;
     html += `<div class="shop-product-list">${sellableEquipments.map(eq => `
       <article class="shop-product-card shop-product-card-sell">
         <div class="shop-product-icon shop-equipment-icon" aria-hidden="true">⚔️</div>
@@ -687,7 +687,7 @@ function shopRenderSellList() {
             <span class="shop-product-resale">+${shopFormatBits(eq.shopProduct.sellPrice)}</span>
           </div>
         </div>
-        <button class="shop-action-button shop-action-sell" onclick="shopConfirmSellEquipment('${eq.id}')">Vender</button>
+        <button class="shop-action-button shop-action-sell" onclick="shopConfirmSellEquipment('${eq.id}')" data-i18n="play.vender">${escapeHtml(gameT("play.vender"))}</button>
       </article>
     `).join("")}</div>`;
   }
@@ -707,23 +707,23 @@ function shopOpenSell(itemDefCode, maxQty, sellPrice) {
     <div class="shop-modal">
       <div class="shop-modal-heading">
         <div>
-          <p class="shop-modal-kicker shop-modal-kicker-sell">Vender recurso</p>
-          <h3 class="shop-modal-title">Vender Item</h3>
+          <p class="shop-modal-kicker shop-modal-kicker-sell" data-i18n="play.vender.recurso">${escapeHtml(gameT("play.vender.recurso"))}</p>
+          <h3 class="shop-modal-title" data-i18n="play.vender.item">${escapeHtml(gameT("play.vender.item"))}</h3>
         </div>
         <span class="shop-modal-mark shop-modal-mark-sell" aria-hidden="true">↗</span>
       </div>
       <div class="shop-modal-summary shop-modal-summary-sell">
         <div class="shop-modal-row">
-          <span>Preço unitário</span>
+          <span data-i18n="play.preco.unitario">${escapeHtml(gameT("play.preco.unitario"))}</span>
           <strong class="shop-modal-value-sell">+${shopFormatBits(sellPrice)}</strong>
         </div>
         <div class="shop-modal-quantity">
-          <label class="label" for="shop-qty">Quantidade (máx: ${maxSellQuantity})</label>
+          <label class="label" for="shop-qty">${escapeHtml(gameT("play.quantity.max", {count:maxSellQuantity}))}</label>
           <div class="shop-sell-quantity-controls">
-            <button type="button" class="btn-sm btn-primary" onclick="shopQtyChange(-1)" aria-label="Diminuir quantidade">−</button>
+            <button type="button" class="btn-sm btn-primary" onclick="shopQtyChange(-1)" aria-label="${escapeAttr(gameT("play.diminuir.quantidade"))}" data-i18n-aria="play.diminuir.quantidade">−</button>
             <input type="number" id="shop-qty" class="input text-center" value="1" min="1" max="${maxSellQuantity}" oninput="shopSellQtyUpdate(${sellPrice})">
-            <button type="button" class="btn-sm btn-primary" onclick="shopQtyChange(1)" aria-label="Aumentar quantidade">+</button>
-            <button type="button" class="btn-sm btn-secondary shop-sell-max-button" onclick="shopSetMaxSellQuantity(${maxSellQuantity}, ${sellPrice})" aria-label="Selecionar quantidade máxima">Máx.</button>
+            <button type="button" class="btn-sm btn-primary" onclick="shopQtyChange(1)" aria-label="${escapeAttr(gameT("play.aumentar.quantidade"))}" data-i18n-aria="play.aumentar.quantidade">+</button>
+            <button type="button" class="btn-sm btn-secondary shop-sell-max-button" onclick="shopSetMaxSellQuantity(${maxSellQuantity}, ${sellPrice})" aria-label="${escapeAttr(gameT("play.selecionar.quantidade.maxima"))}" data-i18n-aria="play.selecionar.quantidade.maxima" data-i18n="play.max">${escapeHtml(gameT("play.max"))}</button>
           </div>
         </div>
         <div class="shop-modal-total shop-modal-total-sell">
@@ -732,8 +732,8 @@ function shopOpenSell(itemDefCode, maxQty, sellPrice) {
         </div>
       </div>
       <div class="shop-modal-actions">
-        <button class="flex-1 btn-sm" style="background:#166534;color:#86efac;padding:0.6rem" onclick="shopConfirmSellItem('${escapeHtml(itemDefCode)}')" id="shop-sell-btn">Confirmar Venda</button>
-        <button class="btn-sm flex-1" style="background:#334155;color:#94a3b8;padding:0.6rem" onclick="shopCloseModal()">Cancelar</button>
+        <button class="flex-1 btn-sm" style="background:#166534;color:#86efac;padding:0.6rem" onclick="shopConfirmSellItem('${escapeHtml(itemDefCode)}')" id="shop-sell-btn" data-i18n="play.confirmar.venda">${escapeHtml(gameT("play.confirmar.venda"))}</button>
+        <button class="btn-sm flex-1" style="background:#334155;color:#94a3b8;padding:0.6rem" onclick="shopCloseModal()" data-i18n="play.cancelar">${escapeHtml(gameT("play.cancelar"))}</button>
       </div>
     </div>
   `;
@@ -762,28 +762,28 @@ async function shopConfirmSellItem(itemDefCode) {
   const qtyInput = document.getElementById("shop-qty");
   const qty = qtyInput ? parseInt(qtyInput.value) || 1 : 1;
   const btn = document.getElementById("shop-sell-btn");
-  if (btn) { btn.disabled = true; btn.textContent = "Vendendo..."; }
+  if (btn) { btn.disabled = true; btn.textContent = gameT("play.vendendo"); }
 
   try {
     const result = await apiPost("/shop/sell", { itemType: itemDefCode, quantity: qty });
     shopPlayerBits = result.remainingBits;
     document.getElementById("shop-bits").textContent = shopFormatNumber(shopPlayerBits);
     shopCloseModal();
-    showToast(`${escapeHtml(result.name)} x${result.quantity} vendido! +${shopFormatBits(result.totalSellPrice)}`);
+    showToast(gameT("play.sale.done", {name:gameItemName(itemDefCode,result.name),count:result.quantity,total:shopFormatBits(result.totalSellPrice)}));
     shopRenderSellMode();
   } catch (err) {
     showToast(err.message, "error");
-    if (btn) { btn.disabled = false; btn.textContent = "Confirmar Venda"; }
+    if (btn) { btn.disabled = false; btn.textContent = gameT("play.confirmar.venda"); }
   }
 }
 
 function shopRarityLabel(value) {
   const normalized = String(value || "COMMON").toUpperCase();
-  return SHOP_RARITY_LABELS[normalized] || value || "Comum";
+  return SHOP_RARITY_LABELS[normalized] || value || gameT("play.comum");
 }
 
 function shopFormatNumber(value) {
-  return Number(value || 0).toLocaleString("pt-BR");
+  return Number(value || 0).toLocaleString(getGameLocale());
 }
 
 function shopFormatBits(value) {
@@ -795,7 +795,7 @@ async function shopConfirmSellEquipment(equipmentId) {
     const result = await apiPost("/shop/sell", { equipmentId: equipmentId, quantity: 1 });
     shopPlayerBits = result.remainingBits;
     document.getElementById("shop-bits").textContent = shopFormatNumber(shopPlayerBits);
-    showToast(`${escapeHtml(result.name)} vendido! +${shopFormatBits(result.totalSellPrice)}`);
+    showToast(gameT("play.equipment.sale.done", {name:result.name,total:shopFormatBits(result.totalSellPrice)}));
     shopRenderSellMode();
   } catch (err) {
     showToast(err.message, "error");
