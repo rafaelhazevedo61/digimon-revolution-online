@@ -20,37 +20,37 @@ function renderActivityCalendar(data) {
   const percent = total ? Math.round(completed * 100 / total) : 0;
   const currentDay = dayEntries.find(day => day.date === data.currentDate);
   const statusLabels = {
-    resgatado: "Resgatado",
-    disponivel: "Disponível",
-    progresso: "Em progresso",
-    bloqueado: "Sem atividade",
-    perdido: "Perdido"
+    resgatado: gameT("rest.f4281c81a0a0"),
+    disponivel: gameT("play.disponivel"),
+    progresso: gameT("rest.5d0212663502"),
+    bloqueado: gameT("rest.a00fa30a438d"),
+    perdido: gameT("rest.1a6081c854f5")
   };
   const getStatus = (day) => {
     const isPast = Boolean(day.date && data.currentDate && day.date < data.currentDate);
     return day.rewardClaimed ? "resgatado" : isPast ? "perdido" : day.goalReached ? "disponivel" : day.points > 0 ? "progresso" : "bloqueado";
   };
   const currentStatus = currentDay ? getStatus(currentDay) : "bloqueado";
-  const currentStatusLabel = currentDay ? statusLabels[currentStatus] : "Aguardando atividade";
+  const currentStatusLabel = currentDay ? statusLabels[currentStatus] : gameT("rest.0dc8cc3ae6f2");
   const monthlyMessage = data.monthlyRewardClaimed
-    ? "Baú mensal resgatado."
+    ? gameT("rest.a71f0801378f")
     : data.monthlyCompletionEligible
-      ? "Você completou todos os dias e já pode abrir o baú mensal."
-      : "Resgate todos os dias para liberar o baú exclusivo.";
+      ? gameT("rest.e8ec28a7aa0f")
+      : gameT("rest.9a5f01cef0e4");
   const monthlyAction = data.monthlyCompletionEligible && !data.monthlyRewardClaimed
-    ? `<button type="button" class="btn-primary activity-calendar-monthly-action" onclick="claimActivityMonthly('${data.yearMonth}')">Resgatar baú mensal</button>`
+    ? `<button type="button" class="btn-primary activity-calendar-monthly-action" onclick="claimActivityMonthly('${data.yearMonth}')">${escapeHtml(gameT("rest.e15974cf96ff"))}</button>`
     : "";
 
   const days = dayEntries.map(day => {
     const status = getStatus(day);
     const isPast = Boolean(day.date && data.currentDate && day.date < data.currentDate);
     const action = day.goalReached && !day.rewardClaimed && !isPast
-      ? `<button type="button" class="btn-sm btn-primary activity-day-action" onclick="claimActivityDay('${day.date}')">Resgatar</button>`
+      ? `<button type="button" class="btn-sm btn-primary activity-day-action" onclick="claimActivityDay('${day.date}')">${escapeHtml(gameT("play.resgatar"))}</button>`
       : "";
     const isToday = day.date === data.currentDate;
-    const todayLabel = isToday ? `<span class="activity-day-today-label">Hoje</span>` : "";
+    const todayLabel = isToday ? `<span class="activity-day-today-label">${escapeHtml(gameT("rest.ba0084278453"))}</span>` : "";
     return `<article class="activity-day activity-day-${status}${isToday ? " is-today" : ""}">
-      <div class="activity-day-topline">${todayLabel}<span class="activity-day-number">Dia ${day.dayOfMonth}</span></div>
+      <div class="activity-day-topline">${todayLabel}<span class="activity-day-number">${escapeHtml(gameT("rest.b43410980f7c", {v3:(day.dayOfMonth)}))}</span></div>
       <div class="activity-day-points"><strong>${Number(day.points || 0)}</strong><span>/${Number(data.dailyGoal || 0)}</span></div>
       <div class="activity-day-state"><span class="activity-day-dot" aria-hidden="true"></span>${statusLabels[status]}</div>
       ${action}
@@ -60,13 +60,13 @@ function renderActivityCalendar(data) {
   app.innerHTML = `<div class="page-container activity-calendar-page-container">
     <header class="activity-calendar-header">
       <div class="activity-calendar-header-copy">
-        <p class="activity-calendar-eyebrow">Rotina · Progresso</p>
-        <h1 class="activity-calendar-title">Calendário de Atividades</h1>
-        <p class="activity-calendar-subtitle">Construa sua sequência diária e acompanhe o caminho até a recompensa mensal.</p>
+        <p class="activity-calendar-eyebrow">${escapeHtml(gameT("rest.56b0f3676f26"))}</p>
+        <h1 class="activity-calendar-title">${escapeHtml(gameT("nav.activity-calendar"))}</h1>
+        <p class="activity-calendar-subtitle">${escapeHtml(gameT("rest.5319f7d5fe58"))}</p>
       </div>
       <div class="activity-calendar-header-actions">
-        <div class="activity-calendar-target"><span>Meta diária</span><strong>${Number(data.dailyGoal || 0)} pts</strong></div>
-        <button type="button" class="activity-calendar-back" onclick="navigateTo('more')">Voltar</button>
+        <div class="activity-calendar-target"><span>${escapeHtml(gameT("rest.a5ef39c46af9"))}</span><strong>${escapeHtml(gameT("rest.f5749c3cfa1a", {v4:(Number(data.dailyGoal || 0))}))}</strong></div>
+        <button type="button" class="activity-calendar-back" onclick="navigateTo('more')">${escapeHtml(gameT("common.back"))}</button>
       </div>
     </header>
 
@@ -74,26 +74,26 @@ function renderActivityCalendar(data) {
       <main class="activity-calendar-main">
         <section class="activity-calendar-progress-card">
           <div class="activity-calendar-card-heading">
-            <div><p class="activity-calendar-eyebrow activity-calendar-eyebrow-cyan">Resumo do mês</p><h2 class="activity-calendar-section-title">Conclusão mensal</h2></div>
+            <div><p class="activity-calendar-eyebrow activity-calendar-eyebrow-cyan">${escapeHtml(gameT("rest.0e7d7405fd3c"))}</p><h2 class="activity-calendar-section-title">${escapeHtml(gameT("rest.e8e5f37cdab5"))}</h2></div>
             <strong class="activity-calendar-progress-value">${completed}/${total}</strong>
           </div>
-          <div class="activity-calendar-progress-track" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${percent}% de conclusão mensal"><span style="width:${percent}%"></span></div>
-          <div class="activity-calendar-progress-meta"><span>${percent}% concluído</span><span>${Math.max(total - completed, 0)} dias restantes</span></div>
+          <div class="activity-calendar-progress-track" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeAttr(gameT("rest.5b0a7bd7aa0f", {v11:(percent)}))}"><span style="width:${percent}%"></span></div>
+          <div class="activity-calendar-progress-meta"><span>${escapeHtml(gameT("rest.f3c28a857024", {v13:(percent)}))}</span><span>${escapeHtml(gameT("rest.32239b61938a", {v14:(Math.max(total - completed, 0))}))}</span></div>
           <p class="activity-calendar-progress-copy">${monthlyMessage}</p>
           ${monthlyAction}
         </section>
 
         <section class="activity-calendar-surface">
           <div class="activity-calendar-section-heading">
-            <div><p class="activity-calendar-eyebrow">Calendário do mês</p><h2 class="activity-calendar-section-title">Sua atividade diária</h2></div>
-            <span class="activity-calendar-section-caption">${dayEntries.length} dias · ${Number(data.dailyGoal || 0)} pts/dia</span>
+            <div><p class="activity-calendar-eyebrow">${escapeHtml(gameT("rest.32df3050c927"))}</p><h2 class="activity-calendar-section-title">${escapeHtml(gameT("rest.f0ce66f688a2"))}</h2></div>
+            <span class="activity-calendar-section-caption">${escapeHtml(gameT("rest.5548af5013fe", {v19:(dayEntries.length),v20:(Number(data.dailyGoal || 0))}))}</span>
           </div>
-          <div class="activity-calendar-legend" aria-label="Legenda dos estados">
-            <span><i class="activity-calendar-legend-dot is-resgatado"></i>Resgatado</span>
-            <span><i class="activity-calendar-legend-dot is-disponivel"></i>Disponível</span>
-            <span><i class="activity-calendar-legend-dot is-progresso"></i>Em progresso</span>
-            <span><i class="activity-calendar-legend-dot is-bloqueado"></i>Sem atividade</span>
-            <span><i class="activity-calendar-legend-dot is-perdido"></i>Perdido</span>
+          <div class="activity-calendar-legend" aria-label="${escapeAttr(gameT("rest.e072a304cc6e"))}">
+            <span><i class="activity-calendar-legend-dot is-resgatado"></i>${escapeHtml(gameT("rest.f4281c81a0a0"))}</span>
+            <span><i class="activity-calendar-legend-dot is-disponivel"></i>${escapeHtml(gameT("play.disponivel"))}</span>
+            <span><i class="activity-calendar-legend-dot is-progresso"></i>${escapeHtml(gameT("rest.5d0212663502"))}</span>
+            <span><i class="activity-calendar-legend-dot is-bloqueado"></i>${escapeHtml(gameT("rest.a00fa30a438d"))}</span>
+            <span><i class="activity-calendar-legend-dot is-perdido"></i>${escapeHtml(gameT("rest.1a6081c854f5"))}</span>
           </div>
           <div class="activity-calendar-grid">${days}</div>
         </section>
@@ -101,21 +101,21 @@ function renderActivityCalendar(data) {
 
       <aside class="activity-calendar-sidebar">
         <section class="activity-calendar-side-card activity-calendar-focus-card">
-          <div class="activity-calendar-side-heading"><p class="activity-calendar-eyebrow activity-calendar-eyebrow-cyan">Foco de hoje</p><span class="activity-calendar-side-mark">◎</span></div>
-          <div class="activity-calendar-focus-day"><strong>${currentDay ? `Dia ${currentDay.dayOfMonth}` : "—"}</strong><span>${currentStatusLabel}</span></div>
-          <div class="activity-calendar-focus-points"><strong>${Number(currentDay?.points || 0)}</strong><span>/${Number(data.dailyGoal || 0)} pontos acumulados</span></div>
-          <p>${currentDay?.goalReached ? "A meta de hoje foi alcançada." : "Continue ativo para alcançar a meta diária."}</p>
+          <div class="activity-calendar-side-heading"><p class="activity-calendar-eyebrow activity-calendar-eyebrow-cyan">${escapeHtml(gameT("rest.ec4c1f8e8814"))}</p><span class="activity-calendar-side-mark">◎</span></div>
+          <div class="activity-calendar-focus-day"><strong>${currentDay ? gameT("rest.3370e4ed3f2a", {v0:(currentDay.dayOfMonth)}) : "—"}</strong><span>${currentStatusLabel}</span></div>
+          <div class="activity-calendar-focus-points"><strong>${Number(currentDay?.points || 0)}</strong><span>${escapeHtml(gameT("rest.bf223fb0565f", {v32:(Number(data.dailyGoal || 0))}))}</span></div>
+          <p>${currentDay?.goalReached ? gameT("rest.f1b7d5a5d70d") : gameT("rest.1f16d3f012a6")}</p>
         </section>
         <section class="activity-calendar-side-card">
-          <div class="activity-calendar-side-heading"><p class="activity-calendar-eyebrow">Ritmo do mês</p><span class="activity-calendar-side-mark">✦</span></div>
-          <div class="activity-calendar-mini-stats"><div><strong>${completed}</strong><span>dias resgatados</span></div><div><strong>${Number(data.dailyGoal || 0)}</strong><span>meta diária</span></div></div>
-          <p class="activity-calendar-side-copy">Mantenha uma rotina constante para completar o calendário e liberar a recompensa final.</p>
+          <div class="activity-calendar-side-heading"><p class="activity-calendar-eyebrow">${escapeHtml(gameT("rest.3771df246816"))}</p><span class="activity-calendar-side-mark">✦</span></div>
+          <div class="activity-calendar-mini-stats"><div><strong>${completed}</strong><span>${escapeHtml(gameT("rest.8f0717afd2d9"))}</span></div><div><strong>${Number(data.dailyGoal || 0)}</strong><span>${escapeHtml(gameT("rest.4a41c5dfe1b5"))}</span></div></div>
+          <p class="activity-calendar-side-copy">${escapeHtml(gameT("rest.498d3b412a03"))}</p>
         </section>
         <section class="activity-calendar-side-card activity-calendar-reward-card">
-          <p class="activity-calendar-eyebrow activity-calendar-eyebrow-amber">Recompensa mensal</p>
-          <h3>Baú de conclusão</h3>
-          <p>${data.monthlyRewardClaimed ? "Recompensa já resgatada neste ciclo." : data.monthlyCompletionEligible ? "O baú está liberado para resgate." : "Complete todos os dias do mês para liberar."}</p>
-          <span class="activity-calendar-reward-status ${data.monthlyRewardClaimed ? "is-claimed" : data.monthlyCompletionEligible ? "is-ready" : "is-progress"}">${data.monthlyRewardClaimed ? "Resgatado" : data.monthlyCompletionEligible ? "Disponível" : "Em andamento"}</span>
+          <p class="activity-calendar-eyebrow activity-calendar-eyebrow-amber">${escapeHtml(gameT("rest.9552fed0eecf"))}</p>
+          <h3>${escapeHtml(gameT("rest.ea40e8beeba0"))}</h3>
+          <p>${data.monthlyRewardClaimed ? gameT("rest.c0ed7749ea4e") : data.monthlyCompletionEligible ? gameT("rest.986e080cf5e3") : gameT("rest.baff5c45ab23")}</p>
+          <span class="activity-calendar-reward-status ${data.monthlyRewardClaimed ? "is-claimed" : data.monthlyCompletionEligible ? "is-ready" : "is-progress"}">${data.monthlyRewardClaimed ? gameT("rest.f4281c81a0a0") : data.monthlyCompletionEligible ? gameT("play.disponivel") : gameT("play.em.andamento")}</span>
         </section>
       </aside>
     </div>
@@ -127,7 +127,7 @@ async function claimActivityDay(date) {
     const chestCode = activityCalendarState && activityCalendarState.rewardChestCode;
     activityCalendarState = await apiPost(`/activity-calendar/days/${date}/claim`);
     renderActivityCalendar(activityCalendarState);
-    showActivityCalendarRewardModal(chestCode, "Recompensa diária recebida", "Dia concluído!");
+    showActivityCalendarRewardModal(chestCode, gameT("rest.17bfc87a8143"), gameT("rest.4e36bf90ecf7"));
   } catch (err) { showToast(err.message, "error"); }
 }
 async function claimActivityMonthly(yearMonth) {
@@ -135,7 +135,7 @@ async function claimActivityMonthly(yearMonth) {
     const chestCode = activityCalendarState && activityCalendarState.monthlyCompletionChestCode;
     activityCalendarState = await apiPost(`/activity-calendar/months/${yearMonth}/claim-completion`);
     renderActivityCalendar(activityCalendarState);
-    showActivityCalendarRewardModal(chestCode, "Baú exclusivo recebido", "Mês concluído!");
+    showActivityCalendarRewardModal(chestCode, gameT("rest.ea0eb78b1c1a"), gameT("rest.63f99aec82fa"));
   } catch (err) { showToast(err.message, "error"); }
 }
 
@@ -143,9 +143,9 @@ function showActivityCalendarRewardModal(chestCode, eyebrow, title) {
   const existing = document.getElementById("activity-calendar-reward-modal");
   if (existing) existing.remove();
   const code = String(chestCode || "").trim();
-  const chestLabel = code === "CHEST_ACTIVITY_CALENDAR_MONTHLY" ? "Baú de Conclusão Mensal" : "Baú do Calendário de Atividades";
+  const chestLabel = code === "CHEST_ACTIVITY_CALENDAR_MONTHLY" ? gameT("rest.7f221d19a98f") : gameT("rest.fdad2896c9cd");
   const openButton = code && typeof missionOpenRewardChest === "function"
-    ? `<button type="button" class="btn-sm btn-secondary" onclick="document.getElementById('activity-calendar-reward-modal')?.remove(); missionOpenRewardChest('${escapeAttr(code)}', 1, this)">Abrir baú</button>`
+    ? `<button type="button" class="btn-sm btn-secondary" onclick="document.getElementById('activity-calendar-reward-modal')?.remove(); missionOpenRewardChest('${escapeAttr(code)}', 1, this)">${escapeHtml(gameT("play.abrir.bau"))}</button>`
     : "";
   const overlay = document.createElement("div");
   overlay.id = "activity-calendar-reward-modal";
@@ -153,7 +153,7 @@ function showActivityCalendarRewardModal(chestCode, eyebrow, title) {
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
   overlay.setAttribute("aria-labelledby", "activity-calendar-reward-title");
-  overlay.innerHTML = `<div class="card w-full max-w-lg" onclick="event.stopPropagation()"><div class="flex items-start justify-between gap-4 mb-5"><div><p class="text-xs uppercase tracking-wider text-cyan-400 font-bold">${eyebrow}</p><h3 id="activity-calendar-reward-title" class="text-xl font-bold mt-1">${title}</h3></div><button class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="Fechar" onclick="document.getElementById('activity-calendar-reward-modal')?.remove()">&times;</button></div><div class="flex items-center gap-3 rounded-lg border border-cyan-700 bg-cyan-950/40 px-3 py-4">${renderChestIcon("w-14 h-14")}<div class="min-w-0 flex-1"><p class="font-semibold text-cyan-200">${chestLabel}</p><p class="text-xs text-cyan-400 mt-1">Abra agora ou encontre o baú no Inventário.</p></div><div>${openButton}</div></div><button class="btn-primary w-full mt-5" onclick="document.getElementById('activity-calendar-reward-modal')?.remove()">Continuar</button></div>`;
+  overlay.innerHTML = `<div class="card w-full max-w-lg" onclick="event.stopPropagation()"><div class="flex items-start justify-between gap-4 mb-5"><div><p class="text-xs uppercase tracking-wider text-cyan-400 font-bold">${eyebrow}</p><h3 id="activity-calendar-reward-title" class="text-xl font-bold mt-1">${title}</h3></div><button class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="${escapeAttr(gameT("play.fechar"))}" onclick="document.getElementById('activity-calendar-reward-modal')?.remove()">${escapeHtml("×")}</button></div><div class="flex items-center gap-3 rounded-lg border border-cyan-700 bg-cyan-950/40 px-3 py-4">${renderChestIcon("w-14 h-14")}<div class="min-w-0 flex-1"><p class="font-semibold text-cyan-200">${chestLabel}</p><p class="text-xs text-cyan-400 mt-1">${escapeHtml(gameT("rest.dd29a66cba8b"))}</p></div><div>${openButton}</div></div><button class="btn-primary w-full mt-5" onclick="document.getElementById('activity-calendar-reward-modal')?.remove()">${escapeHtml(gameT("play.continuar"))}</button></div>`;
   overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
   document.body.appendChild(overlay);
 }

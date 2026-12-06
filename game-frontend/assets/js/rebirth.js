@@ -99,8 +99,8 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         <div class="progression-hero-visual">${renderDigimonVisual(digimon.imageUrl, digimon.stage, "w-14 h-14", "text-4xl")}</div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2">
-            <h3 class="font-bold text-lg truncate">${escapeHtml(digimon.name)}</h3>
-            <span class="text-sm font-bold text-cyan-400">Lv.${digimon.level}</span>
+            <h3 class="font-bold text-lg truncate">${escapeHtml(gameContentField(digimon, "name"))}</h3>
+            <span class="text-sm font-bold text-cyan-400">${escapeHtml(gameT("rest.2e903a88845f", {v4:(digimon.level)}))}</span>
           </div>
           <div class="flex gap-2 mt-1 flex-wrap">
             <span class="badge badge-${digimon.stage.toLowerCase()}">${formatStg(digimon.stage)}</span>
@@ -120,7 +120,7 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.custo.do.ritual">${escapeHtml(gameT("cycle.custo.do.ritual"))}</p><span class="rebirth-block-note" data-i18n="cycle.recursos.necessarios">${escapeHtml(gameT("cycle.recursos.necessarios"))}</span></div>
         <div class="grid grid-cols-3 gap-2">
           <div class="rebirth-cost-card">
-            <p class="text-xs text-slate-500">Bits</p>
+            <p class="text-xs text-slate-500">${escapeHtml("Bits")}</p>
             <p class="font-bold ${p.currentBits >= p.costBits ? 'text-yellow-400' : 'text-red-400'}">${p.costBits.toLocaleString(getGameLocale())}</p>
             <p class="text-xs ${p.currentBits >= p.costBits ? 'text-slate-500' : 'text-red-400'}">${escapeHtml(gameT("cycle.owned", {count:p.currentBits.toLocaleString(getGameLocale())}))}</p>
           </div>
@@ -141,7 +141,7 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.bonus.de.atributos">${escapeHtml(gameT("cycle.bonus.de.atributos"))}</p><span class="rebirth-block-note" data-i18n="cycle.impacto.permanente">${escapeHtml(gameT("cycle.impacto.permanente"))}</span></div>
         <div class="rebirth-bonus-card text-center">
           <p class="text-xs text-slate-500" data-i18n="cycle.multiplicador">${escapeHtml(gameT("cycle.multiplicador"))}</p>
-          <p class="font-bold text-green-400">x${p.statMultiplier.toFixed(2)}</p>
+          <p class="font-bold text-green-400">${escapeHtml(gameT("rest.0c5635248842", {v33:(p.statMultiplier.toFixed(2))}))}</p>
           <p class="text-xs text-slate-500">${escapeHtml(gameT("cycle.stat.bonus.details", {percent:Math.round((p.statMultiplier-1)*100)}))}</p>
         </div>
       </div>
@@ -181,17 +181,17 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.ivs.apos.renascer">${escapeHtml(gameT("cycle.ivs.apos.renascer"))}</p><span class="rebirth-block-note" data-i18n="cycle.minimo.maximo">${escapeHtml(gameT("cycle.minimo.maximo"))}</span></div>
         <div class="grid grid-cols-3 gap-2">
           <div class="rebirth-result-card text-center">
-            <p class="text-xs text-slate-500">HP</p>
+            <p class="text-xs text-slate-500">${escapeHtml("HP")}</p>
             <p class="text-sm font-bold text-red-400"><span id="rebirth-hp-min">${p.hpIvRange.min}</span> — ${p.hpIvRange.max}</p>
             <p class="text-xs text-slate-600">${escapeHtml(gameT("cycle.current.value", {value:digimon.ivHp}))}</p>
           </div>
           <div class="rebirth-result-card text-center">
-            <p class="text-xs text-slate-500">ATK</p>
+            <p class="text-xs text-slate-500">${escapeHtml("ATK")}</p>
             <p class="text-sm font-bold text-orange-400"><span id="rebirth-attack-min">${p.attackIvRange.min}</span> — ${p.attackIvRange.max}</p>
             <p class="text-xs text-slate-600">${escapeHtml(gameT("cycle.current.value",{value:digimon.ivAttack}))}</p>
           </div>
           <div class="rebirth-result-card text-center">
-            <p class="text-xs text-slate-500">DEF</p>
+            <p class="text-xs text-slate-500">${escapeHtml("DEF")}</p>
             <p class="text-sm font-bold text-blue-400"><span id="rebirth-defense-min">${p.defenseIvRange.min}</span> — ${p.defenseIvRange.max}</p>
             <p class="text-xs text-slate-600">${escapeHtml(gameT("cycle.current.value",{value:digimon.ivDefense}))}</p>
           </div>
@@ -246,7 +246,7 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         <button class="btn-primary w-full opacity-50 cursor-not-allowed py-3" disabled>
           ${escapeHtml(gameT("cycle.requisitos.nao.atendidos"))}
         </button>
-        <p class="text-xs text-red-400 text-center mt-2">${escapeHtml(p.reason)}</p>
+        <p class="text-xs text-red-400 text-center mt-2">${escapeHtml(gameContentField(p, "reason"))}</p>
       `}
     </div>
   `;

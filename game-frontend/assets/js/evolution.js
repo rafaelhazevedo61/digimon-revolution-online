@@ -55,8 +55,8 @@ function evoRender(digimon) {
         <div class="progression-hero-visual">${renderDigimonVisual(digimon.imageUrl, digimon.stage, "w-14 h-14", "text-4xl")}</div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2">
-            <h3 class="font-bold text-lg truncate">${escapeHtml(digimon.name)}</h3>
-            <span class="text-sm font-bold text-cyan-400">Lv.${digimon.level}</span>
+            <h3 class="font-bold text-lg truncate">${escapeHtml(gameContentField(digimon, "name"))}</h3>
+            <span class="text-sm font-bold text-cyan-400">${escapeHtml(gameT("rest.2e903a88845f", {v4:(digimon.level)}))}</span>
           </div>
           <div class="flex gap-2 mt-1 flex-wrap">
             <span class="badge badge-${digimon.stage.toLowerCase()}">${evoFormatStage(digimon.stage)}</span>
@@ -101,9 +101,9 @@ function evoRenderOption(opt, digimon) {
   // Stats comparison
   const statsHtml = `
     <div class="evolution-stat-grid">
-      <div class="evolution-stat evolution-stat-hp"><span>HP</span><strong>${next.baseHp}</strong></div>
-      <div class="evolution-stat evolution-stat-atk"><span>ATK</span><strong>${next.baseAtk}</strong></div>
-      <div class="evolution-stat evolution-stat-def"><span>DEF</span><strong>${next.baseDef}</strong></div>
+      <div class="evolution-stat evolution-stat-hp"><span>${escapeHtml("HP")}</span><strong>${next.baseHp}</strong></div>
+      <div class="evolution-stat evolution-stat-atk"><span>${escapeHtml("ATK")}</span><strong>${next.baseAtk}</strong></div>
+      <div class="evolution-stat evolution-stat-def"><span>${escapeHtml("DEF")}</span><strong>${next.baseDef}</strong></div>
     </div>
   `;
 
@@ -118,7 +118,7 @@ function evoRenderOption(opt, digimon) {
   materials.forEach(m => {
     const met = m.playerHas >= m.quantity;
     reqHtml += `
-      <div class="evolution-requirement-row"><span>${escapeHtml(gameItemName(m.materialCode,m.description || m.materialCode))}</span><span class="${met ? 'evolution-check' : 'evolution-missing'}">${m.playerHas}/${m.quantity}</span></div>
+      <div class="evolution-requirement-row"><span>${escapeHtml(gameItemName(m.materialCode,gameContentField(m, "description") || m.materialCode))}</span><span class="${met ? 'evolution-check' : 'evolution-missing'}">${m.playerHas}/${m.quantity}</span></div>
     `;
   });
 
@@ -126,7 +126,7 @@ function evoRenderOption(opt, digimon) {
 
   // Reason text if can't evolve
   const reasonHtml = !canEvolve && opt.reason ? `
-    <p class="text-xs text-red-400 mt-2">${escapeHtml(opt.reason)}</p>
+    <p class="text-xs text-red-400 mt-2">${escapeHtml(gameContentField(opt, "reason"))}</p>
   ` : "";
 
   return `
@@ -135,7 +135,7 @@ function evoRenderOption(opt, digimon) {
       <div class="flex items-center gap-3">
         ${renderDigimonVisual(next.imageUrl, next.stage, "w-12 h-12", "text-3xl")}
         <div class="flex-1 min-w-0">
-          <p class="font-bold truncate">${escapeHtml(next.name)}</p>
+          <p class="font-bold truncate">${escapeHtml(gameContentField(next, "name"))}</p>
           <div class="flex gap-2 mt-1 flex-wrap">
             <span class="badge ${stageBadge}">${evoFormatStage(next.stage)}</span>
             ${next.attribute ? `<span class="badge badge-common">${escapeHtml(formatAttribute(next.attribute))}</span>` : ""}
@@ -172,7 +172,7 @@ async function evoOpenFragmentExchange(lineId) {
   dialog.innerHTML = `
     <div class="flex items-center justify-between gap-2">
       <h3 id="evo-fragment-title" class="font-bold" data-i18n="cycle.trocar.fragmentos">${escapeHtml(gameT("cycle.trocar.fragmentos"))}</h3>
-      <button type="button" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" class="btn-sm" data-close>×</button>
+      <button type="button" aria-label="${escapeAttr(gameT("play.fechar"))}" data-i18n-aria="play.fechar" class="btn-sm" data-close>${escapeHtml("×")}</button>
     </div>
     <div data-offer class="mt-3" data-i18n="cycle.carregando.fragmentos">${escapeHtml(gameT("cycle.carregando.fragmentos"))}</div>`;
   dialog.querySelector("[data-close]").onclick = () => dialog.close();
@@ -195,7 +195,7 @@ async function evoOpenFragmentExchange(lineId) {
         <form class="mt-3 space-y-3">
           <div class="max-h-60 space-y-2 overflow-auto">
             ${inputs.map(item => `<label class="flex items-center justify-between gap-3 text-sm">
-              <span>${escapeHtml(item.name)} <small class="text-slate-400">(${escapeHtml(gameT("play.available.count",{count:item.quantity}))})</small></span>
+              <span>${escapeHtml(gameContentField(item, "name"))} <small class="text-slate-400">(${escapeHtml(gameT("play.available.count",{count:item.quantity}))})</small></span>
               <input class="input w-20 shrink-0" name="${escapeAttr(item.code)}" type="number" min="0" max="${item.quantity}" step="1" value="0" />
             </label>`).join("")}
           </div>

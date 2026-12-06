@@ -32,30 +32,30 @@ async function renderRankingPage(params = {}) {
 
   app.innerHTML = `
     <div class="page-container">
-      <h2 class="text-lg font-bold mb-4 px-1">🏆 Classificação</h2>
+      <h2 class="text-lg font-bold mb-4 px-1">${escapeHtml(gameT("rest.c9cbae9adf38"))}</h2>
 
       <div class="flex flex-wrap gap-2 mb-4" id="rank-tabs">
-        <button class="tab-btn ${rankTab === "players" ? "active" : ""}" data-tab="players" onclick="rankSwitchTab(\'players\')">Jogadores</button>
-        <button class="tab-btn ${rankTab === "power" ? "active" : ""}" data-tab="power" onclick="rankSwitchTab('power')">Poder</button>
-        <button class="tab-btn ${rankTab === "rebirth" ? "active" : ""}" data-tab="rebirth" onclick="rankSwitchTab('rebirth')">Rebirth</button>
-        <button class="tab-btn ${rankTab === "arena" ? "active" : ""}" data-tab="arena" onclick="rankSwitchTab('arena')">Arena</button>
-        <button class="tab-btn ${rankTab === "clans" ? "active" : ""}" data-tab="clans" onclick="rankSwitchTab('clans')">Clãs</button>
+        <button class="tab-btn ${rankTab === "players" ? "active" : ""}" data-tab="players" onclick="rankSwitchTab(\'players\')">${escapeHtml(gameT("rest.c702ea656c01"))}</button>
+        <button class="tab-btn ${rankTab === "power" ? "active" : ""}" data-tab="power" onclick="rankSwitchTab('power')">${escapeHtml(gameT("rest.60d2d92759b7"))}</button>
+        <button class="tab-btn ${rankTab === "rebirth" ? "active" : ""}" data-tab="rebirth" onclick="rankSwitchTab('rebirth')">${escapeHtml(gameT("rest.89992da5b314"))}</button>
+        <button class="tab-btn ${rankTab === "arena" ? "active" : ""}" data-tab="arena" onclick="rankSwitchTab('arena')">${escapeHtml("Arena")}</button>
+        <button class="tab-btn ${rankTab === "clans" ? "active" : ""}" data-tab="clans" onclick="rankSwitchTab('clans')">${escapeHtml(gameT("shortcut.clans"))}</button>
       </div>
 
       <div id="rank-arena-toggle" class="${rankTab === "arena" ? "flex" : "hidden"} gap-2 mb-4">
-        <button class="tab-btn text-xs ${rankArenaMode === "current" ? "active" : ""}" data-arena-mode="current" onclick="rankSwitchArenaMode('current')">Atual</button>
-        <button class="tab-btn text-xs ${rankArenaMode === "season" ? "active" : ""}" data-arena-mode="season" onclick="rankSwitchArenaMode('season')">Temporada</button>
+        <button class="tab-btn text-xs ${rankArenaMode === "current" ? "active" : ""}" data-arena-mode="current" onclick="rankSwitchArenaMode('current')">${escapeHtml(gameT("play.atual"))}</button>
+        <button class="tab-btn text-xs ${rankArenaMode === "season" ? "active" : ""}" data-arena-mode="season" onclick="rankSwitchArenaMode('season')">${escapeHtml(gameT("rest.b11349f63682"))}</button>
       </div>
 
-      <div id="rank-trainer-toggle" class="${rankTab === "players" ? "flex" : "hidden"} gap-2 mb-4" aria-label="Modalidade de classificação">
-        <button class="tab-btn active" data-trainer-mode="overall" onclick="rankSwitchTrainerMode('overall')">Geral</button>
-        <button class="tab-btn" data-trainer-mode="weekly" onclick="rankSwitchTrainerMode('weekly')">Progresso semanal</button>
+      <div id="rank-trainer-toggle" class="${rankTab === "players" ? "flex" : "hidden"} gap-2 mb-4" aria-label="${escapeAttr(gameT("rest.79fe9db8d7b4"))}">
+        <button class="tab-btn active" data-trainer-mode="overall" onclick="rankSwitchTrainerMode('overall')">${escapeHtml(gameT("rest.b6748d4ef8da"))}</button>
+        <button class="tab-btn" data-trainer-mode="weekly" onclick="rankSwitchTrainerMode('weekly')">${escapeHtml(gameT("rest.b8ea79387a11"))}</button>
       </div>
       <div class="mb-4" id="rank-search-wrap">
         <input
           id="rank-search"
           type="text"
-          placeholder="${rankTab === "players" ? "Buscar jogador por nome..." : rankTab === "power" ? "Buscar jogador ou Digimon..." : "Busca disponível em Poder e Jogadores"}"
+          placeholder="${rankTab === "players" ? gameT("rest.e5fbf05f687a") : rankTab === "power" ? gameT("rest.e5a400071db0") : gameT("rest.e9720fcd7138")}"
           class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500"
           value="${escapeHtml(rankSearch)}"
           ${["power", "players"].includes(rankTab) ? "" : "disabled"} ${rankTab === "players" ? 'maxlength="50"' : ""}
@@ -112,7 +112,7 @@ function rankSwitchTab(tab) {
     searchInput.value = "";
     searchInput.disabled = !["power", "players"].includes(tab);
     if (tab === "players") searchInput.maxLength = 50; else searchInput.removeAttribute("maxlength");
-    searchInput.placeholder = tab === "players" ? "Buscar jogador por nome..." : tab === "power" ? "Buscar jogador ou Digimon..." : "Busca disponível em Poder e Jogadores";
+    searchInput.placeholder = tab === "players" ? gameT("rest.e5fbf05f687a") : tab === "power" ? gameT("rest.e5a400071db0") : gameT("rest.e9720fcd7138");
   }
 
   rankLoadPage();
@@ -237,11 +237,11 @@ function rankRender() {
     bindTrainerProfileLinks(content);
   } else if (rankTab === "arena") {
     const summary = rankArenaMode === "current" && rankArenaStatistics
-      ? `<div class="arena-ranking-summary"><div class="arena-summary-title">Seu histórico de arena</div><div class="arena-summary-grid"><div><span>Saldo</span><strong class="${rankArenaStatistics.netPoints >= 0 ? "is-positive" : "is-negative"}">${Number(rankArenaStatistics.netPoints || 0).toLocaleString("pt-BR")}</strong></div><div><span>Ganhos</span><strong>${Number(rankArenaStatistics.pointsWon || 0).toLocaleString("pt-BR")}</strong></div><div><span>Perdas</span><strong class="is-negative">${Number(rankArenaStatistics.pointsLost || 0).toLocaleString("pt-BR")}</strong></div></div></div>`
+      ? `<div class="arena-ranking-summary"><div class="arena-summary-title">${escapeHtml(gameT("rest.ca8f63510586"))}</div><div class="arena-summary-grid"><div><span>${escapeHtml(gameT("rest.8b0fcd0c1f89"))}</span><strong class="${rankArenaStatistics.netPoints >= 0 ? "is-positive" : "is-negative"}">${Number(rankArenaStatistics.netPoints || 0).toLocaleString(getGameLocale())}</strong></div><div><span>${escapeHtml(gameT("rest.ad418b90a874"))}</span><strong>${Number(rankArenaStatistics.pointsWon || 0).toLocaleString(getGameLocale())}</strong></div><div><span>${escapeHtml(gameT("rest.370da8ac446e"))}</span><strong class="is-negative">${Number(rankArenaStatistics.pointsLost || 0).toLocaleString(getGameLocale())}</strong></div></div></div>`
       : "";
 
     if (rankEntries.length === 0) {
-      content.innerHTML = `${summary}<p class="text-slate-400 text-sm text-center py-8">Classificação da arena vazia no momento.</p>`;
+      content.innerHTML = `${summary}<p class="text-slate-400 text-sm text-center py-8">${escapeHtml(gameT("rest.6b289122573a"))}</p>`;
       if (pagination) pagination.innerHTML = "";
       return;
     }
@@ -251,14 +251,14 @@ function rankRender() {
       const posIcon = e.position === 1 ? "🥇" : e.position === 2 ? "🥈" : e.position === 3 ? "🥉" : `#${e.position}`;
       const isMine = myPlayerId && e.playerId === myPlayerId;
       if (rankArenaMode === "season") {
-        return `<article class="arena-ranking-row ${isMine ? "is-mine" : ""}"><span class="arena-ranking-position">${posIcon}</span><div class="arena-ranking-identity"><strong>@${escapeHtml(e.playerName)}</strong>${isMine ? `<span class="arena-you-badge">você</span>` : ""}<p><span class="is-positive">${e.wins}V</span> / <span class="is-negative">${e.losses}D</span> · ganhos ${Number(e.pointsWon || 0).toLocaleString("pt-BR")} · perdas ${Number(e.pointsLost || 0).toLocaleString("pt-BR")}</p></div><strong class="arena-ranking-score">${Number(e.netPoints || 0).toLocaleString("pt-BR")}<small>pts</small></strong></article>`;
+        return `<article class="arena-ranking-row ${isMine ? "is-mine" : ""}"><span class="arena-ranking-position">${posIcon}</span><div class="arena-ranking-identity"><strong>@${escapeHtml(e.playerName)}</strong>${isMine ? `<span class="arena-you-badge">${escapeHtml(gameT("rest.4e55c9bfde76"))}</span>` : ""}<p><span class="is-positive">${escapeHtml(gameT("rest.3e19cd316fc5", {v4:(e.wins)}))}</span> / <span class="is-negative">${escapeHtml(gameT("rest.f2b598d963e3", {v5:(e.losses)}))}</span> ${escapeHtml(gameT("rest.4186f931443d", {v6:(Number(e.pointsWon || 0).toLocaleString(getGameLocale())),v7:(Number(e.pointsLost || 0).toLocaleString(getGameLocale()))}))}</p></div><strong class="arena-ranking-score">${Number(e.netPoints || 0).toLocaleString(getGameLocale())}<small>${escapeHtml("pts")}</small></strong></article>`;
       }
-      return `<article class="arena-ranking-row ${isMine ? "is-mine" : ""}"><span class="arena-ranking-position">${posIcon}</span><div class="arena-ranking-identity"><div class="arena-ranking-name-row"><strong>${escapeHtml(e.digimonName)}</strong>${arenaTierBadge(e.tier)}${isMine ? `<span class="arena-you-badge">você</span>` : ""}</div><p>@${escapeHtml(e.playerName)} · ${escapeHtml(ARENA_STAGE_LABELS[e.stage] || e.stage)} Lv.${e.level} · <span class="is-positive">${e.wins}V</span> / <span class="is-negative">${e.losses}D</span></p></div><strong class="arena-ranking-score">${Number(e.rating || 0).toLocaleString("pt-BR")}<small>pts</small></strong></article>`;
+      return `<article class="arena-ranking-row ${isMine ? "is-mine" : ""}"><span class="arena-ranking-position">${posIcon}</span><div class="arena-ranking-identity"><div class="arena-ranking-name-row"><strong>${escapeHtml(e.digimonName)}</strong>${arenaTierBadge(e.tier)}${isMine ? `<span class="arena-you-badge">${escapeHtml(gameT("rest.4e55c9bfde76"))}</span>` : ""}</div><p>${escapeHtml(gameT("rest.186b37351657", {v5:(e.playerName),v6:(ARENA_STAGE_LABELS[e.stage] || e.stage),v7:(e.level)}))} <span class="is-positive">${escapeHtml(gameT("rest.1ac91fa0efcd", {v8:(e.wins)}))}</span> / <span class="is-negative">${escapeHtml(gameT("rest.db9d8b2550b7", {v9:(e.losses)}))}</span></p></div><strong class="arena-ranking-score">${Number(e.rating || 0).toLocaleString(getGameLocale())}<small>${escapeHtml("pts")}</small></strong></article>`;
     }).join("");
     content.innerHTML = `${summary}${html}`;
   } else if (rankTab === "clans") {
     if (rankEntries.length === 0) {
-      content.innerHTML = `<p class="text-slate-400 text-sm text-center py-8">Nenhum clã no ranking.</p>`;
+      content.innerHTML = `<p class="text-slate-400 text-sm text-center py-8">${escapeHtml(gameT("rest.93812859df74"))}</p>`;
       if (pagination) pagination.innerHTML = "";
       return;
     }
@@ -268,8 +268,8 @@ function rankRender() {
       return `
         <article class="clan-ranking-row" onclick="clanShowPreview('${e.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); clanShowPreview('${e.id}'); }">
           <div class="clan-ranking-position">${posIcon}</div>
-          <div class="clan-ranking-identity"><p class="clan-ranking-name">${escapeHtml(e.name)} <span>${escapeHtml(e.tag)}</span></p><p class="clan-ranking-members">${e.memberCount} membros</p></div>
-          <div class="clan-ranking-power"><span>Poder total</span><strong>${Number(e.totalPower || 0).toLocaleString("pt-BR")}</strong></div>
+          <div class="clan-ranking-identity"><p class="clan-ranking-name">${escapeHtml(gameContentField(e, "name"))} <span>${escapeHtml(e.tag)}</span></p><p class="clan-ranking-members">${escapeHtml(gameT("rest.cf6e5dad71dc", {v5:(e.memberCount)}))}</p></div>
+          <div class="clan-ranking-power"><span>${escapeHtml(gameT("rest.8230abfdbc38"))}</span><strong>${Number(e.totalPower || 0).toLocaleString(getGameLocale())}</strong></div>
           <div class="clan-icon-button" aria-hidden="true">◉</div>
         </article>
       `;
@@ -280,9 +280,9 @@ function rankRender() {
     if (pagination) {
       pagination.innerHTML = `
         <div class="flex justify-between items-center gap-2">
-          <button class="btn-secondary text-xs" ${rankPage <= 0 ? "disabled" : ""} onclick="rankChangePage(-1)">← Anterior</button>
-          <span class="text-sm text-slate-400">Página ${rankPage + 1}</span>
-          <button class="btn-secondary text-xs" ${!rankHasMore ? "disabled" : ""} onclick="rankChangePage(1)">Próxima →</button>
+          <button class="btn-secondary text-xs" ${rankPage <= 0 ? "disabled" : ""} onclick="rankChangePage(-1)">${escapeHtml(gameT("rest.87b0f80933cd"))}</button>
+          <span class="text-sm text-slate-400">${escapeHtml(gameT("rest.de0702817884", {v2:(rankPage + 1)}))}</span>
+          <button class="btn-secondary text-xs" ${!rankHasMore ? "disabled" : ""} onclick="rankChangePage(1)">${escapeHtml(gameT("rest.55175a216b97"))}</button>
         </div>
       `;
     }
@@ -291,10 +291,10 @@ function rankRender() {
 
   if (rankEntries.length === 0) {
     const emptyMsg = rankTab === "rebirth"
-      ? "Nenhum Digimon fez Rebirth ainda."
+      ? gameT("rest.559c7d7ea3ff")
       : rankSearch
-        ? "Nenhum Digimon encontrado para a busca."
-        : "Nenhum Digimon no ranking.";
+        ? gameT("rest.9837e6348867")
+        : gameT("rest.2dda7a4378b6");
     content.innerHTML = `<p class="text-slate-400 text-sm text-center py-8">${emptyMsg}</p>`;
     if (pagination) pagination.innerHTML = "";
     return;
@@ -311,8 +311,8 @@ function rankRender() {
     const power = rankTab === "power" ? e.power : null;
 
     const detail = rankTab === "power"
-      ? `<span class="text-amber-400 font-bold">⚔ ${Number(e.power || 0).toLocaleString("pt-BR")}</span>`
-      : `<span class="text-amber-400 font-bold">🔄 x${e.rebirthCount}</span>`;
+      ? `<span class="text-amber-400 font-bold">⚔ ${Number(e.power || 0).toLocaleString(getGameLocale())}</span>`
+      : `<span class="text-amber-400 font-bold">${escapeHtml(gameT("rest.bf0c905d5c3c", {v0:(e.rebirthCount)}))}</span>`;
 
     return `
       <div class="card-sm mb-2 flex items-center gap-3 cursor-pointer ${isOwn ? "border-cyan-500 bg-cyan-950/30" : ""}" onclick="rankShowPreview('${e.digimonId}', ${power ?? 'null'})">
@@ -326,10 +326,10 @@ function rankRender() {
           <div class="flex gap-2 mt-1 flex-wrap">
             <span class="badge badge-${e.digimonStage.toLowerCase()}">${stage}</span>
             <span class="badge ${gradeBadge}">${escapeHtml(e.grade)}</span>
-            ${rankTab === "power" ? `<span class="text-cyan-400 text-xs font-bold">Lv.${e.level}</span>` : ""}
-            ${e.rebirthCount > 0 && rankTab === "power" ? `<span class="text-xs text-amber-400">🔄x${e.rebirthCount}</span>` : ""}
+            ${rankTab === "power" ? `<span class="text-cyan-400 text-xs font-bold">${escapeHtml(gameT("rest.397a41b49d97", {v0:(e.level)}))}</span>` : ""}
+            ${e.rebirthCount > 0 && rankTab === "power" ? `<span class="text-xs text-amber-400">${escapeHtml(gameT("rest.f94ff3570246", {v0:(e.rebirthCount)}))}</span>` : ""}
           </div>
-          <p class="text-xs ${isOwn ? "text-cyan-400" : "text-slate-500"} mt-1">👤 ${escapeHtml(e.playerName)}${isOwn ? ' <span class="text-cyan-300 font-bold">(Voce)</span>' : ''}</p>
+          <p class="text-xs ${isOwn ? "text-cyan-400" : "text-slate-500"} mt-1">👤 ${escapeHtml(e.playerName)}${isOwn ? ` <span class="text-cyan-300 font-bold">${escapeHtml(gameT("rest.7b398e6519d8"))}</span>` : ''}</p>
         </div>
         <div class="text-slate-500 text-lg">👁️</div>
       </div>
@@ -341,9 +341,9 @@ function rankRender() {
   if (pagination) {
     pagination.innerHTML = `
       <div class="flex justify-between items-center gap-2">
-        <button class="btn-secondary text-xs" ${rankPage <= 0 ? "disabled" : ""} onclick="rankChangePage(-1)">← Anterior</button>
-        <span class="text-sm text-slate-400">Página ${rankPage + 1}</span>
-        <button class="btn-secondary text-xs" ${!rankHasMore ? "disabled" : ""} onclick="rankChangePage(1)">Próxima →</button>
+        <button class="btn-secondary text-xs" ${rankPage <= 0 ? "disabled" : ""} onclick="rankChangePage(-1)">${escapeHtml(gameT("rest.87b0f80933cd"))}</button>
+        <span class="text-sm text-slate-400">${escapeHtml(gameT("rest.de0702817884", {v2:(rankPage + 1)}))}</span>
+        <button class="btn-secondary text-xs" ${!rankHasMore ? "disabled" : ""} onclick="rankChangePage(1)">${escapeHtml(gameT("rest.55175a216b97"))}</button>
       </div>
     `;
   }
@@ -368,8 +368,8 @@ async function rankShowPreview(digimonId, power) {
   overlay.innerHTML = `
     <div class="w-full max-w-md rounded-t-2xl p-4 pb-8" style="background:#0f172a;max-height:80vh;overflow-y:auto">
       <div class="flex justify-between items-center mb-3">
-        <h3 class="font-bold text-lg">Detalhes do Digimon</h3>
-        <button class="text-slate-400 text-xl" onclick="document.getElementById('rank-modal-overlay').remove()">&times;</button>
+        <h3 class="font-bold text-lg">${escapeHtml(gameT("play.detalhes.do.digimon"))}</h3>
+        <button class="text-slate-400 text-xl" onclick="document.getElementById('rank-modal-overlay').remove()">${escapeHtml("×")}</button>
       </div>
       <div id="rank-modal-body">
         <div class="card animate-pulse"><div class="h-24"></div></div>
@@ -407,8 +407,8 @@ function rankRenderModal(d, playerName, power) {
       ${renderDigimonVisual(d.imageUrl, d.stage, "w-16 h-16", "text-4xl")}
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2">
-          <h3 class="font-bold text-lg truncate">${escapeHtml(d.name)}</h3>
-          <span class="text-cyan-400 font-bold">Lv.${d.level}</span>
+          <h3 class="font-bold text-lg truncate">${escapeHtml(gameContentField(d, "name"))}</h3>
+          <span class="text-cyan-400 font-bold">${escapeHtml(gameT("rest.4c09243cf86c", {v2:(d.level)}))}</span>
         </div>
         <div class="flex gap-2 mt-1 flex-wrap">
           <span class="badge badge-${d.stage.toLowerCase()}">${stage}</span>
@@ -420,30 +420,30 @@ function rankRenderModal(d, playerName, power) {
           ${d.element ? `<span class="badge badge-common">${escapeHtml(d.element)}</span>` : ""}
           ${d.personality ? `<span class="badge badge-common">${escapeHtml(d.personality)}</span>` : ""}
         </div>
-        ${d.rebirthCount > 0 ? `<p class="text-xs text-amber-400 mt-1">🔄 Rebirth x${d.rebirthCount}</p>` : ""}
+        ${d.rebirthCount > 0 ? `<p class="text-xs text-amber-400 mt-1">${escapeHtml(gameT("rest.d218e454765f", {v0:(d.rebirthCount)}))}</p>` : ""}
         ${playerName ? `<p class="text-xs text-slate-500 mt-1">👤 ${escapeHtml(playerName)}</p>` : ""}
         ${renderRarityDieDetails(d)}
       </div>
     </div>
 
     <div class="card-sm mb-2 flex justify-between items-center">
-      <span class="text-xs text-slate-500">Poder</span>
-      <span class="font-bold text-amber-400 text-lg">⚔ ${Number(modalPower).toLocaleString("pt-BR")}</span>
+      <span class="text-xs text-slate-500">${escapeHtml(gameT("rest.60d2d92759b7"))}</span>
+      <span class="font-bold text-amber-400 text-lg">⚔ ${Number(modalPower).toLocaleString(getGameLocale())}</span>
     </div>
 
     <div class="grid grid-cols-3 gap-2 mb-4">
       <div class="card-sm text-center">
-        <p class="text-xs text-slate-500">HP</p>
+        <p class="text-xs text-slate-500">${escapeHtml("HP")}</p>
         <p class="font-bold text-red-400">${totalHp}</p>
         ${d.equipBonusHp > 0 ? `<p class="text-xs text-green-400">+${d.equipBonusHp}</p>` : ""}
       </div>
       <div class="card-sm text-center">
-        <p class="text-xs text-slate-500">ATK</p>
+        <p class="text-xs text-slate-500">${escapeHtml("ATK")}</p>
         <p class="font-bold text-orange-400">${totalAtk}</p>
         ${d.equipBonusAttack > 0 ? `<p class="text-xs text-green-400">+${d.equipBonusAttack}</p>` : ""}
       </div>
       <div class="card-sm text-center">
-        <p class="text-xs text-slate-500">DEF</p>
+        <p class="text-xs text-slate-500">${escapeHtml("DEF")}</p>
         <p class="font-bold text-blue-400">${totalDef}</p>
         ${d.equipBonusDefense > 0 ? `<p class="text-xs text-green-400">+${d.equipBonusDefense}</p>` : ""}
       </div>
@@ -451,22 +451,22 @@ function rankRenderModal(d, playerName, power) {
 
     <div class="grid grid-cols-3 gap-2 mb-4">
       <div class="card-sm text-center">
-        <p class="text-xs text-slate-500">IV HP</p>
+        <p class="text-xs text-slate-500">${escapeHtml("IV HP")}</p>
         <p class="font-bold text-sm text-red-300">${d.ivHp}</p>
       </div>
       <div class="card-sm text-center">
-        <p class="text-xs text-slate-500">IV ATK</p>
+        <p class="text-xs text-slate-500">${escapeHtml("IV ATK")}</p>
         <p class="font-bold text-sm text-orange-300">${d.ivAttack}</p>
       </div>
       <div class="card-sm text-center">
-        <p class="text-xs text-slate-500">IV DEF</p>
+        <p class="text-xs text-slate-500">${escapeHtml("IV DEF")}</p>
         <p class="font-bold text-sm text-blue-300">${d.ivDefense}</p>
       </div>
     </div>
 
     ${d.trait ? `
     <div class="card-sm mb-2">
-      <p class="text-xs text-slate-500">Trait</p>
+      <p class="text-xs text-slate-500">${escapeHtml(gameT("rest.b36366d44b43"))}</p>
       <p class="font-bold text-sm">${escapeHtml(d.trait)}</p>
     </div>
     ` : ""}

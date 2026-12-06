@@ -122,12 +122,15 @@ async function apiRequest(method, path, { params = {}, body, headers = {} } = {}
     if (handleAuthError(response, path)) throw new Error(typeof gameT==="function"?gameT("api.sessionExpired"):"Sessão expirada. Faça login novamente.");
     if(path==="/auth/login"&&response.status===401&&typeof gameT==="function")throw new Error(gameT("auth.invalidCredentials"));
     const msg = await safeReadError(response);
-    throw new Error(msg);
+    const error = new Error(typeof gameTranslateError === "function" ? gameTranslateError(msg,response.status) : msg);
+    error.rawMessage = msg;
+    error.status = response.status;
+    throw error;
   }
 
   const text = await response.text();
   if (!text) return null;
-  try { return JSON.parse(text); } catch { return text; }
+  try { const data=JSON.parse(text); return typeof gameRememberContentContext === "function" ? gameRememberContentContext(data,path) : data; } catch { return text; }
 }
 
 async function apiGet(path, params = {}) {

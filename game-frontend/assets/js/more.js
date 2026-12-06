@@ -4,104 +4,104 @@ async function renderMorePage() {
 
   const groups = [
     {
-      label: "Combate",
+      label: gameT("more.group.combat.title"),
       items: [
-        {route:"skills",icon:"✦",title:"Técnicas do Digimon",desc:"Treine habilidades e prepare sua estratégia na Arena"},
-        { route: "expeditions", icon: "◈", title: "Expedição Cooperativa", desc: "Explore com 2–3 jogadores, um parceiro por pessoa" },
-        { route: "tower", icon: "♜", title: "Torre Infinita", desc: "Suba com seu time e conquiste recompensas" },
+        {route:"skills",icon:"✦",title:gameT("nav.skills"),desc:gameT("nav.skills.desc")},
+        { route: "expeditions", icon: "◈", title: gameT("nav.expeditions"), desc: gameT("nav.expeditions.desc") },
+        { route: "tower", icon: "♜", title: gameT("nav.tower"), desc: gameT("nav.tower.desc") },
         {
           route: "bosses",
           iconImage: "assets/img/batalhadochefe.webp",
-          title: "Chefes",
-          desc: "Desafie chefes poderosos",
+          title: gameT("shortcut.bosses"),
+          desc: gameT("nav.bosses.desc"),
         },
         {
           route: "arena",
           icon: "⚔️",
           iconImage: "assets/img/arena.webp",
           title: "Arena",
-          desc: "Duele contra outros jogadores",
+          desc: gameT("nav.arena.desc"),
         },
         {
           route: "world-boss",
           icon: "🌍",
           iconImage: "assets/img/chefe-mundial.webp",
-          title: "Chefe Mundial",
-          desc: "Boss compartilhado do servidor",
+          title: gameT("nav.world-boss"),
+          desc: gameT("rest.a5f8119150e9"),
         },
       ],
     },
     {
-      label: "Atividades",
+      label: gameT("shortcut.activity-calendar"),
       items: [
-        { route: "equipment-collection", icon: "🛡", title: "Coleção de Equipamentos", desc: "Descubra modelos, raridades e complete sets" },
+        { route: "equipment-collection", icon: "🛡", title: gameT("nav.equipment-collection"), desc: gameT("nav.equipment-collection.desc") },
         {
           route: "achievements",
           icon: "🏆",
-          title: "Conquistas",
-          desc: "Registre sua jornada e resgate Bits e itens",
+          title: gameT("nav.achievements"),
+          desc: gameT("nav.achievements.desc"),
         },
         {
           route: "mission-teams",
           icon: "◈",
-          title: "Meus Times",
-          desc: "Monte formações de até três Digimons para missões",
+          title: gameT("nav.mission-teams"),
+          desc: gameT("nav.mission-teams.desc"),
         },
         {
           route: "activity-calendar",
           icon: "📅",
           iconImage: "assets/img/calendario-atividades.webp",
-          title: "Calendário de Atividades",
-          desc: "Complete metas diárias e ganhe baús",
+          title: gameT("nav.activity-calendar"),
+          desc: gameT("nav.activity-calendar.desc"),
         },
         {
           route: "rebirth",
           iconImage: "assets/img/rebirth.webp",
-          title: "Renascimento",
-          desc: "Renasça seu Digimon e aprimore seus atributos",
+          title: gameT("shortcut.rebirth"),
+          desc: gameT("nav.rebirth.desc"),
         },
         {
           route: "forge",
           icon: "🔨",
-          title: "Ferreiro",
-          desc: "Refine equipamentos e prepare-se para novos desafios",
+          title: gameT("shortcut.forge"),
+          desc: gameT("nav.forge.desc"),
         },
       ],
     },
     {
-      label: "Comunidade",
+      label: gameT("more.group.community.title"),
       items: [
         {
           route: "mail",
           icon: "✉️",
           iconImage: "assets/img/correio.webp",
-          title: "Correio",
+          title: gameT("play.correio"),
           badgeId: "mail-more-unread",
-          desc: "Mensagens entre jogadores e comunicados",
+          desc: gameT("nav.mail.desc"),
         },
         {
           route: "clans",
           iconImage: "assets/img/cla.webp",
-          title: "Clãs",
-          desc: "Crie ou entre em um clã",
+          title: gameT("shortcut.clans"),
+          desc: gameT("nav.clans.desc"),
         },
         {
           route: "ranking",
           iconImage: "assets/img/ranking.webp",
-          title: "Classificação",
-          desc: "Top jogadores",
+          title: gameT("shortcut.ranking"),
+          desc: gameT("nav.ranking.desc"),
         },
       ],
     },
     {
-      label: "Comércio",
+      label: gameT("more.group.trade.title"),
       items: [
-        { route: "traveling-merchant", icon: "⚖", title: "Comerciante Itinerante", desc: "Ofertas rotativas e estoque individual por Bits" },
+        { route: "traveling-merchant", icon: "⚖", title: gameT("nav.traveling-merchant"), desc: gameT("nav.traveling-merchant.desc") },
         {
           route: "auction-house",
           iconImage: "assets/img/casaleilao.webp",
-          title: "Casa de Leilão",
-          desc: "Compre e venda itens com jogadores",
+          title: gameT("nav.auction-house"),
+          desc: gameT("nav.auction-house.desc"),
         },
       ],
     },
@@ -111,74 +111,74 @@ async function renderMorePage() {
         {
           route: "evolution",
           icon: "ϟ",
-          title: "Evoluir",
-          desc: "Veja as opções de evolução do seu Digimon ativo",
+          title: gameT("play.evoluir"),
+          desc: gameT("nav.evolution.desc"),
         },
         {
           route: "incubation",
           iconImage: "assets/img/incubacao.webp",
-          title: "Incubação",
-          desc: "Chocar novas digitamas",
+          title: gameT("play.incubacao"),
+          desc: gameT("nav.incubation.desc"),
         },
         {
           route: "storage",
           iconImage: "assets/img/armazemdigimon.webp",
-          title: "Armazém Digimon",
-          desc: "Gerenciar Digimons armazenados e tornar um parceiro ativo",
+          title: gameT("play.armazem.digimon"),
+          desc: gameT("nav.storage.desc"),
         },
         {
           route: "pokedex",
           iconImage: "assets/img/bibliotecadigimon.webp",
-          title: "Biblioteca Digimon",
-          desc: "Catálogo de todos os Digimons",
+          title: gameT("nav.pokedex"),
+          desc: gameT("nav.pokedex.desc"),
         },
         {
           route: "collection",
           icon: "📚",
-          title: "Coleção",
-          desc: "Registre Digimons e alcance marcos",
+          title: gameT("shortcut.collection"),
+          desc: gameT("nav.collection.desc"),
         },
       ],
     },
     {
-      label: "Conta",
+      label: gameT("more.group.account.title"),
       items: [
-        { route: "activity-history", icon: "◷", title: "Histórico de atividades", desc: "Consulte recompensas, desafios e aprimoramentos" },
-        { route: "trainer-guide", icon: "🎓", title: "Guia do Treinador", desc: "Primeiros passos e novas descobertas" },
+        { route: "activity-history", icon: "◷", title: gameT("nav.activity-history"), desc: gameT("nav.activity-history.desc") },
+        { route: "trainer-guide", icon: "🎓", title: gameT("nav.trainer-guide"), desc: gameT("nav.trainer-guide.desc") },
         {
           route: "vip",
           icon: "✦",
           title: "VIP",
-          desc: "Benefícios, validade e custo",
+          desc: gameT("nav.vip.desc"),
         },
         {
           route: "settings",
           iconClass: "more-icon-settings",
           iconImage: "assets/img/configuracoes.webp",
-          title: "Configurações",
-          desc: "Conta e preferências",
+          title: gameT("nav.settings"),
+          desc: gameT("nav.settings.desc"),
         },
       ],
     },
   ];
 
   const groupDescriptions = {
-    Combate: "Desafios e confrontos para testar seu parceiro",
-    Atividades: "Rotinas, progressão e recompensas especiais",
-    Comunidade: "Conecte-se com jogadores e acompanhe o servidor",
-    Comércio: "Negocie recursos e equipamentos",
-    Digimon: "Gerencie sua coleção e evolução",
-    Conta: "Preferências, acesso e segurança",
+    Combate: gameT("more.group.combat.desc"),
+    Atividades: gameT("more.group.activities.desc"),
+    Comunidade: gameT("more.group.community.desc"),
+    Comércio: gameT("more.group.trade.desc"),
+    Digimon: gameT("more.group.digimon.desc"),
+    Conta: gameT("more.group.account.desc"),
   };
 
   const groupIds={Combate:"combat",Atividades:"activities",Comunidade:"community","Comércio":"trade",Digimon:"digimon",Conta:"account"};
   const renderItem = (item) => `
-        <button class="more-menu-item" onclick="navigateTo('${item.route}')" aria-label="${escapeAttr(gameT('common.open',{name:gameT('nav.'+item.route,{},item.title)}))}" data-i18n-aria="common.open" data-i18n-name-key="nav.${item.route}">
+        <button class="more-menu-item" onclick="navigateTo('${item.route}')" aria-label="${escapeAttr(gameT('common.open',{name:gameT('nav.'+item.route,{},gameContentField(item, "title"))}))}" data-i18n-aria="common.open" data-i18n-name-key="nav.${item.route}">
           <span class="more-menu-icon">
             ${item.iconImage ? `<img src="${item.iconImage}" alt="" class="more-menu-image ${item.iconClass || ""}" />` : `<span class="more-menu-emoji">${item.icon}</span>`}
           </span>
           <span class="more-menu-copy">
-            <span class="more-menu-title"><span data-i18n="nav.${item.route}">${escapeHtml(gameT("nav."+item.route,{},item.title))}</span>${item.badgeId ? ` <span id="${item.badgeId}" class="badge hidden align-middle"></span>` : ""}</span>
+            <span class="more-menu-title"><span data-i18n="nav.${item.route}">${escapeHtml(gameT("nav."+item.route,{},gameContentField(item, "title")))}</span>${item.badgeId ? ` <span id="${item.badgeId}" class="badge hidden align-middle"></span>` : ""}</span>
             <span class="more-menu-description" data-i18n="nav.${item.route}.desc">${escapeHtml(gameT("nav."+item.route+".desc",{},item.desc))}</span>
           </span>
           <span class="more-menu-arrow" aria-hidden="true">→</span>

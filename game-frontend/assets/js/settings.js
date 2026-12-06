@@ -8,29 +8,29 @@ function renderSettingsPage() {
         <div class="settings-menu-title-wrap">
           <div class="settings-menu-icon">⚙</div>
           <div>
-            <p class="settings-eyebrow" data-i18n="settings.eyebrow">Conta e preferências</p>
-            <h2 class="settings-menu-title" data-i18n="nav.settings">Configurações</h2>
+            <p class="settings-eyebrow" data-i18n="settings.eyebrow">${escapeHtml(gameT("nav.settings.desc"))}</p>
+            <h2 class="settings-menu-title" data-i18n="nav.settings">${escapeHtml(gameT("nav.settings"))}</h2>
           </div>
         </div>
-        <span class="settings-menu-caption" data-i18n="settings.caption">Minha conta</span>
+        <span class="settings-menu-caption" data-i18n="settings.caption">${escapeHtml(gameT("settings.caption"))}</span>
       </header>
 
       <section class="settings-menu-card">
         <div class="settings-menu-intro">
-          <p class="settings-eyebrow" data-i18n="settings.manage">Gerencie sua experiência</p>
-          <p class="settings-menu-description" data-i18n="settings.description">Escolha uma opção para atualizar seus dados, proteger sua conta ou configurar o jogo.</p>
+          <p class="settings-eyebrow" data-i18n="settings.manage">${escapeHtml(gameT("settings.manage"))}</p>
+          <p class="settings-menu-description" data-i18n="settings.description">${escapeHtml(gameT("settings.description"))}</p>
         </div>
-        <nav class="settings-menu-list" aria-label="Opções de configurações" data-i18n-aria="settings.options">
-          ${settingsMenuItem("username", "👤", "Alterar username", "Atualize o nome exibido no jogo", "Conta")}
-          ${settingsMenuItem("email", "✉", "Alterar e-mail", "Atualize o endereço associado à conta", "Conta")}
-          ${settingsMenuItem("password", "🔐", "Alterar senha", "Mantenha sua conta protegida", "Segurança")}
-          ${settingsMenuItem("sessions", "🚪", "Sessões e acesso", "Sair ou encerrar sessões em outros dispositivos", "Segurança")}
-          ${settingsMenuItem("language","🌐","Idioma do jogo","Português, inglês ou espanhol","Personalização")}
-          ${settingsMenuItem("shortcuts", "⌨", "Barra de atalhos", "Configure seus atalhos de jogo", "Personalização")}
+        <nav class="settings-menu-list" aria-label="${escapeAttr(gameT("settings.options"))}" data-i18n-aria="settings.options">
+          ${settingsMenuItem("username", "👤", gameT("rest.59a1635e2a03"), gameT("settings.username.desc"), gameT("more.group.account.title"))}
+          ${settingsMenuItem("email", "✉", gameT("settings.email.title"), gameT("settings.email.desc"), gameT("more.group.account.title"))}
+          ${settingsMenuItem("password", "🔐", gameT("settings.password.title"), gameT("settings.password.desc"), gameT("settings.security"))}
+          ${settingsMenuItem("sessions", "🚪", gameT("settings.sessions.title"), gameT("settings.sessions.desc"), gameT("settings.security"))}
+          ${settingsMenuItem("language","🌐",gameT("settings.language.title"),gameT("settings.language.desc"),gameT("settings.customization"))}
+          ${settingsMenuItem("shortcuts", "⌨", gameT("settings.shortcuts.title"), gameT("settings.shortcuts.desc"), gameT("settings.customization"))}
         </nav>
       </section>
 
-      <p class="settings-menu-footer" data-i18n="settings.footer">Suas alterações são aplicadas imediatamente e protegidas pela sua sessão atual.</p>
+      <p class="settings-menu-footer" data-i18n="settings.footer">${escapeHtml(gameT("settings.footer"))}</p>
     </div>
   `;
   applyGameTranslations(app);
@@ -48,37 +48,37 @@ function settingsMenuItem(type, icon, title, description, category, comingSoon =
         <span class="settings-menu-item-description" data-i18n="settings.${type}.desc">${escapeHtml(gameT("settings."+type+".desc",{},description))}</span>
       </span>
       <span class="settings-menu-item-arrow" aria-hidden="true">›</span>
-      ${comingSoon ? `<span class="settings-coming-soon">Em breve</span>` : ""}
+      ${comingSoon ? `<span class="settings-coming-soon">${escapeHtml(gameT("rest.0f6dfca7d303"))}</span>` : ""}
     </button>
   `;
 }
 
 function settingsOpenPanel(type) {
-  const currentEmail = parseJwtPayload(getToken())?.email || "Não disponível";
+  const currentEmail = parseJwtPayload(getToken())?.email || gameT("rest.92e0e0a6d8c2");
   const content = {
     username: {
       icon: "👤",
-      category: "Conta",
-      title: "Alterar username",
-      description: "Escolha um novo nome para sua conta."
+      category: gameT("more.group.account.title"),
+      title: gameT("rest.59a1635e2a03"),
+      description: gameT("rest.19056359faa6")
     },
     email: {
       icon: "✉",
-      category: "Conta",
-      title: "Alterar e-mail",
-      description: "Atualize o e-mail usado para acessar sua conta."
+      category: gameT("more.group.account.title"),
+      title: gameT("settings.email.title"),
+      description: gameT("rest.cd7346d9a42e")
     },
     password: {
       icon: "🔐",
-      category: "Segurança",
-      title: "Alterar senha",
-      description: "Use uma senha forte para manter sua conta protegida."
+      category: gameT("settings.security"),
+      title: gameT("settings.password.title"),
+      description: gameT("rest.67b1421c5ad4")
     },
     sessions: {
       icon: "🚪",
-      category: "Segurança",
-      title: "Sessões e acesso",
-      description: "Gerencie o acesso à sua conta neste e em outros dispositivos."
+      category: gameT("settings.security"),
+      title: gameT("settings.sessions.title"),
+      description: gameT("rest.f99bdbb717ba")
     }
   }[type];
   if (!content) return;
@@ -92,7 +92,7 @@ function settingsOpenPanel(type) {
   overlay.onclick = event => { if (event.target === overlay) settingsClosePanel(); };
   overlay.innerHTML = `
     <div class="settings-panel-modal card" role="document">
-      <button type="button" class="settings-panel-close" onclick="settingsClosePanel()" aria-label="Fechar">×</button>
+      <button type="button" class="settings-panel-close" onclick="settingsClosePanel()" aria-label="${escapeAttr(gameT("play.fechar"))}">${escapeHtml("×")}</button>
       <div class="settings-panel-heading">
         <span class="settings-panel-icon">${content.icon}</span>
         <div>
@@ -107,53 +107,53 @@ function settingsOpenPanel(type) {
 
       ${type === "username" ? `
         <div class="settings-current-value">
-          <span>Username atual</span>
-          <strong id="current-username-value">Carregando...</strong>
-          <small id="username-change-cost">Custo da próxima troca: carregando...</small>
-          <small id="username-change-bits">Bits disponíveis: carregando...</small>
+          <span>${escapeHtml(gameT("rest.f2b1fe0e0f1e"))}</span>
+          <strong id="current-username-value">${escapeHtml(gameT("rest.9e0a4030b889"))}</strong>
+          <small id="username-change-cost">${escapeHtml(gameT("rest.3157bf075587"))}</small>
+          <small id="username-change-bits">${escapeHtml(gameT("rest.ebc27eb718d7"))}</small>
         </div>
         <form id="change-username-form" onsubmit="settingsChangeUsername(event)" class="settings-panel-form">
-          <label class="label" for="new-username">Novo username</label>
-          <input id="new-username" type="text" class="input" placeholder="Seu novo username" autocomplete="nickname" minlength="3" maxlength="50" required />
-          <p class="settings-form-help">A troca custa Bits do seu Digimon ativo.</p>
-          <button type="submit" class="btn-primary w-full" id="change-username-btn">Alterar username</button>
+          <label class="label" for="new-username">${escapeHtml(gameT("rest.f54b5ebf39b3"))}</label>
+          <input id="new-username" type="text" class="input" placeholder="${escapeAttr(gameT("rest.8510831f6e41"))}" autocomplete="nickname" minlength="3" maxlength="50" required />
+          <p class="settings-form-help">${escapeHtml(gameT("rest.7718d236cc5b"))}</p>
+          <button type="submit" class="btn-primary w-full" id="change-username-btn">${escapeHtml(gameT("rest.59a1635e2a03"))}</button>
         </form>
       ` : ""}
 
       ${type === "email" ? `
         <div class="settings-current-value">
-          <span>E-mail atual</span>
+          <span>${escapeHtml(gameT("rest.a67637b0a2f0"))}</span>
           <strong id="current-email-value">${escapeHtml(currentEmail)}</strong>
         </div>
         <form id="change-email-form" onsubmit="settingsChangeEmail(event)" class="settings-panel-form">
-          <label class="label" for="new-email">Novo e-mail</label>
-          <input id="new-email" type="email" class="input" placeholder="seu-email@exemplo.com" autocomplete="email" required />
-          <label class="label" for="email-current-password">Senha atual</label>
+          <label class="label" for="new-email">${escapeHtml(gameT("rest.a21380bbb5d2"))}</label>
+          <input id="new-email" type="email" class="input" placeholder="${escapeAttr(gameT("rest.7ed5ec5afde3"))}" autocomplete="email" required />
+          <label class="label" for="email-current-password">${escapeHtml(gameT("rest.9fc16a99501e"))}</label>
           <input id="email-current-password" type="password" class="input" placeholder="••••••••" autocomplete="current-password" required />
-          <p class="settings-form-help">Por segurança, confirme sua senha atual.</p>
-          <button type="submit" class="btn-primary w-full" id="change-email-btn">Alterar e-mail</button>
+          <p class="settings-form-help">${escapeHtml(gameT("rest.85bba5911613"))}</p>
+          <button type="submit" class="btn-primary w-full" id="change-email-btn">${escapeHtml(gameT("settings.email.title"))}</button>
         </form>
       ` : ""}
 
       ${type === "password" ? `
         <form id="change-password-form" onsubmit="settingsChangePassword(event)" class="settings-panel-form">
-          <label class="label" for="current-password">Senha atual</label>
+          <label class="label" for="current-password">${escapeHtml(gameT("rest.9fc16a99501e"))}</label>
           <input id="current-password" type="password" class="input" placeholder="••••••••" autocomplete="current-password" required />
-          <label class="label" for="new-password">Nova senha</label>
+          <label class="label" for="new-password">${escapeHtml(gameT("rest.a0fe29bce7fd"))}</label>
           <input id="new-password" type="password" class="input" placeholder="••••••••" autocomplete="new-password" minlength="8" maxlength="60" required />
-          <p class="settings-form-help">A nova senha deve ter entre 8 e 60 caracteres.</p>
-          <label class="label" for="confirm-new-password">Confirmar nova senha</label>
+          <p class="settings-form-help">${escapeHtml(gameT("rest.da3cb17a6d07"))}</p>
+          <label class="label" for="confirm-new-password">${escapeHtml(gameT("rest.e349588ebd67"))}</label>
           <input id="confirm-new-password" type="password" class="input" placeholder="••••••••" autocomplete="new-password" minlength="8" maxlength="60" required />
-          <button type="submit" class="btn-primary w-full" id="change-password-btn">Alterar senha</button>
+          <button type="submit" class="btn-primary w-full" id="change-password-btn">${escapeHtml(gameT("settings.password.title"))}</button>
         </form>
       ` : ""}
 
       ${type === "sessions" ? `
         <div class="settings-session-actions">
-          <button type="button" class="btn-secondary w-full" onclick="authLogout()">Sair da conta</button>
-          <button type="button" class="btn-secondary w-full" id="logout-all-btn" onclick="settingsLogoutAll()">Encerrar sessões em todos os dispositivos</button>
+          <button type="button" class="btn-secondary w-full" onclick="authLogout()">${escapeHtml(gameT("play.sair.da.conta"))}</button>
+          <button type="button" class="btn-secondary w-full" id="logout-all-btn" onclick="settingsLogoutAll()">${escapeHtml(gameT("rest.f6db08260e88"))}</button>
         </div>
-        <p class="settings-form-help">A segunda opção desconecta sua conta de todos os dispositivos autenticados, mantendo apenas esta sessão até a conclusão.</p>
+        <p class="settings-form-help">${escapeHtml(gameT("rest.54bcf22f40f8"))}</p>
       ` : ""}
     </div>
   `;
@@ -195,7 +195,7 @@ function settingsRenderShortcutsModal() {
           <span class="settings-shortcut-option-label">${escapeHtml(item.label)}</span>
           <span class="settings-shortcut-option-check">${isSelected ? "✓" : ""}</span>
         </button>
-        ${isSelected ? `<span class="settings-shortcut-order"><button type="button" onclick="settingsMoveShortcut('${escapeAttr(item.route)}', -1)" aria-label="Mover ${escapeAttr(item.label)} para cima" ${selectedIndex <= 0 ? "disabled" : ""}>↑</button><button type="button" onclick="settingsMoveShortcut('${escapeAttr(item.route)}', 1)" aria-label="Mover ${escapeAttr(item.label)} para baixo" ${selectedIndex >= settingsShortcutDraft.length - 1 ? "disabled" : ""}>↓</button></span>` : ""}
+        ${isSelected ? `<span class="settings-shortcut-order"><button type="button" onclick="settingsMoveShortcut('${escapeAttr(item.route)}', -1)" aria-label="${escapeAttr(gameT("rest.ddd93803c30a", {v1:(item.label)}))}" ${selectedIndex <= 0 ? "disabled" : ""}>↑</button><button type="button" onclick="settingsMoveShortcut('${escapeAttr(item.route)}', 1)" aria-label="${escapeAttr(gameT("rest.81cdcafd3895", {v4:(item.label)}))}" ${selectedIndex >= settingsShortcutDraft.length - 1 ? "disabled" : ""}>↓</button></span>` : ""}
       </div>
     `;
   };
@@ -219,17 +219,17 @@ function settingsRenderShortcutsModal() {
   overlay.onclick = event => { if (event.target === overlay) overlay.remove(); };
   overlay.innerHTML = `
     <div class="settings-panel-modal settings-shortcuts-modal card">
-      <button type="button" class="settings-panel-close" onclick="document.getElementById('settings-shortcuts-modal')?.remove()" aria-label="Fechar">×</button>
+      <button type="button" class="settings-panel-close" onclick="document.getElementById('settings-shortcuts-modal')?.remove()" aria-label="${escapeAttr(gameT("play.fechar"))}">${escapeHtml("×")}</button>
       <div class="settings-panel-heading">
         <span class="settings-panel-icon">⌨</span>
         <div>
-          <p class="settings-eyebrow">Personalização</p>
-          <h3 class="settings-panel-title">Barra de atalhos</h3>
-          <p class="settings-panel-description">Escolha e ordene os atalhos que deseja acessar rapidamente.</p>
+          <p class="settings-eyebrow">${escapeHtml(gameT("settings.customization"))}</p>
+          <h3 class="settings-panel-title">${escapeHtml(gameT("settings.shortcuts.title"))}</h3>
+          <p class="settings-panel-description">${escapeHtml(gameT("rest.a5e365d61cac"))}</p>
         </div>
       </div>
-      <div class="settings-shortcuts-limit"><span>Mobile</span><strong>Até 4 atalhos + Mais</strong><span>Desktop</span><strong>Até 8 atalhos + Mais</strong></div>
-      <button type="button" class="btn-primary w-full mt-4" id="settings-shortcuts-save" onclick="settingsSaveShortcuts()" ${settingsShortcutDirty ? "" : "disabled"} aria-disabled="${!settingsShortcutDirty}">Salvar atalhos</button>
+      <div class="settings-shortcuts-limit"><span>${escapeHtml(gameT("rest.b1d702459399"))}</span><strong>${escapeHtml(gameT("rest.b69c70c87296"))}</strong><span>${escapeHtml(gameT("rest.532c67fe1b5a"))}</span><strong>${escapeHtml(gameT("rest.24f6f69b6ec6"))}</strong></div>
+      <button type="button" class="btn-primary w-full mt-4" id="settings-shortcuts-save" onclick="settingsSaveShortcuts()" ${settingsShortcutDirty ? "" : "disabled"} aria-disabled="${!settingsShortcutDirty}">${escapeHtml(gameT("rest.674f28ae25f6"))}</button>
       <div id="settings-shortcuts-feedback" class="hidden settings-feedback"></div>
       <div class="settings-shortcuts-list">${rows}</div>
     </div>
@@ -246,7 +246,7 @@ function settingsToggleShortcut(route) {
   } else if (settingsShortcutDraft.length < 8) {
     settingsShortcutDraft.push(route);
   } else {
-    showToast("Você pode escolher até 8 atalhos no desktop.", "info");
+    showToast(gameT("rest.e9af8917322e"), "info");
     return;
   }
   settingsShortcutDirty = true;
@@ -273,16 +273,16 @@ async function settingsSaveShortcuts() {
   const routesToSave = [...settingsShortcutDraft];
   button.disabled = true;
   button.setAttribute("aria-busy", "true");
-  button.textContent = "Salvando...";
+  button.textContent = gameT("play.saving");
   feedback.className = "hidden settings-feedback";
 
   try {
     await savePlayerShortcutPreference(routesToSave);
     settingsShortcutDirty = false;
     document.getElementById("settings-shortcuts-modal")?.remove();
-    showToast("Atalhos salvos com sucesso.");
+    showToast(gameT("rest.5777647ed729"));
   } catch (err) {
-    feedback.textContent = err.message || "Não foi possível salvar os atalhos.";
+    feedback.textContent = err.message || gameT("rest.2b108f17176a");
     feedback.className = "settings-feedback settings-feedback-error";
   } finally {
     settingsShortcutSaveInProgress = false;
@@ -290,7 +290,7 @@ async function settingsSaveShortcuts() {
     if (currentButton) {
       currentButton.disabled = false;
       currentButton.removeAttribute("aria-busy");
-      currentButton.textContent = "Salvar atalhos";
+      currentButton.textContent = gameT("rest.674f28ae25f6");
     }
   }
 }
@@ -299,11 +299,11 @@ async function settingsLoadUsernameChangeInfo() {
   try {
     const info = await apiGet("/players/me/change-username");
     document.getElementById("current-username-value").textContent = info.username;
-    document.getElementById("username-change-cost").textContent = `Custo da próxima troca: ${info.cost.toLocaleString("pt-BR")} Bits`;
-    document.getElementById("username-change-bits").textContent = `Bits disponíveis: ${info.availableBits.toLocaleString("pt-BR")}`;
+    document.getElementById("username-change-cost").textContent = gameT("rest.d1118bb57acd", {v0:(info.cost.toLocaleString(getGameLocale()))});
+    document.getElementById("username-change-bits").textContent = gameT("rest.d40b74101ddf", {v0:(info.availableBits.toLocaleString(getGameLocale()))});
   } catch (err) {
-    document.getElementById("current-username-value").textContent = "Não disponível";
-    document.getElementById("username-change-cost").textContent = err.message || "Não foi possível carregar o custo.";
+    document.getElementById("current-username-value").textContent = gameT("rest.92e0e0a6d8c2");
+    document.getElementById("username-change-cost").textContent = err.message || gameT("rest.ed617a4bbc9c");
   }
 }
 
@@ -316,25 +316,25 @@ async function settingsChangeUsername(event) {
   errorDiv.classList.add("hidden");
   successDiv.classList.add("hidden");
   if (newUsername.length < 3 || newUsername.length > 50) {
-    errorDiv.textContent = "O username deve ter entre 3 e 50 caracteres.";
+    errorDiv.textContent = gameT("rest.d658dee86cb5");
     errorDiv.classList.remove("hidden");
     return;
   }
   btn.disabled = true;
-  btn.textContent = "Alterando...";
+  btn.textContent = gameT("rest.020c88ba99e2");
   try {
     const result = await apiPost("/players/me/change-username", { newUsername });
     if (result?.token) setToken(result.token);
     document.getElementById("change-username-form").reset();
-    successDiv.textContent = `Username alterado com sucesso. Foram cobrados ${result.cost.toLocaleString("pt-BR")} Bits.`;
+    successDiv.textContent = gameT("rest.1d87d1fbf611", {v0:(result.cost.toLocaleString(getGameLocale()))});
     successDiv.classList.remove("hidden");
     await settingsLoadUsernameChangeInfo();
   } catch (err) {
-    errorDiv.textContent = err.message || "Erro ao alterar username.";
+    errorDiv.textContent = err.message || gameT("rest.77c646d2cd60");
     errorDiv.classList.remove("hidden");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Alterar username";
+    btn.textContent = gameT("rest.59a1635e2a03");
   }
 }
 
@@ -351,13 +351,13 @@ async function settingsChangeEmail(event) {
   successDiv.classList.add("hidden");
 
   if (!newEmail) {
-    errorDiv.textContent = "Informe o novo e-mail.";
+    errorDiv.textContent = gameT("rest.f99dac4118b5");
     errorDiv.classList.remove("hidden");
     return;
   }
 
   btn.disabled = true;
-  btn.textContent = "Alterando...";
+  btn.textContent = gameT("rest.020c88ba99e2");
 
   try {
     const result = await apiPost("/players/me/change-email", {
@@ -376,14 +376,14 @@ async function settingsChangeEmail(event) {
     }
 
     document.getElementById("change-email-form").reset();
-    successDiv.textContent = "E-mail alterado com sucesso.";
+    successDiv.textContent = gameT("rest.c5c1a90d9edf");
     successDiv.classList.remove("hidden");
   } catch (err) {
-    errorDiv.textContent = err.message || "Erro ao alterar e-mail.";
+    errorDiv.textContent = err.message || gameT("rest.a0961cc5cf6f");
     errorDiv.classList.remove("hidden");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Alterar e-mail";
+    btn.textContent = gameT("settings.email.title");
   }
 }
 
@@ -408,7 +408,7 @@ async function settingsChangePassword(event) {
 
   if (newPassword !== confirmPassword) {
     errorDiv.textContent =
-      "A nova senha e a confirmação não coincidem.";
+      gameT("rest.57e79112c388");
 
     errorDiv.classList.remove("hidden");
     return;
@@ -416,14 +416,14 @@ async function settingsChangePassword(event) {
 
   if (newPassword.length < 8 || newPassword.length > 60) {
     errorDiv.textContent =
-      "A nova senha deve ter entre 8 e 60 caracteres.";
+      gameT("rest.da3cb17a6d07");
 
     errorDiv.classList.remove("hidden");
     return;
   }
 
   btn.disabled = true;
-  btn.textContent = "Alterando...";
+  btn.textContent = gameT("rest.020c88ba99e2");
 
   try {
     const result = await apiPost(
@@ -443,17 +443,17 @@ async function settingsChangePassword(event) {
       .reset();
 
     successDiv.textContent =
-      "Senha alterada com sucesso.";
+      gameT("rest.442c9e2ba949");
 
     successDiv.classList.remove("hidden");
   } catch (err) {
     errorDiv.textContent =
-      err.message || "Erro ao alterar senha.";
+      err.message || gameT("rest.b946ba4d2d4a");
 
     errorDiv.classList.remove("hidden");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Alterar senha";
+    btn.textContent = gameT("settings.password.title");
   }
 }
 
@@ -467,7 +467,7 @@ async function settingsLogoutAll() {
   errorDiv.classList.add("hidden");
 
   btn.disabled = true;
-  btn.textContent = "Encerrando sessões...";
+  btn.textContent = gameT("rest.5bb44e822485");
 
   try {
     await apiPost("/players/me/logout-all");
@@ -476,12 +476,12 @@ async function settingsLogoutAll() {
     navigateTo("login");
   } catch (err) {
     errorDiv.textContent =
-      err.message || "Erro ao encerrar sessões.";
+      err.message || gameT("rest.a3a7959425ca");
 
     errorDiv.classList.remove("hidden");
 
     btn.disabled = false;
     btn.textContent =
-      "Encerrar sessões em todos os dispositivos";
+      gameT("rest.f6db08260e88");
   }
 }

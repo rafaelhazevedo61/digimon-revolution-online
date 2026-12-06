@@ -67,13 +67,13 @@ function renderClanList() {
   const el = setHtml("clan-content", `
     <header class="clan-page-header">
       <div class="clan-page-header-copy">
-        <p class="clan-eyebrow">Comunidade · Conexões</p>
-        <h1 class="clan-page-title">Clãs</h1>
-        <p class="clan-page-subtitle">Encontre uma equipe para evoluir, competir e conquistar o mundo digital.</p>
+        <p class="clan-eyebrow">${escapeHtml(gameT("rest.f12172752547"))}</p>
+        <h1 class="clan-page-title">${escapeHtml(gameT("shortcut.clans"))}</h1>
+        <p class="clan-page-subtitle">${escapeHtml(gameT("rest.14621ca89567"))}</p>
       </div>
       <button class="btn-primary clan-header-action" onclick="renderClanCreate()">
         <span class="clan-header-action-icon" aria-hidden="true">+</span>
-        <span><strong>Criar Clã</strong><small>Comece sua própria jornada</small></span>
+        <span><strong>${escapeHtml(gameT("rest.1bd9db862bf4"))}</strong><small>${escapeHtml(gameT("rest.57717e825990"))}</small></span>
       </button>
     </header>
 
@@ -82,25 +82,25 @@ function renderClanList() {
         <section class="clan-surface clan-discovery-panel">
           <div class="clan-section-heading">
             <div>
-              <p class="clan-eyebrow clan-eyebrow-cyan">Explorar</p>
-              <h2 class="clan-section-title">Encontre seu próximo grupo</h2>
+              <p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("rest.af5aec0ee2e7"))}</p>
+              <h2 class="clan-section-title">${escapeHtml(gameT("rest.08cd8730c9c2"))}</h2>
             </div>
             <span class="clan-section-mark" aria-hidden="true">⌕</span>
           </div>
           <form class="clan-search-row" onsubmit="event.preventDefault(); clanSearch()">
-            <label class="sr-only" for="clan-search">Buscar clã</label>
-            <span class="clan-search-input-wrap"><span class="clan-search-icon" aria-hidden="true">⌕</span><input type="search" id="clan-search" class="input" placeholder="Buscar por nome ou tag..." value="${escapeHtml(clanListQuery)}" autocomplete="off"></span>
-            <button type="submit" class="btn-secondary">Buscar</button>
+            <label class="sr-only" for="clan-search">${escapeHtml(gameT("rest.e6d2defe7ea4"))}</label>
+            <span class="clan-search-input-wrap"><span class="clan-search-icon" aria-hidden="true">⌕</span><input type="search" id="clan-search" class="input" placeholder="${escapeAttr(gameT("rest.744cbdccc848"))}" value="${escapeHtml(clanListQuery)}" autocomplete="off"></span>
+            <button type="submit" class="btn-secondary">${escapeHtml(gameT("play.buscar"))}</button>
           </form>
         </section>
 
         <section class="clan-list-surface">
           <div class="clan-section-heading clan-list-heading">
             <div>
-              <p class="clan-eyebrow">Diretório aberto</p>
-              <h2 class="clan-section-title">Clãs disponíveis</h2>
+              <p class="clan-eyebrow">${escapeHtml(gameT("rest.204d6b6eb017"))}</p>
+              <h2 class="clan-section-title">${escapeHtml(gameT("rest.8fb71e1ad89e"))}</h2>
             </div>
-            <span class="clan-section-caption">Toque em um card para ver detalhes</span>
+            <span class="clan-section-caption">${escapeHtml(gameT("rest.75fc53a2726f"))}</span>
           </div>
           <div id="clan-list" class="clan-list-grid">
             <div class="card animate-pulse"><div class="h-32"></div></div>
@@ -111,16 +111,16 @@ function renderClanList() {
       <aside class="clan-list-aside">
         <section class="clan-aside-card clan-ranking-promo">
           <div class="clan-aside-icon" aria-hidden="true">✦</div>
-          <p class="clan-eyebrow clan-eyebrow-amber">Competição</p>
-          <h2 class="clan-aside-title">Ranking de Clãs</h2>
-          <p class="clan-aside-copy">Compare o poder total das equipes e descubra quem lidera a temporada.</p>
-          <button class="btn-primary w-full" onclick="navigateTo('ranking', {tab: 'clans'})">Ver classificação</button>
+          <p class="clan-eyebrow clan-eyebrow-amber">${escapeHtml(gameT("rest.7518fb5ff072"))}</p>
+          <h2 class="clan-aside-title">${escapeHtml(gameT("rest.d4d3b422462b"))}</h2>
+          <p class="clan-aside-copy">${escapeHtml(gameT("rest.8809b7c48056"))}</p>
+          <button class="btn-primary w-full" onclick="navigateTo('ranking', {tab: 'clans'})">${escapeHtml(gameT("rest.1c1b52346b38"))}</button>
         </section>
         <section class="clan-aside-card clan-aside-note">
-          <span class="clan-aside-note-mark" aria-hidden="true">i</span>
+          <span class="clan-aside-note-mark" aria-hidden="true">${escapeHtml("i")}</span>
           <div>
-            <p class="font-bold text-sm">Uma boa equipe faz diferença</p>
-            <p class="text-xs text-slate-400 mt-1">Participe de missões, incursões e melhorias para fortalecer seu clã.</p>
+            <p class="font-bold text-sm">${escapeHtml(gameT("rest.e996d29c45ce"))}</p>
+            <p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("rest.f432648f9731"))}</p>
           </div>
         </section>
       </aside>
@@ -156,7 +156,7 @@ function clanRenderList() {
   if (!list) return;
 
   if (clanListEntries.length === 0) {
-    list.innerHTML = `<p class="text-slate-400 text-sm text-center py-8">Nenhum clã encontrado.</p>`;
+    list.innerHTML = `<p class="text-slate-400 text-sm text-center py-8">${escapeHtml(gameT("rest.76b9d536fa0d"))}</p>`;
     return;
   }
 
@@ -165,24 +165,24 @@ function clanRenderList() {
       <div class="clan-card-emblem" aria-hidden="true">${c.emblem ? escapeHtml(c.emblem) : "✦"}</div>
       <div class="clan-card-body">
         <div class="clan-card-title-row">
-          <p class="clan-card-title">${escapeHtml(c.name)}</p>
+          <p class="clan-card-title">${escapeHtml(gameContentField(c, "name"))}</p>
           <span class="clan-card-tag">[${escapeHtml(c.tag)}]</span>
         </div>
-        <p class="clan-card-description">${escapeHtml(c.description || "Sem descrição")}</p>
+        <p class="clan-card-description">${escapeHtml(gameContentField(c, "description") || gameT("rest.583d8a24557b"))}</p>
         <div class="clan-card-meta">
-          <span>${c.memberCount}/${c.maxMembers} membros</span>
-          <span>Nível ${c.level}</span>
+          <span>${escapeHtml(gameT("rest.14365f6026ab", {v6:(c.memberCount),v7:(c.maxMembers)}))}</span>
+          <span>${escapeHtml(gameT("rest.b4ff3cd95309", {v8:(c.level)}))}</span>
         </div>
       </div>
       <div class="clan-card-actions">
-        <button class="clan-icon-button" aria-label="Ver prévia de ${escapeAttr(c.name)}" title="Ver prévia" onclick="event.stopPropagation(); clanShowPreview('${c.id}')">◉</button>
-        <button class="btn-primary clan-card-join" onclick="event.stopPropagation(); clanJoin('${c.id}')">Entrar</button>
+        <button class="clan-icon-button" aria-label="${escapeAttr(gameT("rest.161e5ca4a4d9", {v9:(gameContentField(c, "name"))}))}" title="${escapeAttr(gameT("rest.b656f8a75db2"))}" onclick="event.stopPropagation(); clanShowPreview('${c.id}')">◉</button>
+        <button class="btn-primary clan-card-join" onclick="event.stopPropagation(); clanJoin('${c.id}')">${escapeHtml(gameT("auth.signIn"))}</button>
       </div>
     </article>
   `).join("");
 
   if (clanListHasMore) {
-    html += `<button class="btn-secondary clan-list-load-more" id="clan-load-more" onclick="clanLoadMore()">Carregar mais</button>`;
+    html += `<button class="btn-secondary clan-list-load-more" id="clan-load-more" onclick="clanLoadMore()">${escapeHtml(gameT("rest.eb48bbd37055"))}</button>`;
   }
 
   list.innerHTML = html;
@@ -237,8 +237,8 @@ async function clanShowPreview(id) {
     overlay.innerHTML = `
       <div class="clan-preview-modal w-full max-w-md rounded-t-2xl p-4 pb-8" style="background:#0f172a;max-height:85vh;overflow-y:auto">
         <div class="flex justify-between items-center mb-3">
-          <h3 class="font-bold text-lg">Pré-visualização do Clã</h3>
-          <button type="button" class="text-slate-400 text-xl" data-clan-preview-close aria-label="Fechar pré-visualização">&times;</button>
+          <h3 class="font-bold text-lg">${escapeHtml(gameT("rest.83b0f10d49c9"))}</h3>
+          <button type="button" class="text-slate-400 text-xl" data-clan-preview-close aria-label="${escapeAttr(gameT("rest.4826e71db2aa"))}">${escapeHtml("×")}</button>
         </div>
         <div id="clan-preview-body"></div>
       </div>
@@ -302,15 +302,15 @@ function renderClanDetailHtml(clan, opts = {}) {
     : 100;
 
   const backButton = !clan.isMember && !preview
-    ? `<div class="mb-4"><button class="text-sm text-slate-400" onclick="renderClansPage()">← Voltar</button></div>`
+    ? `<div class="mb-4"><button class="text-sm text-slate-400" onclick="renderClansPage()">${escapeHtml(gameT("rest.d9001543d9bc"))}</button></div>`
     : "";
 
   const managementButtons = !preview && clan.isMember
     ? `
       <div class="clan-management-actions">
-        <p class="clan-rail-label">Gestão do clã</p>
-        ${!isLeader ? `<button class="btn-secondary w-full" onclick="clanLeave('${clan.id}')">Sair do Clã</button>` : ""}
-        ${isLeader ? `<button class="btn-red w-full" onclick="clanDissolve('${clan.id}')">Dissolver Clã</button>` : ""}
+        <p class="clan-rail-label">${escapeHtml(gameT("rest.ab784d9f50b6"))}</p>
+        ${!isLeader ? `<button class="btn-secondary w-full" onclick="clanLeave('${clan.id}')">${escapeHtml(gameT("rest.f779b4ac762f"))}</button>` : ""}
+        ${isLeader ? `<button class="btn-red w-full" onclick="clanDissolve('${clan.id}')">${escapeHtml(gameT("rest.0d5d4f7a3f64"))}</button>` : ""}
       </div>
     `
     : "";
@@ -324,37 +324,37 @@ function renderClanDetailHtml(clan, opts = {}) {
       <div class="clan-detail-identity">
         <div class="clan-detail-emblem" aria-hidden="true">${clan.emblem ? escapeHtml(clan.emblem) : "✦"}</div>
         <div class="clan-detail-identity-copy">
-          <p class="clan-eyebrow ${clan.isMember ? "clan-eyebrow-cyan" : ""}">${clan.isMember ? "Seu clã" : "Perfil público"}</p>
+          <p class="clan-eyebrow ${clan.isMember ? "clan-eyebrow-cyan" : ""}">${clan.isMember ? gameT("rest.4e5fdae8303c") : gameT("rest.85d8211554ae")}</p>
           <div class="clan-detail-title-row">
-            <h1 class="clan-detail-title">${escapeHtml(clan.name)}</h1>
+            <h1 class="clan-detail-title">${escapeHtml(gameContentField(clan, "name"))}</h1>
             <span class="clan-detail-tag">[${escapeHtml(clan.tag)}]</span>
           </div>
-          <p class="clan-detail-description">${escapeHtml(clan.description || "Sem descrição")}</p>
+          <p class="clan-detail-description">${escapeHtml(gameContentField(clan, "description") || gameT("rest.583d8a24557b"))}</p>
         </div>
-        ${canManage ? `<button class="clan-edit-action" onclick="clanEdit('${clan.id}')"><span aria-hidden="true">✎</span> Editar</button>` : ""}
+        ${canManage ? `<button class="clan-edit-action" onclick="clanEdit('${clan.id}')"><span aria-hidden="true">✎</span> ${escapeHtml(gameT("rest.2b5f23437f58"))}</button>` : ""}
       </div>
 
       <div class="clan-stat-grid">
-        <div class="clan-stat-card clan-stat-cyan"><span>Nível</span><strong>${clan.level}</strong><small>progressão atual</small></div>
-        <div class="clan-stat-card"><span>Membros</span><strong>${clan.memberCount}/${clan.maxMembers}</strong><small>participantes</small></div>
-        <div class="clan-stat-card clan-stat-green"><span>Vagas base</span><strong>${clan.baseMaxMembers}</strong><small>capacidade inicial</small></div>
-        <div class="clan-stat-card clan-stat-amber"><span>Vagas extras</span><strong>+${clan.memberCapacityUpgradeLevel}</strong><small>melhorias ativas</small></div>
-        <div class="clan-stat-card clan-stat-purple"><span>Marcas de Honra</span><strong>${Number(clan.honorMarks || 0).toLocaleString("pt-BR")}</strong><small>saldo disponível</small></div>
+        <div class="clan-stat-card clan-stat-cyan"><span>${escapeHtml(gameT("play.nivel"))}</span><strong>${clan.level}</strong><small>${escapeHtml(gameT("rest.b75b3bb9ade8"))}</small></div>
+        <div class="clan-stat-card"><span>${escapeHtml(gameT("rest.152ec8eea8ac"))}</span><strong>${clan.memberCount}/${clan.maxMembers}</strong><small>${escapeHtml(gameT("rest.7ac9a8151ff1"))}</small></div>
+        <div class="clan-stat-card clan-stat-green"><span>${escapeHtml(gameT("rest.0652b50822d9"))}</span><strong>${clan.baseMaxMembers}</strong><small>${escapeHtml(gameT("rest.8660ccc5c4a8"))}</small></div>
+        <div class="clan-stat-card clan-stat-amber"><span>${escapeHtml(gameT("rest.233d942ea249"))}</span><strong>+${clan.memberCapacityUpgradeLevel}</strong><small>${escapeHtml(gameT("rest.24e36a9157c4"))}</small></div>
+        <div class="clan-stat-card clan-stat-purple"><span>${escapeHtml(gameT("rest.253db003746a"))}</span><strong>${Number(clan.honorMarks || 0).toLocaleString(getGameLocale())}</strong><small>${escapeHtml(gameT("rest.6a8312bb6d1e"))}</small></div>
       </div>
 
       <div class="clan-xp-block">
-        <div class="clan-xp-heading"><span>Experiência do Clã</span><strong>${xpPercent}%</strong></div>
-        <div class="clan-xp-track" role="progressbar" aria-valuenow="${xpPercent}" aria-valuemin="0" aria-valuemax="100" aria-label="${xpPercent}% de experiência do clã"><span style="width:${xpPercent}%"></span></div>
-        <div class="clan-xp-meta"><span>${Number(clan.experience || 0).toLocaleString("pt-BR")} XP acumulada</span><span>${clan.xpToNextLevel > 0 ? Number(clan.xpToNextLevel).toLocaleString("pt-BR") + " para o próximo nível" : "Nível máximo alcançado"}</span></div>
+        <div class="clan-xp-heading"><span>${escapeHtml(gameT("rest.46c2ff225a82"))}</span><strong>${xpPercent}%</strong></div>
+        <div class="clan-xp-track" role="progressbar" aria-valuenow="${xpPercent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeAttr(gameT("rest.b5be49c736d0", {v27:(xpPercent)}))}"><span style="width:${xpPercent}%"></span></div>
+        <div class="clan-xp-meta"><span>${escapeHtml(gameT("rest.461c6977eab1", {v29:(Number(clan.experience || 0).toLocaleString(getGameLocale()))}))}</span><span>${clan.xpToNextLevel > 0 ? Number(clan.xpToNextLevel).toLocaleString(getGameLocale()) + gameT("rest.b8fa1b5c0ab2") : gameT("rest.2f65656aa6ea")}</span></div>
       </div>
     </section>
 
-    <nav class="clan-tabs ${showMemberTabs ? "clan-tabs--full" : "clan-tabs--compact"}" aria-label="Seções do clã">
-      <button id="${preview ? "clan-preview-" : ""}clan-tab-members" class="clan-tab-btn font-bold bg-cyan-600 text-white is-active" onclick="clanShowTab('members', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">◉</span> Membros</button>
-      <button id="${preview ? "clan-preview-" : ""}clan-tab-upgrades" class="clan-tab-btn font-bold bg-slate-800 text-slate-300" onclick="clanShowTab('upgrades', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">◇</span> Melhorias</button>
-      ${showMemberTabs ? `<button id="${preview ? "clan-preview-" : ""}clan-tab-storage" class="clan-tab-btn font-bold bg-slate-800 text-slate-300" onclick="clanShowTab('storage', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">▣</span> Armazém</button>` : ""}
-      ${showMemberTabs ? `<button id="${preview ? "clan-preview-" : ""}clan-tab-missions" class="clan-tab-btn font-bold bg-slate-800 text-slate-300" onclick="clanShowTab('missions', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">✦</span> Missões</button>` : ""}
-      ${showMemberTabs ? `<button id="${preview ? "clan-preview-" : ""}clan-tab-raid" class="clan-tab-btn font-bold bg-slate-800 text-slate-300" onclick="clanShowTab('raid', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">ϟ</span> Incursão</button>` : ""}
+    <nav class="clan-tabs ${showMemberTabs ? "clan-tabs--full" : "clan-tabs--compact"}" aria-label="${escapeAttr(gameT("rest.ed16bb42f931"))}">
+      <button id="${preview ? "clan-preview-" : ""}clan-tab-members" class="clan-tab-btn font-bold bg-cyan-600 text-white is-active" onclick="clanShowTab('members', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">◉</span> ${escapeHtml(gameT("rest.152ec8eea8ac"))}</button>
+      <button id="${preview ? "clan-preview-" : ""}clan-tab-upgrades" class="clan-tab-btn font-bold bg-slate-800 text-slate-300" onclick="clanShowTab('upgrades', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">◇</span> ${escapeHtml(gameT("rest.944ffb06f131"))}</button>
+      ${showMemberTabs ? `<button id="${preview ? "clan-preview-" : ""}clan-tab-storage" class="clan-tab-btn font-bold bg-slate-800 text-slate-300" onclick="clanShowTab('storage', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">▣</span> ${escapeHtml(gameT("play.armazem"))}</button>` : ""}
+      ${showMemberTabs ? `<button id="${preview ? "clan-preview-" : ""}clan-tab-missions" class="clan-tab-btn font-bold bg-slate-800 text-slate-300" onclick="clanShowTab('missions', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">✦</span> ${escapeHtml(gameT("play.missoes"))}</button>` : ""}
+      ${showMemberTabs ? `<button id="${preview ? "clan-preview-" : ""}clan-tab-raid" class="clan-tab-btn font-bold bg-slate-800 text-slate-300" onclick="clanShowTab('raid', '${preview ? "clan-preview-" : ""}')"><span aria-hidden="true">ϟ</span> ${escapeHtml(gameT("rest.294792e70e5c"))}</button>` : ""}
     </nav>
 
     <div class="clan-detail-layout ${preview ? "clan-detail-layout--preview" : ""}">
@@ -363,10 +363,10 @@ function renderClanDetailHtml(clan, opts = {}) {
         <aside class="clan-detail-rail">
           ${managementButtons}
           <div class="clan-rail-card">
-            <p class="clan-eyebrow clan-eyebrow-amber">Competição</p>
-            <h2 class="clan-rail-title">Ranking de Clãs</h2>
-            <p class="text-xs text-slate-400 mt-1">Veja o poder das equipes mais fortes.</p>
-            <button class="btn-secondary w-full mt-3" onclick="navigateTo('ranking', {tab: 'clans'})">Ver classificação</button>
+            <p class="clan-eyebrow clan-eyebrow-amber">${escapeHtml(gameT("rest.7518fb5ff072"))}</p>
+            <h2 class="clan-rail-title">${escapeHtml(gameT("rest.d4d3b422462b"))}</h2>
+            <p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("rest.703ab2c90623"))}</p>
+            <button class="btn-secondary w-full mt-3" onclick="navigateTo('ranking', {tab: 'clans'})">${escapeHtml(gameT("rest.1c1b52346b38"))}</button>
           </div>
         </aside>
       ` : ""}
@@ -386,23 +386,23 @@ function clanRenderMembersTab(idPrefix = "") {
   const currentPlayerId = getPlayerId() || "";
 
   const membersHtml = clan.members.map(m => {
-    const roleLabel = { LEADER: "Líder", OFFICER: "Oficial", MEMBER: "Membro" }[m.role] || m.role;
+    const roleLabel = { LEADER: gameT("rest.75af883de5f8"), OFFICER: gameT("rest.45ce87990a42"), MEMBER: gameT("rest.e05fad492f2f") }[m.role] || m.role;
     const roleKey = String(m.role || "MEMBER").toLowerCase();
     const isSelf = m.id === currentPlayerId;
     const avatar = String(m.username || "?").trim().slice(0, 1).toUpperCase();
     let actions = "";
     if (canManage && !isSelf && m.role !== "LEADER") {
       if (isLeader && m.role === "MEMBER") {
-        actions += `<button class="clan-action-link clan-action-cyan" data-clan-action="promote" data-clan-id="${escapeAttr(clan.id)}" data-clan-username="${escapeAttr(m.username)}">Promover</button>`;
+        actions += `<button class="clan-action-link clan-action-cyan" data-clan-action="promote" data-clan-id="${escapeAttr(clan.id)}" data-clan-username="${escapeAttr(m.username)}">${escapeHtml(gameT("rest.f13f2d9fdcf2"))}</button>`;
       }
       if (isLeader && m.role === "OFFICER") {
-        actions += `<button class="clan-action-link clan-action-amber" data-clan-action="demote" data-clan-id="${escapeAttr(clan.id)}" data-clan-username="${escapeAttr(m.username)}">Rebaixar</button>`;
+        actions += `<button class="clan-action-link clan-action-amber" data-clan-action="demote" data-clan-id="${escapeAttr(clan.id)}" data-clan-username="${escapeAttr(m.username)}">${escapeHtml(gameT("rest.48a441792913"))}</button>`;
       }
       if ((isLeader && m.role !== "LEADER") || (isOfficer && m.role === "MEMBER")) {
-        actions += `<button class="clan-action-link clan-action-red" data-clan-action="kick" data-clan-id="${escapeAttr(clan.id)}" data-clan-username="${escapeAttr(m.username)}">Expulsar</button>`;
+        actions += `<button class="clan-action-link clan-action-red" data-clan-action="kick" data-clan-id="${escapeAttr(clan.id)}" data-clan-username="${escapeAttr(m.username)}">${escapeHtml(gameT("rest.c58db7051c58"))}</button>`;
       }
       if (isLeader) {
-        actions += `<button class="clan-action-link clan-action-amber" data-clan-action="transfer" data-clan-id="${escapeAttr(clan.id)}" data-clan-username="${escapeAttr(m.username)}">Transferir</button>`;
+        actions += `<button class="clan-action-link clan-action-amber" data-clan-action="transfer" data-clan-id="${escapeAttr(clan.id)}" data-clan-username="${escapeAttr(m.username)}">${escapeHtml(gameT("rest.b8e878f90943"))}</button>`;
       }
     }
     return `
@@ -411,11 +411,11 @@ function clanRenderMembersTab(idPrefix = "") {
         <div class="clan-member-identity">
           <div class="clan-member-name-row">
             <p class="clan-member-name">${escapeHtml(m.username)}</p>
-            ${isSelf ? `<span class="clan-member-self">Você</span>` : ""}
+            ${isSelf ? `<span class="clan-member-self">${escapeHtml(gameT("rest.281007a88312"))}</span>` : ""}
           </div>
           <div class="clan-member-meta">
             <span class="clan-member-role clan-role-${roleKey}">${escapeHtml(roleLabel)}</span>
-            ${m.activeDigimonPower ? `<span>⚔ Poder ${Number(m.activeDigimonPower).toLocaleString("pt-BR")}</span>` : `<span>Poder não informado</span>`}
+            ${m.activeDigimonPower ? `<span>${escapeHtml(gameT("rest.39ac58d22f79", {v0:(Number(m.activeDigimonPower).toLocaleString(getGameLocale()))}))}</span>` : `<span>${escapeHtml(gameT("rest.042b7931d87e"))}</span>`}
           </div>
         </div>
         <div class="clan-member-actions">${actions || `<span class="clan-member-muted">—</span>`}</div>
@@ -426,17 +426,17 @@ function clanRenderMembersTab(idPrefix = "") {
   const inviteHtml = canManage ? `
     <form class="clan-invite-card" onsubmit="clanInvite(event, '${clan.id}')">
       <div class="clan-section-heading">
-        <div><p class="clan-eyebrow clan-eyebrow-cyan">Recrutamento</p><p class="clan-section-title clan-section-title-sm">Convidar jogador</p></div>
+        <div><p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("rest.e028cca66a7b"))}</p><p class="clan-section-title clan-section-title-sm">${escapeHtml(gameT("rest.c850394ad536"))}</p></div>
         <span class="clan-section-mark" aria-hidden="true">+</span>
       </div>
-      <p class="text-xs text-slate-400 mt-2 mb-3">O jogador receberá um convite no Correio e poderá aceitar ou recusar.</p>
+      <p class="text-xs text-slate-400 mt-2 mb-3">${escapeHtml(gameT("rest.3334c0d5d605"))}</p>
       <div class="clan-inline-form">
-        <input id="clan-invite-username" class="input" maxlength="30" required placeholder="Nome do jogador">
-        <button class="btn-primary" type="submit">Convidar</button>
+        <input id="clan-invite-username" class="input" maxlength="30" required placeholder="${escapeAttr(gameT("rest.b644477e0672"))}">
+        <button class="btn-primary" type="submit">${escapeHtml(gameT("rest.65c996201d28"))}</button>
       </div>
     </form>
   ` : "";
-  container.innerHTML = `${inviteHtml}<div class="clan-tab-heading"><div><p class="clan-eyebrow">Equipe atual</p><h2 class="clan-section-title">Membros</h2></div><span class="clan-section-count">${clan.members.length}</span></div><div class="clan-members-grid">${membersHtml}</div>`;
+  container.innerHTML = `${inviteHtml}<div class="clan-tab-heading"><div><p class="clan-eyebrow">${escapeHtml(gameT("rest.fdf9434d4102"))}</p><h2 class="clan-section-title">${escapeHtml(gameT("rest.152ec8eea8ac"))}</h2></div><span class="clan-section-count">${clan.members.length}</span></div><div class="clan-members-grid">${membersHtml}</div>`;
   container.querySelectorAll("[data-clan-action]").forEach(button => {
     const action = button.dataset.clanAction;
     const id = button.dataset.clanId;
@@ -455,17 +455,17 @@ async function clanLoadUpgrades(idPrefix = "") {
     const upgrades = await apiGet(`/clans/${clan.id}/upgrades`);
     const isPublicReadOnly = !clan.isMember || !clan.id || !currentClan || String(clan.id) !== String(currentClan.id);
     const isLeader = !isPublicReadOnly && clan.myRole && clan.myRole.role === "LEADER";
-    const upgradeCaption = isPublicReadOnly ? "Visualização pública · somente leitura" : "Use Marcas de Honra para evoluir";
+    const upgradeCaption = isPublicReadOnly ? gameT("rest.db32fd8a4716") : gameT("rest.0b6dd265b169");
 
-    let html = `<div class="clan-tab-heading"><div><p class="clan-eyebrow">Progressão coletiva</p><h2 class="clan-section-title">Melhorias</h2></div><span class="clan-section-caption">${upgradeCaption}</span></div>`;
+    let html = `<div class="clan-tab-heading"><div><p class="clan-eyebrow">${escapeHtml(gameT("rest.5ffbd030a30f"))}</p><h2 class="clan-section-title">${escapeHtml(gameT("rest.944ffb06f131"))}</h2></div><span class="clan-section-caption">${upgradeCaption}</span></div>`;
     if (upgrades.length === 0) {
-      html += `<p class="text-slate-400 text-sm">Nenhuma melhoria disponível.</p>`;
+      html += `<p class="text-slate-400 text-sm">${escapeHtml(gameT("rest.c3da4820880e"))}</p>`;
     } else if (isPublicReadOnly) {
       html += `<div class="clan-upgrades-public-list">${upgrades.map(u => `
         <article class="clan-upgrade-public-row">
           <span class="clan-upgrade-public-icon" aria-hidden="true">${u.maxed ? "✓" : "◇"}</span>
-          <p class="clan-upgrade-public-name">${escapeHtml(u.name)}</p>
-          <strong class="clan-upgrade-public-level">Nível ${Number(u.currentLevel || 0)}</strong>
+          <p class="clan-upgrade-public-name">${escapeHtml(gameContentField(u, "name"))}</p>
+          <strong class="clan-upgrade-public-level">${escapeHtml(gameT("rest.35dbfc13e369", {v2:(Number(u.currentLevel || 0))}))}</strong>
         </article>
       `).join("")}</div>`;
     } else {
@@ -477,19 +477,19 @@ async function clanLoadUpgrades(idPrefix = "") {
           <article class="clan-upgrade-card ${locked ? 'is-locked' : ''}">
             <div class="clan-upgrade-heading">
               <div class="clan-upgrade-icon" aria-hidden="true">${locked ? "◇" : maxed ? "✓" : "↗"}</div>
-              <div class="min-w-0"><p class="clan-upgrade-name">${escapeHtml(u.name)}</p><p class="clan-upgrade-level">Nível ${u.currentLevel}/${u.maxLevel}</p></div>
+              <div class="min-w-0"><p class="clan-upgrade-name">${escapeHtml(gameContentField(u, "name"))}</p><p class="clan-upgrade-level">${escapeHtml(gameT("rest.5417092c736f", {v3:(u.currentLevel),v4:(u.maxLevel)}))}</p></div>
               <div class="clan-upgrade-status">
-                ${locked ? `<span>Clã nível ${u.unlockedAtClanLevel}</span>` : ""}
-                ${!locked && !maxed ? `<strong class="${canBuy ? 'is-affordable' : ''}">${Number(u.nextCostHonorMarks).toLocaleString("pt-BR")} HM</strong>` : ""}
-                ${maxed ? `<strong class="is-maxed">Máx.</strong>` : ""}
+                ${locked ? `<span>${escapeHtml(gameT("rest.6ebec81f3d6e", {v0:(u.unlockedAtClanLevel)}))}</span>` : ""}
+                ${!locked && !maxed ? `<strong class="${canBuy ? 'is-affordable' : ''}">${escapeHtml(gameT("rest.e8628f846579", {v1:(Number(u.nextCostHonorMarks).toLocaleString(getGameLocale()))}))}</strong>` : ""}
+                ${maxed ? `<strong class="is-maxed">${escapeHtml(gameT("play.max"))}</strong>` : ""}
               </div>
             </div>
-            <p class="clan-upgrade-description">${escapeHtml(u.description || "")}</p>
-            <div class="clan-upgrade-effect"><span>Efeito total</span><strong>${formatEffect(u)}</strong></div>
-            ${isPublicReadOnly ? `<div class="clan-upgrade-readonly" role="note"><span aria-hidden="true">◉</span><span>Informação pública · apenas visualização</span></div>` : isLeader && !locked && !maxed ? `
+            <p class="clan-upgrade-description">${escapeHtml(gameContentField(u, "description") || "")}</p>
+            <div class="clan-upgrade-effect"><span>${escapeHtml(gameT("rest.c8aded57d61f"))}</span><strong>${formatEffect(u)}</strong></div>
+            ${isPublicReadOnly ? `<div class="clan-upgrade-readonly" role="note"><span aria-hidden="true">◉</span><span>${escapeHtml(gameT("rest.b8dfdf55075b"))}</span></div>` : isLeader && !locked && !maxed ? `
               <button class="btn-primary w-full clan-upgrade-action ${canBuy ? '' : 'opacity-50 cursor-not-allowed'}"
                 ${canBuy ? `onclick="clanBuyUpgrade('${clan.id}', '${escapeHtml(u.code)}')"` : 'disabled'}>
-                Melhorar · ${Number(u.nextCostHonorMarks).toLocaleString("pt-BR")} HM
+                ${escapeHtml(gameT("rest.543442e21836", {v2:(Number(u.nextCostHonorMarks).toLocaleString(getGameLocale()))}))}
               </button>
             ` : ""}
           </article>
@@ -516,13 +516,13 @@ async function clanBuyUpgrade(clanId, code) {
     && currentClan.myRole
     && currentClan.myRole.role === "LEADER";
   if (!canManageCurrentClan) {
-    showToast("Apenas o líder pode melhorar o próprio clã.", "error");
+    showToast(gameT("rest.d74bad26339d"), "error");
     return;
   }
 
   try {
     await apiPost(`/clans/${clanId}/upgrades/${encodeURIComponent(code)}/buy`);
-    showToast("Melhoria adquirida!", "success");
+    showToast(gameT("rest.04407d183f96"), "success");
     const clan = await apiGet(`/clans/${clanId}`);
     renderClanDetail(clan);
     clanShowTab("upgrades");
@@ -556,36 +556,36 @@ async function clanLoadStorage() {
 
     let html = `
       <div class="clan-tab-heading clan-storage-heading">
-        <div><p class="clan-eyebrow">Logística compartilhada</p><h2 class="clan-section-title">Armazém do Clã</h2></div>
-        <span class="clan-storage-capacity-label">${storage.usedSlots}/${storage.capacity} slots</span>
+        <div><p class="clan-eyebrow">${escapeHtml(gameT("rest.8e240b40e6b4"))}</p><h2 class="clan-section-title">${escapeHtml(gameT("rest.d98bcf0154a7"))}</h2></div>
+        <span class="clan-storage-capacity-label">${escapeHtml(gameT("rest.380454a94b5b", {v2:(storage.usedSlots),v3:(storage.capacity)}))}</span>
       </div>
       <div class="clan-storage-overview-grid">
         <section class="clan-storage-capacity-card">
-          <div class="clan-storage-card-heading"><div><p class="clan-eyebrow clan-eyebrow-cyan">Capacidade</p><p class="clan-section-title clan-section-title-sm">Espaço utilizado</p></div><strong>${storage.availableSlots} livres</strong></div>
+          <div class="clan-storage-card-heading"><div><p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("rest.e7d99c63db89"))}</p><p class="clan-section-title clan-section-title-sm">${escapeHtml(gameT("rest.24277224466f"))}</p></div><strong>${escapeHtml(gameT("rest.1f072f168405", {v6:(storage.availableSlots)}))}</strong></div>
           <div class="clan-xp-track clan-storage-progress"><span style="width:${storage.capacity ? Math.min(100, Math.round(storage.usedSlots / storage.capacity * 100)) : 0}%"></span></div>
-          <p class="clan-storage-progress-meta">${storage.usedSlots} ocupados de ${storage.capacity} slots</p>
+          <p class="clan-storage-progress-meta">${escapeHtml(gameT("rest.1c6eebfdeed9", {v8:(storage.usedSlots),v9:(storage.capacity)}))}</p>
         </section>
         <section class="clan-storage-deposit-card">
-          <div class="clan-storage-card-heading"><div><p class="clan-eyebrow clan-eyebrow-amber">Colaboração</p><p class="clan-section-title clan-section-title-sm">Depositar item</p></div><span class="clan-section-mark" aria-hidden="true">↗</span></div>
-          <p class="text-xs text-slate-400 mt-2">Qualquer membro pode depositar itens negociáveis do próprio inventário.</p>
-          <div class="clan-storage-deposit-footer"><span class="text-xs text-slate-500">${depositableItems.length ? "Itens prontos para envio" : "Nenhum item negociável"}</span><button type="button" class="btn-primary text-sm" ${depositableItems.length ? "" : "disabled"} onclick="clanOpenStorageDepositModal()">Depositar</button></div>
+          <div class="clan-storage-card-heading"><div><p class="clan-eyebrow clan-eyebrow-amber">${escapeHtml(gameT("rest.fb26c338e005"))}</p><p class="clan-section-title clan-section-title-sm">${escapeHtml(gameT("rest.55ad4073c522"))}</p></div><span class="clan-section-mark" aria-hidden="true">↗</span></div>
+          <p class="text-xs text-slate-400 mt-2">${escapeHtml(gameT("rest.4ea7117d2020"))}</p>
+          <div class="clan-storage-deposit-footer"><span class="text-xs text-slate-500">${depositableItems.length ? gameT("rest.32e6b3e775b2") : gameT("rest.3244eddc59c8")}</span><button type="button" class="btn-primary text-sm" ${depositableItems.length ? "" : "disabled"} onclick="clanOpenStorageDepositModal()">${escapeHtml(gameT("rest.2bab953c8640"))}</button></div>
         </section>
       </div>
     `;
 
     html += `
       <section class="clan-storage-items-panel">
-        <div class="clan-tab-heading clan-storage-items-heading"><div><p class="clan-eyebrow">Inventário compartilhado</p><h3 class="clan-section-title clan-section-title-sm">Itens armazenados</h3></div><span class="clan-section-caption">${clanStorageItems.length} ${clanStorageItems.length === 1 ? "item armazenado" : "itens armazenados"}</span></div>
+        <div class="clan-tab-heading clan-storage-items-heading"><div><p class="clan-eyebrow">${escapeHtml(gameT("rest.14f01d02f88e"))}</p><h3 class="clan-section-title clan-section-title-sm">${escapeHtml(gameT("rest.2cfaa77475d9"))}</h3></div><span class="clan-section-caption">${clanStorageItems.length} ${clanStorageItems.length === 1 ? gameT("rest.5b3f07a9f67b") : gameT("rest.0f52235020b0")}</span></div>
         <form id="clan-storage-items-search-form" class="clan-search-row clan-storage-search-row" onsubmit="clanStorageSearchItems(event)">
-          <label class="sr-only" for="clan-storage-items-search">Buscar item armazenado</label>
-          <span class="clan-search-input-wrap"><span class="clan-search-icon" aria-hidden="true">⌕</span><input id="clan-storage-items-search" class="input" type="search" placeholder="Buscar item armazenado..." aria-label="Buscar item armazenado" autocomplete="off"></span>
-          <button type="submit" class="btn-primary">Buscar</button>
+          <label class="sr-only" for="clan-storage-items-search">${escapeHtml(gameT("rest.9fb9bb00905e"))}</label>
+          <span class="clan-search-input-wrap"><span class="clan-search-icon" aria-hidden="true">⌕</span><input id="clan-storage-items-search" class="input" type="search" placeholder="${escapeAttr(gameT("rest.06627966cd10"))}" aria-label="${escapeAttr(gameT("rest.9fb9bb00905e"))}" autocomplete="off"></span>
+          <button type="submit" class="btn-primary">${escapeHtml(gameT("play.buscar"))}</button>
         </form>
         <div id="clan-storage-items-list">${clanStorageRenderItemsHtml()}</div>
       </section>
     `;
 
-    html += `<details class="clan-storage-history"><summary class="cursor-pointer font-bold text-sm">Histórico de movimentações</summary><div id="clan-storage-history-list" class="mt-3">${clanStorageRenderHistoryHtml()}</div></details>`;
+    html += `<details class="clan-storage-history"><summary class="cursor-pointer font-bold text-sm">${escapeHtml(gameT("rest.bdf2fa82e317"))}</summary><div id="clan-storage-history-list" class="mt-3">${clanStorageRenderHistoryHtml()}</div></details>`;
     container.innerHTML = html;
   } catch (err) {
     container.innerHTML = `<div class="card border-red-900"><p class="text-red-300">${escapeHtml(err.message)}</p></div>`;
@@ -605,8 +605,8 @@ function clanStorageRenderItemsHtml() {
   const filteredItems = clanStorageFilteredItems();
   if (filteredItems.length === 0) {
     return clanStorageItems.length === 0
-      ? `<p class="text-slate-400 text-sm mb-4">O armazém está vazio.</p>`
-      : `<p class="text-slate-500 text-sm mb-4">Nenhum item encontrado para essa busca.</p>`;
+      ? `<p class="text-slate-400 text-sm mb-4">${escapeHtml(gameT("rest.b4a874380444"))}</p>`
+      : `<p class="text-slate-500 text-sm mb-4">${escapeHtml(gameT("rest.4857af0fe46d"))}</p>`;
   }
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / clanStorageItemsPageSize));
@@ -621,21 +621,21 @@ function clanStorageRenderItemsHtml() {
     <article class="clan-storage-item-card">
       ${item.icon ? `<img src="${escapeAttr(item.icon)}" class="clan-storage-item-icon" alt="" onerror="this.style.display='none'">` : `<span class="clan-storage-item-icon clan-storage-item-icon-fallback" aria-hidden="true">▣</span>`}
       <div class="clan-storage-item-body">
-        <p class="clan-storage-item-name">${escapeHtml(item.name || item.code)}</p>
-        <p class="clan-storage-item-meta">Quantidade: ${Number(item.quantity).toLocaleString("pt-BR")}${item.maxStack ? `/${Number(item.maxStack).toLocaleString("pt-BR")}` : ""}</p>
+        <p class="clan-storage-item-name">${escapeHtml(gameContentField(item, "name") || item.code)}</p>
+        <p class="clan-storage-item-meta">${escapeHtml(gameT("rest.4ad6b2483170", {v2:(Number(item.quantity).toLocaleString(getGameLocale())),v3:(item.maxStack ? `/${Number(item.maxStack).toLocaleString(getGameLocale())}` : "")}))}</p>
       </div>
-      ${canWithdraw ? `<button class="btn-secondary clan-storage-withdraw" onclick="clanStorageWithdraw('${clanId}', ${item.itemDefinitionId}, '${escapeAttr(item.name || item.code)}', ${item.quantity})">Retirar</button>` : ""}
+      ${canWithdraw ? `<button class="btn-secondary clan-storage-withdraw" onclick="clanStorageWithdraw('${clanId}', ${item.itemDefinitionId}, '${escapeAttr(gameContentField(item, "name") || item.code)}', ${item.quantity})">${escapeHtml(gameT("rest.a8e1962115cd"))}</button>` : ""}
     </article>
   `).join("");
 
   return `
     <div class="clan-storage-pagination-toolbar clan-storage-items-pagination flex flex-wrap items-center justify-between gap-2">
-      <p class="text-xs text-slate-500">${start + 1}-${end} de ${filteredItems.length} ${itemLabel}</p>
+      <p class="text-xs text-slate-500">${escapeHtml(gameT("rest.563624b3d38e", {v0:(start + 1),v1:(end),v2:(filteredItems.length),v3:(itemLabel)}))}</p>
       ${totalPages > 1 ? `
         <div class="clan-storage-pagination-controls flex items-center gap-2">
-          <button type="button" class="btn-secondary text-xs" onclick="clanStorageChangeItemsPage(-1)" ${clanStorageItemsPage === 0 ? "disabled" : ""}>Anterior</button>
+          <button type="button" class="btn-secondary text-xs" onclick="clanStorageChangeItemsPage(-1)" ${clanStorageItemsPage === 0 ? "disabled" : ""}>${escapeHtml(gameT("play.anterior"))}</button>
           <span class="text-xs text-slate-400 whitespace-nowrap">${clanStorageItemsPage + 1}/${totalPages}</span>
-          <button type="button" class="btn-secondary text-xs" onclick="clanStorageChangeItemsPage(1)" ${clanStorageItemsPage >= totalPages - 1 ? "disabled" : ""}>Próxima</button>
+          <button type="button" class="btn-secondary text-xs" onclick="clanStorageChangeItemsPage(1)" ${clanStorageItemsPage >= totalPages - 1 ? "disabled" : ""}>${escapeHtml(gameT("play.proxima"))}</button>
         </div>
       ` : ""}
     </div>
@@ -661,7 +661,7 @@ function clanStorageChangeItemsPage(delta) {
 
 function clanStorageRenderHistoryHtml() {
   if (clanStorageHistory.length === 0) {
-    return `<p class="text-slate-500 text-xs">Nenhuma movimentação registrada.</p>`;
+    return `<p class="text-slate-500 text-xs">${escapeHtml(gameT("rest.5b847d642f01"))}</p>`;
   }
 
   const totalPages = Math.max(1, Math.ceil(clanStorageHistory.length / clanStorageHistoryPageSize));
@@ -671,20 +671,20 @@ function clanStorageRenderHistoryHtml() {
   const end = start + pageEntries.length;
   const rows = pageEntries.map(entry => `
     <article class="clan-history-row">
-      <div class="clan-history-action ${entry.action === "DEPOSIT" ? "is-deposit" : "is-withdraw"}"><span aria-hidden="true">${entry.action === "DEPOSIT" ? "↓" : "↑"}</span>${entry.action === "DEPOSIT" ? "Depósito" : "Retirada"}</div>
-      <div class="clan-history-copy"><strong>${escapeHtml(entry.itemName)}</strong><span>${escapeHtml(entry.actorUsername)} · ${entry.quantity} unidade(s)</span></div>
-      <time class="clan-history-date">${new Date(entry.createdAt).toLocaleString("pt-BR")}</time>
+      <div class="clan-history-action ${entry.action === "DEPOSIT" ? "is-deposit" : "is-withdraw"}"><span aria-hidden="true">${entry.action === "DEPOSIT" ? "↓" : "↑"}</span>${entry.action === "DEPOSIT" ? gameT("rest.3b8f3be09583") : gameT("rest.d4e32d58e24e")}</div>
+      <div class="clan-history-copy"><strong>${escapeHtml(gameContentField(entry, "itemName"))}</strong><span>${escapeHtml(gameT("rest.78477d83cf5c", {v4:(entry.actorUsername),v5:(entry.quantity)}))}</span></div>
+      <time class="clan-history-date">${new Date(entry.createdAt).toLocaleString(getGameLocale())}</time>
     </article>
   `).join("");
 
   return `
     <div class="clan-storage-pagination-toolbar clan-storage-history-pagination flex items-center justify-between gap-3">
-      <p class="text-xs text-slate-500">${start + 1}-${end} de ${clanStorageHistory.length} movimentação(ões)</p>
+      <p class="text-xs text-slate-500">${escapeHtml(gameT("rest.95925e2da6c1", {v0:(start + 1),v1:(end),v2:(clanStorageHistory.length)}))}</p>
       ${totalPages > 1 ? `
         <div class="clan-storage-pagination-controls flex items-center gap-2">
-          <button type="button" class="btn-secondary text-xs" onclick="clanStorageChangeHistoryPage(-1)" ${clanStorageHistoryPage === 0 ? "disabled" : ""}>Anterior</button>
+          <button type="button" class="btn-secondary text-xs" onclick="clanStorageChangeHistoryPage(-1)" ${clanStorageHistoryPage === 0 ? "disabled" : ""}>${escapeHtml(gameT("play.anterior"))}</button>
           <span class="text-xs text-slate-400 whitespace-nowrap">${clanStorageHistoryPage + 1}/${totalPages}</span>
-          <button type="button" class="btn-secondary text-xs" onclick="clanStorageChangeHistoryPage(1)" ${clanStorageHistoryPage >= totalPages - 1 ? "disabled" : ""}>Próxima</button>
+          <button type="button" class="btn-secondary text-xs" onclick="clanStorageChangeHistoryPage(1)" ${clanStorageHistoryPage >= totalPages - 1 ? "disabled" : ""}>${escapeHtml(gameT("play.proxima"))}</button>
         </div>
       ` : ""}
     </div>
@@ -705,29 +705,29 @@ async function clanStorageDeposit(event, clanId) {
   const quantity = Number(document.getElementById("clan-storage-deposit-quantity")?.value);
   const item = clanStorageDepositItems.find(entry => Number(entry.itemDefinition?.id) === itemDefinitionId);
   if (!item || !Number.isInteger(itemDefinitionId) || itemDefinitionId <= 0) {
-    showToast("Selecione um item negociável para depositar.", "error");
+    showToast(gameT("rest.32cf60175b8f"), "error");
     return;
   }
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > item.quantity) {
-    showToast("Quantidade inválida.", "error");
+    showToast(gameT("rest.3f73c41b4fec"), "error");
     return;
   }
 
   const button = document.getElementById("clan-storage-deposit-submit");
   if (button) {
     button.disabled = true;
-    button.textContent = "Depositando...";
+    button.textContent = gameT("rest.ab8885231702");
   }
   try {
     await apiPost(`/clans/${clanId}/storage/deposit`, { itemDefinitionId, quantity });
-    showToast("Item depositado no armazém.", "success");
+    showToast(gameT("rest.ee356a32843b"), "success");
     clanCloseStorageDepositModal();
     await clanLoadStorage();
   } catch (err) {
     showToast(err.message, "error");
     if (button) {
       button.disabled = false;
-      button.textContent = "Depositar item";
+      button.textContent = gameT("rest.55ad4073c522");
     }
   }
 }
@@ -745,20 +745,20 @@ function clanOpenStorageDepositModal() {
     <div class="shop-modal auction-item-modal clan-storage-deposit-modal" role="dialog" aria-modal="true" aria-labelledby="clan-storage-deposit-modal-title">
       <div class="flex items-start justify-between gap-4 mb-5">
         <div>
-          <h3 id="clan-storage-deposit-modal-title" class="text-xl font-bold">Depositar item</h3>
-          <p class="text-sm text-slate-400 mt-1">Pesquise e selecione um item negociável do seu inventário.</p>
+          <h3 id="clan-storage-deposit-modal-title" class="text-xl font-bold">${escapeHtml(gameT("rest.55ad4073c522"))}</h3>
+          <p class="text-sm text-slate-400 mt-1">${escapeHtml(gameT("rest.5e3a1da78927"))}</p>
         </div>
-        <button type="button" class="text-slate-400 hover:text-white text-2xl" aria-label="Fechar" data-clan-storage-deposit-close>&times;</button>
+        <button type="button" class="text-slate-400 hover:text-white text-2xl" aria-label="${escapeAttr(gameT("play.fechar"))}" data-clan-storage-deposit-close>${escapeHtml("×")}</button>
       </div>
-      <label class="block text-xs text-slate-400 mb-2" for="clan-storage-deposit-search">Buscar item</label>
-      <input id="clan-storage-deposit-search" class="input mb-4" type="search" placeholder="Nome ou código do item" autocomplete="off">
+      <label class="block text-xs text-slate-400 mb-2" for="clan-storage-deposit-search">${escapeHtml(gameT("rest.0a0a850f9863"))}</label>
+      <input id="clan-storage-deposit-search" class="input mb-4" type="search" placeholder="${escapeAttr(gameT("rest.8879c0039a31"))}" autocomplete="off">
       <div id="clan-storage-deposit-modal-results" class="space-y-2 min-h-48"></div>
       <div id="clan-storage-deposit-selected" class="mt-4"></div>
       <form id="clan-storage-deposit-form" class="mt-4 border-t border-slate-800 pt-4">
-        <label class="block text-xs text-slate-400" for="clan-storage-deposit-quantity">Quantidade</label>
+        <label class="block text-xs text-slate-400" for="clan-storage-deposit-quantity">${escapeHtml(gameT("play.quantidade"))}</label>
         <input id="clan-storage-deposit-item" type="hidden">
         <input id="clan-storage-deposit-quantity" class="input w-full mt-1" type="number" min="1" value="1" required disabled>
-        <button id="clan-storage-deposit-submit" class="btn-primary w-full mt-3" type="submit" disabled>Depositar item</button>
+        <button id="clan-storage-deposit-submit" class="btn-primary w-full mt-3" type="submit" disabled>${escapeHtml(gameT("rest.55ad4073c522"))}</button>
       </form>
     </div>
   `;
@@ -823,24 +823,24 @@ function clanStorageRenderDepositModalResults() {
           <div class="clan-storage-deposit-option-layout">
             <span class="w-9 h-9 shrink-0 rounded-lg bg-slate-800 flex items-center justify-center">${clanStorageDepositItemIcon(item)}</span>
             <span class="clan-storage-deposit-option-details">
-              <span class="clan-storage-deposit-option-name text-cyan-300 font-medium">${escapeHtml(definition.name || definition.code || "Item")}</span>
-              <span class="clan-storage-deposit-option-meta text-xs text-slate-500">${escapeHtml(clanStorageDepositCategoryLabel(definition.category))} · ${Number(item.quantity).toLocaleString("pt-BR")} disponível(is)</span>
+              <span class="clan-storage-deposit-option-name text-cyan-300 font-medium">${escapeHtml(gameContentField(definition, "name") || definition.code || gameT("rest.ecdda59aea5e"))}</span>
+              <span class="clan-storage-deposit-option-meta text-xs text-slate-500">${escapeHtml(gameT("rest.75be0c7aff86", {v4:(clanStorageDepositCategoryLabel(definition.category)),v5:(Number(item.quantity).toLocaleString(getGameLocale()))}))}</span>
             </span>
-            <span class="clan-storage-deposit-option-action text-xs text-slate-400">${selected ? "Selecionado" : "Selecionar"}</span>
+            <span class="clan-storage-deposit-option-action text-xs text-slate-400">${selected ? gameT("rest.995a3d979245") : gameT("play.selecionar")}</span>
           </div>
         </button>
       `;
     }).join("")
-    : `<p class="text-sm text-slate-500 py-6 text-center">Nenhum item negociável encontrado.</p>`;
+    : `<p class="text-sm text-slate-500 py-6 text-center">${escapeHtml(gameT("rest.648f48454e61"))}</p>`;
 
   container.innerHTML = `
     <div class="clan-storage-pagination-toolbar clan-storage-deposit-pagination flex items-center justify-between gap-3">
-      <p class="text-xs text-slate-500">${filteredItems.length} item(ns) encontrado(s)</p>
+      <p class="text-xs text-slate-500">${escapeHtml(gameT("rest.a5d9a16ccf3d", {v0:(filteredItems.length)}))}</p>
       ${totalPages > 1 ? `
         <div class="clan-storage-pagination-controls flex items-center gap-2">
-          <button type="button" class="btn-secondary text-xs" data-clan-storage-deposit-page="-1" ${clanStorageDepositPage === 0 ? "disabled" : ""}>Anterior</button>
+          <button type="button" class="btn-secondary text-xs" data-clan-storage-deposit-page="-1" ${clanStorageDepositPage === 0 ? "disabled" : ""}>${escapeHtml(gameT("play.anterior"))}</button>
           <span class="text-xs text-slate-400 whitespace-nowrap">${clanStorageDepositPage + 1}/${totalPages}</span>
-          <button type="button" class="btn-secondary text-xs" data-clan-storage-deposit-page="1" ${clanStorageDepositPage >= totalPages - 1 ? "disabled" : ""}>Próxima</button>
+          <button type="button" class="btn-secondary text-xs" data-clan-storage-deposit-page="1" ${clanStorageDepositPage >= totalPages - 1 ? "disabled" : ""}>${escapeHtml(gameT("play.proxima"))}</button>
         </div>
       ` : ""}
     </div>
@@ -857,14 +857,14 @@ function clanStorageRenderDepositModalResults() {
 
 function clanStorageDepositCategoryLabel(category) {
   return {
-    CONSUMABLE: "Consumível",
+    CONSUMABLE: gameT("play.consumivel"),
     MATERIAL: "Material",
-    EVOLUTION_MATERIAL: "Material de evolução",
-    FRAGMENT: "Fragmento",
+    EVOLUTION_MATERIAL: gameT("play.material.de.evolucao"),
+    FRAGMENT: gameT("rest.6d73a0a0f7b6"),
     DIGITAMA: "Digitama",
-    INCUBATOR: "Incubadora",
-    CHEST: "Baú"
-  }[String(category || "").toUpperCase()] || "Item negociável";
+    INCUBATOR: gameT("rest.6ee3551d1fda"),
+    CHEST: gameT("play.bau")
+  }[String(category || "").toUpperCase()] || gameT("rest.04fd09ab8913");
 }
 
 function clanStorageDepositItemIcon(item) {
@@ -925,7 +925,7 @@ function clanStorageRenderDepositSelection() {
 
   const item = clanStorageDepositItems.find(entry => Number(entry.itemDefinition?.id) === Number(clanStorageDepositSelectedItemId));
   if (!item) {
-    container.innerHTML = `<p class="text-xs text-slate-500">Selecione um item acima para informar a quantidade.</p>`;
+    container.innerHTML = `<p class="text-xs text-slate-500">${escapeHtml(gameT("rest.9afd998303e6"))}</p>`;
     quantityInput.value = "1";
     quantityInput.removeAttribute("max");
     quantityInput.disabled = true;
@@ -938,10 +938,10 @@ function clanStorageRenderDepositSelection() {
     <div class="card-sm flex items-center gap-3 border-cyan-800 bg-cyan-950/30">
       <span class="w-9 h-9 shrink-0 rounded-lg bg-slate-800 flex items-center justify-center">${clanStorageDepositItemIcon(item)}</span>
       <div class="min-w-0">
-        <p class="font-semibold text-cyan-200 truncate">${escapeHtml(definition.name || definition.code || "Item")}</p>
-        <p class="text-xs text-slate-400 mt-1">${Number(item.quantity).toLocaleString("pt-BR")} disponível(is)</p>
+        <p class="font-semibold text-cyan-200 truncate">${escapeHtml(gameContentField(definition, "name") || definition.code || gameT("rest.ecdda59aea5e"))}</p>
+        <p class="text-xs text-slate-400 mt-1">${escapeHtml(gameT("rest.d2b7332d0403", {v2:(Number(item.quantity).toLocaleString(getGameLocale()))}))}</p>
       </div>
-      <span class="text-xs text-cyan-300 shrink-0">Selecionado</span>
+      <span class="text-xs text-cyan-300 shrink-0">${escapeHtml(gameT("rest.995a3d979245"))}</span>
     </div>
   `;
   quantityInput.max = String(item.quantity);
@@ -951,16 +951,16 @@ function clanStorageRenderDepositSelection() {
 }
 
 async function clanStorageWithdraw(clanId, itemDefinitionId, itemName, availableQuantity) {
-  const value = window.prompt(`Quantidade de ${itemName} para retirar (máximo ${availableQuantity}):`, "1");
+  const value = window.prompt(gameT("rest.a5862bf76325", {v0:(itemName),v1:(availableQuantity)}), "1");
   if (value === null) return;
   const quantity = Number(value);
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > availableQuantity) {
-    showToast("Quantidade inválida.", "error");
+    showToast(gameT("rest.3f73c41b4fec"), "error");
     return;
   }
   try {
     await apiPost(`/clans/${clanId}/storage/withdraw`, { itemDefinitionId, quantity });
-    showToast("Item retirado do armazém.", "success");
+    showToast(gameT("rest.3ec30a23aeec"), "success");
     await clanLoadStorage();
   } catch (err) {
     showToast(err.message, "error");
@@ -986,8 +986,8 @@ async function clanLoadMissions() {
       <div class="clan-missions-section">
         <div class="clan-tab-heading clan-missions-heading">
           <div>
-            <p class="clan-eyebrow clan-eyebrow-cyan">Objetivos coletivos</p>
-            <h2 class="clan-section-title">Missões de Clã</h2>
+            <p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("rest.77b8d9c3456f"))}</p>
+            <h2 class="clan-section-title">${escapeHtml(gameT("rest.322acb42c4e1"))}</h2>
           </div>
           <span class="clan-section-count">${catalog.length}</span>
         </div>
@@ -1005,12 +1005,12 @@ async function clanLoadMissions() {
       const canAccept = !hasActive && !doneToday && !active && !locked;
       const missionStateClass = active ? "is-active" : doneToday ? "is-done" : locked ? "is-locked" : "";
       const stateHtml = active
-        ? `<span class="clan-mission-status clan-status-cyan"><span class="clan-status-dot"></span>Ativa agora</span>`
+        ? `<span class="clan-mission-status clan-status-cyan"><span class="clan-status-dot"></span>${escapeHtml(gameT("rest.91265a168bfd"))}</span>`
         : doneToday
-          ? `<span class="clan-mission-status clan-status-muted">Disponível amanhã</span>`
+          ? `<span class="clan-mission-status clan-status-muted">${escapeHtml(gameT("rest.5a18d2097354"))}</span>`
           : locked
-            ? `<span class="clan-mission-status clan-status-amber">Requer nível ${m.minClanLevel}</span>`
-            : `<span class="clan-mission-status clan-status-green"><span class="clan-status-dot"></span>Disponível</span>`;
+            ? `<span class="clan-mission-status clan-status-amber">${escapeHtml(gameT("rest.7055345707b2", {v0:(m.minClanLevel)}))}</span>`
+            : `<span class="clan-mission-status clan-status-green"><span class="clan-status-dot"></span>${escapeHtml(gameT("play.disponivel"))}</span>`;
       return `
         <article class="clan-mission-card ${missionStateClass}">
           <div class="clan-mission-card-topline">
@@ -1018,17 +1018,17 @@ async function clanLoadMissions() {
             ${stateHtml}
           </div>
           <div class="clan-mission-card-body">
-            <h3 class="clan-mission-title">${escapeHtml(m.title)}</h3>
-            <p class="clan-mission-description">${escapeHtml(m.description || "Sem descrição disponível.")}</p>
+            <h3 class="clan-mission-title">${escapeHtml(gameContentField(m, "title"))}</h3>
+            <p class="clan-mission-description">${escapeHtml(gameContentField(m, "description") || gameT("play.sem.descricao.disponivel"))}</p>
           </div>
           <div class="clan-mission-specs">
-            <div class="clan-mission-spec"><span>Objetivo</span><strong>${formatObjective(m.objectiveType)} ${Number(m.targetValue).toLocaleString("pt-BR")}</strong></div>
-            <div class="clan-mission-spec"><span>Para o clã</span><strong>${Number(m.minHonorMarksReward).toLocaleString("pt-BR")}-${Number(m.maxHonorMarksReward).toLocaleString("pt-BR")} HM</strong><small>+${Number(m.clanXpReward).toLocaleString("pt-BR")} XP de clã</small></div>
+            <div class="clan-mission-spec"><span>${escapeHtml(gameT("rest.fb097b23d223"))}</span><strong>${formatObjective(m.objectiveType)} ${Number(m.targetValue).toLocaleString(getGameLocale())}</strong></div>
+            <div class="clan-mission-spec"><span>${escapeHtml(gameT("rest.ba230f249f6a"))}</span><strong>${escapeHtml(gameT("rest.633614949262", {v9:(Number(m.minHonorMarksReward).toLocaleString(getGameLocale())),v10:(Number(m.maxHonorMarksReward).toLocaleString(getGameLocale()))}))}</strong><small>${escapeHtml(gameT("rest.8151d6d89a2e", {v11:(Number(m.clanXpReward).toLocaleString(getGameLocale()))}))}</small></div>
             ${renderClanPersonalReward(m)}
           </div>
           <div class="clan-mission-card-footer">
-            <span class="clan-mission-availability">${locked ? `Nível atual: ${clan.level}` : active ? "Uma missão por vez" : "Contribua com sua equipe"}</span>
-            ${canAccept ? `<button class="btn-primary clan-mission-action" onclick="clanAcceptMission('${m.id}')">Aceitar missão</button>` : ""}
+            <span class="clan-mission-availability">${locked ? gameT("rest.aa93967b59b9", {v0:(clan.level)}) : active ? gameT("rest.13d545abaff9") : gameT("rest.0fe9a352c9e5")}</span>
+            ${canAccept ? `<button class="btn-primary clan-mission-action" onclick="clanAcceptMission('${m.id}')">${escapeHtml(gameT("rest.a75762dc8293"))}</button>` : ""}
           </div>
         </article>
       `;
@@ -1045,7 +1045,7 @@ async function clanLoadMissions() {
 
 function renderClanPersonalReward(m) {
   if (!m.personalRewardItemCode || !(m.personalRewardQuantity > 0)) return "";
-  return `<div class="clan-mission-spec" style="grid-column:1 / -1"><span>Para você</span><strong>${Number(m.personalRewardQuantity).toLocaleString("pt-BR")} × ${escapeHtml(m.personalRewardItemName || m.personalRewardItemCode)}</strong><small>Entregue no inventário ao resgatar a missão.</small></div>`;
+  return `<div class="clan-mission-spec" style="grid-column:1 / -1"><span>${escapeHtml(gameT("rest.de4780f1e590"))}</span><strong>${escapeHtml(gameT("rest.b7f14d99c5fc", {v1:(Number(m.personalRewardQuantity).toLocaleString(getGameLocale())),v2:(m.personalRewardItemName || m.personalRewardItemCode)}))}</strong><small>${escapeHtml(gameT("rest.b39f6be9222e"))}</small></div>`;
 }
 
 function renderPlayerMission(m) {
@@ -1053,31 +1053,31 @@ function renderPlayerMission(m) {
   const percent = Math.min(100, Math.round((m.progress / m.targetValue) * 100));
   return `
     <article class="clan-current-mission-card">
-      <div class="clan-current-mission-heading"><div><p class="clan-eyebrow clan-eyebrow-cyan">Sua missão atual</p><h3 class="clan-current-mission-title">${escapeHtml(m.title)}</h3></div><span class="clan-current-mission-progress">${percent}%</span></div>
-      <div class="clan-current-mission-meta"><span>${formatObjective(m.objectiveType)} ${Number(m.progress).toLocaleString("pt-BR")}/${Number(m.targetValue).toLocaleString("pt-BR")}</span><span>${Number(m.honorMarksReward).toLocaleString("pt-BR")} HM · ${Number(m.clanXpReward).toLocaleString("pt-BR")} XP para o clã</span></div>
+      <div class="clan-current-mission-heading"><div><p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("rest.1ca6ebeac8ed"))}</p><h3 class="clan-current-mission-title">${escapeHtml(gameContentField(m, "title"))}</h3></div><span class="clan-current-mission-progress">${percent}%</span></div>
+      <div class="clan-current-mission-meta"><span>${formatObjective(m.objectiveType)} ${Number(m.progress).toLocaleString(getGameLocale())}/${Number(m.targetValue).toLocaleString(getGameLocale())}</span><span>${escapeHtml(gameT("rest.f4078962bc78", {v6:(Number(m.honorMarksReward).toLocaleString(getGameLocale())),v7:(Number(m.clanXpReward).toLocaleString(getGameLocale()))}))}</span></div>
       ${renderClanPersonalReward(m)}
       <div class="clan-current-mission-track"><span style="width:${percent}%"></span></div>
-      <div class="clan-current-mission-footer">${m.status === "COMPLETED" || complete ? `<button class="btn-primary clan-mission-action" onclick="clanClaimMission('${m.id}')">Resgatar recompensa</button>` : `<span class="clan-mission-status clan-status-cyan">${formatMissionStatus(m.status)}</span>`}<span class="clan-mission-availability">Seu progresso nesta missão</span></div>
+      <div class="clan-current-mission-footer">${m.status === "COMPLETED" || complete ? `<button class="btn-primary clan-mission-action" onclick="clanClaimMission('${m.id}')">${escapeHtml(gameT("rest.82a7ffa1bb5a"))}</button>` : `<span class="clan-mission-status clan-status-cyan">${formatMissionStatus(m.status)}</span>`}<span class="clan-mission-availability">${escapeHtml(gameT("rest.476135120feb"))}</span></div>
     </article>
   `;
 }
 
 function formatMissionStatus(status) {
   const map = {
-    IN_PROGRESS: "Em andamento",
-    COMPLETED: "Concluída",
-    CLAIMED: "Resgatada"
+    IN_PROGRESS: gameT("play.em.andamento"),
+    COMPLETED: gameT("rest.c384beb215bf"),
+    CLAIMED: gameT("rest.cdc13a06587b")
   };
   return map[status] || status;
 }
 
 function formatObjective(type) {
   const map = {
-    MISSIONS_COMPLETED: "Missões concluídas:",
-    BOSSES_DEFEATED: "Chefes derrotados:",
-    ARENA_WINS: "Vitórias na arena:",
-    ARENA_DUELS: "Duelos na arena:",
-    REBIRTHS_DONE: "Rebirths realizados:"
+    MISSIONS_COMPLETED: gameT("rest.29ecfeb83bf7"),
+    BOSSES_DEFEATED: gameT("rest.afbbc0b2a7e1"),
+    ARENA_WINS: gameT("rest.a0a2ea9166b5"),
+    ARENA_DUELS: gameT("rest.f13ea1564dd0"),
+    REBIRTHS_DONE: gameT("rest.092bb77dd539")
   };
   return map[type] || type;
 }
@@ -1098,13 +1098,13 @@ function renderHonorMarksRanking(ranking) {
         <span class="font-bold w-5 ${rankColor(i)}">${i + 1}.</span>
         <span class="text-sm text-slate-200">${escapeHtml(entry.username)}</span>
       </div>
-      <span class="text-xs text-cyan-400 font-mono">${Number(entry.contribution).toLocaleString("pt-BR")} Marcas de Honra</span>
+      <span class="text-xs text-cyan-400 font-mono">${escapeHtml(gameT("rest.5fc4a7cd9b7c", {v3:(Number(entry.contribution).toLocaleString(getGameLocale()))}))}</span>
     </div>
   `).join("");
 
   return `
     <section class="clan-mission-ranking card mt-4 border-cyan-900">
-      <div class="clan-tab-heading"><div><p class="clan-eyebrow clan-eyebrow-amber">Contribuição da equipe</p><h3 class="clan-section-title clan-section-title-sm">Classificação de Contribuição</h3></div><span class="clan-section-mark">✦</span></div>
+      <div class="clan-tab-heading"><div><p class="clan-eyebrow clan-eyebrow-amber">${escapeHtml(gameT("rest.bc5b6b9edbf5"))}</p><h3 class="clan-section-title clan-section-title-sm">${escapeHtml(gameT("rest.85992839079f"))}</h3></div><span class="clan-section-mark">✦</span></div>
       <div class="clan-mission-ranking-list">${rows}</div>
     </section>
   `;
@@ -1113,7 +1113,7 @@ function renderHonorMarksRanking(ranking) {
 async function clanAcceptMission(missionId) {
   try {
     await apiPost(`/clan-missions/${missionId}/accept`);
-    showToast("Missão de clã aceita!", "success");
+    showToast(gameT("rest.6646353c57c1"), "success");
     clanLoadMissions();
   } catch (err) {
     showToast(err.message, "error");
@@ -1124,8 +1124,8 @@ async function clanClaimMission(playerMissionId) {
   try {
     const result = await apiPost(`/clan-missions/${playerMissionId}/claim`);
     const personal = result.personalRewardQuantity > 0
-      ? ` Você recebeu ${result.personalRewardQuantity} × ${result.personalRewardItemName || result.personalRewardItemCode} no inventário.` : "";
-    showToast(`Recompensas do clã creditadas!${personal}`, "success");
+      ? gameT("rest.79427d989fe9", {v0:(result.personalRewardQuantity),v1:(result.personalRewardItemName || result.personalRewardItemCode)}) : "";
+    showToast(gameT("rest.27c05c59d6ae", {v0:(personal)}), "success");
     const clan = await apiGet(`/clans/${currentClan.id}`);
     renderClanDetail(clan);
     clanShowTab("missions");
@@ -1161,20 +1161,20 @@ async function clanLoadRaid() {
       && !defeated
       && Number.isFinite(nextAttackAt)
       && nextAttackAt > Date.now();
-    const formatNumber = (value) => Number(value || 0).toLocaleString("pt-BR");
+    const formatNumber = (value) => Number(value || 0).toLocaleString(getGameLocale());
     const cooldownCopy = cooldownEnabled
-      ? `Intervalo de ${cooldownMinutes.toLocaleString("pt-BR")} minuto(s) entre ataques.`
-      : "Intervalo desativado pelo administrador.";
+      ? gameT("rest.7277e76f0ec0", {v0:(cooldownMinutes.toLocaleString(getGameLocale()))})
+      : gameT("rest.47f6e575e373");
     let rankingHtml = "";
     if (raid.ranking && raid.ranking.length > 0) {
       rankingHtml = `
         <section class="clan-raid-panel clan-raid-ranking-panel">
-          <div class="clan-raid-panel-heading"><div><p class="clan-eyebrow clan-eyebrow-cyan">Impacto da equipe</p><h3 class="clan-section-title clan-section-title-sm">Classificação de dano</h3></div><span class="clan-section-mark">✦</span></div>
+          <div class="clan-raid-panel-heading"><div><p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("rest.596f36224ddf"))}</p><h3 class="clan-section-title clan-section-title-sm">${escapeHtml(gameT("rest.0baa666267f6"))}</h3></div><span class="clan-section-mark">✦</span></div>
           <div class="clan-raid-ranking-list">
             ${raid.ranking.map((entry, i) => `
               <div class="clan-raid-ranking-row">
                 <span class="clan-raid-rank ${i < 3 ? `clan-raid-rank--${i + 1}` : ""}">${entry.position || i + 1}</span>
-                <div class="clan-raid-ranking-identity"><strong>${escapeHtml(entry.username)}</strong><span>Contribuição individual</span></div>
+                <div class="clan-raid-ranking-identity"><strong>${escapeHtml(entry.username)}</strong><span>${escapeHtml(gameT("rest.08afe5ec8b63"))}</span></div>
                 <strong class="clan-raid-ranking-damage">${formatNumber(entry.totalDamage)}</strong>
               </div>
             `).join("")}
@@ -1187,7 +1187,7 @@ async function clanLoadRaid() {
     if (raid.recentAttacks && raid.recentAttacks.length > 0) {
       attacksHtml = `
         <section class="clan-raid-panel clan-raid-attacks-panel">
-          <div class="clan-raid-panel-heading"><div><p class="clan-eyebrow">Registro de combate</p><h3 class="clan-section-title clan-section-title-sm">Últimos ataques</h3></div><span class="clan-section-count">${raid.recentAttacks.length}</span></div>
+          <div class="clan-raid-panel-heading"><div><p class="clan-eyebrow">${escapeHtml(gameT("rest.a2c31cbd761b"))}</p><h3 class="clan-section-title clan-section-title-sm">${escapeHtml(gameT("rest.e76d96077f0a"))}</h3></div><span class="clan-section-count">${raid.recentAttacks.length}</span></div>
           <div class="clan-raid-attacks-list">
             ${raid.recentAttacks.map(a => `
               <div class="clan-raid-attack-row"><span>${escapeHtml(a.username)}</span><strong>+${formatNumber(a.damage)}</strong></div>
@@ -1200,47 +1200,47 @@ async function clanLoadRaid() {
     const defeatSummary = raid.defeatSummary;
     const defeatSummaryHtml = defeated && defeatSummary ? `
       <div class="clan-raid-defeat-summary">
-        <div class="clan-raid-summary-heading"><span class="clan-raid-summary-icon">✓</span><div><p>Vitória confirmada</p><span>Resumo da última incursão</span></div></div>
+        <div class="clan-raid-summary-heading"><span class="clan-raid-summary-icon">✓</span><div><p>${escapeHtml(gameT("rest.3d0554257f1f"))}</p><span>${escapeHtml(gameT("rest.082b385d7828"))}</span></div></div>
         <div class="clan-raid-summary-grid">
-          <div><span>Golpe final</span><strong>${escapeHtml(defeatSummary.finalBlowUsername || "Desconhecido")}</strong></div>
-          <div><span>Maior dano</span><strong>${escapeHtml(defeatSummary.topDamageUsername || "Desconhecido")}</strong><small>${formatNumber(defeatSummary.topDamage)} de dano</small></div>
-          <div><span>Ataques totais</span><strong>${formatNumber(defeatSummary.totalAttacks)}</strong></div>
-          <div><span>Tempo vivo</span><strong>${formatBossAliveDuration(defeatSummary.aliveDurationSeconds)}</strong></div>
+          <div><span>${escapeHtml(gameT("rest.b41b8900ede7"))}</span><strong>${escapeHtml(defeatSummary.finalBlowUsername || gameT("play.desconhecido"))}</strong></div>
+          <div><span>${escapeHtml(gameT("rest.fe9fb249c560"))}</span><strong>${escapeHtml(defeatSummary.topDamageUsername || gameT("play.desconhecido"))}</strong><small>${escapeHtml(gameT("rest.5d270babb671", {v6:(formatNumber(defeatSummary.topDamage))}))}</small></div>
+          <div><span>${escapeHtml(gameT("rest.d575b2c63f68"))}</span><strong>${formatNumber(defeatSummary.totalAttacks)}</strong></div>
+          <div><span>${escapeHtml(gameT("rest.cf83a12f6571"))}</span><strong>${formatBossAliveDuration(defeatSummary.aliveDurationSeconds)}</strong></div>
         </div>
-        <div class="clan-raid-next-cycle"><span>Próximo ciclo</span><strong>${formatBossDateTime(defeatSummary.nextCycleAt)}</strong></div>
+        <div class="clan-raid-next-cycle"><span>${escapeHtml(gameT("rest.1eccb226912b"))}</span><strong>${formatBossDateTime(defeatSummary.nextCycleAt)}</strong></div>
       </div>
     ` : "";
 
     container.innerHTML = `
       <div class="clan-raid-shell">
         <header class="clan-raid-heading">
-          <div><p class="clan-eyebrow clan-eyebrow-red">Confronto cooperativo</p><h2 class="clan-section-title">Incursão de Clã</h2><p class="clan-raid-subtitle">Concentre o dano da equipe no mesmo alvo e acompanhe a evolução da batalha.</p></div>
-          <span class="clan-raid-status ${defeated ? "clan-raid-status--success" : "clan-raid-status--battle"}"><span class="clan-status-dot"></span>${defeated ? "Incursão concluída" : "Batalha em andamento"}</span>
+          <div><p class="clan-eyebrow clan-eyebrow-red">${escapeHtml(gameT("rest.6f513b0242b3"))}</p><h2 class="clan-section-title">${escapeHtml(gameT("rest.873005f4b9da"))}</h2><p class="clan-raid-subtitle">${escapeHtml(gameT("rest.88efb71a46fd"))}</p></div>
+          <span class="clan-raid-status ${defeated ? "clan-raid-status--success" : "clan-raid-status--battle"}"><span class="clan-status-dot"></span>${defeated ? gameT("rest.94dc7c626983") : gameT("rest.6cdc320ef7e8")}</span>
         </header>
 
         <div class="clan-raid-stage">
           <section class="clan-raid-boss-card">
             <div class="clan-raid-boss-intro">
-              <div class="clan-raid-boss-portrait">${raid.bossImageUrl ? `<img src="${escapeHtml(raid.bossImageUrl)}" alt="${escapeHtml(raid.bossName || "Chefe da incursão")}" onerror="this.style.display='none'">` : "👾"}</div>
-              <div class="clan-raid-boss-copy"><p class="clan-eyebrow">Alvo da incursão</p><h3>${escapeHtml(raid.bossName)}</h3><span>${defeated ? "Ameaça neutralizada pela equipe" : "Chefe ativo · Ataques coordenados"}</span></div>
+              <div class="clan-raid-boss-portrait">${raid.bossImageUrl ? `<img src="${escapeHtml(raid.bossImageUrl)}" alt="${escapeHtml(raid.bossName || gameT("rest.d7e4ca3f840e"))}" onerror="this.style.display='none'">` : "👾"}</div>
+              <div class="clan-raid-boss-copy"><p class="clan-eyebrow">${escapeHtml(gameT("rest.50132ac1b7ee"))}</p><h3>${escapeHtml(raid.bossName)}</h3><span>${defeated ? gameT("rest.e5d5149aa024") : gameT("rest.d8337d49c488")}</span></div>
             </div>
             <div class="clan-raid-health-block">
-              <div class="clan-raid-health-heading"><span>Vitalidade do chefe</span><strong>${formatNumber(raid.remainingHp)} <small>/ ${formatNumber(raid.maxHp)} HP</small></strong></div>
-              <div class="clan-raid-health-track" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${percent}% de vida restante"><span class="${defeated ? "clan-raid-health-fill--success" : ""}" style="width:${percent}%"></span></div>
-              <div class="clan-raid-health-meta"><span>${percent}% restante</span><span>${defeated ? "Recompensas processadas" : "Não deixe a barra estabilizar"}</span></div>
+              <div class="clan-raid-health-heading"><span>${escapeHtml(gameT("rest.afd445f18fd7"))}</span><strong>${formatNumber(raid.remainingHp)} <small>${escapeHtml(gameT("rest.6e7113f5051a", {v11:(formatNumber(raid.maxHp))}))}</small></strong></div>
+              <div class="clan-raid-health-track" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeAttr(gameT("rest.1088da33f19f", {v13:(percent)}))}"><span class="${defeated ? "clan-raid-health-fill--success" : ""}" style="width:${percent}%"></span></div>
+              <div class="clan-raid-health-meta"><span>${escapeHtml(gameT("rest.1e868d6a2e01", {v16:(percent)}))}</span><span>${defeated ? gameT("rest.2c3baad0c879") : gameT("rest.6a7982b79e04")}</span></div>
             </div>
-            <div class="clan-raid-contribution-grid"><div><span>Sua contribuição</span><strong>${formatNumber(raid.myTotalDamage)}</strong><small>dano total causado</small></div><div><span>Registro recente</span><strong>${formatNumber(raid.recentAttacks?.length || 0)}</strong><small>ataques no histórico</small></div></div>
+            <div class="clan-raid-contribution-grid"><div><span>${escapeHtml(gameT("rest.522a73756499"))}</span><strong>${formatNumber(raid.myTotalDamage)}</strong><small>${escapeHtml(gameT("rest.9ab339f7bdc3"))}</small></div><div><span>${escapeHtml(gameT("rest.8d182885f22f"))}</span><strong>${formatNumber(raid.recentAttacks?.length || 0)}</strong><small>${escapeHtml(gameT("rest.6fa033a6d041"))}</small></div></div>
           </section>
 
           <section class="clan-raid-command-card">
-            <div class="clan-raid-command-heading"><div><p class="clan-eyebrow clan-eyebrow-cyan">Centro de comando</p><h3>${defeated ? "Incursão finalizada" : "Pronto para atacar?"}</h3></div><span class="clan-raid-command-icon">ϟ</span></div>
-            <p class="clan-raid-command-copy">${defeated ? "A equipe venceu este confronto. Reúna seus aliados para o próximo ciclo." : "Cada ataque reduz a vitalidade do chefe e registra sua contribuição no ranking."}</p>
-            ${!defeated ? `<div class="clan-raid-cooldown-block"><div><span class="clan-raid-cooldown-label">Janela de ataque</span><p>${cooldownCopy}</p></div><strong class="${cooldownActive ? "is-waiting" : "is-ready"}">${cooldownActive ? `Aguardar <span id="clan-raid-countdown">--:--</span>` : "Disponível agora"}</strong></div><button id="clan-raid-attack-button" class="btn-primary clan-raid-attack-btn" onclick="clanAttackRaid()"${cooldownActive ? " disabled" : ""}>${cooldownActive ? "Aguardar janela" : "Atacar chefe"}</button>` : `<div class="clan-raid-complete-block"><span class="clan-raid-complete-icon">✓</span><p>Incursão derrotada.<br><small>O próximo renascimento ocorrerá uma hora após a derrota.</small></p></div>${defeatSummaryHtml}`}
+            <div class="clan-raid-command-heading"><div><p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("rest.619759e2dcaa"))}</p><h3>${defeated ? gameT("rest.7aed0e4110e8") : gameT("rest.a5ff32ca3db9")}</h3></div><span class="clan-raid-command-icon">ϟ</span></div>
+            <p class="clan-raid-command-copy">${defeated ? gameT("rest.e5d33ea6d4da") : gameT("rest.5bf82ac5c48b")}</p>
+            ${!defeated ? `<div class="clan-raid-cooldown-block"><div><span class="clan-raid-cooldown-label">${escapeHtml(gameT("rest.a76b5222b048"))}</span><p>${cooldownCopy}</p></div><strong class="${cooldownActive ? "is-waiting" : "is-ready"}">${cooldownActive ? `Aguardar <span id="clan-raid-countdown">--:--</span>` : gameT("rest.62ada494dc46")}</strong></div><button id="clan-raid-attack-button" class="btn-primary clan-raid-attack-btn" onclick="clanAttackRaid()"${cooldownActive ? " disabled" : ""}>${cooldownActive ? gameT("rest.6ea65971d8a7") : gameT("rest.c9662b4d16d1")}</button>` : `<div class="clan-raid-complete-block"><span class="clan-raid-complete-icon">✓</span><p>${escapeHtml(gameT("rest.f233575d5257"))}<br><small>${escapeHtml(gameT("rest.7e4bc47312da"))}</small></p></div>${defeatSummaryHtml}`}
           </section>
         </div>
 
         ${rankingHtml || attacksHtml ? `<div class="clan-raid-support-grid">${rankingHtml}${attacksHtml}</div>` : ""}
-        ${modeLootPreviewMarkup(raid.rewardPreviews, "Possíveis recompensas da incursão")}
+        ${modeLootPreviewMarkup(raid.rewardPreviews, gameT("rest.a3854bc558b2"))}
       </div>
     `;
 
@@ -1256,7 +1256,7 @@ async function clanAttackRaid() {
   const btn = document.getElementById("clan-raid-attack-button");
   if (btn) {
     btn.disabled = true;
-    btn.textContent = "Atacando...";
+    btn.textContent = gameT("rest.37768c906797");
   }
   try {
     const result = await apiPost("/clan-raids/attack");
@@ -1265,7 +1265,7 @@ async function clanAttackRaid() {
   } catch (err) {
     if (btn) {
       btn.disabled = false;
-      btn.textContent = "Atacar Incursão";
+      btn.textContent = gameT("rest.bdfb869adbf1");
     }
     showToast(err.message, "error");
   }
@@ -1304,21 +1304,21 @@ function startClanRaidCooldownCountdown(nextAttackAt) {
   clanRaidCooldownTimer = setInterval(tick, 1000);
 }
 
-function formatBossAliveDuration(seconds) { const total = Math.max(0, Number(seconds) || 0); const days = Math.floor(total / 86400); const hours = Math.floor((total % 86400) / 3600); const minutes = Math.floor((total % 3600) / 60); const secs = total % 60; return `${days}d ${hours}h ${minutes}m ${secs}s`; }
-function formatBossDateTime(value) { if (!value) return "Não informado"; const date = new Date(value); return `${date.toLocaleDateString("pt-BR")} - ${date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`; }
+function formatBossAliveDuration(seconds) { const total = Math.max(0, Number(seconds) || 0); const days = Math.floor(total / 86400); const hours = Math.floor((total % 86400) / 3600); const minutes = Math.floor((total % 3600) / 60); const secs = total % 60; return gameT("rest.84c390f226a7", {v0:(days),v1:(hours),v2:(minutes),v3:(secs)}); }
+function formatBossDateTime(value) { if (!value) return gameT("rest.0cd27ebeee66"); const date = new Date(value); return `${date.toLocaleDateString(getGameLocale())} - ${date.toLocaleTimeString(getGameLocale(), { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`; }
 
 function showRaidAttackModal(result) {
   const existing = document.getElementById("raid-attack-modal");
   if (existing) existing.remove();
 
   const defeatSummary = result.defeatSummary;
-  const defeatSummaryHtml = result.defeated && defeatSummary ? `<div class="mt-3 rounded-lg border border-green-800/70 bg-green-950/20 p-3 text-xs"><p class="font-bold text-green-300 mb-2">Resumo da derrota</p><div class="grid grid-cols-2 gap-2"><div class="rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">Golpe final</p><p class="mt-1 font-semibold text-white">${escapeHtml(defeatSummary.finalBlowUsername || "Desconhecido")}</p></div><div class="rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">Maior dano</p><p class="mt-1 font-semibold text-white">${escapeHtml(defeatSummary.topDamageUsername || "Desconhecido")}<br><span class="text-cyan-300">${Number(defeatSummary.topDamage || 0).toLocaleString("pt-BR")} de dano</span></p></div><div class="rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">Ataques totais</p><p class="mt-1 font-semibold text-white">${Number(defeatSummary.totalAttacks || 0).toLocaleString("pt-BR")}</p></div><div class="rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">Tempo vivo</p><p class="mt-1 font-semibold text-white">${formatBossAliveDuration(defeatSummary.aliveDurationSeconds)}</p></div><div class="col-span-2 rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">Próximo ciclo</p><p class="mt-1 font-semibold text-amber-300">${formatBossDateTime(defeatSummary.nextCycleAt)}</p></div></div></div>` : "";
+  const defeatSummaryHtml = result.defeated && defeatSummary ? `<div class="mt-3 rounded-lg border border-green-800/70 bg-green-950/20 p-3 text-xs"><p class="font-bold text-green-300 mb-2">${escapeHtml(gameT("rest.2c14a97eaad7"))}</p><div class="grid grid-cols-2 gap-2"><div class="rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">${escapeHtml(gameT("rest.b41b8900ede7"))}</p><p class="mt-1 font-semibold text-white">${escapeHtml(defeatSummary.finalBlowUsername || gameT("play.desconhecido"))}</p></div><div class="rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">${escapeHtml(gameT("rest.fe9fb249c560"))}</p><p class="mt-1 font-semibold text-white">${escapeHtml(defeatSummary.topDamageUsername || gameT("play.desconhecido"))}<br><span class="text-cyan-300">${escapeHtml(gameT("rest.1dfc05479f5f", {v5:(Number(defeatSummary.topDamage || 0).toLocaleString(getGameLocale()))}))}</span></p></div><div class="rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">${escapeHtml(gameT("rest.d575b2c63f68"))}</p><p class="mt-1 font-semibold text-white">${Number(defeatSummary.totalAttacks || 0).toLocaleString(getGameLocale())}</p></div><div class="rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">${escapeHtml(gameT("rest.cf83a12f6571"))}</p><p class="mt-1 font-semibold text-white">${formatBossAliveDuration(defeatSummary.aliveDurationSeconds)}</p></div><div class="col-span-2 rounded-md bg-slate-800/70 p-2"><p class="text-[10px] uppercase text-slate-500">${escapeHtml(gameT("rest.1eccb226912b"))}</p><p class="mt-1 font-semibold text-amber-300">${formatBossDateTime(defeatSummary.nextCycleAt)}</p></div></div></div>` : "";
   const rewardRow = result.defeated
-    ? `<p class="text-green-400 text-sm font-bold mb-1">Clã ganhou ${result.clanHonorMarksGained.toLocaleString()} Marcas de Honra e ${result.clanXpGained.toLocaleString()} Experiência do Clã!</p>`
+    ? `<p class="text-green-400 text-sm font-bold mb-1">${escapeHtml(gameT("rest.4ef09a32458d", {v0:(result.clanHonorMarksGained.toLocaleString()),v1:(result.clanXpGained.toLocaleString())}))}</p>`
     : "";
-  const rewardLabel = (type) => ({ ATTEMPT: "Tentativa", TOP_DAMAGE: "Maior dano acumulado", FINAL_BLOW: "Golpe final" }[type] || type || "Recompensa");
+  const rewardLabel = (type) => ({ ATTEMPT: gameT("rest.e7a939cf7611"), TOP_DAMAGE: gameT("rest.dfa4afb19dec"), FINAL_BLOW: gameT("rest.b41b8900ede7") }[type] || type || gameT("play.recompensa"));
   const chestRewards = Array.isArray(result.rewards) ? result.rewards : [];
-  const chestRewardsHtml = chestRewards.length > 0 ? `<div class="mt-3 rounded-lg border border-amber-800/60 bg-amber-950/20 p-3 text-xs"><p class="font-bold text-amber-300 mb-2">Baús recebidos</p><div class="space-y-1">${chestRewards.map(reward => `<div class="flex justify-between gap-3"><span class="text-slate-300">${escapeHtml(rewardLabel(reward.rewardType))}</span><strong class="text-amber-200">${escapeHtml(reward.chestName || reward.chestCode || "Baú")}</strong></div>`).join("")}</div></div>` : "";
+  const chestRewardsHtml = chestRewards.length > 0 ? `<div class="mt-3 rounded-lg border border-amber-800/60 bg-amber-950/20 p-3 text-xs"><p class="font-bold text-amber-300 mb-2">${escapeHtml(gameT("rest.c6e75dac52bb"))}</p><div class="space-y-1">${chestRewards.map(reward => `<div class="flex justify-between gap-3"><span class="text-slate-300">${escapeHtml(rewardLabel(reward.rewardType))}</span><strong class="text-amber-200">${escapeHtml(gameContentField(reward, "chestName") || reward.chestCode || gameT("play.bau"))}</strong></div>`).join("")}</div></div>` : "";
 
   const overlay = document.createElement("div");
   overlay.id = "raid-attack-modal";
@@ -1326,27 +1326,27 @@ function showRaidAttackModal(result) {
   overlay.innerHTML = `
     <div class="bg-slate-900 border border-cyan-900 rounded-xl max-w-sm w-full p-5 shadow-2xl">
       <div class="flex justify-between items-center mb-3">
-        <h3 class="font-bold text-lg text-cyan-400">Resultado do Ataque</h3>
-        <button class="text-slate-400 text-2xl" onclick="document.getElementById('raid-attack-modal').remove()">&times;</button>
+        <h3 class="font-bold text-lg text-cyan-400">${escapeHtml(gameT("rest.c0a4d4c1722d"))}</h3>
+        <button class="text-slate-400 text-2xl" onclick="document.getElementById('raid-attack-modal').remove()">${escapeHtml("×")}</button>
       </div>
       <div class="text-center mb-4">
         <p class="text-3xl font-bold text-white mb-1">${result.damage.toLocaleString()}</p>
-        <p class="text-xs text-slate-400">Dano causado</p>
+        <p class="text-xs text-slate-400">${escapeHtml(gameT("rest.05ee436f6d19"))}</p>
       </div>
       <div class="grid grid-cols-2 gap-3 mb-4 text-sm">
         <div class="bg-slate-800 rounded-lg p-2 text-center">
           <p class="font-bold text-cyan-400">+${result.xpGained.toLocaleString()}</p>
-          <p class="text-xs text-slate-400">XP</p>
+          <p class="text-xs text-slate-400">${escapeHtml("XP")}</p>
         </div>
         <div class="bg-slate-800 rounded-lg p-2 text-center">
           <p class="font-bold text-yellow-400">+${result.bitsGained.toLocaleString()}</p>
-          <p class="text-xs text-slate-400">Bits</p>
+          <p class="text-xs text-slate-400">${escapeHtml("Bits")}</p>
         </div>
       </div>
       ${rewardRow}
       ${chestRewardsHtml}
       ${defeatSummaryHtml}
-      <button class="btn-primary w-full" onclick="document.getElementById('raid-attack-modal').remove()">Fechar</button>
+      <button class="btn-primary w-full" onclick="document.getElementById('raid-attack-modal').remove()">${escapeHtml(gameT("play.fechar"))}</button>
     </div>
   `;
   document.body.appendChild(overlay);
@@ -1355,20 +1355,20 @@ function showRaidAttackModal(result) {
 function renderClanCreate() {
     setHtml("clan-content", `
     <div class="clan-form-page">
-      <button class="clan-back-action" onclick="renderClansPage()">← Voltar</button>
-      <header class="clan-form-header"><p class="clan-eyebrow clan-eyebrow-cyan">Novo grupo</p><h1 class="clan-page-title">Criar Clã</h1><p class="clan-page-subtitle">Reúna sua equipe e construa uma comunidade forte.</p></header>
+      <button class="clan-back-action" onclick="renderClansPage()">${escapeHtml(gameT("rest.d9001543d9bc"))}</button>
+      <header class="clan-form-header"><p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("rest.d444eb713529"))}</p><h1 class="clan-page-title">${escapeHtml(gameT("rest.1bd9db862bf4"))}</h1><p class="clan-page-subtitle">${escapeHtml(gameT("rest.e27773ce43b9"))}</p></header>
       <div class="clan-form-card">
-        <div class="clan-section-heading"><div><p class="clan-eyebrow">Identidade</p><h2 class="clan-section-title">Apresente seu clã</h2></div><span class="clan-section-mark" aria-hidden="true">✦</span></div>
-      <label class="block text-sm text-slate-400 mb-1">Nome do Clã</label>
-      <input type="text" id="clan-create-name" class="input w-full mb-3" maxlength="30" placeholder="Ex: DRO Heroes">
+        <div class="clan-section-heading"><div><p class="clan-eyebrow">${escapeHtml(gameT("rest.75d0676d0ad9"))}</p><h2 class="clan-section-title">${escapeHtml(gameT("rest.5a75b977aa56"))}</h2></div><span class="clan-section-mark" aria-hidden="true">✦</span></div>
+      <label class="block text-sm text-slate-400 mb-1">${escapeHtml(gameT("rest.47bd3c8c337a"))}</label>
+      <input type="text" id="clan-create-name" class="input w-full mb-3" maxlength="30" placeholder="${escapeAttr(gameT("rest.09c7f595db1f"))}">
 
-      <label class="block text-sm text-slate-400 mb-1">Tag (2-3 caracteres)</label>
-      <input type="text" id="clan-create-tag" class="input w-full mb-3" maxlength="3" placeholder="Ex: DRO">
+      <label class="block text-sm text-slate-400 mb-1">${escapeHtml(gameT("rest.315873334d13"))}</label>
+      <input type="text" id="clan-create-tag" class="input w-full mb-3" maxlength="3" placeholder="${escapeAttr(gameT("rest.8740158fe1e6"))}">
 
-      <label class="block text-sm text-slate-400 mb-1">Descrição (opcional)</label>
-      <textarea id="clan-create-desc" class="input w-full mb-4" maxlength="280" rows="3" placeholder="Descreva seu clã..."></textarea>
+      <label class="block text-sm text-slate-400 mb-1">${escapeHtml(gameT("rest.58be2787698a"))}</label>
+      <textarea id="clan-create-desc" class="input w-full mb-4" maxlength="280" rows="3" placeholder="${escapeAttr(gameT("rest.ed2ccb682c54"))}"></textarea>
 
-        <button class="btn-primary w-full" onclick="clanCreate()">Criar Clã</button>
+        <button class="btn-primary w-full" onclick="clanCreate()">${escapeHtml(gameT("rest.1bd9db862bf4"))}</button>
       </div>
     </div>
   `);
@@ -1380,13 +1380,13 @@ async function clanCreate() {
   const desc = document.getElementById("clan-create-desc").value.trim();
 
   if (!name || !tag) {
-    showToast("Nome e tag são obrigatórios", "error");
+    showToast(gameT("rest.5b89d62e3fda"), "error");
     return;
   }
 
   try {
     const clan = await apiPost("/clans", { name, tag, description: desc || null });
-    showToast("Clã criado!", "success");
+    showToast(gameT("rest.55351d59add6"), "success");
     renderClanDetail(clan);
   } catch (err) {
     showToast(err.message, "error");
@@ -1401,7 +1401,7 @@ async function clanInvite(event, clanId) {
 
   try {
     await apiPost(`/clans/${clanId}/invite`, { username });
-    showToast("Convite enviado pelo Correio.", "success");
+    showToast(gameT("rest.f505ff15dbc0"), "success");
     if (input) input.value = "";
   } catch (err) {
     showToast(err.message, "error");
@@ -1411,7 +1411,7 @@ async function clanInvite(event, clanId) {
 async function clanJoin(id) {
   try {
     const clan = await apiPost(`/clans/${id}/join`);
-    showToast("Você entrou no clã!", "success");
+    showToast(gameT("rest.cd5f368940b3"), "success");
     renderClanDetail(clan);
   } catch (err) {
     showToast(err.message, "error");
@@ -1419,10 +1419,10 @@ async function clanJoin(id) {
 }
 
 async function clanLeave(id) {
-  if (!(await showConfirm("Tem certeza que deseja sair do clã?", { title: "Sair do Clã", confirmText: "Sair", danger: true }))) return;
+  if (!(await showConfirm(gameT("rest.13b0b74dcd98"), { title: gameT("rest.f779b4ac762f"), confirmText: gameT("play.sair"), danger: true }))) return;
   try {
     await apiPost(`/clans/${id}/leave`);
-    showToast("Você saiu do clã.", "success");
+    showToast(gameT("rest.4096dd96ef57"), "success");
     renderClansPage();
   } catch (err) {
     showToast(err.message, "error");
@@ -1430,10 +1430,10 @@ async function clanLeave(id) {
 }
 
 async function clanKick(id, username) {
-  if (!(await showConfirm(`Expulsar ${username} do clã?`, { title: "Expulsar Membro", confirmText: "Expulsar", danger: true }))) return;
+  if (!(await showConfirm(gameT("rest.5cc2bb85fd26", {v0:(username)}), { title: gameT("rest.9beb8cf8416f"), confirmText: gameT("rest.c58db7051c58"), danger: true }))) return;
   try {
     const clan = await apiPost(`/clans/${id}/members/${encodeURIComponent(username)}/kick`);
-    showToast("Membro expulso.", "success");
+    showToast(gameT("rest.42dcaef677e6"), "success");
     renderClanDetail(clan);
   } catch (err) {
     showToast(err.message, "error");
@@ -1443,7 +1443,7 @@ async function clanKick(id, username) {
 async function clanPromote(id, username) {
   try {
     const clan = await apiPost(`/clans/${id}/members/${encodeURIComponent(username)}/role`, { role: "OFFICER" });
-    showToast("Membro promovido.", "success");
+    showToast(gameT("rest.b00977930ca4"), "success");
     renderClanDetail(clan);
   } catch (err) {
     showToast(err.message, "error");
@@ -1453,7 +1453,7 @@ async function clanPromote(id, username) {
 async function clanDemote(id, username) {
   try {
     const clan = await apiPost(`/clans/${id}/members/${encodeURIComponent(username)}/role`, { role: "MEMBER" });
-    showToast("Oficial rebaixado.", "success");
+    showToast(gameT("rest.4730a74027a2"), "success");
     renderClanDetail(clan);
   } catch (err) {
     showToast(err.message, "error");
@@ -1461,10 +1461,10 @@ async function clanDemote(id, username) {
 }
 
 async function clanTransfer(id, username) {
-  if (!(await showConfirm(`Transferir a liderança para ${username}? Essa ação não pode ser desfeita.`, { title: "Transferir Liderança", confirmText: "Transferir", danger: true }))) return;
+  if (!(await showConfirm(gameT("rest.e0cce91504c5", {v0:(username)}), { title: gameT("rest.ab0074ab7e89"), confirmText: gameT("rest.b8e878f90943"), danger: true }))) return;
   try {
     const clan = await apiPost(`/clans/${id}/members/${encodeURIComponent(username)}/transfer`);
-    showToast("Liderança transferida.", "success");
+    showToast(gameT("rest.2ac0b9e02ae4"), "success");
     renderClanDetail(clan);
   } catch (err) {
     showToast(err.message, "error");
@@ -1472,10 +1472,10 @@ async function clanTransfer(id, username) {
 }
 
 async function clanDissolve(id) {
-  if (!(await showConfirm("Tem certeza que deseja DISSOLVER o clã? Todos os membros serão removidos.", { title: "Dissolver Clã", confirmText: "Dissolver", danger: true }))) return;
+  if (!(await showConfirm(gameT("rest.5f55ce2f722b"), { title: gameT("rest.0d5d4f7a3f64"), confirmText: gameT("rest.6ef727202380"), danger: true }))) return;
   try {
     await apiDelete(`/clans/${id}`);
-    showToast("Clã dissolvido.", "success");
+    showToast(gameT("rest.477653e5bf07"), "success");
     renderClansPage();
   } catch (err) {
     showToast(err.message, "error");
@@ -1485,17 +1485,17 @@ async function clanDissolve(id) {
 function clanEdit(id) {
   setHtml("clan-content", `
     <div class="clan-form-page">
-      <button class="clan-back-action" onclick="renderClansPage()">← Voltar</button>
-      <header class="clan-form-header"><p class="clan-eyebrow clan-eyebrow-cyan">Configurações</p><h1 class="clan-page-title">Editar Clã</h1><p class="clan-page-subtitle">Mantenha a identidade da sua equipe atualizada.</p></header>
+      <button class="clan-back-action" onclick="renderClansPage()">${escapeHtml(gameT("rest.d9001543d9bc"))}</button>
+      <header class="clan-form-header"><p class="clan-eyebrow clan-eyebrow-cyan">${escapeHtml(gameT("nav.settings"))}</p><h1 class="clan-page-title">${escapeHtml(gameT("rest.1a5c2c5aa78a"))}</h1><p class="clan-page-subtitle">${escapeHtml(gameT("rest.2e2a679f1764"))}</p></header>
       <div class="clan-form-card">
-        <div class="clan-section-heading"><div><p class="clan-eyebrow">Identidade</p><h2 class="clan-section-title">Informações públicas</h2></div><span class="clan-section-mark" aria-hidden="true">✎</span></div>
-      <label class="block text-sm text-slate-400 mb-1">Descrição</label>
+        <div class="clan-section-heading"><div><p class="clan-eyebrow">${escapeHtml(gameT("rest.75d0676d0ad9"))}</p><h2 class="clan-section-title">${escapeHtml(gameT("rest.c9d35b02e631"))}</h2></div><span class="clan-section-mark" aria-hidden="true">✎</span></div>
+      <label class="block text-sm text-slate-400 mb-1">${escapeHtml(gameT("rest.469768598e0f"))}</label>
       <textarea id="clan-edit-desc" class="input w-full mb-3" maxlength="280" rows="3"></textarea>
 
-      <label class="block text-sm text-slate-400 mb-1">Emblema (código/icon curto)</label>
-      <input type="text" id="clan-edit-emblem" class="input w-full mb-4" maxlength="50" placeholder="Ex: 🛡️">
+      <label class="block text-sm text-slate-400 mb-1">${escapeHtml(gameT("rest.b694b1a25277"))}</label>
+      <input type="text" id="clan-edit-emblem" class="input w-full mb-4" maxlength="50" placeholder="${escapeAttr(gameT("rest.bb6d780266ff"))}">
 
-        <button class="btn-primary w-full" onclick="clanUpdate('${id}')">Salvar</button>
+        <button class="btn-primary w-full" onclick="clanUpdate('${id}')">${escapeHtml(gameT("play.salvar"))}</button>
       </div>
     </div>
   `);
@@ -1509,7 +1509,7 @@ async function clanUpdate(id) {
     if (description) body.description = description;
     if (emblem) body.emblem = emblem;
     const clan = await apiPatch(`/clans/${id}`, body);
-    showToast("Clã atualizado.", "success");
+    showToast(gameT("rest.ff7273b9895b"), "success");
     renderClanDetail(clan);
   } catch (err) {
     showToast(err.message, "error");
