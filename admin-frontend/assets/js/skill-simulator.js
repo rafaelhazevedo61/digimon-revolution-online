@@ -1,7 +1,7 @@
 async function renderSkillSimulatorPage(){
   setPageHeader("Simulador de combate", "Técnicas · Comparação das duas iniciativas");
   const app=document.getElementById("app");
-  app.innerHTML='<section id="skill-simulator"><p class="text-slate-400 mb-4">Laboratório sem custo, recompensas ou alterações nas contas. Informe os atributos finais de cada lado; equipamentos e bônus não são aplicados automaticamente.</p><div data-sim-body>Carregando catálogo…</div></section>';
+  app.innerHTML='<section id="skill-simulator"><p class="text-slate-400 mb-4"><a href="#tower-simulator" onclick="navigateTo(&quot;tower-simulator&quot;);return false" class="text-cyan-400">Abrir simulador da Torre em equipe</a><br>Laboratório sem custo, recompensas ou alterações nas contas. Informe os atributos finais de cada lado; equipamentos e bônus não são aplicados automaticamente.</p><div data-sim-body>Carregando catálogo…</div></section>';
   const root=document.getElementById("skill-simulator"),body=root.querySelector("[data-sim-body]");
   const live=()=>root.isConnected;
   try{
