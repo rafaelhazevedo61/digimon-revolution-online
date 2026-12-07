@@ -31,6 +31,7 @@ class AccountEmailDeliveryTest {
     ObjectProvider<JavaMailSender> provider = mock(ObjectProvider.class);
     JavaMailSender sender = mock(JavaMailSender.class);
     when(provider.getObject()).thenReturn(sender);
+    when(sender.createMimeMessage()).thenReturn(new jakarta.mail.internet.MimeMessage(jakarta.mail.Session.getInstance(new java.util.Properties())));
     UUID job = UUID.randomUUID(), id = UUID.randomUUID();
     var player =
         Player.createPlayer(
@@ -56,11 +57,21 @@ class AccountEmailDeliveryTest {
         .when(tx)
         .executeWithoutResult(any());
     new AccountEmailDelivery(db, players, tx, config, provider).deliver();
-    ArgumentCaptor<SimpleMailMessage> mail = ArgumentCaptor.forClass(SimpleMailMessage.class);
+    ArgumentCaptor<jakarta.mail.internet.MimeMessage> mail = ArgumentCaptor.forClass(jakarta.mail.internet.MimeMessage.class);
     verify(sender).send(mail.capture());
-    assertArrayEquals(new String[] {"person@example.com"}, mail.getValue().getTo());
-    assertFalse(mail.getValue().getText().contains("encoded-password"));
-    String raw = mail.getValue().getText().split("&token=")[1].split("&")[0];
+    String raw;
+    try {
+      assertEquals("person@example.com", mail.getValue().getAllRecipients()[0].toString());
+      var outer = (jakarta.mail.Multipart) mail.getValue().getContent();
+      var related = (jakarta.mail.Multipart) outer.getBodyPart(0).getContent();
+      var alternative = (jakarta.mail.Multipart) related.getBodyPart(0).getContent();
+      String plain = (String) alternative.getBodyPart(0).getContent();
+      String html = (String) alternative.getBodyPart(1).getContent();
+      assertFalse(plain.contains("encoded-password"));
+      assertTrue(html.contains("Set new password"));
+      raw = plain.split("&token=")[1].split("&")[0];
+      assertTrue(html.contains("&amp;token=" + raw));
+    } catch (Exception failure) { throw new AssertionError(failure); }
     assertTrue(raw.matches("[A-Za-z0-9_-]{43}"));
     verify(db)
         .update(

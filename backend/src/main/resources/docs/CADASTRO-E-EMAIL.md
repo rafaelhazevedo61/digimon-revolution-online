@@ -70,3 +70,7 @@ Limites persistidos e atômicos: até 3 solicitações por endereço e 20 por IP
 Comandos: `./mvnw test` no backend; no frontend, com jsdom/acorn/@electric-sql/pglite instalados, `NODE_PATH=<node_modules> node --test scripts/i18n.test.cjs scripts/i18n-invariants.test.cjs scripts/account-email-sql.test.cjs`.
 
 Homologar com SMTP local: novo cadastro obrigatório/opcional, conta antiga, e-mail confirmado/pendente, reenvio, token de propósito errado, expiração, uso repetido, troca de e-mail, recuperação em duas abas, JWT antigo recusado, limites, falha/reinício do SMTP e mensagens nos três idiomas. Depois validar a entrega com o provedor de produção. Este PR não configura um provedor externo nem envia mensagens reais.
+
+## Apresentação dos e-mails
+
+Confirmação e recuperação usam mensagem MIME UTF-8 com alternativas texto simples e HTML. O layout inclui identidade DRO, botão de ação, validade e link alternativo. HTML usa tabelas e estilos inline, sem imagens remotas ou rastreamento, mantendo a ação disponível mesmo quando imagens estão bloqueadas. As duas versões compartilham o mesmo link; textos existem nos três idiomas. Validar também no Gmail/Outlook e em celular, pois clientes de e-mail podem adaptar cores e estilos.

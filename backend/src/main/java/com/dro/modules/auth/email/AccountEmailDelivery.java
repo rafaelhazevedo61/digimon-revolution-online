@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -120,9 +121,18 @@ public class AccountEmailDelivery {
             + "&lang="
             + job.get("language");
     SimpleMailMessage mail = message((String) job.get("language"), purpose, url);
-    mail.setFrom(config.from);
-    mail.setTo(address);
-    senders.getObject().send(mail);
+    var sender = senders.getObject();
+    var mime = sender.createMimeMessage();
+    try {
+      MimeMessageHelper helper = new MimeMessageHelper(mime, true, "UTF-8");
+      helper.setFrom(config.from);
+      helper.setTo(address);
+      helper.setSubject(mail.getSubject());
+      helper.setText(mail.getText(), AccountEmailTemplate.html((String) job.get("language"), purpose, url));
+      sender.send(mime);
+    } catch (jakarta.mail.MessagingException failure) {
+      throw new IllegalStateException("Could not compose account email", failure);
+    }
     db.update("DELETE FROM account_email_queue WHERE id=?", id);
   }
 
