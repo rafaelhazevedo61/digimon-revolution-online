@@ -5184,3 +5184,29 @@ body {
 
 .evolution-rebirth-button { width: min(100%, 20rem); min-height: 3rem; max-width: 100%; margin-top: 1rem; padding: .8rem 1.25rem; gap: .6rem; font-size: .875rem; line-height: 1.4; white-space: normal; text-align: center; box-sizing: border-box; }
 .evolution-rebirth-icon { flex: 0 0 auto; font-size: 1.25rem; line-height: 1; }
+
+/* Preserve the compact mobile flow; reorganize only the desktop rebirth view. */
+@media (min-width: 1024px) {
+  .rebirth-page-container { max-width: 80rem; padding: 1.5rem 2rem 5rem; }
+  .rebirth-page-container .progression-page-title { font-size: 1.75rem; }
+  .rebirth-page-container .progression-page-subtitle { max-width: 48rem; font-size: .85rem; line-height: 1.6; }
+  .rebirth-page-container .progression-hero { padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+  .rebirth-page-container .rebirth-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "heading heading" "intro intro" "cost codes" "bonus codes" "preview codes" "balance codes" "action action"; gap: 1rem 1.75rem; padding: 1.5rem; }
+  .rebirth-page-container .rebirth-panel > * { min-width: 0; margin-bottom: 0; }
+  .rebirth-page-container .rebirth-panel-heading { grid-area: heading; align-items: center; }
+  .rebirth-page-container .rebirth-introduction { grid-area: intro; padding-bottom: .75rem; border-bottom: 1px solid #334155; font-size: .85rem; line-height: 1.6; }
+  .rebirth-page-container .rebirth-cost-section { grid-area: cost; }
+  .rebirth-page-container .rebirth-bonus-section { grid-area: bonus; }
+  .rebirth-page-container .rebirth-preview-section { grid-area: preview; }
+  .rebirth-page-container .rebirth-balance-section { grid-area: balance; }
+  .rebirth-page-container .rebirth-code-section { grid-area: codes; padding: 1.25rem; align-self: start; }
+  .rebirth-page-container .rebirth-action-section { grid-area: action; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 1.75rem; align-items: start; border-top: 1px solid #334155; padding-top: 1.25rem; margin-top: .25rem; }
+  .rebirth-page-container .rebirth-preserve-card { margin: 0; height: 100%; }
+  .rebirth-page-container .rebirth-confirmation-controls { align-self: center; }
+  .rebirth-page-container .rebirth-block-title { font-size: .85rem; }
+  .rebirth-page-container .rebirth-block-note { font-size: .72rem; line-height: 1.5; }
+  .rebirth-page-container .rebirth-cost-card, .rebirth-page-container .rebirth-result-card { padding: 1rem .65rem; }
+  .rebirth-page-container .rebirth-cost-card > .font-bold, .rebirth-page-container .rebirth-result-card .font-bold { font-size: 1.05rem; }
+  .rebirth-page-container .rebirth-bonus-card { padding: 1rem; }
+  .rebirth-page-container .rebirth-level-badge, .rebirth-page-container .rebirth-code-available { padding: .45rem .7rem; font-size: .75rem; }
+}
