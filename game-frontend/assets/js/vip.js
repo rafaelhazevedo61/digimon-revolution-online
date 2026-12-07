@@ -122,13 +122,7 @@ async function renderVipPage() {
       <div class="rounded-xl border border-slate-700 p-3">
         <h4 class="text-sm font-semibold">${Number(days)} ${days === 1 ? gameT("rest.de1f0cfa183b") : "dias"}</h4>
         <p class="text-lg font-semibold text-amber-200 mt-1">${brl.format(priceInCents / 100)}</p>
-        <figure class="mt-3 text-center">
-          <img src="${paymentQrImages[days] || paymentQrImages[1]}"
-            alt="${escapeAttr(gameT("rest.f65054300eb9", {v4:(Number(days))}))}"
-            width="160" height="160" class="mx-auto rounded-lg bg-white"
-            style="max-width:100%;height:auto" />
-          <figcaption class="text-xs text-slate-400 mt-2">${escapeHtml(gameT("rest.64e2f269e67a"))}<br>${escapeHtml(gameT("rest.25274eb3b329"))}</figcaption>
-        </figure>
+        <button class="btn-primary mt-3" type="button" onclick="showVipPaymentQr(this.parentElement.querySelector('h4').textContent, '${paymentQrImages[days] || paymentQrImages[1]}')">${escapeHtml(gameT('vipPacks.showQr'))}</button>
       </div>`).join("");
   }).catch(() => {
     if (plansContainer.isConnected) plansContainer.textContent = gameT("rest.d33b0d6a87f3");

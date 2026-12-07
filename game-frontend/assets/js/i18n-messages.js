@@ -7865,3 +7865,6 @@ Object.assign(GAME_MESSAGES.es,{
 Object.assign(GAME_MESSAGES.pt,{"vipTabs.details":"Detalhes","vipTabs.store":"Loja","vipTabs.subscription":"Assinatura","vipTabs.navigation":"Seções VIP"});
 Object.assign(GAME_MESSAGES.en,{"vipTabs.details":"Details","vipTabs.store":"Store","vipTabs.subscription":"Subscription","vipTabs.navigation":"VIP sections"});
 Object.assign(GAME_MESSAGES.es,{"vipTabs.details":"Detalles","vipTabs.store":"Tienda","vipTabs.subscription":"Suscripción","vipTabs.navigation":"Secciones VIP"});
+Object.assign(GAME_MESSAGES.pt,{"vipPacks.showQr":"Exibir QR Code","vipPacks.qrDemo":"QR Code demonstrativo. Não efetue pagamentos: as compras ainda não estão disponíveis."});
+Object.assign(GAME_MESSAGES.en,{"vipPacks.showQr":"Show QR Code","vipPacks.qrDemo":"Demo QR code. Do not send payments: purchases are not available yet."});
+Object.assign(GAME_MESSAGES.es,{"vipPacks.showQr":"Mostrar QR Code","vipPacks.qrDemo":"Código QR de demostración. No realices pagos: las compras aún no están disponibles."});

@@ -65,3 +65,9 @@ Testes Java cobrem catálogo fechado para compras, validação do baú, duplicid
 Antes de liberar vendas: definir preços e balanceamento de 100 baús; implementar pedidos e integração de pagamentos; confirmar aprovação no servidor; aplicar limites reais por conta e eventual período; conceder os baús com controle de estoque/stack e idempotência; tratar falhas de entrega, cancelamento e reembolso; registrar histórico/recibo e a jornada de e-mail de compra aprovada (EMAIL-004). Tudo isso fica fora do protótipo.
 
 Homologar visualmente em desktop/celular, testar autorização administrativa com conta comum e confirmar os drops de cada baú. Testes DOM/SQL não equivalem à homologação visual nem a uma compra real, que não está disponível.
+
+## Preço inicial e QR Code demonstrativo
+
+A V277 define R$ 9,90 (990 centavos) para cada um dos seis packs iniciais, mantendo 100 baús por pack. O preço continua editável no admin. A migration aplica o preço também aos catálogos já criados pela V276.
+
+O botão **Exibir QR Code** abre um modal nos packs e nos planos de assinatura, com imagem demonstrativa e aviso explícito para não pagar. O QR não aparece diretamente nos cards. Não existe processamento de pagamento nem entrega automática. Os planos preservam os preços existentes. Cache PWA v122.
