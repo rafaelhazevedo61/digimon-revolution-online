@@ -5210,3 +5210,36 @@ body {
   .rebirth-page-container .rebirth-bonus-card { padding: 1rem; }
   .rebirth-page-container .rebirth-level-badge, .rebirth-page-container .rebirth-code-available { padding: .45rem .7rem; font-size: .75rem; }
 }
+
+/* VIP pack catalog: all purchase actions remain unavailable in this prototype. */
+.vip-packs-section { margin-top:28px; }
+.vip-packs-eyebrow { color:#fbbf24; font-size:.65rem; font-weight:800; letter-spacing:.18em; }
+.vip-packs-section h3 { margin:8px 0; font-size:1.5rem; font-weight:800; }
+.vip-packs-section header > p:last-child { color:#94a3b8; font-size:.875rem; line-height:1.6; }
+.vip-packs-notice { margin:18px 0; padding:14px 16px; border:1px solid #854d0e; border-radius:12px; background:#42200644; color:#fde68a; font-size:.8rem; line-height:1.6; }
+.vip-packs-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+.vip-pack-card { display:flex; flex-direction:column; min-width:0; padding:22px; border:1px solid #334155; border-radius:16px; background:linear-gradient(155deg,#172033,#0b1222); }
+.vip-pack-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.vip-pack-icon { display:block; color:#fbbf24; }
+.vip-pack-badge { padding:5px 9px; border:1px solid #854d0e; border-radius:999px; background:#42200666; color:#fde68a; font-size:.65rem; font-weight:700; }
+.vip-pack-quantity { margin:20px 0 6px; color:#67e8f9; font-size:.8rem; font-weight:800; }
+.vip-pack-card h4 { font-size:1.1rem; line-height:1.5; font-weight:750; }
+.vip-pack-description { flex:1; margin:10px 0 18px; color:#94a3b8; font-size:.8rem; line-height:1.7; }
+.vip-pack-price { margin-bottom:12px; color:#fde68a; font-size:1.2rem; font-weight:800; }
+.vip-pack-limit { color:#94a3b8; font-size:.7rem; margin-bottom:12px; }
+.vip-pack-card button { width:100%; margin-top:8px; min-height:44px; }
+.vip-pack-card button:disabled { opacity:.5; cursor:not-allowed; }
+.vip-pack-dialog { width:min(720px,calc(100% - 24px)); max-height:90vh; padding:0; border:1px solid #334155; border-radius:16px; background:#0f172a; color:#e2e8f0; }
+.vip-pack-dialog::backdrop { background:#020617cc; }
+.vip-pack-preview-content { padding:24px; }
+.vip-pack-preview-content header { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+.vip-pack-preview-content h3 { font-size:1.2rem; font-weight:800; }
+.vip-pack-preview-content header button { font-size:1.7rem; line-height:1; padding:0 6px; }
+.vip-pack-preview-content p { margin:14px 0; color:#94a3b8; font-size:.8rem; line-height:1.7; }
+.vip-pack-loot-list { display:grid; gap:8px; margin-top:20px; }
+.vip-pack-loot-row { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:12px; border:1px solid #334155; border-radius:10px; }
+.vip-pack-loot-row strong { font-size:.85rem; }
+.vip-pack-loot-row small { display:block; color:#94a3b8; font-size:.7rem; margin-top:5px; }
+.vip-pack-loot-row > span { color:#67e8f9; font-size:.85rem; white-space:nowrap; }
+@media(min-width:640px){.vip-packs-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(min-width:1024px){.vip-page-container{max-width:80rem;padding:1.5rem 2rem 5rem;}.vip-packs-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}

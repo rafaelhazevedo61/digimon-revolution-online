@@ -2,7 +2,7 @@ async function renderVipPage() {
   const app = document.getElementById("app");
   showBottomNav("more");
   app.innerHTML = `
-    <div class="page-container max-w-3xl mx-auto">
+    <div class="page-container vip-page-container max-w-3xl mx-auto">
       <header class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <h2 class="progression-page-title">${escapeHtml("VIP")}</h2>
         <button type="button" class="btn-secondary" onclick="navigateTo('more')">${escapeHtml(gameT("common.back"))}</button>
@@ -47,8 +47,10 @@ async function renderVipPage() {
         <div id="vip-plans" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3" aria-live="polite">${escapeHtml(gameT("rest.a6aa4b061cb1"))}</div>
         <p class="text-sm text-slate-400 mt-3">${escapeHtml(gameT("rest.8af48c5cfc86"))}</p>
       </section>
+      <section class="vip-packs-section" aria-labelledby="vip-packs-title"><header><p class="vip-packs-eyebrow">VIP · DRO</p><h3 id="vip-packs-title">${escapeHtml(gameT('vipPacks.title'))}</h3><p>${escapeHtml(gameT('vipPacks.subtitle'))}</p></header><p class="vip-packs-notice">${escapeHtml(gameT('vipPacks.prototype'))}</p><div id="vip-pack-catalog" aria-live="polite"></div></section>
     </div>`;
 
+  loadVipPackCatalog(document.getElementById("vip-pack-catalog"));
   const status = document.getElementById("vip-status");
   const claimButton = document.getElementById("vip-energy-claim");
   const claimStatus = document.getElementById("vip-energy-status");

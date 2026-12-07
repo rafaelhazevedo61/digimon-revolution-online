@@ -1,4 +1,4 @@
-const CACHE_NAME = "dro-cache-v117";
+const CACHE_NAME = "dro-cache-v118";
 const STATIC_ASSETS = [
   "/assets/js/skills.js",
   "/assets/css/skills.css",
@@ -37,6 +37,7 @@ const STATIC_ASSETS = [
   "/assets/js/world-boss.js",
   "/assets/js/settings.js",
   "/assets/js/vip.js",
+  "/assets/js/vip-packs.js",
   "/assets/js/achievements.js",
   "/assets/js/tower.js",
   "/assets/js/expeditions.js",

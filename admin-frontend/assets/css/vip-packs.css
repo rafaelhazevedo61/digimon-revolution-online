@@ -1,0 +1,8 @@
+.vip-admin { display:grid; gap:16px; }
+.vip-admin-layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:20px; align-items:start; }
+.vip-admin-toolbar,.vip-admin-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.vip-admin-editor form { display:grid; gap:14px; margin-top:18px; }
+.vip-admin-editor label { display:grid; gap:6px; font-size:.85rem; }
+.vip-admin-editor p,.vip-admin > .card p { color:#94a3b8; font-size:.8rem; line-height:1.6; }
+.vip-admin td small { display:block; color:#94a3b8; font-size:.7rem; margin-top:6px; }
+@media(max-width:1050px){.vip-admin-layout{grid-template-columns:1fr;}}

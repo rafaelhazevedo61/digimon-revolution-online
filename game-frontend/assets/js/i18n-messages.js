@@ -7806,3 +7806,58 @@ Object.assign(GAME_MESSAGES.es,{
   "calendar.error.choice": "Elige una recompensa válida para este día.",
   "calendar.error.reward": "No se encontró una recompensa configurada. Inténtalo más tarde."
 });
+// VIP chest pack catalog.
+Object.assign(GAME_MESSAGES.pt,{
+  "vipPacks.title": "Packs de baús",
+  "vipPacks.subtitle": "Um tipo de baú por pack. Escolha a categoria que combina com sua jornada.",
+  "vipPacks.prototype": "Em breve: as compras ainda não estão disponíveis. Os valores exibidos são da oferta planejada.",
+  "vipPacks.loading": "Carregando catálogo…",
+  "vipPacks.soon": "Em breve",
+  "vipPacks.quantity": "{count} baús",
+  "vipPacks.priceTbd": "Preço a definir",
+  "vipPacks.limit": "Limite planejado por conta: {count}",
+  "vipPacks.preview": "Ver conteúdo e chances",
+  "vipPacks.empty": "Nenhum pack disponível no catálogo.",
+  "vipPacks.loadError": "Não foi possível carregar os packs.",
+  "vipPacks.retry": "Tentar novamente",
+  "vipPacks.openingNote": "O pack entrega {count} baús deste tipo. Os itens são definidos ao abrir cada baú; comprar baús não garante um resultado específico.",
+  "vipPacks.draws": "Cada baú sorteia entre {min} e {max} entradas de recompensa.",
+  "vipPacks.chanceNote": "Chances do primeiro sorteio de cada baú, calculadas pelos pesos ativos de raridade e item. Em baús com vários sorteios, as chances seguintes mudam porque entradas já sorteadas são removidas. As quantidades ao lado dos itens são por entrada sorteada.",
+  "vipPacks.previewError": "O conteúdo deste baú não está disponível agora. Feche e tente novamente."
+});
+Object.assign(GAME_MESSAGES.en,{
+  "vipPacks.title": "Chest packs",
+  "vipPacks.subtitle": "One chest type per pack. Choose the category that suits your journey.",
+  "vipPacks.prototype": "Coming soon: purchases are not available yet. Displayed prices belong to the planned offer.",
+  "vipPacks.loading": "Loading catalog…",
+  "vipPacks.soon": "Coming soon",
+  "vipPacks.quantity": "{count} chests",
+  "vipPacks.priceTbd": "Price to be announced",
+  "vipPacks.limit": "Planned limit per account: {count}",
+  "vipPacks.preview": "View contents and chances",
+  "vipPacks.empty": "No packs available in the catalog.",
+  "vipPacks.loadError": "Could not load the packs.",
+  "vipPacks.retry": "Try again",
+  "vipPacks.openingNote": "The pack contains {count} chests of this type. Items are determined when each chest is opened; buying chests does not guarantee a specific outcome.",
+  "vipPacks.draws": "Each chest draws between {min} and {max} reward entries.",
+  "vipPacks.chanceNote": "Chances for the first draw of each chest, calculated from active rarity and item weights. With multiple draws, later chances change because drawn entries are removed. Item quantities refer to one drawn entry.",
+  "vipPacks.previewError": "This chest's contents are unavailable right now. Close and try again."
+});
+Object.assign(GAME_MESSAGES.es,{
+  "vipPacks.title": "Packs de cofres",
+  "vipPacks.subtitle": "Un tipo de cofre por pack. Elige la categoría que acompañe tu aventura.",
+  "vipPacks.prototype": "Próximamente: las compras aún no están disponibles. Los precios mostrados corresponden a la oferta prevista.",
+  "vipPacks.loading": "Cargando catálogo…",
+  "vipPacks.soon": "Próximamente",
+  "vipPacks.quantity": "{count} cofres",
+  "vipPacks.priceTbd": "Precio por definir",
+  "vipPacks.limit": "Límite previsto por cuenta: {count}",
+  "vipPacks.preview": "Ver contenido y probabilidades",
+  "vipPacks.empty": "No hay packs disponibles en el catálogo.",
+  "vipPacks.loadError": "No se pudieron cargar los packs.",
+  "vipPacks.retry": "Intentar de nuevo",
+  "vipPacks.openingNote": "El pack contiene {count} cofres de este tipo. Los objetos se determinan al abrir cada cofre; comprar cofres no garantiza un resultado específico.",
+  "vipPacks.draws": "Cada cofre sortea entre {min} y {max} entradas de recompensa.",
+  "vipPacks.chanceNote": "Probabilidades del primer sorteo de cada cofre, calculadas con los pesos activos de rareza y objeto. Con varios sorteos, las probabilidades siguientes cambian porque se eliminan las entradas ya sorteadas. Las cantidades corresponden a una entrada sorteada.",
+  "vipPacks.previewError": "El contenido de este cofre no está disponible ahora. Cierra e inténtalo de nuevo."
+});
