@@ -5212,15 +5212,17 @@ body {
 }
 
 /* VIP pack catalog: all purchase actions remain unavailable in this prototype. */
-.vip-packs-section { margin-top:28px; }
+.vip-packs-section { min-width:0; margin-top:20px; padding:20px; border:1px solid #1e293b; border-radius:16px; background:rgba(15,23,42,.8); }
 .vip-packs-eyebrow { color:#fbbf24; font-size:.65rem; font-weight:800; letter-spacing:.18em; }
 .vip-packs-section h3 { margin:8px 0; font-size:1.5rem; font-weight:800; }
-.vip-packs-section header > p:last-child { color:#94a3b8; font-size:.875rem; line-height:1.6; }
+.vip-packs-header { display:block; min-width:0; }
+.vip-packs-subtitle { max-width:64ch; margin:0; color:#94a3b8; font-size:.875rem; line-height:1.7; white-space:normal; overflow-wrap:anywhere; }
 .vip-packs-notice { margin:18px 0; padding:14px 16px; border:1px solid #854d0e; border-radius:12px; background:#42200644; color:#fde68a; font-size:.8rem; line-height:1.6; }
 .vip-packs-grid { display:grid; grid-template-columns:1fr; gap:16px; }
 .vip-pack-card { display:flex; flex-direction:column; min-width:0; padding:22px; border:1px solid #334155; border-radius:16px; background:linear-gradient(155deg,#172033,#0b1222); }
 .vip-pack-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-.vip-pack-icon { display:block; color:#fbbf24; }
+.vip-pack-icon { display:block; flex:0 0 56px; width:56px; height:56px; color:#fbbf24; }
+.vip-pack-icon img, .vip-pack-icon svg { display:block; width:100%; height:100%; max-width:100%; object-fit:contain; }
 .vip-pack-badge { padding:5px 9px; border:1px solid #854d0e; border-radius:999px; background:#42200666; color:#fde68a; font-size:.65rem; font-weight:700; }
 .vip-pack-quantity { margin:20px 0 6px; color:#67e8f9; font-size:.8rem; font-weight:800; }
 .vip-pack-card h4 { font-size:1.1rem; line-height:1.5; font-weight:750; }
@@ -5251,3 +5253,16 @@ body {
 .vip-tabs [role="tab"]:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
 .vip-tab-panel[hidden] { display:none !important; }
 @media(prefers-reduced-motion:reduce){.vip-tabs [role="tab"]{transition:none;}}
+
+/* Keep the two store sections aligned, including long localized labels. */
+.vip-tab-panel { min-width:0; }
+.vip-store-plans, .vip-packs-section { box-sizing:border-box; width:100%; }
+.vip-store-plans { padding:20px; }
+.vip-store-plan-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:16px; }
+.vip-store-plan-grid > div { min-width:0; }
+.vip-packs-notice, .vip-pack-card h4, .vip-pack-description { overflow-wrap:anywhere; }
+.vip-pack-card, .vip-pack-top { min-width:0; }
+.vip-pack-card button { box-sizing:border-box; padding-inline:12px; white-space:normal; line-height:1.4; }
+.vip-pack-badge { text-align:center; }
+@media(min-width:640px){.vip-store-plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:479px){.vip-store-plans,.vip-packs-section{padding:16px;}.vip-packs-section h3{font-size:1.25rem;}.vip-pack-card{padding:18px;}.vip-packs-notice{margin-block:16px;}.vip-pack-preview-content{padding:18px;}}

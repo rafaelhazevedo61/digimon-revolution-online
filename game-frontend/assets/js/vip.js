@@ -49,12 +49,12 @@ async function renderVipPage() {
 
       </div>
       <div id="vip-panel-store" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-store" hidden>
-      <section class="card">
+      <section class="card vip-store-plans">
         <h3 class="font-semibold">${escapeHtml(gameT("rest.ccf2fd0aaf90"))}</h3>
-        <div id="vip-plans" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3" aria-live="polite">${escapeHtml(gameT("rest.a6aa4b061cb1"))}</div>
+        <div id="vip-plans" class="vip-store-plan-grid grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3" aria-live="polite">${escapeHtml(gameT("rest.a6aa4b061cb1"))}</div>
         <p class="text-sm text-slate-400 mt-3">${escapeHtml(gameT("rest.8af48c5cfc86"))}</p>
       </section>
-      <section class="vip-packs-section" aria-labelledby="vip-packs-title"><header><p class="vip-packs-eyebrow">VIP · DRO</p><h3 id="vip-packs-title">${escapeHtml(gameT('vipPacks.title'))}</h3><p>${escapeHtml(gameT('vipPacks.subtitle'))}</p></header><p class="vip-packs-notice">${escapeHtml(gameT('vipPacks.prototype'))}</p><div id="vip-pack-catalog" aria-live="polite"></div></section>
+      <section class="vip-packs-section" aria-labelledby="vip-packs-title"><header class="vip-packs-header"><p class="vip-packs-eyebrow">VIP · DRO</p><h3 id="vip-packs-title">${escapeHtml(gameT('vipPacks.title'))}</h3><p class="vip-packs-subtitle">${escapeHtml(gameT('vipPacks.subtitle'))}</p></header><p class="vip-packs-notice">${escapeHtml(gameT('vipPacks.prototype'))}</p><div id="vip-pack-catalog" aria-live="polite"></div></section>
       </div>
     </div>`;
 
