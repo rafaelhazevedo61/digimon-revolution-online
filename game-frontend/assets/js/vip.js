@@ -10,7 +10,8 @@ async function renderVipPage() {
 
       <div class="vip-tabs" role="tablist" aria-label="${escapeAttr(gameT('vipTabs.navigation'))}" data-i18n-aria="vipTabs.navigation">
         <button type="button" id="vip-tab-details" role="tab" aria-selected="true" aria-controls="vip-panel-details" tabindex="0" data-vip-tab="details" data-i18n="vipTabs.details">${escapeHtml(gameT('vipTabs.details'))}</button>
-        <button type="button" id="vip-tab-store" role="tab" aria-selected="false" aria-controls="vip-panel-store" tabindex="-1" data-vip-tab="store" data-i18n="vipTabs.stores">${escapeHtml(gameT('vipTabs.stores'))}</button>
+        <button type="button" id="vip-tab-subscription" role="tab" aria-selected="false" aria-controls="vip-panel-subscription" tabindex="-1" data-vip-tab="subscription" data-i18n="vipTabs.subscription">${escapeHtml(gameT('vipTabs.subscription'))}</button>
+        <button type="button" id="vip-tab-store" role="tab" aria-selected="false" aria-controls="vip-panel-store" tabindex="-1" data-vip-tab="store" data-i18n="vipTabs.store">${escapeHtml(gameT('vipTabs.store'))}</button>
       </div>
       <div id="vip-panel-details" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-details">
       <section class="card border-amber-500/30 bg-amber-950/20 mb-4">
@@ -48,12 +49,14 @@ async function renderVipPage() {
       </div>
 
       </div>
-      <div id="vip-panel-store" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-store" hidden>
+      <div id="vip-panel-subscription" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-subscription" hidden>
       <section class="card vip-store-plans">
         <h3 class="font-semibold">${escapeHtml(gameT("rest.ccf2fd0aaf90"))}</h3>
         <div id="vip-plans" class="vip-store-plan-grid grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3" aria-live="polite">${escapeHtml(gameT("rest.a6aa4b061cb1"))}</div>
         <p class="text-sm text-slate-400 mt-3">${escapeHtml(gameT("rest.8af48c5cfc86"))}</p>
       </section>
+      </div>
+      <div id="vip-panel-store" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-store" hidden>
       <section class="vip-packs-section" aria-labelledby="vip-packs-title"><header class="vip-packs-header"><p class="vip-packs-eyebrow">VIP · DRO</p><h3 id="vip-packs-title">${escapeHtml(gameT('vipPacks.title'))}</h3><p class="vip-packs-subtitle">${escapeHtml(gameT('vipPacks.subtitle'))}</p></header><p class="vip-packs-notice">${escapeHtml(gameT('vipPacks.prototype'))}</p><div id="vip-pack-catalog" aria-live="polite"></div></section>
       </div>
     </div>`;

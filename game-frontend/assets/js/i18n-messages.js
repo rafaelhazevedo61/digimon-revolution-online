@@ -7862,6 +7862,6 @@ Object.assign(GAME_MESSAGES.es,{
   "vipPacks.previewError": "El contenido de este cofre no está disponible ahora. Cierra e inténtalo de nuevo."
 });
 // VIP top-level navigation.
-Object.assign(GAME_MESSAGES.pt,{"vipTabs.details":"Detalhes","vipTabs.stores":"Lojas","vipTabs.navigation":"Seções VIP"});
-Object.assign(GAME_MESSAGES.en,{"vipTabs.details":"Details","vipTabs.stores":"Stores","vipTabs.navigation":"VIP sections"});
-Object.assign(GAME_MESSAGES.es,{"vipTabs.details":"Detalles","vipTabs.stores":"Tiendas","vipTabs.navigation":"Secciones VIP"});
+Object.assign(GAME_MESSAGES.pt,{"vipTabs.details":"Detalhes","vipTabs.store":"Loja","vipTabs.subscription":"Assinatura","vipTabs.navigation":"Seções VIP"});
+Object.assign(GAME_MESSAGES.en,{"vipTabs.details":"Details","vipTabs.store":"Store","vipTabs.subscription":"Subscription","vipTabs.navigation":"VIP sections"});
+Object.assign(GAME_MESSAGES.es,{"vipTabs.details":"Detalles","vipTabs.store":"Tienda","vipTabs.subscription":"Suscripción","vipTabs.navigation":"Secciones VIP"});
