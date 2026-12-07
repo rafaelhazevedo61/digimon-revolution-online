@@ -8,10 +8,10 @@
       "identifierCount": 18
     },
     "activity-calendar.js": {
-      "requests": "999a78d748604d44faaa0e4f2013216471a596b2284bb8d3d093dc77f5f5c5d0",
-      "identifiers": "479d048cb54fd9e88196979c42c0a130c6739d5c9899406071becb5354a2b36b",
-      "requestCount": 3,
-      "identifierCount": 5
+      "requests": "338589a95c92d005da36c5881e30cbd17b3eacb6dd42f2668d3e9403e4176b89",
+      "identifiers": "daa4af7c66213098e10b3e3f301a2bc8b2865ed5941a04a9d90102e0796e6702",
+      "requestCount": 4,
+      "identifierCount": 18
     },
     "activity-history.js": {
       "requests": "b7315fffae7605f19618688dc2afa4e2bb4c9b8dc90addbc5154c70d7a25419c",
@@ -255,6 +255,7 @@
     }
   },
   "featureUpdates": {
-    "account-email": "auth.js adds email-flow-message selector for post-registration confirmation. Existing outgoing request expressions preserved."
+    "account-email": "auth.js adds email-flow-message selector for post-registration confirmation. Existing outgoing request expressions preserved.",
+    "calendar-choice": "activity-calendar.js now posts optionCode explicitly and refreshes the saved state after conflicts; adds native choice dialog controls."
   }
 }

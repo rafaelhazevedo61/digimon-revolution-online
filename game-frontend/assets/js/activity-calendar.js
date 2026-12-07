@@ -53,6 +53,7 @@ function renderActivityCalendar(data) {
       <div class="activity-day-topline">${todayLabel}<span class="activity-day-number">${escapeHtml(gameT("rest.b43410980f7c", {v3:(day.dayOfMonth)}))}</span></div>
       <div class="activity-day-points"><strong>${Number(day.points || 0)}</strong><span>/${Number(data.dailyGoal || 0)}</span></div>
       <div class="activity-day-state"><span class="activity-day-dot" aria-hidden="true"></span>${statusLabels[status]}</div>
+      ${day.rewardClaimed ? `<p class="activity-day-reward">${escapeHtml(day.claimedReward ? calendarRewardLabel(day.claimedReward) : gameT('calendar.legacyReward'))}</p>` : ''}
       ${action}
     </article>`;
   }).join("");
@@ -122,13 +123,46 @@ function renderActivityCalendar(data) {
   </div>`;
 }
 
-async function claimActivityDay(date) {
-  try {
-    const chestCode = activityCalendarState && activityCalendarState.rewardChestCode;
-    activityCalendarState = await apiPost(`/activity-calendar/days/${date}/claim`);
-    renderActivityCalendar(activityCalendarState);
-    showActivityCalendarRewardModal(chestCode, gameT("rest.17bfc87a8143"), gameT("rest.4e36bf90ecf7"));
-  } catch (err) { showToast(err.message, "error"); }
+function calendarRewardLabel(reward) {
+  return `${Number(reward.quantity)} × ${gameItemName(reward.itemCode, reward.name)}`;
+}
+function claimActivityDay(date) {
+  if(document.getElementById('calendar-choice-modal'))return;
+  const day=activityCalendarState?.days?.find(entry=>entry.date===date);
+  if(!day||day.rewardClaimed||!day.goalReached||date!==activityCalendarState.currentDate)return;
+  const options=Array.isArray(day.rewardOptions)?day.rewardOptions:[];
+  if(!options.length){showToast(gameT('calendar.unavailable'),'error');return;}
+  const previousFocus=document.activeElement;
+  const dialog=document.createElement('dialog');dialog.id='calendar-choice-modal';dialog.className='calendar-choice-dialog';
+  dialog.setAttribute('aria-labelledby','calendar-choice-title');dialog.setAttribute('aria-describedby','calendar-choice-description');
+  const icons={ENERGY:'⚡',EXPERIENCE:'◈',UPGRADE:'⚒',PRESERVATION:'♦',INCUBATION:'◉',VIP:'★'};
+  dialog.innerHTML=`<form class="calendar-choice-content"><header><div><p class="activity-calendar-eyebrow activity-calendar-eyebrow-cyan">${escapeHtml(gameT('calendar.dailyReward'))}</p><h2 id="calendar-choice-title">${escapeHtml(gameT('calendar.chooseTitle'))}</h2></div><button type="button" data-choice-close aria-label="${escapeAttr(gameT('play.fechar'))}">×</button></header>
+    <p id="calendar-choice-description">${escapeHtml(gameT('calendar.chooseDescription'))}</p>
+    <fieldset class="calendar-choice-options"><legend class="sr-only">${escapeHtml(gameT('calendar.chooseTitle'))}</legend>${options.map(option=>`<label class="calendar-choice-option"><input type="radio" name="calendar-reward" value="${escapeAttr(option.code)}" required><span class="calendar-choice-icon" aria-hidden="true">${icons[option.code]||'✦'}</span><span class="calendar-choice-category">${escapeHtml(gameT('calendar.option.'+option.code))}</span><strong>${escapeHtml(calendarRewardLabel(option))}</strong><span class="calendar-choice-details">${escapeHtml(gameServerText(option.description||''))}</span></label>`).join('')}</fieldset>
+    <p class="calendar-choice-note">${escapeHtml(gameT('calendar.finalChoice'))}</p><p class="calendar-choice-error" role="alert"></p>
+    <footer><button type="button" class="btn-secondary" data-choice-cancel>${escapeHtml(gameT('calendar.cancel'))}</button><button type="submit" class="btn-primary" disabled>${escapeHtml(gameT('calendar.confirm'))}</button></footer></form>`;
+  document.body.appendChild(dialog);
+  const form=dialog.querySelector('form'),confirm=form.querySelector('[type=submit]'),error=form.querySelector('[role=alert]');let busy=false;
+  const close=()=>{if(!busy)dialog.close();};
+  dialog.querySelector('[data-choice-close]').onclick=close;dialog.querySelector('[data-choice-cancel]').onclick=close;
+  dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
+  dialog.addEventListener('close',()=>{dialog.remove();if(previousFocus?.isConnected)previousFocus.focus();});
+  form.onchange=()=>{confirm.disabled=!form.querySelector('input:checked');};
+  form.onsubmit=async event=>{
+    event.preventDefault();if(busy)return;
+    const selected=form.querySelector('input:checked');const choice=options.find(option=>option.code===selected?.value);if(!choice)return;
+    busy=true;form.querySelectorAll('button,input').forEach(control=>control.disabled=true);error.textContent='';
+    try {
+      activityCalendarState=await apiPost(`/activity-calendar/days/${date}/claim`,{optionCode:choice.code});
+      renderActivityCalendar(activityCalendarState);busy=false;dialog.close();
+      showToast(gameT('calendar.received',{reward:calendarRewardLabel(choice)}),'success');
+    } catch(err) {
+      busy=false;form.querySelectorAll('button,input').forEach(control=>control.disabled=false);error.textContent=err.message;
+      // A retry after a lost success response must refresh the persisted claim instead of offering a second reward.
+      if(err.status===409){try{activityCalendarState=await apiGet('/activity-calendar/current');renderActivityCalendar(activityCalendarState);if(activityCalendarState.days?.find(entry=>entry.date===date)?.rewardClaimed)dialog.close();}catch{}}
+    }
+  };
+  dialog.showModal();
 }
 async function claimActivityMonthly(yearMonth) {
   try {

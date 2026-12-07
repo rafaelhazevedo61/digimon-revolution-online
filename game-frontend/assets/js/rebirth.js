@@ -13,7 +13,7 @@ async function renderRebirthPage() {
   rebirthPreserveRarity = false;
 
   app.innerHTML = `
-    <div class="page-container">
+    <div class="page-container rebirth-page-container">
       <header class="progression-page-header mb-4">
         <div>
           <p class="progression-eyebrow progression-eyebrow-amber" data-i18n="cycle.sistema.de.progressao">${escapeHtml(gameT("cycle.sistema.de.progressao"))}</p>
@@ -114,9 +114,9 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
 
     <section class="rebirth-panel mb-4">
       <div class="rebirth-panel-heading"><div><p class="progression-eyebrow progression-eyebrow-amber" data-i18n="cycle.ritual.de.renascimento">${escapeHtml(gameT("cycle.ritual.de.renascimento"))}</p><h3 class="progression-panel-title">${escapeHtml(gameT("cycle.rebirth.number", {count:p.newRebirthCount}))}</h3></div><span class="rebirth-level-badge">${escapeHtml(gameT("cycle.stat.bonus", {percent:Math.round((p.statMultiplier-1)*100)}))}</span></div>
-      <p class="text-xs text-slate-400 mb-4" data-i18n="cycle.o.digimon.renasce.como.um.novo.ovo.mantendo.bonus.de.iv.e.stats.acumulados">${escapeHtml(gameT("cycle.o.digimon.renasce.como.um.novo.ovo.mantendo.bonus.de.iv.e.stats.acumulados"))}</p>
+      <p class="rebirth-introduction text-xs text-slate-400 mb-4" data-i18n="cycle.o.digimon.renasce.como.um.novo.ovo.mantendo.bonus.de.iv.e.stats.acumulados">${escapeHtml(gameT("cycle.o.digimon.renasce.como.um.novo.ovo.mantendo.bonus.de.iv.e.stats.acumulados"))}</p>
 
-      <div class="mb-4">
+      <div class="rebirth-cost-section mb-4">
         <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.custo.do.ritual">${escapeHtml(gameT("cycle.custo.do.ritual"))}</p><span class="rebirth-block-note" data-i18n="cycle.recursos.necessarios">${escapeHtml(gameT("cycle.recursos.necessarios"))}</span></div>
         <div class="grid grid-cols-3 gap-2">
           <div class="rebirth-cost-card">
@@ -137,7 +137,7 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         </div>
       </div>
 
-      <div class="mb-4">
+      <div class="rebirth-bonus-section mb-4">
         <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.bonus.de.atributos">${escapeHtml(gameT("cycle.bonus.de.atributos"))}</p><span class="rebirth-block-note" data-i18n="cycle.impacto.permanente">${escapeHtml(gameT("cycle.impacto.permanente"))}</span></div>
         <div class="rebirth-bonus-card text-center">
           <p class="text-xs text-slate-500" data-i18n="cycle.multiplicador">${escapeHtml(gameT("cycle.multiplicador"))}</p>
@@ -177,7 +177,7 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         ${availableCodeInfinite === 0 ? `<p class="text-xs text-amber-400 mt-2" data-i18n="cycle.voce.nao.possui.codigos.infinitos.disponiveis.para.investir">${escapeHtml(gameT("cycle.voce.nao.possui.codigos.infinitos.disponiveis.para.investir"))}</p>` : ''}
       </div>
 
-      <div class="mb-4">
+      <div class="rebirth-preview-section mb-4">
         <div class="rebirth-block-heading"><p class="rebirth-block-title" data-i18n="cycle.ivs.apos.renascer">${escapeHtml(gameT("cycle.ivs.apos.renascer"))}</p><span class="rebirth-block-note" data-i18n="cycle.minimo.maximo">${escapeHtml(gameT("cycle.minimo.maximo"))}</span></div>
         <div class="grid grid-cols-3 gap-2">
           <div class="rebirth-result-card text-center">
@@ -199,16 +199,14 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
       </div>
 
       ${p.eligible ? `
-      <div class="mb-4">
+      <div class="rebirth-balance-section mb-4">
         <div class="flex justify-between text-xs text-slate-400">
           <span data-i18n="cycle.bits.restantes.apos.renascimento">${escapeHtml(gameT("cycle.bits.restantes.apos.renascimento"))}</span>
           <span class="text-yellow-400 font-bold">${p.remainingBitsAfterRebirth.toLocaleString(getGameLocale())}</span>
         </div>
       </div>
       ` : ""}
-    </div>
-
-    <div class="mb-4">
+    <div class="rebirth-action-section mb-4">
       <label class="card-sm rebirth-preserve-card flex items-start gap-3 mb-3 cursor-pointer ${rarityPreservationQuantity === 0 ? "opacity-60" : ""}">
         <input id="rebirth-preserve-rarity" type="checkbox" class="mt-1 h-4 w-4 accent-cyan-500" ${rebirthPreserveRarity ? "checked" : ""} ${rarityPreservationQuantity === 0 ? "disabled" : ""} onchange="rebirthTogglePreserveRarity(this.checked)">
         <span class="flex-1">
@@ -218,6 +216,7 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
           <span class="block text-xs ${rarityPreservationQuantity > 0 ? "text-slate-500" : "text-amber-400"} mt-1">${escapeHtml(gameT("cycle.available",{count:rarityPreservationQuantity}))}</span>
         </span>
       </label>
+      <div class="rebirth-confirmation-controls">
       ${equippedEquipmentCount > 0 ? `
         <div class="rebirth-block-alert">
           <p class="font-semibold" data-i18n="cycle.renascimento.bloqueado">${escapeHtml(gameT("cycle.renascimento.bloqueado"))}</p>
@@ -248,7 +247,9 @@ function rebirthRender(digimon, equippedEquipmentCount = 0) {
         </button>
         <p class="text-xs text-red-400 text-center mt-2">${escapeHtml(gameContentField(p, "reason"))}</p>
       `}
+      </div>
     </div>
+    </section>
   `;
 
   content.innerHTML = html;

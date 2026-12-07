@@ -30,6 +30,22 @@ public class ActivityCalendarDaily {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    @Column(name = "reward_option_code", length = 40)
+    private String rewardOptionCode;
+    @Column(name = "reward_item_code", length = 100)
+    private String rewardItemCode;
+    @Column(name = "reward_item_name", length = 255)
+    private String rewardItemName;
+    @Column(name = "reward_quantity")
+    private Integer rewardQuantity;
+    public String getRewardOptionCode() { return rewardOptionCode; }
+    public String getRewardItemCode() { return rewardItemCode; }
+    public String getRewardItemName() { return rewardItemName; }
+    public Integer getRewardQuantity() { return rewardQuantity; }
+    public void markRewardClaimed(Instant now, String option, String itemCode, String itemName, int quantity) {
+        rewardOptionCode=option;rewardItemCode=itemCode;rewardItemName=itemName;rewardQuantity=quantity;
+        markRewardClaimed(now);
+    }
     public ActivityCalendarDaily() {}
     public ActivityCalendarDaily(UUID id, UUID playerId, LocalDate activityDate, String yearMonth, int points,
                                  Instant goalReachedAt, Instant rewardClaimedAt, Instant createdAt, Instant updatedAt) {

@@ -5158,3 +5158,55 @@ body {
   .mail-sidebar { order: 1; width: 100%; }
   .mail-main-column { order: 2; width: 100%; }
 }
+
+/* Daily calendar reward selection: native dialog keeps keyboard focus inside. */
+.activity-day-reward { margin: .4rem 0 0; font-size: .62rem; line-height: 1.35; color: #a5f3fc; overflow-wrap: anywhere; }
+.calendar-choice-dialog { width: min(840px, calc(100% - 24px)); max-height: 90vh; max-height: 90dvh; padding: 0; border: 1px solid #334155; border-radius: 18px; color: #e2e8f0; background: #0f172a; box-shadow: 0 24px 80px #0009; }
+.calendar-choice-dialog::backdrop { background: #020617cc; }
+.calendar-choice-content { padding: 26px; }
+.calendar-choice-content header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.calendar-choice-content h2 { margin: 8px 0 0; font-size: 1.5rem; font-weight: 800; }
+.calendar-choice-content header button { font-size: 1.75rem; line-height: 1; color: #94a3b8; padding: 4px 8px; }
+.calendar-choice-content > p { margin-top: 14px; font-size: .875rem; line-height: 1.6; color: #94a3b8; }
+.calendar-choice-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 22px 0 0; padding: 0; border: 0; }
+.calendar-choice-option { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 20px 16px; border: 1px solid #334155; border-radius: 12px; background: #0b1222; cursor: pointer; }
+.calendar-choice-option:has(input:checked) { border-color: #22d3ee; background: #083344; box-shadow: inset 0 0 0 1px #22d3ee; }
+.calendar-choice-option:focus-within { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.calendar-choice-option input { position: absolute; top: 18px; right: 16px; accent-color: #22d3ee; width: 18px; height: 18px; }
+.calendar-choice-icon { font-size: 1.8rem; color: #67e8f9; }
+.calendar-choice-category { color: #67e8f9; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.calendar-choice-option strong { font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.calendar-choice-details { color: #94a3b8; font-size: .75rem; line-height: 1.6; }
+.calendar-choice-content .calendar-choice-error { color: #fca5a5; }
+.calendar-choice-content footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+.calendar-choice-content button:disabled { opacity: .5; cursor: not-allowed; }
+@media(max-width:600px) { .calendar-choice-options { grid-template-columns: 1fr; } .calendar-choice-content { padding: 20px; } .calendar-choice-content footer { flex-direction: column-reverse; } .calendar-choice-content footer button { width: 100%; } }
+
+.evolution-rebirth-button { width: min(100%, 20rem); min-height: 3rem; max-width: 100%; margin-top: 1rem; padding: .8rem 1.25rem; gap: .6rem; font-size: .875rem; line-height: 1.4; white-space: normal; text-align: center; box-sizing: border-box; }
+.evolution-rebirth-icon { flex: 0 0 auto; font-size: 1.25rem; line-height: 1; }
+
+/* Preserve the compact mobile flow; reorganize only the desktop rebirth view. */
+@media (min-width: 1024px) {
+  .rebirth-page-container { max-width: 80rem; padding: 1.5rem 2rem 5rem; }
+  .rebirth-page-container .progression-page-title { font-size: 1.75rem; }
+  .rebirth-page-container .progression-page-subtitle { max-width: 48rem; font-size: .85rem; line-height: 1.6; }
+  .rebirth-page-container .progression-hero { padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+  .rebirth-page-container .rebirth-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "heading heading" "intro intro" "cost codes" "bonus codes" "preview codes" "balance codes" "action action"; gap: 1rem 1.75rem; padding: 1.5rem; }
+  .rebirth-page-container .rebirth-panel > * { min-width: 0; margin-bottom: 0; }
+  .rebirth-page-container .rebirth-panel-heading { grid-area: heading; align-items: center; }
+  .rebirth-page-container .rebirth-introduction { grid-area: intro; padding-bottom: .75rem; border-bottom: 1px solid #334155; font-size: .85rem; line-height: 1.6; }
+  .rebirth-page-container .rebirth-cost-section { grid-area: cost; }
+  .rebirth-page-container .rebirth-bonus-section { grid-area: bonus; }
+  .rebirth-page-container .rebirth-preview-section { grid-area: preview; }
+  .rebirth-page-container .rebirth-balance-section { grid-area: balance; }
+  .rebirth-page-container .rebirth-code-section { grid-area: codes; padding: 1.25rem; align-self: start; }
+  .rebirth-page-container .rebirth-action-section { grid-area: action; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 1.75rem; align-items: start; border-top: 1px solid #334155; padding-top: 1.25rem; margin-top: .25rem; }
+  .rebirth-page-container .rebirth-preserve-card { margin: 0; height: 100%; }
+  .rebirth-page-container .rebirth-confirmation-controls { align-self: center; }
+  .rebirth-page-container .rebirth-block-title { font-size: .85rem; }
+  .rebirth-page-container .rebirth-block-note { font-size: .72rem; line-height: 1.5; }
+  .rebirth-page-container .rebirth-cost-card, .rebirth-page-container .rebirth-result-card { padding: 1rem .65rem; }
+  .rebirth-page-container .rebirth-cost-card > .font-bold, .rebirth-page-container .rebirth-result-card .font-bold { font-size: 1.05rem; }
+  .rebirth-page-container .rebirth-bonus-card { padding: 1rem; }
+  .rebirth-page-container .rebirth-level-badge, .rebirth-page-container .rebirth-code-available { padding: .45rem .7rem; font-size: .75rem; }
+}

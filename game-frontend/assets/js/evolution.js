@@ -76,7 +76,7 @@ function evoRender(digimon) {
         <div class="evolution-empty-icon" aria-hidden="true">🏆</div>
         <p class="evolution-empty-title" data-i18n="cycle.estagio.maximo.alcancado">${escapeHtml(gameT("cycle.estagio.maximo.alcancado"))}</p>
         <p class="evolution-empty-copy" data-i18n="cycle.seu.digimon.ja.chegou.ao.fim.desta.linha.evolutiva.use.rebirth.para.abrir.um.n">${escapeHtml(gameT("cycle.seu.digimon.ja.chegou.ao.fim.desta.linha.evolutiva.use.rebirth.para.abrir.um.n"))}</p>
-        <button class="progression-button progression-button-amber mt-3" onclick="navigateTo('rebirth')" data-i18n="cycle.ir.para.rebirth">${escapeHtml(gameT("cycle.ir.para.rebirth"))}</button>
+        <button type="button" class="progression-button progression-button-amber evolution-rebirth-button" onclick="navigateTo('rebirth')"><span class="evolution-rebirth-icon" aria-hidden="true">↻</span><span data-i18n="cycle.ir.para.rebirth">${escapeHtml(gameT("cycle.ir.para.rebirth"))}</span></button>
       </section>
     `;
   } else {
