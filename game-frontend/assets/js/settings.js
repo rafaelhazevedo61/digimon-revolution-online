@@ -22,7 +22,7 @@ function renderSettingsPage() {
         </div>
         <nav class="settings-menu-list" aria-label="${escapeAttr(gameT("settings.options"))}" data-i18n-aria="settings.options">
           ${settingsMenuItem("username", "👤", gameT("rest.59a1635e2a03"), gameT("settings.username.desc"), gameT("more.group.account.title"))}
-          <button type="button" class="settings-menu-item" onclick="navigateTo('account-email',{mode:'status'})">✉ ${escapeHtml(gameT('emailFlow.status'))}</button>
+          ${settingsMenuItem("emailConfirmation", "✉", gameT("settings.emailConfirmation.title"), gameT("settings.emailConfirmation.desc"), "Conta")}
           ${settingsMenuItem("email", "✉", gameT("settings.email.title"), gameT("settings.email.desc"), gameT("more.group.account.title"))}
           ${settingsMenuItem("password", "🔐", gameT("settings.password.title"), gameT("settings.password.desc"), gameT("settings.security"))}
           ${settingsMenuItem("sessions", "🚪", gameT("settings.sessions.title"), gameT("settings.sessions.desc"), gameT("settings.security"))}
@@ -38,7 +38,7 @@ function renderSettingsPage() {
 }
 
 function settingsMenuItem(type, icon, title, description, category, comingSoon = false) {
-  const action = type === "language" ? "navigateTo('language')" : type === "shortcuts" ? "settingsShowShortcuts()" : `settingsOpenPanel('${type}')`;
+  const action = type === "emailConfirmation" ? "navigateTo('account-email',{mode:'status'})" : type === "language" ? "navigateTo('language')" : type === "shortcuts" ? "settingsShowShortcuts()" : `settingsOpenPanel('${type}')`;
   const categoryKey={Conta:"account","Segurança":"security","Personalização":"customization"}[category];
   return `
     <button type="button" class="settings-menu-item ${comingSoon ? "is-coming-soon" : ""}" onclick="${action}">
