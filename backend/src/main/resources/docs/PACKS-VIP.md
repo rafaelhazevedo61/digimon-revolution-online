@@ -73,3 +73,5 @@ A V277 define R$ 9,90 (990 centavos) para cada um dos seis packs iniciais, mante
 O botão **Exibir QR Code** abre um modal nos packs e nos planos de assinatura, com imagem demonstrativa e aviso explícito para não pagar. O QR não aparece diretamente nos cards. Não existe processamento de pagamento nem entrega automática. Os planos preservam os preços existentes. Cache PWA v122.
 
 Os cards dos seis códigos iniciais exibem R$ 9,90 também quando a API retorna preço nulo (compatibilidade com instâncias ainda sem V277). Preços não nulos definidos pelo admin prevalecem. Ofertas personalizadas sem preço continuam com “Preço a definir”. Para manter um pack inicial fora da vitrine, desative a oferta no admin. Cache PWA v123.
+
+Os cards não exibem selo nem botão “Em breve”; mantêm prévia e botão Exibir QR Code. A disponibilidade das compras continua informada pelo aviso geral e pelo modal demonstrativo. Cache PWA v124.
