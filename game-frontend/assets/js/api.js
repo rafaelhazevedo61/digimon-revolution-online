@@ -91,7 +91,7 @@ function handleAuthError(response, path = "") {
 const NETWORK_ERROR_MESSAGE = "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.";
 
 function isPublicAuthPath(path) {
-  return path === "/auth/login" || path === "/auth/register";
+  return path === "/auth/login" || path === "/auth/register" || path.startsWith("/auth/email/") || path.startsWith("/auth/password/");
 }
 
 async function apiRequest(method, path, { params = {}, body, headers = {} } = {}) {

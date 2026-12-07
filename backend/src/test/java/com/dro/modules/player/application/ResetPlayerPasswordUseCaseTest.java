@@ -45,7 +45,7 @@ class ResetPlayerPasswordUseCaseTest {
                 .password("old-encoded")
                 .build();
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         when(passwordEncoder.encode("new-password")).thenReturn("new-encoded");
 
         ResetPlayerPasswordResponse response = useCase.execute(
@@ -72,7 +72,7 @@ class ResetPlayerPasswordUseCaseTest {
                 .password("old-encoded")
                 .build();
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         when(passwordEncoder.encode(any(String.class))).thenReturn("generated-encoded");
 
         ResetPlayerPasswordResponse response = useCase.execute(
@@ -92,7 +92,7 @@ class ResetPlayerPasswordUseCaseTest {
     @Test
     void execute_throwsNotFound_whenPlayerMissing() {
         UUID playerId = UUID.randomUUID();
-        when(playerRepository.findById(playerId)).thenReturn(Optional.empty());
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> useCase.execute(
                 "Bearer token",
@@ -110,7 +110,7 @@ class ResetPlayerPasswordUseCaseTest {
                 .password("old-encoded")
                 .build();
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
 
         assertThrows(BadRequestException.class, () -> useCase.execute(
                 "Bearer token",
@@ -128,7 +128,7 @@ class ResetPlayerPasswordUseCaseTest {
                 .password("old-encoded")
                 .build();
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
 
         assertThrows(BadRequestException.class, () -> useCase.execute(
                 "Bearer token",

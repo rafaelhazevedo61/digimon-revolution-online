@@ -15,22 +15,25 @@ import org.springframework.stereotype.Service;
 @Service
 public class LoginUseCase {
     private final PlayerRepository repository;
+    private final com.dro.modules.auth.email.AccountEmailService accountEmail;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
     public LoginResponse execute(LoginRequest request) {
         String identifier = request.identifier().trim();
-        Player player = repository.findByEmail(identifier)
+        Player player = repository.findByEmailIgnoreCase(identifier)
                 .or(() -> repository.findByUsername(identifier))
                 .orElseThrow(InvalidCredentialsException::new);
         if (!passwordEncoder.matches(request.password(), player.getPassword())) {
             throw new InvalidCredentialsException();
         }
+        accountEmail.checkLogin(player);
         String token = jwtService.generateToken(player);
         return new LoginResponse(player.getId(), token);
     }
 
-    public LoginUseCase(final PlayerRepository repository, final PasswordEncoder passwordEncoder, final JwtService jwtService) {
+    public LoginUseCase(final PlayerRepository repository, final PasswordEncoder passwordEncoder, final JwtService jwtService, com.dro.modules.auth.email.AccountEmailService accountEmail) {
+        this.accountEmail=accountEmail;
         this.repository = repository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;

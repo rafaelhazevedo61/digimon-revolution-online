@@ -17,6 +17,7 @@ public class TokenVersionInterceptor implements HandlerInterceptor {
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
     private static final String PASSWORD_CHANGED_MESSAGE = "Sessão expirada: a senha foi alterada. Faça login novamente.";
     private final PlayerRepository playerRepository;
+    private final com.dro.modules.auth.email.AccountEmailService accountEmail;
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
@@ -48,6 +49,11 @@ public class TokenVersionInterceptor implements HandlerInterceptor {
             sendError(response, request);
             return false;
         }
+        if(accountEmail.blocked(playerId)) {
+            response.setStatus(403); response.setContentType("application/json"); response.setCharacterEncoding("UTF-8");
+            response.getWriter().write(OBJECT_MAPPER.writeValueAsString(ErrorResponse.of(403,"Forbidden",ApiErrorCode.FORBIDDEN,"EMAIL_VERIFICATION_REQUIRED",request.getRequestURI())));
+            return false;
+        }
         return true;
     }
 
@@ -70,7 +76,8 @@ public class TokenVersionInterceptor implements HandlerInterceptor {
         response.getWriter().write(OBJECT_MAPPER.writeValueAsString(errorResponse));
     }
 
-    public TokenVersionInterceptor(final PlayerRepository playerRepository) {
+    public TokenVersionInterceptor(final PlayerRepository playerRepository, com.dro.modules.auth.email.AccountEmailService accountEmail) {
+        this.accountEmail=accountEmail;
         this.playerRepository = playerRepository;
     }
 }

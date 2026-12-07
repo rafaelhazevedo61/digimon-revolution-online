@@ -27,7 +27,7 @@ public class ChangePlayerPasswordUseCase {
         if (request.currentPassword().equals(request.newPassword())) {
             throw new BadRequestException("New password must be different from current password");
         }
-        Player player = playerRepository.findById(TokenExtractor.extractPlayerId(token)).orElseThrow(() -> new NotFoundException("Player not found"));
+        Player player = playerRepository.findByIdForUpdate(TokenExtractor.extractPlayerId(token)).orElseThrow(() -> new NotFoundException("Player not found"));
         if (!passwordEncoder.matches(request.currentPassword(), player.getPassword())) {
             throw new InvalidCredentialsException();
         }

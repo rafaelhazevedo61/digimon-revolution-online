@@ -39,9 +39,9 @@
     },
     "auth.js": {
       "requests": "13a4e36af84dbeb80c205dada9d398402e7b6d6bc0baca6247e521869a038323",
-      "identifiers": "273047bb8aad683f40d971ed623a0d7149b4df8b34bf7fdaf1884e7a5e1f0f38",
+      "identifiers": "b8cc5329962f4cc9c46fbd38b47991bd4224c37dfd6d41989c22fd6390446ac3",
       "requestCount": 4,
-      "identifierCount": 23
+      "identifierCount": 24
     },
     "bosses.js": {
       "requests": "9c4aff7274bf7bd8abcd412c04b04650d9fed089429ced4fbf0126b57a34dd9a",
@@ -253,5 +253,8 @@
       "requestCount": 2,
       "identifierCount": 8
     }
+  },
+  "featureUpdates": {
+    "account-email": "auth.js adds email-flow-message selector for post-registration confirmation. Existing outgoing request expressions preserved."
   }
 }

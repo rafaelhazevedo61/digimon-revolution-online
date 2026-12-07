@@ -84,6 +84,10 @@ function renderLoginPage() {
             </button>
           </form>
 
+          <div class="flex flex-col gap-2 my-4">
+            <button type="button" class="text-cyan-300 text-sm" onclick="navigateTo('account-email',{mode:'forgot'})" data-i18n="emailFlow.forgot">${escapeHtml(gameT('emailFlow.forgot'))}</button>
+            <button type="button" class="text-cyan-300 text-sm" onclick="navigateTo('account-email',{mode:'resend'})" data-i18n="emailFlow.resend">${escapeHtml(gameT('emailFlow.resend'))}</button>
+          </div>
           <!-- Register form -->
           <form
             id="register-form"
@@ -385,11 +389,17 @@ async function authRegister(e) {
       registerPayload.inviteCode = inviteCode;
     }
 
-    await apiPost(
+    const registration = await apiPost(
       "/auth/register",
       registerPayload
     );
 
+    if(registration?.verificationRequired) {
+      await renderAccountEmailPage({mode:'resend'});
+      const notice=document.getElementById('email-flow-message');
+      if(notice)notice.textContent=gameT('emailFlow.required');
+      return;
+    }
     const res = await apiPost(
       "/auth/login",
       {

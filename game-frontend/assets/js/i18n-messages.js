@@ -7669,3 +7669,71 @@ const GAME_MESSAGES = {
     "content.items": "objetos"
   }
 };
+
+// Account email flows.
+Object.assign(GAME_MESSAGES.pt,{
+  "emailFlow.title": "Segurança do e-mail",
+  "emailFlow.forgot": "Esqueci minha senha",
+  "emailFlow.resend": "Reenviar confirmação de e-mail",
+  "emailFlow.send": "Enviar link",
+  "emailFlow.generic": "Se o endereço estiver cadastrado e puder receber este link, enviaremos um e-mail. Confira também o spam. Aguarde alguns minutos antes de tentar novamente.",
+  "emailFlow.required": "Conta criada. Confirme seu e-mail pelo link enviado antes de entrar. Você pode reenviar a confirmação abaixo.",
+  "emailFlow.blocked": "Confirme seu e-mail antes de entrar. Use a opção de reenviar confirmação.",
+  "emailFlow.verify": "Confirmar meu e-mail",
+  "emailFlow.reset": "Definir nova senha",
+  "emailFlow.confirmPassword": "Repita a nova senha",
+  "emailFlow.passwordMismatch": "As senhas devem ser iguais.",
+  "emailFlow.verified": "E-mail confirmado. Você já pode entrar na conta.",
+  "emailFlow.resetDone": "Senha redefinida. Entre novamente com a nova senha. As sessões anteriores foram encerradas.",
+  "emailFlow.invalid": "Este link é inválido, expirou ou já foi usado. Solicite um novo link.",
+  "emailFlow.disabled": "O envio de e-mails ainda não está disponível. Tente novamente mais tarde ou contate a administração.",
+  "emailFlow.status": "Confirmação do e-mail",
+  "emailFlow.pending": "E-mail ainda não confirmado",
+  "emailFlow.confirmed": "E-mail confirmado",
+  "emailFlow.loading": "Processando…",
+  "emailFlow.explain": "O link só será utilizado quando você confirmar abaixo."
+});
+Object.assign(GAME_MESSAGES.en,{
+  "emailFlow.title": "Email security",
+  "emailFlow.forgot": "Forgot my password",
+  "emailFlow.resend": "Resend email confirmation",
+  "emailFlow.send": "Send link",
+  "emailFlow.generic": "If the address is registered and eligible, we will send an email. Check your spam folder too. Wait a few minutes before trying again.",
+  "emailFlow.required": "Account created. Confirm your email using the link we sent before signing in. You can resend the confirmation below.",
+  "emailFlow.blocked": "Confirm your email before signing in. Use the resend confirmation option.",
+  "emailFlow.verify": "Confirm my email",
+  "emailFlow.reset": "Set new password",
+  "emailFlow.confirmPassword": "Repeat new password",
+  "emailFlow.passwordMismatch": "Passwords must match.",
+  "emailFlow.verified": "Email confirmed. You can now sign in.",
+  "emailFlow.resetDone": "Password reset. Sign in with your new password. Previous sessions have been ended.",
+  "emailFlow.invalid": "This link is invalid, expired or already used. Request a new link.",
+  "emailFlow.disabled": "Email delivery is not available yet. Try again later or contact the administrator.",
+  "emailFlow.status": "Email confirmation",
+  "emailFlow.pending": "Email not yet confirmed",
+  "emailFlow.confirmed": "Email confirmed",
+  "emailFlow.loading": "Processing…",
+  "emailFlow.explain": "The link will only be used when you confirm below."
+});
+Object.assign(GAME_MESSAGES.es,{
+  "emailFlow.title": "Seguridad del correo",
+  "emailFlow.forgot": "Olvidé mi contraseña",
+  "emailFlow.resend": "Reenviar confirmación de correo",
+  "emailFlow.send": "Enviar enlace",
+  "emailFlow.generic": "Si la dirección está registrada y puede recibir este enlace, enviaremos un correo. Revisa también el spam. Espera unos minutos antes de intentarlo de nuevo.",
+  "emailFlow.required": "Cuenta creada. Confirma tu correo mediante el enlace enviado antes de entrar. Puedes reenviar la confirmación abajo.",
+  "emailFlow.blocked": "Confirma tu correo antes de entrar. Usa la opción de reenviar confirmación.",
+  "emailFlow.verify": "Confirmar mi correo",
+  "emailFlow.reset": "Establecer nueva contraseña",
+  "emailFlow.confirmPassword": "Repite la nueva contraseña",
+  "emailFlow.passwordMismatch": "Las contraseñas deben coincidir.",
+  "emailFlow.verified": "Correo confirmado. Ya puedes iniciar sesión.",
+  "emailFlow.resetDone": "Contraseña restablecida. Entra con tu nueva contraseña. Se cerraron las sesiones anteriores.",
+  "emailFlow.invalid": "Este enlace no es válido, ha caducado o ya se utilizó. Solicita uno nuevo.",
+  "emailFlow.disabled": "El envío de correos aún no está disponible. Inténtalo más tarde o contacta con la administración.",
+  "emailFlow.status": "Confirmación del correo",
+  "emailFlow.pending": "Correo aún no confirmado",
+  "emailFlow.confirmed": "Correo confirmado",
+  "emailFlow.loading": "Procesando…",
+  "emailFlow.explain": "El enlace solo se utilizará cuando confirmes abajo."
+});

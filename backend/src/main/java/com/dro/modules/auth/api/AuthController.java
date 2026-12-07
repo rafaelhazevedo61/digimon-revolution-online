@@ -17,11 +17,12 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
     private final RegisterUseCase registerUseCase;
     private final LoginUseCase loginUseCase;
+    private final com.dro.modules.auth.email.AccountEmailService accountEmail;
 
     @PostMapping("/register")
-    public ResponseEntity<Void> register(@RequestBody @Valid RegisterRequest request) {
+    public ResponseEntity<java.util.Map<String,Boolean>> register(@RequestBody @Valid RegisterRequest request) {
         registerUseCase.execute(request);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(java.util.Map.of("verificationRequired",accountEmail.requiredForRegistration()));
     }
 
     @PostMapping("/login")
@@ -29,7 +30,8 @@ public class AuthController {
         return ResponseEntity.ok(loginUseCase.execute(request));
     }
 
-    public AuthController(final RegisterUseCase registerUseCase, final LoginUseCase loginUseCase) {
+    public AuthController(final RegisterUseCase registerUseCase, final LoginUseCase loginUseCase, com.dro.modules.auth.email.AccountEmailService accountEmail) {
+        this.accountEmail=accountEmail;
         this.registerUseCase = registerUseCase;
         this.loginUseCase = loginUseCase;
     }

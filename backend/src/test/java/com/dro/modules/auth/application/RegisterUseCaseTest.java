@@ -26,6 +26,9 @@ class RegisterUseCaseTest {
     @Mock
     private PasswordEncoder passwordEncoder;
 
+    @Mock
+    private com.dro.modules.auth.email.AccountEmailService accountEmail;
+
     @InjectMocks
     private RegisterUseCase registerUseCase;
 
@@ -38,7 +41,7 @@ class RegisterUseCaseTest {
 
     @Test
     void execute_savesPlayer_whenValid() {
-        when(repository.existsByEmail("test@email.com")).thenReturn(false);
+        when(repository.existsByEmailIgnoreCase("test@email.com")).thenReturn(false);
         when(repository.existsByUsername("testuser")).thenReturn(false);
         when(passwordEncoder.encode("password123")).thenReturn("encoded_password");
 
@@ -57,7 +60,7 @@ class RegisterUseCaseTest {
 
     @Test
     void execute_throwsEmailAlreadyRegistered_whenDuplicateEmail() {
-        when(repository.existsByEmail("test@email.com")).thenReturn(true);
+        when(repository.existsByEmailIgnoreCase("test@email.com")).thenReturn(true);
 
         assertThrows(EmailAlreadyRegisteredException.class,
                 () -> registerUseCase.execute(validRequest));
@@ -67,7 +70,7 @@ class RegisterUseCaseTest {
 
     @Test
     void execute_throwsUsernameAlreadyTaken_whenDuplicateUsername() {
-        when(repository.existsByEmail("test@email.com")).thenReturn(false);
+        when(repository.existsByEmailIgnoreCase("test@email.com")).thenReturn(false);
         when(repository.existsByUsername("testuser")).thenReturn(true);
 
         assertThrows(UsernameAlreadyTakenException.class,

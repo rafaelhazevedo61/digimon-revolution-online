@@ -24,10 +24,11 @@ public class ChangePlayerEmailUseCase {
     private final PlayerRepository playerRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final com.dro.modules.auth.email.AccountEmailService accountEmail;
 
     @Transactional
     public ChangeEmailResponse execute(String token, ChangeEmailRequest request) {
-        Player player = playerRepository.findById(TokenExtractor.extractPlayerId(token))
+        Player player = playerRepository.findByIdForUpdate(TokenExtractor.extractPlayerId(token))
                 .orElseThrow(() -> new NotFoundException("Player not found"));
 
         if (!passwordEncoder.matches(request.currentPassword(), player.getPassword())) {
@@ -39,20 +40,23 @@ public class ChangePlayerEmailUseCase {
             throw new BadRequestException("New email must be different from current email");
         }
 
+        accountEmail.lockEmail(normalizedEmail);
         if (playerRepository.existsByEmailIgnoreCase(normalizedEmail)) {
             throw new EmailAlreadyRegisteredException();
         }
 
         player.setEmail(normalizedEmail);
         player.incrementTokenVersion();
-        playerRepository.save(player);
+        playerRepository.saveAndFlush(player);
+        accountEmail.emailChanged(player);
 
         return new ChangeEmailResponse(jwtService.generateToken(player), normalizedEmail);
     }
 
     public ChangePlayerEmailUseCase(final PlayerRepository playerRepository,
                                     final PasswordEncoder passwordEncoder,
-                                    final JwtService jwtService) {
+                                    final JwtService jwtService, com.dro.modules.auth.email.AccountEmailService accountEmail) {
+        this.accountEmail=accountEmail;
         this.playerRepository = playerRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
