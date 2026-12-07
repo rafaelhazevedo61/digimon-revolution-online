@@ -7861,3 +7861,7 @@ Object.assign(GAME_MESSAGES.es,{
   "vipPacks.chanceNote": "Probabilidades del primer sorteo de cada cofre, calculadas con los pesos activos de rareza y objeto. Con varios sorteos, las probabilidades siguientes cambian porque se eliminan las entradas ya sorteadas. Las cantidades corresponden a una entrada sorteada.",
   "vipPacks.previewError": "El contenido de este cofre no está disponible ahora. Cierra e inténtalo de nuevo."
 });
+// VIP top-level navigation.
+Object.assign(GAME_MESSAGES.pt,{"vipTabs.details":"Detalhes","vipTabs.stores":"Lojas","vipTabs.navigation":"Seções VIP"});
+Object.assign(GAME_MESSAGES.en,{"vipTabs.details":"Details","vipTabs.stores":"Stores","vipTabs.navigation":"VIP sections"});
+Object.assign(GAME_MESSAGES.es,{"vipTabs.details":"Detalles","vipTabs.stores":"Tiendas","vipTabs.navigation":"Secciones VIP"});

@@ -2,6 +2,8 @@
 
 ## Escopo disponível
 
+A página VIP possui duas abas no topo: **Detalhes** (status, recarga e benefícios) e **Lojas** (planos VIP e packs). Detalhes é a aba inicial. Alternar abas preserva os componentes e estados de resgate; o catálogo de packs só é carregado na primeira abertura de Lojas. As abas aceitam setas, Home/End e expõem seleção/painéis para leitores de tela.
+
 A aba VIP do jogador contém um catálogo de packs de um único tipo de baú. Não há combos de itens. As ofertas mostram quantidade, baú, descrição, preço planejado ou “Preço a definir”, limite planejado por conta quando configurado e prévia do conteúdo com chances. Todas permanecem em “Em breve”.
 
 Este protótipo não cria pedidos, processa pagamentos, concede inventário ou registra compras. O backend retorna `purchaseEnabled=false` e não oferece endpoint de compra. Ativar um pack no admin só o torna visível no catálogo. A compra de packs não exige VIP neste modelo de catálogo; eventual elegibilidade comercial deve ser definida junto à integração de pagamentos. Os planos VIP e a recarga diária existentes não foram alterados.
@@ -42,7 +44,7 @@ A chance exibida é a do **primeiro sorteio de cada baú**. O cálculo segue a s
 
 Se houver vários sorteios no mesmo baú, a entrada já sorteada é removida e as probabilidades seguintes mudam. Por isso, a interface não apresenta esse número como chance acumulada por abertura ou por pack de 100 baús, nem promete quantidades garantidas de drops. A compra futura entregará os baús; os itens serão determinados no uso normal de abertura. As regras internas de Digitamas ou de outros itens eventualmente recebidos não são confundidas com a chance de obtê-los no baú.
 
-Nomes e descrições do catálogo padrão e a interface do jogador usam pt/en/es. O admin continua em português. O visual utiliza o ícone local de baú do jogo; não depende de imagens remotas. O novo catálogo é responsivo em uma, duas ou três colunas; cache PWA v118 inclui o script novo.
+Nomes e descrições do catálogo padrão e a interface do jogador usam pt/en/es. O admin continua em português. O visual utiliza o ícone local de baú do jogo; não depende de imagens remotas. O novo catálogo é responsivo em uma, duas ou três colunas; cache PWA v119 inclui o script novo.
 
 ## API e persistência
 

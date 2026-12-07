@@ -8,6 +8,11 @@ async function renderVipPage() {
         <button type="button" class="btn-secondary" onclick="navigateTo('more')">${escapeHtml(gameT("common.back"))}</button>
       </header>
 
+      <div class="vip-tabs" role="tablist" aria-label="${escapeAttr(gameT('vipTabs.navigation'))}" data-i18n-aria="vipTabs.navigation">
+        <button type="button" id="vip-tab-details" role="tab" aria-selected="true" aria-controls="vip-panel-details" tabindex="0" data-vip-tab="details" data-i18n="vipTabs.details">${escapeHtml(gameT('vipTabs.details'))}</button>
+        <button type="button" id="vip-tab-store" role="tab" aria-selected="false" aria-controls="vip-panel-store" tabindex="-1" data-vip-tab="store" data-i18n="vipTabs.stores">${escapeHtml(gameT('vipTabs.stores'))}</button>
+      </div>
+      <div id="vip-panel-details" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-details">
       <section class="card border-amber-500/30 bg-amber-950/20 mb-4">
         <h3 class="font-semibold text-amber-200">${escapeHtml(gameT("rest.d1805a12cc87"))}</h3>
         <p id="vip-status" class="text-sm text-slate-300 mt-2" aria-live="polite">${escapeHtml(gameT("rest.0307625c3d8c"))}</p>
@@ -42,15 +47,28 @@ async function renderVipPage() {
         </section>
       </div>
 
+      </div>
+      <div id="vip-panel-store" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-store" hidden>
       <section class="card">
         <h3 class="font-semibold">${escapeHtml(gameT("rest.ccf2fd0aaf90"))}</h3>
         <div id="vip-plans" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3" aria-live="polite">${escapeHtml(gameT("rest.a6aa4b061cb1"))}</div>
         <p class="text-sm text-slate-400 mt-3">${escapeHtml(gameT("rest.8af48c5cfc86"))}</p>
       </section>
       <section class="vip-packs-section" aria-labelledby="vip-packs-title"><header><p class="vip-packs-eyebrow">VIP · DRO</p><h3 id="vip-packs-title">${escapeHtml(gameT('vipPacks.title'))}</h3><p>${escapeHtml(gameT('vipPacks.subtitle'))}</p></header><p class="vip-packs-notice">${escapeHtml(gameT('vipPacks.prototype'))}</p><div id="vip-pack-catalog" aria-live="polite"></div></section>
+      </div>
     </div>`;
 
-  loadVipPackCatalog(document.getElementById("vip-pack-catalog"));
+  const tabs=Array.from(app.querySelectorAll('[data-vip-tab]'));
+  let packCatalogLoaded=false;
+  function selectTab(selected,focus=false){
+    tabs.forEach(tab=>{const active=tab===selected;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;});
+    if(selected.dataset.vipTab==='store'&&!packCatalogLoaded){packCatalogLoaded=true;loadVipPackCatalog(document.getElementById("vip-pack-catalog"));}
+    if(focus)selected.focus();
+  }
+  tabs.forEach((tab,index)=>{
+    tab.onclick=()=>selectTab(tab);
+    tab.onkeydown=event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();selectTab(tabs[next],true);};
+  });
   const status = document.getElementById("vip-status");
   const claimButton = document.getElementById("vip-energy-claim");
   const claimStatus = document.getElementById("vip-energy-status");
