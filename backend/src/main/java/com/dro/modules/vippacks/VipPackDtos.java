@@ -10,9 +10,13 @@ public final class VipPackDtos {
                     @Min(1) @Max(100000000) Integer priceInCents,
                     @Min(1) @Max(1000000) Integer purchaseLimit,
                     @NotNull Boolean active,@Min(0) @Max(10000) int sortOrder,
-                    @Min(0) Integer version) {}
+                    @Min(0) Integer version, Boolean ordersEnabled, @Size(max=1000) String qrImageUrl) {
+  public Save(String code,String chestCode,int quantity,Integer priceInCents,Integer purchaseLimit,Boolean active,int sortOrder,Integer version){this(code,chestCode,quantity,priceInCents,purchaseLimit,active,sortOrder,version,false,null);}
+ }
  public record Pack(String code,String chestCode,String chestName,String chestDescription,int quantity,
-                    Integer priceInCents,Integer purchaseLimit,boolean active,int sortOrder,int version) {}
+                    Integer priceInCents,Integer purchaseLimit,boolean active,int sortOrder,int version,boolean ordersEnabled,String qrImageUrl) {
+  public Pack(String code,String chestCode,String chestName,String chestDescription,int quantity,Integer priceInCents,Integer purchaseLimit,boolean active,int sortOrder,int version){this(code,chestCode,chestName,chestDescription,quantity,priceInCents,purchaseLimit,active,sortOrder,version,false,null);}
+ }
  public record Chest(String code,String name) {}
  public record Catalog(boolean purchaseEnabled,java.util.List<Pack> packs) {}
 }

@@ -1,77 +1,139 @@
-# Packs de baús na aba VIP — protótipo
+# Loja VIP — packs de baús e pedidos manuais
 
-## Escopo disponível
+## Navegação do jogador
 
-A página VIP possui três abas no topo: **Detalhes** (status, recarga e benefícios), **Assinatura** (planos VIP) e **Loja** (packs). Detalhes é a aba inicial. Alternar abas preserva os componentes e estados de resgate; o catálogo de packs só é carregado na primeira abertura de Loja. As abas aceitam setas, Home/End e expõem seleção/painéis para leitores de tela.
+A página VIP tem três abas, com **Detalhes** selecionada inicialmente:
 
-A aba VIP do jogador contém um catálogo de packs de um único tipo de baú. Não há combos de itens. As ofertas mostram quantidade, baú, descrição, preço planejado ou “Preço a definir”, limite planejado por conta quando configurado e prévia do conteúdo com chances. Todas permanecem em “Em breve”.
+- **Detalhes:** status VIP, recarga diária e benefícios existentes.
+- **Assinatura:** planos VIP existentes. Seus preços e regras não foram alterados. O botão Exibir QR Code continua demonstrativo; estes planos não usam o fluxo de pedidos de packs.
+- **Loja:** catálogo de packs, prévia dos conteúdos e **Meus pedidos**. O catálogo e os pedidos carregam na primeira abertura desta aba. O jogador pode atualizar a lista de pedidos explicitamente.
 
-Este protótipo não cria pedidos, processa pagamentos, concede inventário ou registra compras. O backend retorna `purchaseEnabled=false` e não oferece endpoint de compra. Ativar um pack no admin só o torna visível no catálogo. A compra de packs não exige VIP neste modelo de catálogo; eventual elegibilidade comercial deve ser definida junto à integração de pagamentos. Os planos VIP e a recarga diária existentes não foram alterados.
+O catálogo não exige assinatura VIP para criar um pedido: é uma loja dentro da página VIP, disponível a qualquer jogador autenticado. A interface do jogador está em português, inglês e espanhol; o admin permanece em português.
 
-## Ofertas iniciais — V276
+## Catálogo inicial
 
-| Código | Baú | Quantidade | Preço |
-| --- | --- | --- | --- |
-| VIP_PACK_DIGITAMA | CHEST_DIGITAMA_RANDOM | 100 | A definir |
-| VIP_PACK_INCUBATOR | CHEST_INCUBATOR | 100 | A definir |
-| VIP_PACK_ROOKIE | CHEST_FRAGMENT_ROOKIE | 100 | A definir |
-| VIP_PACK_CHAMPION | CHEST_FRAGMENT_CHAMPION | 100 | A definir |
-| VIP_PACK_ULTIMATE | CHEST_FRAGMENT_ULTIMATE | 100 | A definir |
-| VIP_PACK_MEGA | CHEST_FRAGMENT_MEGA | 100 | A definir |
+Cada pedido compra **um pack**, com somente um tipo de baú. Não há combos de itens.
 
-Os quatro estágios são baús de fragmentos para a evolução indicada, não Digimons prontos. Digitamas usa o baú aleatório já existente, e incubadoras usa o baú comum de incubadoras, não o premium. Os conteúdos e pesos dos baús existentes não são modificados. Nenhum preço de teste foi inventado: preço nulo aparece como “A definir”.
+| Código | Baú | Quantidade | Preço inicial |
+|---|---|---:|---:|
+| VIP_PACK_DIGITAMA | CHEST_DIGITAMA_RANDOM | 100 | R$ 9,90 |
+| VIP_PACK_INCUBATOR | CHEST_INCUBATOR | 100 | R$ 9,90 |
+| VIP_PACK_ROOKIE | CHEST_FRAGMENT_ROOKIE | 100 | R$ 9,90 |
+| VIP_PACK_CHAMPION | CHEST_FRAGMENT_CHAMPION | 100 | R$ 9,90 |
+| VIP_PACK_ULTIMATE | CHEST_FRAGMENT_ULTIMATE | 100 | R$ 9,90 |
+| VIP_PACK_MEGA | CHEST_FRAGMENT_MEGA | 100 | R$ 9,90 |
 
-## Administração
+A V276 cria o catálogo; a V277 define os preços. Os cards dos seis códigos iniciais também exibem R$ 9,90 se a API retornar preço nulo. Um preço não nulo do admin prevalece. Ofertas personalizadas sem preço mostram “Preço a definir”. Esse valor visual de compatibilidade não autoriza pedidos: o backend exige um preço persistido.
 
-No painel, abra **Packs VIP**. É possível cadastrar, editar, ativar e desativar ofertas. Cada registro contém:
+O admin configura baú, quantidade (1–999), preço em centavos (1–100.000.000), limite por conta opcional, ordem e visibilidade. O código é imutável e a versão otimista evita sobrescrita de edições recentes. Ofertas públicas exigem pack, baú e tabela de loot ativos. Não existe bloqueio por estágio do Digimon.
 
-- Código interno único e imutável, com letras maiúsculas, números e sublinhado.
-- Um único código de baú existente.
-- Quantidade entre 1 e 999 (inicialmente 100).
-- Preço opcional em centavos de BRL, entre 1 e 100.000.000; no formulário, informe reais como `19,90`, sem separador de milhar. Vazio significa preço ainda não definido.
-- Limite planejado por conta opcional entre 1 e 1.000.000. Vazio significa sem limite definido. É apenas configuração para a futura venda, sem contador nem aplicação de limite de compras nesta entrega.
-- Visibilidade e ordem de exibição entre 0 e 10.000.
+## Habilitar pedidos de um pack
 
-O baú deve estar ativo, com tabela de loot ativa e item associado, para publicar uma oferta. O catálogo do jogador oculta ofertas desativadas e aquelas cujo baú/tabela tenham sido desativados. A prévia pode ficar indisponível se a configuração de drops estiver inválida ou vazia; não é substituída por valores fictícios. Mesmo que o baú tenha sido desativado, o admin ainda pode ocultar a oferta.
+A V278 adiciona o checkout manual. **Todos os packs começam com pedidos desabilitados**, preservando a demonstração até a configuração de pagamento.
 
-Escritas usam versão otimista: se outro administrador salvar primeiro, a edição antiga recebe conflito e deve atualizar o catálogo antes de tentar novamente. Operações são auditadas com administrador, tipo de baú, quantidade, preço, limite planejado, visibilidade, ordem e versão. Não existe exclusão destrutiva de ofertas; desative para ocultar.
+No painel **Packs VIP**:
 
-## Prévia e probabilidades
+1. Edite o pack e confira o baú, a quantidade e o preço.
+2. Hospede a imagem do QR Code real em uma URL HTTPS pública e informe essa URL no campo correspondente. Não é feito upload pelo painel. A URL não pode conter credenciais nem fragmento.
+3. Confira manualmente o destinatário e o valor codificados no QR. O jogo não decodifica nem valida o valor Pix da imagem. Use um QR adequado ao preço daquele pack.
+4. Marque **Aceitar pedidos com pagamento manual** e mantenha o pack visível; salve.
 
-A prévia consulta `/loot/chests/{code}/preview`, o catálogo já usado pelo jogo, sem exigir que o jogador possua o baú e sem consumir itens. A interface mostra a quantidade mínima/máxima de entradas sorteadas e a faixa de quantidade por entrada.
+Preço, visibilidade e QR HTTPS são obrigatórios para habilitar pedidos. Use URLs versionadas e não substitua o conteúdo de uma imagem usada por pedidos anteriores: o pedido congela a URL, não os bytes da imagem. Se precisar corrigir um QR de pedido já criado, trate-o pelo suporte; não peça ao jogador para pagar duas vezes.
 
-A chance exibida é a do **primeiro sorteio de cada baú**. O cálculo segue a seleção ponderada de `ChestLootRoller`: peso da raridade dividido pela soma dos pesos positivos de raridades com entradas ativas elegíveis, multiplicado pelo peso da entrada dividido pela soma dos pesos dessa raridade. Raridades sem entradas ativas não participam do denominador.
+Quando pedidos estão desabilitados, Exibir QR Code abre apenas a imagem demonstrativa com nome, quantidade, preço e aviso para não pagar. Os cards não exibem selo nem botão “Em breve”. O aviso geral explica o pagamento manual e a demonstração.
 
-Se houver vários sorteios no mesmo baú, a entrada já sorteada é removida e as probabilidades seguintes mudam. Por isso, a interface não apresenta esse número como chance acumulada por abertura ou por pack de 100 baús, nem promete quantidades garantidas de drops. A compra futura entregará os baús; os itens serão determinados no uso normal de abertura. As regras internas de Digitamas ou de outros itens eventualmente recebidos não são confundidas com a chance de obtê-los no baú.
+## Jornada do jogador
 
-Nomes e descrições do catálogo padrão e a interface do jogador usam pt/en/es. O admin continua em português. O visual utiliza o ícone local de baú do jogo; não depende de imagens remotas. O novo catálogo é responsivo em uma, duas ou três colunas; cache PWA v121 inclui o script novo.
+1. Clique em **Exibir QR Code** em um pack habilitado.
+2. Confira o resumo e confirme **Criar pedido e exibir QR Code**.
+3. O servidor registra o pedido e retorna seu identificador, o baú, a quantidade, o preço e a URL do QR. O modal usa esses dados registrados, não o catálogo atual.
+4. Confira o destinatário e o valor antes de pagar. Se o meio de pagamento permitir, inclua o código do pedido na descrição da transferência.
+5. Após pagar, clique **Já paguei** e confirme. Isso declara o pagamento e encaminha o pedido para análise; não comprova recebimento nem libera itens.
+6. Acompanhe o resultado em **Meus pedidos**, na mesma aba Loja. Use Atualizar; não há consulta periódica em segundo plano.
 
-## API e persistência
+Não é necessário enviar comprovantes ou dados bancários pelo jogo. A conferência ocorre no extrato do recebedor. O jogador não escolhe seu ID na API: a posse vem do JWT validado.
 
-| Método | Rota | Operação |
-| --- | --- | --- |
-| GET | /players/me/vip/packs | Catálogo autenticado, ofertas visíveis/elegíveis e purchaseEnabled=false |
-| GET | /admin/vip-packs | Todas as ofertas para administração |
-| GET | /admin/vip-packs/chests | Baús e tabelas ativos para seleção |
-| POST | /admin/vip-packs | Criar oferta |
-| PUT | /admin/vip-packs/{code} | Editar ou alternar visibilidade, com version |
+## Estados e transições
 
-Rotas administrativas usam o interceptor `/admin/**` existente. A rota do jogador valida o token e não recebe ID de outra conta. V276 cria somente `vip_chest_packs`, com FK para `chest_definitions(code)` e constraints de quantidade, preço, limite e ordem. Não duplica tabelas de loot ou itens. O catálogo preserva as versões e ordena por sort_order/code.
+| Estado técnico | Exibição | Próxima ação permitida |
+|---|---|---|
+| WAITING_PAYMENT | Aguardando pagamento | Jogador informa pagamento ou cancela; admin pode cancelar com motivo |
+| UNDER_REVIEW | Em análise | Admin aprova a entrega ou cancela com motivo |
+| DELIVERED | Entregue | Terminal; repetir a aprovação retorna o pedido sem conceder novamente |
+| CANCELLED | Cancelado | Terminal; não pode informar pagamento nem aprovar |
 
-## Validação e próximos passos
+O jogador só cancela antes de informar pagamento e deve fazê-lo somente se não pagou. Depois disso, deve procurar o suporte. Cancelar não reembolsa dinheiro. Pedidos entregues não podem ser cancelados pelo fluxo.
 
-Testes Java cobrem catálogo fechado para compras, validação do baú, duplicidade, versão obsoleta e desativação de oferta inválida. Testes DOM verificam idiomas, preço não definido, compra desabilitada, escaping, prévia somente de leitura, cálculo de chances, navegação durante carregamento e edição de pack único. Teste SQL aplica as migrations reais, valida os seis seeds, filtros públicos, constraints e atualização otimista. As chamadas VIP existentes são preservadas pelo teste de invariantes.
+Não há expiração automática nesta versão: pedidos abertos permanecem até conclusão ou cancelamento. Existem no máximo cinco pedidos abertos por jogador e apenas um pedido aberto por pack. Cada pedido corresponde a uma unidade do pack. O limite por conta conta pedidos abertos e entregues; cancelados liberam a reserva. Reduzir o limite no catálogo não invalida pedidos anteriores.
 
-Antes de liberar vendas: definir preços e balanceamento de 100 baús; implementar pedidos e integração de pagamentos; confirmar aprovação no servidor; aplicar limites reais por conta e eventual período; conceder os baús com controle de estoque/stack e idempotência; tratar falhas de entrega, cancelamento e reembolso; registrar histórico/recibo e a jornada de e-mail de compra aprovada (EMAIL-004). Tudo isso fica fora do protótipo.
+## Conferência administrativa e entrega
 
-Homologar visualmente em desktop/celular, testar autorização administrativa com conta comum e confirmar os drops de cada baú. Testes DOM/SQL não equivalem à homologação visual nem a uma compra real, que não está disponível.
+Na mesma página **Packs VIP**, a seção **Pedidos da Loja VIP** inicia filtrada em Em análise. Permite filtrar por estado, atualizar e paginar, com vinte linhas por página. Mostra jogador, ID da conta, ID do pedido, baú, quantidade, preço e estado. A listagem do jogador também é paginada em vinte pedidos, restritos à própria conta.
 
-## Preço inicial e QR Code demonstrativo
+Para aprovar:
 
-A V277 define R$ 9,90 (990 centavos) para cada um dos seis packs iniciais, mantendo 100 baús por pack. O preço continua editável no admin. A migration aplica o preço também aos catálogos já criados pela V276.
+1. Localize a transação no extrato e confirme jogador, pedido, destinatário e valor. “Já paguei” é só uma declaração do jogador.
+2. Clique **Pagamento conferido · Entregar**.
+3. Informe o identificador único da transação (TxId), com 6–120 caracteres alfanuméricos ou `.`, `_`, `:`, `-`; confirme a conferência e envie.
 
-O botão **Exibir QR Code** abre um modal nos packs e nos planos de assinatura, com imagem demonstrativa e aviso explícito para não pagar. O QR não aparece diretamente nos cards. Não existe processamento de pagamento nem entrega automática. Os planos preservam os preços existentes. Cache PWA v122.
+O identificador é normalizado para maiúsculas e não pode ser utilizado em outro pedido. Ele e o responsável pela revisão ficam armazenados, mas não são expostos no DTO do jogador nem no histórico público. O identificador aparece na listagem administrativa de pedidos entregues.
 
-Os cards dos seis códigos iniciais exibem R$ 9,90 também quando a API retorna preço nulo (compatibilidade com instâncias ainda sem V277). Preços não nulos definidos pelo admin prevalecem. Ofertas personalizadas sem preço continuam com “Preço a definir”. Para manter um pack inicial fora da vitrine, desative a oferta no admin. Cache PWA v123.
+A aprovação trava o pedido e a conta do jogador, verifica a capacidade para o pack inteiro, adiciona o baú ao inventário global e grava entrega, auditoria e histórico na mesma transação. Repetições não entregam novamente. Uma falha, limite de estoque ou identificador de pagamento já utilizado reverte a operação e mantém o pedido em análise. Não há entrega parcial nem descarte de excedentes: o jogador deve liberar espaço para o admin repetir a aprovação.
 
-Os cards não exibem selo nem botão “Em breve”; mantêm prévia e botão Exibir QR Code. A disponibilidade das compras continua informada pelo aviso geral e pelo modal demonstrativo. Cache PWA v124.
+O baú entregue é o item registrado na criação. Alterar preço, quantidade, QR, visibilidade ou baú do catálogo depois não altera pedidos existentes. Desativar uma oferta impede novos pedidos e não cancela os anteriores. Falta do item original ou mudança de sua categoria exige suporte; não é substituído por outro item silenciosamente.
+
+## Consistência e auditoria
+
+- Criação idempotente por `(player_id, request_id)`. O frontend mantém a chave na sessão para repetir uma tentativa após falha de rede. Reutilizar a chave para outro pack ou preço resulta em conflito.
+- O jogador confirma preço e versão do catálogo; se mudarem, deve atualizar a loja antes de criar um novo pedido. Isso também protege mudanças de quantidade ou baú entre a confirmação e o envio.
+- Criação trava a conta e a oferta para serializar verificação de limites com pedidos e alterações do catálogo.
+- Índice único parcial impede dois pedidos abertos do mesmo pack para a conta.
+- Aprovação usa `FOR UPDATE`; a transação engloba inventário, estado, referência única, outbox e histórico.
+- Eventos: `VIP_ORDER_CREATED`, `VIP_ORDER_SUBMITTED`, `VIP_ORDER_CANCELLED`, `VIP_ORDER_DELIVERED`, `ADMIN_VIP_ORDER_APPROVED`, `ADMIN_VIP_ORDER_CANCELLED` e `ADMIN_VIP_PACK_SAVED`.
+- O histórico do jogador recebe a categoria `VIP_SHOP` somente na entrega, com quantidade, baú e ID do pedido. Dados administrativos de pagamento não são copiados.
+- O histórico de atividades segue sua retenção existente; expurgá-lo não apaga o registro do pedido. Não existe rotina de expurgo de pedidos nesta entrega.
+
+## APIs
+
+| Método | Endpoint | Uso |
+|---|---|---|
+| GET | /players/me/vip/packs | Catálogo; `purchaseEnabled=true` indica suporte ao fluxo manual, e `ordersEnabled` decide por pack |
+| GET | /players/me/vip/orders?page=0 | Pedidos da conta autenticada |
+| POST | /players/me/vip/orders | `{requestId, packCode, expectedPriceInCents, expectedVersion}` |
+| POST | /players/me/vip/orders/{id}/payment-submitted | Declaração de pagamento pelo proprietário |
+| POST | /players/me/vip/orders/{id}/cancel | Cancelamento pelo proprietário enquanto aguarda pagamento |
+| GET | /admin/vip-packs | Catálogo completo |
+| GET | /admin/vip-packs/chests | Baús elegíveis |
+| POST / PUT | /admin/vip-packs e /admin/vip-packs/{code} | Cadastro/edição, incluindo `ordersEnabled` e `qrImageUrl` |
+| GET | /admin/vip-orders?status=UNDER_REVIEW&page=0 | Pedidos; sem `status` lista todos |
+| POST | /admin/vip-orders/{id}/approve | `{paymentReference}`; exige ADMIN e pedido em análise |
+| POST | /admin/vip-orders/{id}/cancel | `{reason}`; exige ADMIN, motivo e pedido ainda não entregue |
+
+As rotas administrativas usam o interceptor `/admin/**` existente; as rotas de jogador extraem a conta do token e consultam o pedido com ID e proprietário. Tentar agir sobre um pedido de outra conta retorna não encontrado.
+
+## Conteúdo dos baús
+
+A prévia continua usando `/loot/chests/{code}/preview`, sem exigir posse ou consumir baús. Os percentuais indicam o primeiro sorteio por baú: peso elegível da raridade × peso relativo do item. Com múltiplos sorteios sem reposição, sorteios seguintes têm probabilidades diferentes. Comprar cem baús não garante um fragmento específico. O loot é resolvido na abertura dos baús, não na compra.
+
+## Validação e teste manual
+
+Cobertura automatizada de criação/repetição, versões e preços divergentes, limites, posse, transições, duplicidade de aprovação e transação de pagamento, falta de espaço, falha de concessão, sanitização, paginação, idiomas, confirmação administrativa e proteção de rotas. O teste SQL aplica todas as 278 migrations em PGlite e usa as consultas reais do repositório para validar snapshots, constraints e rollback. Compilação Java 17 via ECJ e testes Java por Surefire. Interface validada em DOM; homologação visual e concorrência em PostgreSQL real continuam necessárias.
+
+Checklist local:
+
+- [ ] Subir backend com V278 e atualizar frontend/PWA (cache v125).
+- [ ] Em demo, confirmar que nenhum pedido é criado e o aviso impede confundir QR falso com pagamento.
+- [ ] No admin, configurar uma imagem de teste HTTPS e habilitar um pack; para homologar o fluxo não é necessário transferir dinheiro.
+- [ ] Com conta comum, criar pedido, conferir nome/quantidade/preço, abrir QR, informar pagamento e acompanhar Em análise.
+- [ ] Em uma segunda conta, confirmar que o pedido da primeira não aparece e que a API não permite modificá-lo.
+- [ ] No admin, conferir o pedido e aprovar com referência de teste única. Na produção, aprovar somente após conferir o recebimento real.
+- [ ] Verificar os cem baús no inventário, o estado Entregue e o histórico de atividades; repetir a aprovação e conferir que a quantidade não aumenta.
+- [ ] Tentar reutilizar a referência em outro pedido: deve haver conflito e nenhuma concessão adicional.
+- [ ] Testar inventário no limite, liberar espaço e repetir a aprovação do mesmo pedido.
+- [ ] Testar cancelamento antes de informar pagamento, cancelamento administrativo com motivo e filtros/páginas.
+- [ ] Alterar catálogo após criar pedido e conferir que o pedido preserva o combinado.
+- [ ] Conferir desktop, celular e rótulos pt/en/es.
+
+## Fora deste fluxo
+
+Sem gateway, webhook, leitura automática de extrato, upload de comprovantes, reembolso automático ou compra de assinaturas VIP pelo novo endpoint. Expiração de pedidos, recibo por e-mail e conciliação automática ficam para evolução futura. Ativar pedidos pressupõe que a operação de conferência manual e suporte está disponível.

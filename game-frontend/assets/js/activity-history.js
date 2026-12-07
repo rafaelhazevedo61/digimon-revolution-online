@@ -1,5 +1,6 @@
 let activityHistoryGeneration = 0;
 const ACTIVITY_HISTORY_TYPES = {
+  get VIP_SHOP(){return [gameT("vipOrders.historyType"), "🛍"];},
   get MISSION(){return [gameT("play.missoes"), "🧭"];}, get BOSS(){return [gameT("shortcut.bosses"), "⚔"];}, get CHEST(){return [gameT("play.baus"), "▣"];},
   get TOWER(){return [gameT("rest.1f0d54ab6586"), "♜"];}, get EQUIPMENT(){return [gameT("play.equipamentos"), "⚒"];}, get ACHIEVEMENT(){return [gameT("nav.achievements"), "🏆"];},
   get EXPEDITION(){return [gameT("rest.6144883f744c"), "◈"];}, get CLAN(){return [gameT("rest.7fcdfaa576bd"), "⚑"];},

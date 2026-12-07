@@ -5269,3 +5269,12 @@ body {
 
 #vip-panel-store > .vip-packs-section { margin-top:0; }
 @media(max-width:359px){.vip-tabs [role="tab"]{padding-inline:6px;font-size:.8rem;}}
+/* Manual VIP orders share the shop panel and remain readable on small screens. */
+.vip-orders-header,.vip-order-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.vip-order-actions{justify-content:flex-start;margin-top:16px;}
+.vip-order-card{padding:20px;margin-top:16px;border:1px solid #334155;border-radius:14px;background:#0b1222;overflow-wrap:anywhere;}
+.vip-order-card p{color:#94a3b8;line-height:1.6;margin-top:8px;}
+.vip-order-status{font-size:.8rem;color:#fde68a;}.vip-order-status[data-status=DELIVERED]{color:#86efac;}.vip-order-status[data-status=CANCELLED]{color:#cbd5e1;}
+.vip-order-id{font-size:.8rem;overflow-wrap:anywhere;}.vip-order-summary{font-weight:700;line-height:1.6;margin-block:16px;}
+.vip-order-qr{display:block;max-width:100%;height:auto;background:white;border-radius:12px;margin:20px auto;}
+@media(max-width:479px){.vip-order-actions button{width:100%;}.vip-order-card{padding:16px;}}

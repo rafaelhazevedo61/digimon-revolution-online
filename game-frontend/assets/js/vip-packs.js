@@ -4,12 +4,13 @@ function vipPackDisplayPrice(pack) {
   return pack.priceInCents ?? (initialCodes.includes(pack.code) ? 990 : null);
 }
 async function loadVipPackCatalog(container) {
+  if(typeof renderVipOrders==='function'){const panel=document.getElementById('vip-orders-panel');if(panel)renderVipOrders(panel);}
   container.innerHTML=`<p class="text-slate-400">${escapeHtml(gameT('vipPacks.loading'))}</p>`;
   try{
     const catalog=await apiGet('/players/me/vip/packs');if(!container.isConnected)return;
     const rows=Array.isArray(catalog.packs)?catalog.packs:[];
     container.innerHTML=rows.length?`<div class="vip-packs-grid">${rows.map(pack=>`<article class="vip-pack-card"><div class="vip-pack-top"><span class="vip-pack-icon" aria-hidden="true">${renderChestIcon('w-16 h-16')}</span></div><p class="vip-pack-quantity">${escapeHtml(gameT('vipPacks.quantity',{count:Number(pack.quantity)}))}</p><h4>${escapeHtml(gameItemName(pack.chestCode,pack.chestName))}</h4><p class="vip-pack-description">${escapeHtml(gameServerText(pack.chestDescription||''))}</p><div class="vip-pack-price">${escapeHtml(vipPackDisplayPrice(pack)==null?gameT('vipPacks.priceTbd'):new Intl.NumberFormat(getGameLocale(),{style:'currency',currency:'BRL'}).format(vipPackDisplayPrice(pack)/100))}</div>${pack.purchaseLimit==null?'':`<p class="vip-pack-limit">${escapeHtml(gameT('vipPacks.limit',{count:Number(pack.purchaseLimit)}))}</p>`}<button class="btn-secondary" type="button" data-vip-pack-preview="${escapeAttr(pack.code)}">${escapeHtml(gameT('vipPacks.preview'))}</button><button class="btn-primary" type="button" data-vip-pack-qr="${escapeAttr(pack.code)}">${escapeHtml(gameT('vipPacks.showQr'))}</button></article>`).join('')}</div>`:`<p class="text-slate-400">${escapeHtml(gameT('vipPacks.empty'))}</p>`;
-    container.querySelectorAll('[data-vip-pack-qr]').forEach(button=>button.onclick=()=>{const pack=rows.find(row=>row.code===button.dataset.vipPackQr);if(pack)showVipPaymentQr(gameItemName(pack.chestCode,pack.chestName));});
+    container.querySelectorAll('[data-vip-pack-qr]').forEach(button=>button.onclick=()=>{const pack=rows.find(row=>row.code===button.dataset.vipPackQr);if(pack){if(pack.ordersEnabled)beginVipOrder(pack);else showVipPaymentQr(gameItemName(pack.chestCode,pack.chestName),undefined,gameT('vipPacks.quantity',{count:Number(pack.quantity)})+' · '+vipOrderMoney(vipPackDisplayPrice(pack)));}});
     container.querySelectorAll('[data-vip-pack-preview]').forEach(button=>button.onclick=()=>showVipPackPreview(rows.find(row=>row.code===button.dataset.vipPackPreview)));
   }catch(error){if(!container.isConnected)return;container.textContent=gameT('vipPacks.loadError');const retry=document.createElement('button');retry.type='button';retry.className='btn-secondary mt-3';retry.textContent=gameT('vipPacks.retry');retry.onclick=()=>loadVipPackCatalog(container);container.appendChild(retry);}
 }
@@ -33,12 +34,12 @@ async function showVipPackPreview(pack){
   }catch(error){if(dialog.isConnected)body.textContent=gameT('vipPacks.previewError');}
 }
 
-function showVipPaymentQr(title, image = 'assets/img/vip/qr-vip-1.svg') {
+function showVipPaymentQr(title, image = 'assets/img/vip/qr-vip-1.svg', summary = '') {
   if(document.getElementById('vip-payment-qr'))return;
   const previous=document.activeElement,dialog=document.createElement('dialog');
   dialog.id='vip-payment-qr';dialog.className='vip-pack-dialog';dialog.setAttribute('aria-labelledby','vip-payment-qr-title');
   const allowed=['assets/img/vip/qr-vip-1.svg','assets/img/vip/qr-vip-7.svg','assets/img/vip/qr-vip-30.svg'];
-  dialog.innerHTML=`<div class="vip-pack-preview-content"><header><h3 id="vip-payment-qr-title">${escapeHtml(title)}</h3><button type="button" aria-label="${escapeAttr(gameT('play.fechar'))}">×</button></header><figure style="text-align:center"><img src="${allowed.includes(image)?image:allowed[0]}" alt="${escapeAttr(gameT('vipPacks.qrDemo'))}" width="220" height="220" style="max-width:100%;height:auto;background:white;border-radius:12px;margin:16px auto;display:block"><figcaption>${escapeHtml(gameT('vipPacks.qrDemo'))}</figcaption></figure></div>`;
+  dialog.innerHTML=`<div class="vip-pack-preview-content"><header><h3 id="vip-payment-qr-title">${escapeHtml(title)}</h3><button type="button" aria-label="${escapeAttr(gameT('play.fechar'))}">×</button></header><p>${escapeHtml(summary)}</p><figure style="text-align:center"><img src="${allowed.includes(image)?image:allowed[0]}" alt="${escapeAttr(gameT('vipPacks.qrDemo'))}" width="220" height="220" style="max-width:100%;height:auto;background:white;border-radius:12px;margin:16px auto;display:block"><figcaption>${escapeHtml(gameT('vipPacks.qrDemo'))}</figcaption></figure></div>`;
   dialog.querySelector('button').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{dialog.remove();if(previous?.isConnected)previous.focus();});
   document.body.appendChild(dialog);dialog.showModal();

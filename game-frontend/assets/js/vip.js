@@ -57,7 +57,7 @@ async function renderVipPage() {
       </section>
       </div>
       <div id="vip-panel-store" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-store" hidden>
-      <section class="vip-packs-section" aria-labelledby="vip-packs-title"><header class="vip-packs-header"><p class="vip-packs-eyebrow">VIP · DRO</p><h3 id="vip-packs-title">${escapeHtml(gameT('vipPacks.title'))}</h3><p class="vip-packs-subtitle">${escapeHtml(gameT('vipPacks.subtitle'))}</p></header><p class="vip-packs-notice">${escapeHtml(gameT('vipPacks.prototype'))}</p><div id="vip-pack-catalog" aria-live="polite"></div></section>
+      <section class="vip-packs-section" aria-labelledby="vip-packs-title"><header class="vip-packs-header"><p class="vip-packs-eyebrow">VIP · DRO</p><h3 id="vip-packs-title">${escapeHtml(gameT('vipPacks.title'))}</h3><p class="vip-packs-subtitle">${escapeHtml(gameT('vipPacks.subtitle'))}</p></header><p class="vip-packs-notice">${escapeHtml(gameT('vipPacks.prototype'))}</p><div id="vip-pack-catalog" aria-live="polite"></div></section><section id="vip-orders-panel" class="vip-packs-section"></section>
       </div>
     </div>`;
 

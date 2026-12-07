@@ -81,4 +81,9 @@ class PlayerActivityRecorderTest {
         var view=captured();assertEquals(Type.MERCHANT,view.type());assertEquals("2 × Baú de Fragmentos",view.summary());
         assertEquals(List.of("Custo: 50000 Bits"),view.details());assertFalse(view.toString().contains("SECRET"));
     }
+    @Test void vipPackDeliveryCreatesPlayerVisibleReceiptWithoutPaymentSecrets(){
+        when(repository.itemNames(any())).thenReturn(Map.of("CHEST_X","Baú X"));
+        recorder.record("vip-order-delivered:1","VIP_ORDER_DELIVERED",Map.of("playerId",player.toString(),"orderId","ORDER-1","quantity",100,"itemCode","CHEST_X","itemName","Baú X","qrImageUrl","SECRET"));
+        var view=captured();assertEquals(Type.VIP_SHOP,view.type());assertEquals("100 × Baú X",view.summary());assertTrue(view.details().contains("Pedido: ORDER-1"));assertFalse(view.toString().contains("SECRET"));
+    }
 }
