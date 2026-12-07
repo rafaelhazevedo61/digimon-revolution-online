@@ -7737,3 +7737,7 @@ Object.assign(GAME_MESSAGES.es,{
   "emailFlow.loading": "Procesando…",
   "emailFlow.explain": "El enlace solo se utilizará cuando confirmes abajo."
 });
+// Settings entry uses the shared menu structure and translation attributes.
+Object.assign(GAME_MESSAGES.pt, {"settings.emailConfirmation.title":"Confirmação do e-mail","settings.emailConfirmation.desc":"Consulte o status e confirme seu endereço de e-mail"});
+Object.assign(GAME_MESSAGES.en, {"settings.emailConfirmation.title":"Email confirmation","settings.emailConfirmation.desc":"Check your status and confirm your email address"});
+Object.assign(GAME_MESSAGES.es, {"settings.emailConfirmation.title":"Confirmación del correo","settings.emailConfirmation.desc":"Consulta el estado y confirma tu dirección de correo"});
