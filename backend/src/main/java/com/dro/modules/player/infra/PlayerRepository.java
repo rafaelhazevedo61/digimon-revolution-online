@@ -24,6 +24,8 @@ public interface PlayerRepository extends JpaRepository<Player, UUID>, JpaSpecif
 
     Optional<Player> findByEmail(String email);
 
+    Optional<Player> findByEmailIgnoreCase(String email);
+
     Optional<Player> findByUsername(String username);
 
     Optional<Player> findByUsernameIgnoreCase(String username);

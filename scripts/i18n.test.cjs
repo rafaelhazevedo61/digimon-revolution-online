@@ -211,3 +211,39 @@ test('shipping catalog covers every fixture source and PWA precaches content ass
 test('expedition encounters and prerequisite hints use catalog translations',async()=>{
  const dom=setup();const w=dom.window;try{await w.saveGameLanguage('en');const data={name:'Patrulha da entrada'};w.gameRememberContentContext(data,'/expeditions/rooms/x');assert.equal(w.gameContentField(data,'name'),'Entrance patrol');assert.equal(w.gameServerText('Disponível após: Coleção'),'Available after Collection');}finally{w.close();}
 });
+test('email links remove URL secret, require explicit confirmation and send token only in body',async()=>{
+ const dom=setup();const w=dom.window;try{
+ w.eval(read('game-frontend/assets/js/account-email.js'));await w.saveGameLanguage('en');let request;
+ w.apiGet=async()=>({enabled:true});w.apiPost=async(url,body)=>{request={url,body};return {completed:true}};
+ w.location.hash='account-email?mode=verify&token=secret';await w.renderAccountEmailPage({mode:'verify',token:'secret'});
+ assert.equal(w.location.hash,'#account-email');assert.equal(request,undefined);
+ w.document.getElementById('email-flow-form').dispatchEvent(new w.Event('submit',{cancelable:true}));await flush();
+ assert.equal(request.url,'/auth/email/verify');assert.equal(request.body.token,'secret');assert.ok(w.document.body.textContent.includes('Email confirmed.'));assert.equal(w.localStorage.getItem('secret'),null);
+ }finally{w.close();}
+});
+test('password recovery refuses mismatched passwords then clears old authentication after success',async()=>{
+ const dom=setup();const w=dom.window;try{
+ w.eval(read('game-frontend/assets/js/account-email.js'));await w.saveGameLanguage('es');let requests=0,cleared=0;
+ w.clearAuth=()=>{cleared++};w.apiGet=async()=>({enabled:true});w.apiPost=async(url,body)=>{requests++;assert.equal(url,'/auth/password/reset');assert.equal(body.password,'newpass123');return {completed:true}};
+ await w.renderAccountEmailPage({mode:'reset',token:'secret'});const form=w.document.getElementById('email-flow-form');
+ w.document.getElementById('email-new-password').value='newpass123';w.document.getElementById('email-repeat-password').value='different';form.dispatchEvent(new w.Event('submit',{cancelable:true}));await flush();assert.equal(requests,0);
+ w.document.getElementById('email-repeat-password').value='newpass123';form.dispatchEvent(new w.Event('submit',{cancelable:true}));await flush();assert.equal(requests,1);assert.equal(cleared,1);assert.ok(w.document.body.textContent.includes('Contraseña restablecida.'));
+ }finally{w.close();}
+});
+test('email request gives generic feedback and disabled delivery cannot submit',async()=>{
+ const dom=setup();const w=dom.window;try{
+ w.eval(read('game-frontend/assets/js/account-email.js'));await w.saveGameLanguage('en');let enabled=false,requests=0;
+ w.apiGet=async()=>({enabled});w.apiPost=async()=>{requests++;return {accepted:true}};
+ await w.renderAccountEmailPage({mode:'forgot'});assert.equal(w.document.getElementById('email-flow-submit').disabled,true);assert.ok(w.document.body.textContent.includes('not available yet'));
+ enabled=true;await w.renderAccountEmailPage({mode:'forgot'});w.document.getElementById('email-flow-address').value='missing@example.com';w.document.getElementById('email-flow-form').dispatchEvent(new w.Event('submit',{cancelable:true}));await flush();assert.equal(requests,1);assert.ok(w.document.body.textContent.includes('If the address is registered'));
+ }finally{w.close();}
+});
+test('registration requiring email confirmation never automatically logs in',async()=>{
+ const dom=setup();const w=dom.window;try{
+ w.eval(read('game-frontend/assets/js/account-email.js'));w.renderLoginPage();await flush();w.authSwitchTab('register');
+ w.document.getElementById('reg-invite-code').value='TEST-INVITE';w.document.getElementById('reg-username').value='newtamer';w.document.getElementById('reg-email').value='new@example.com';w.document.getElementById('reg-password').value='newpass123';
+ const confirm=w.document.getElementById('reg-password-confirm');if(confirm)confirm.value='newpass123';
+ w.apiGet=async()=>({enabled:true});let paths=[];w.apiPost=async url=>{paths.push(url);return {verificationRequired:true}};
+ await w.authRegister({preventDefault(){}});assert.deepEqual(paths,['/auth/register']);assert.ok(w.document.body.textContent.includes('Conta criada.'));
+ }finally{w.close();}
+});

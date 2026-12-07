@@ -48,7 +48,7 @@ class TokenVersionInterceptorTest {
         when(request.getHeader("Authorization")).thenReturn(token(playerId, 2));
         when(playerRepository.findById(playerId)).thenReturn(Optional.of(player(playerId, 2)));
 
-        assertThat(new TokenVersionInterceptor(playerRepository).preHandle(request, response, null)).isTrue();
+        assertThat(new TokenVersionInterceptor(playerRepository, org.mockito.Mockito.mock(com.dro.modules.auth.email.AccountEmailService.class)).preHandle(request, response, null)).isTrue();
     }
 
     @Test
@@ -58,7 +58,7 @@ class TokenVersionInterceptorTest {
         when(request.getHeader("Authorization")).thenReturn(token(playerId, 1));
         when(playerRepository.findById(playerId)).thenReturn(Optional.of(player(playerId, 2)));
 
-        assertThat(new TokenVersionInterceptor(playerRepository).preHandle(request, response, null)).isFalse();
+        assertThat(new TokenVersionInterceptor(playerRepository, org.mockito.Mockito.mock(com.dro.modules.auth.email.AccountEmailService.class)).preHandle(request, response, null)).isFalse();
         verify(response).setStatus(401);
     }
 
@@ -69,7 +69,7 @@ class TokenVersionInterceptorTest {
         when(request.getHeader("Authorization")).thenReturn(tokenWithoutVersion(playerId));
         when(playerRepository.findById(playerId)).thenReturn(Optional.of(player(playerId, 0)));
 
-        assertThat(new TokenVersionInterceptor(playerRepository).preHandle(request, response, null)).isTrue();
+        assertThat(new TokenVersionInterceptor(playerRepository, org.mockito.Mockito.mock(com.dro.modules.auth.email.AccountEmailService.class)).preHandle(request, response, null)).isTrue();
     }
 
     @Test
@@ -77,7 +77,7 @@ class TokenVersionInterceptorTest {
         when(request.getMethod()).thenReturn("GET");
         when(request.getHeader("Authorization")).thenReturn(null);
 
-        assertThat(new TokenVersionInterceptor(playerRepository).preHandle(request, response, null)).isTrue();
+        assertThat(new TokenVersionInterceptor(playerRepository, org.mockito.Mockito.mock(com.dro.modules.auth.email.AccountEmailService.class)).preHandle(request, response, null)).isTrue();
     }
 
     @Test
@@ -85,7 +85,7 @@ class TokenVersionInterceptorTest {
         when(request.getMethod()).thenReturn("GET");
         when(request.getHeader("Authorization")).thenReturn("Bearer invalid");
 
-        assertThat(new TokenVersionInterceptor(playerRepository).preHandle(request, response, null)).isTrue();
+        assertThat(new TokenVersionInterceptor(playerRepository, org.mockito.Mockito.mock(com.dro.modules.auth.email.AccountEmailService.class)).preHandle(request, response, null)).isTrue();
     }
 
     private Player player(UUID id, int tokenVersion) {

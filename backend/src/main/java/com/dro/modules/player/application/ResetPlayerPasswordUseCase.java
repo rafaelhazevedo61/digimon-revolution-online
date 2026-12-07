@@ -45,7 +45,7 @@ public class ResetPlayerPasswordUseCase {
             UUID playerId,
             ResetPlayerPasswordRequest request
     ) {
-        Player player = playerRepository.findById(playerId)
+        Player player = playerRepository.findByIdForUpdate(playerId)
                 .orElseThrow(() -> new NotFoundException("Player not found"));
 
         String plainPassword = resolvePassword(request);

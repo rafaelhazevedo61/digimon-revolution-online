@@ -8,6 +8,9 @@ spring:
     uri: ${SPRING_MONGODB_URI:mongodb://127.0.0.1:27017/dro_audit}
 
 dro:
+  account-email:
+    enabled: ${DRO_ACCOUNT_EMAIL_ENABLED:false}
+    verification-required: ${DRO_ACCOUNT_EMAIL_VERIFICATION_REQUIRED:false}
   app-version: ${DRO_APP_VERSION:0.0.6-SNAPSHOT}
   gameplay:
     rarity-reroll:

@@ -1,4 +1,5 @@
 const routes = {
+  "account-email": renderAccountEmailPage,
   language: renderLanguagePage,
   skills: renderSkillsPage,
   "traveling-merchant": renderTravelingMerchantPage,
@@ -49,7 +50,7 @@ function invalidateRouteCache(route) {
 }
 
 function navigateTo(route, params = {}) {
-  if (route !== "login" && !isLoggedIn()) {
+  if (!["login","account-email"].includes(route) && !isLoggedIn()) {
     route = "login";
     params = {};
   }
@@ -97,7 +98,7 @@ function setupRouter() {
 
   window._routeParams = params;
 
-  if (route !== "login" && !isLoggedIn()) {
+  if (!["login","account-email"].includes(route) && !isLoggedIn()) {
     navigateTo("login");
     return;
   }

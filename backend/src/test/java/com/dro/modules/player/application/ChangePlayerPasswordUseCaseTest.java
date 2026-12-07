@@ -61,7 +61,7 @@ class ChangePlayerPasswordUseCaseTest {
         Player player = makePlayer(playerId);
         String token = makeToken(playerId);
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         when(passwordEncoder.matches("old-pass", "encoded-old")).thenReturn(true);
         when(passwordEncoder.encode("new-pass")).thenReturn("encoded-new");
         when(jwtService.generateToken(player)).thenReturn("new-token");
@@ -92,7 +92,7 @@ class ChangePlayerPasswordUseCaseTest {
         Player player = makePlayer(playerId);
         String token = makeToken(playerId);
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         when(passwordEncoder.matches("wrong-pass", "encoded-old")).thenReturn(false);
 
         assertThrows(InvalidCredentialsException.class, () -> useCase.execute(
@@ -106,7 +106,7 @@ class ChangePlayerPasswordUseCaseTest {
         UUID playerId = UUID.randomUUID();
         String token = makeToken(playerId);
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.empty());
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.empty());
 
         assertThrows(RuntimeException.class, () -> useCase.execute(
                 token,

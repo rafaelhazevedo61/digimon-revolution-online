@@ -32,6 +32,9 @@ class LoginUseCaseTest {
     @Mock
     private JwtService jwtService;
 
+    @Mock
+    private com.dro.modules.auth.email.AccountEmailService accountEmail;
+
     @InjectMocks
     private LoginUseCase loginUseCase;
 
@@ -48,7 +51,7 @@ class LoginUseCaseTest {
     @Test
     void execute_returnsToken_whenCredentialsValid() {
         Player player = createPlayer();
-        when(repository.findByEmail("test@email.com")).thenReturn(Optional.of(player));
+        when(repository.findByEmailIgnoreCase("test@email.com")).thenReturn(Optional.of(player));
         when(passwordEncoder.matches("password123", "encoded_password")).thenReturn(true);
         when(jwtService.generateToken(player)).thenReturn(player.getId().toString());
 
@@ -74,7 +77,7 @@ class LoginUseCaseTest {
 
     @Test
     void execute_throwsInvalidCredentials_whenEmailNotFound() {
-        when(repository.findByEmail("wrong@email.com")).thenReturn(Optional.empty());
+        when(repository.findByEmailIgnoreCase("wrong@email.com")).thenReturn(Optional.empty());
 
         assertThrows(InvalidCredentialsException.class,
                 () -> loginUseCase.execute(new LoginRequest("wrong@email.com", "password123")));
@@ -83,10 +86,19 @@ class LoginUseCaseTest {
     @Test
     void execute_throwsInvalidCredentials_whenPasswordWrong() {
         Player player = createPlayer();
-        when(repository.findByEmail("test@email.com")).thenReturn(Optional.of(player));
+        when(repository.findByEmailIgnoreCase("test@email.com")).thenReturn(Optional.of(player));
         when(passwordEncoder.matches("wrongpassword", "encoded_password")).thenReturn(false);
 
         assertThrows(InvalidCredentialsException.class,
                 () -> loginUseCase.execute(new LoginRequest("test@email.com", "wrongpassword")));
+    }
+    @Test
+    void pendingVerificationNeverIssuesJwt() {
+        Player player = Player.createPlayer(java.util.UUID.randomUUID(), "pending", "pending@example.com", "encoded", java.time.LocalDateTime.now());
+        when(repository.findByEmailIgnoreCase("pending@example.com")).thenReturn(java.util.Optional.of(player));
+        when(passwordEncoder.matches("password123", "encoded")).thenReturn(true);
+        doThrow(new com.dro.shared.exception.ForbiddenException("EMAIL_VERIFICATION_REQUIRED")).when(accountEmail).checkLogin(player);
+        assertThrows(com.dro.shared.exception.ForbiddenException.class, () -> loginUseCase.execute(new com.dro.modules.auth.api.dto.request.LoginRequest("pending@example.com", "password123")));
+        verifyNoInteractions(jwtService);
     }
 }

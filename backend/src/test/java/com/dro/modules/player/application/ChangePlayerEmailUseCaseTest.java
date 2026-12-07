@@ -40,6 +40,9 @@ class ChangePlayerEmailUseCaseTest {
     @Mock
     private JwtService jwtService;
 
+    @Mock
+    private com.dro.modules.auth.email.AccountEmailService accountEmail;
+
     @InjectMocks
     private ChangePlayerEmailUseCase useCase;
 
@@ -66,7 +69,7 @@ class ChangePlayerEmailUseCaseTest {
         Player player = makePlayer(playerId);
         String token = makeToken(playerId);
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         when(passwordEncoder.matches("current-pass", "encoded-password")).thenReturn(true);
         when(playerRepository.existsByEmailIgnoreCase("new@example.com")).thenReturn(false);
         when(jwtService.generateToken(player)).thenReturn("new-token");
@@ -77,7 +80,7 @@ class ChangePlayerEmailUseCaseTest {
         assertEquals(1, player.getTokenVersion());
         assertEquals("new@example.com", response.email());
         assertEquals("new-token", response.token());
-        verify(playerRepository).save(player);
+        verify(playerRepository).saveAndFlush(player);
         verify(jwtService).generateToken(player);
     }
 
@@ -87,7 +90,7 @@ class ChangePlayerEmailUseCaseTest {
         Player player = makePlayer(playerId);
         String token = makeToken(playerId);
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         when(passwordEncoder.matches("wrong-pass", "encoded-password")).thenReturn(false);
 
         assertThrows(InvalidCredentialsException.class, () -> useCase.execute(
@@ -104,7 +107,7 @@ class ChangePlayerEmailUseCaseTest {
         Player player = makePlayer(playerId);
         String token = makeToken(playerId);
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         when(passwordEncoder.matches("current-pass", "encoded-password")).thenReturn(true);
         when(playerRepository.existsByEmailIgnoreCase("taken@example.com")).thenReturn(true);
 
@@ -123,7 +126,7 @@ class ChangePlayerEmailUseCaseTest {
         Player player = makePlayer(playerId);
         String token = makeToken(playerId);
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.of(player));
         when(passwordEncoder.matches("current-pass", "encoded-password")).thenReturn(true);
 
         assertThrows(BadRequestException.class, () -> useCase.execute(
@@ -139,7 +142,7 @@ class ChangePlayerEmailUseCaseTest {
         UUID playerId = UUID.randomUUID();
         String token = makeToken(playerId);
 
-        when(playerRepository.findById(playerId)).thenReturn(Optional.empty());
+        when(playerRepository.findByIdForUpdate(playerId)).thenReturn(Optional.empty());
 
         assertThrows(RuntimeException.class, () -> useCase.execute(
                 token,

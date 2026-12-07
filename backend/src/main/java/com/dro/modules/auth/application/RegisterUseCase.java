@@ -23,13 +23,15 @@ import java.util.UUID;
 public class RegisterUseCase {
 
     private final PlayerRepository repository;
+    private final com.dro.modules.auth.email.AccountEmailService accountEmail;
     private final PasswordEncoder passwordEncoder;
     private final ValidateAlphaInviteUseCase validateAlphaInviteUseCase;
 
     @Value("${dro.registration.invite-required:true}")
     private boolean inviteRequired;
 
-    public RegisterUseCase (PlayerRepository repository, PasswordEncoder passwordEncoder, ValidateAlphaInviteUseCase validateAlphaInviteUseCase) {
+    public RegisterUseCase (PlayerRepository repository, PasswordEncoder passwordEncoder, ValidateAlphaInviteUseCase validateAlphaInviteUseCase, com.dro.modules.auth.email.AccountEmailService accountEmail) {
+        this.accountEmail = accountEmail;
         this.repository = repository;
         this.passwordEncoder = passwordEncoder;
         this.validateAlphaInviteUseCase = validateAlphaInviteUseCase;
@@ -38,12 +40,13 @@ public class RegisterUseCase {
     @Transactional
     public void execute (RegisterRequest request) {
 
+        accountEmail.lockEmail(request.email());
         AlphaInvite invite = null;
         if (inviteRequired || (request.inviteCode() != null && !request.inviteCode().isBlank())) {
             invite = validateAlphaInviteUseCase.lockValidInvite(request.inviteCode(), request.email());
         }
 
-        if (repository.existsByEmail(request.email())) {
+        if (repository.existsByEmailIgnoreCase(request.email().trim())) {
             throw new EmailAlreadyRegisteredException();
         }
 
@@ -54,12 +57,13 @@ public class RegisterUseCase {
         Player player = Player.createPlayer(
                 UUID.randomUUID(),
                 request.username(),
-                request.email(),
+                com.dro.modules.auth.email.AccountEmailService.normalize(request.email()),
                 passwordEncoder.encode(request.password()),
                 LocalDateTime.now()
         );
 
         repository.save(player);
+        accountEmail.registered(player, org.springframework.context.i18n.LocaleContextHolder.getLocale().getLanguage());
 
         if (invite != null) {
             invite.markUsed(player.getId(), LocalDateTime.now());

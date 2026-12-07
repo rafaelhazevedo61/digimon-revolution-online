@@ -43,6 +43,8 @@ function gameRememberContentContext(value,path){
 }
 function gameMessageSource(error){return String(error?.rawMessage??error?.message??error??"");}
 function gameTranslateError(source,status=400){
+  if(source==="EMAIL_LINK_INVALID")return gameT("emailFlow.invalid");
+  if(source==="EMAIL_VERIFICATION_REQUIRED")return gameT("emailFlow.blocked");
   const translated=gameServerText(source);
   if(translated!==source||getGameLanguage()==="pt"&&GAME_CONTENT_INDEX.has(source))return translated;
   const exact=Object.hasOwn(GAME_ERROR_MESSAGES,source)?GAME_ERROR_MESSAGES[source]:null;
