@@ -5181,3 +5181,6 @@ body {
 .calendar-choice-content footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
 .calendar-choice-content button:disabled { opacity: .5; cursor: not-allowed; }
 @media(max-width:600px) { .calendar-choice-options { grid-template-columns: 1fr; } .calendar-choice-content { padding: 20px; } .calendar-choice-content footer { flex-direction: column-reverse; } .calendar-choice-content footer button { width: 100%; } }
+
+.evolution-rebirth-button { width: min(100%, 20rem); min-height: 3rem; max-width: 100%; margin-top: 1rem; padding: .8rem 1.25rem; gap: .6rem; font-size: .875rem; line-height: 1.4; white-space: normal; text-align: center; box-sizing: border-box; }
+.evolution-rebirth-icon { flex: 0 0 auto; font-size: 1.25rem; line-height: 1; }
