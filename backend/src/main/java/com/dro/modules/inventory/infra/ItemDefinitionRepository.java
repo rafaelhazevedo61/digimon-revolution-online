@@ -16,6 +16,8 @@ public interface ItemDefinitionRepository extends JpaRepository<ItemDefinition, 
 
     Optional<ItemDefinition> findByCode(String code);
 
+    java.util.List<ItemDefinition> findByCodeIn(java.util.Collection<String> codes);
+
     @Query("""
             SELECT item
             FROM ItemDefinition item

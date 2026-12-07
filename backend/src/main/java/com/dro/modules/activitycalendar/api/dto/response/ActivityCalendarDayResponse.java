@@ -10,5 +10,7 @@ public record ActivityCalendarDayResponse(
         boolean goalReached,
         boolean rewardClaimed,
         Instant goalReachedAt,
-        Instant rewardClaimedAt
+        Instant rewardClaimedAt,
+        java.util.List<CalendarRewardResponse> rewardOptions,
+        CalendarRewardResponse claimedReward
 ) {}

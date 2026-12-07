@@ -7741,3 +7741,68 @@ Object.assign(GAME_MESSAGES.es,{
 Object.assign(GAME_MESSAGES.pt, {"settings.emailConfirmation.title":"Confirmação do e-mail","settings.emailConfirmation.desc":"Consulte o status e confirme seu endereço de e-mail"});
 Object.assign(GAME_MESSAGES.en, {"settings.emailConfirmation.title":"Email confirmation","settings.emailConfirmation.desc":"Check your status and confirm your email address"});
 Object.assign(GAME_MESSAGES.es, {"settings.emailConfirmation.title":"Confirmación del correo","settings.emailConfirmation.desc":"Consulta el estado y confirma tu dirección de correo"});
+
+// Daily calendar choices.
+Object.assign(GAME_MESSAGES.pt,{
+  "calendar.dailyReward": "Recompensa diária",
+  "calendar.chooseTitle": "Escolha sua recompensa",
+  "calendar.chooseDescription": "Selecione uma das opções abaixo. Apenas a recompensa escolhida será adicionada ao seu inventário.",
+  "calendar.finalChoice": "Uma escolha por dia. Depois de confirmar, não será possível trocar.",
+  "calendar.cancel": "Escolher depois",
+  "calendar.confirm": "Confirmar e resgatar",
+  "calendar.received": "Recompensa recebida: {reward}",
+  "calendar.legacyReward": "Baú diário resgatado",
+  "calendar.unavailable": "As opções não estão disponíveis. Atualize o calendário e tente novamente.",
+  "calendar.option.ENERGY": "Energia",
+  "calendar.option.EXPERIENCE": "Experiência",
+  "calendar.option.UPGRADE": "Aprimoramento",
+  "calendar.option.PRESERVATION": "Preservação",
+  "calendar.option.INCUBATION": "Incubação",
+  "calendar.option.VIP": "VIP",
+  "calendar.error.disabled": "O calendário de atividades está desabilitado.",
+  "calendar.error.today": "Só é possível resgatar a recompensa do dia atual, no horário de São Paulo.",
+  "calendar.error.choice": "Escolha uma recompensa válida para este dia.",
+  "calendar.error.reward": "Uma recompensa configurada não foi encontrada. Tente novamente mais tarde."
+});
+Object.assign(GAME_MESSAGES.en,{
+  "calendar.dailyReward": "Daily reward",
+  "calendar.chooseTitle": "Choose your reward",
+  "calendar.chooseDescription": "Select one option below. Only your chosen reward will be added to your inventory.",
+  "calendar.finalChoice": "One choice per day. You cannot change it after confirming.",
+  "calendar.cancel": "Choose later",
+  "calendar.confirm": "Confirm and claim",
+  "calendar.received": "Reward received: {reward}",
+  "calendar.legacyReward": "Daily chest claimed",
+  "calendar.unavailable": "Options are unavailable. Refresh the calendar and try again.",
+  "calendar.option.ENERGY": "Energy",
+  "calendar.option.EXPERIENCE": "Experience",
+  "calendar.option.UPGRADE": "Enhancement",
+  "calendar.option.PRESERVATION": "Preservation",
+  "calendar.option.INCUBATION": "Incubation",
+  "calendar.option.VIP": "VIP",
+  "calendar.error.disabled": "The activity calendar is disabled.",
+  "calendar.error.today": "You can only claim today's reward, using São Paulo time.",
+  "calendar.error.choice": "Choose a valid reward for this day.",
+  "calendar.error.reward": "A configured reward was not found. Try again later."
+});
+Object.assign(GAME_MESSAGES.es,{
+  "calendar.dailyReward": "Recompensa diaria",
+  "calendar.chooseTitle": "Elige tu recompensa",
+  "calendar.chooseDescription": "Selecciona una opción. Solo la recompensa elegida se añadirá a tu inventario.",
+  "calendar.finalChoice": "Una elección por día. No podrás cambiarla después de confirmar.",
+  "calendar.cancel": "Elegir después",
+  "calendar.confirm": "Confirmar y recoger",
+  "calendar.received": "Recompensa recibida: {reward}",
+  "calendar.legacyReward": "Cofre diario recogido",
+  "calendar.unavailable": "Las opciones no están disponibles. Actualiza el calendario e inténtalo de nuevo.",
+  "calendar.option.ENERGY": "Energía",
+  "calendar.option.EXPERIENCE": "Experiencia",
+  "calendar.option.UPGRADE": "Mejora",
+  "calendar.option.PRESERVATION": "Preservación",
+  "calendar.option.INCUBATION": "Incubación",
+  "calendar.option.VIP": "VIP",
+  "calendar.error.disabled": "El calendario de actividad está deshabilitado.",
+  "calendar.error.today": "Solo puedes recoger la recompensa de hoy, según la hora de São Paulo.",
+  "calendar.error.choice": "Elige una recompensa válida para este día.",
+  "calendar.error.reward": "No se encontró una recompensa configurada. Inténtalo más tarde."
+});

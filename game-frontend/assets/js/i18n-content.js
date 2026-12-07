@@ -43,6 +43,8 @@ function gameRememberContentContext(value,path){
 }
 function gameMessageSource(error){return String(error?.rawMessage??error?.message??error??"");}
 function gameTranslateError(source,status=400){
+  const calendarErrors={CALENDAR_DISABLED:'calendar.error.disabled',CALENDAR_TODAY_ONLY:'calendar.error.today',CALENDAR_INVALID_CHOICE:'calendar.error.choice',CALENDAR_REWARD_UNAVAILABLE:'calendar.error.reward'};
+  if(Object.hasOwn(calendarErrors,source))return gameT(calendarErrors[source]);
   if(source==="EMAIL_LINK_INVALID")return gameT("emailFlow.invalid");
   if(source==="EMAIL_VERIFICATION_REQUIRED")return gameT("emailFlow.blocked");
   const translated=gameServerText(source);
