@@ -29,7 +29,7 @@ public class SkillService {
     private Player player(UUID id){return players.findByIdForUpdate(id).orElseThrow(()->new NotFoundException("Jogador não encontrado"));}
     private Digimon owned(UUID player,UUID id){return digimons.findByIdForUpdate(id).filter(d->player.equals(d.getPlayerId())&&playable(d)).orElseThrow(()->new NotFoundException("Digimon indisponível para esta conta"));}
     @Transactional public Overview overview(UUID player,UUID id){Player p=player(player);Digimon d=owned(player,id);repository.learn(d);return view(p,d);}
-    private Overview view(Player p,Digimon d){return new Overview(d.getId(),d.getName(),d.getLevel(),d.getRebirthCount(),SkillRules.cap(d.getLevel(),d.getRebirthCount()),p.getBits(),repository.list(d));}
+    private Overview view(Player p,Digimon d){return new Overview(d.getId(),d.getName(),d.getLevel(),d.getRebirthCount(),SkillRules.cap(d.getLevel(),d.getRebirthCount()),p.getBits(),repository.list(d),repository.discCount(p.getId()));}
     @Transactional public Overview equip(UUID player,UUID id,List<String> codes){
         if(codes==null||codes.size()>4||new HashSet<>(codes).size()!=codes.size()||codes.stream().anyMatch(Objects::isNull))throw new BadRequestException("Selecione até quatro técnicas distintas");
         Player p=player(player);Digimon d=owned(player,id);repository.learn(d);
@@ -39,7 +39,7 @@ public class SkillService {
     }
     @Transactional public Overview train(UUID player,UUID id,Train request){
         Player p=player(player);Digimon d=owned(player,id);repository.learn(d);
-        String fingerprint=id+":"+request.code()+":"+request.expectedLevel();var prior=repository.receipt(player,request.requestId());
+        String fingerprint=id+":"+request.code()+":"+request.expectedLevel()+":BITS";var prior=repository.receipt(player,request.requestId());
         if(prior.isPresent()){if(!prior.get().equals(fingerprint))throw new ConflictException("Identificador já utilizado em outro treinamento");return view(p,d);}
         Entry skill=repository.list(d).stream().filter(s->s.code().equals(request.code())).findFirst().orElseThrow(()->new BadRequestException("Técnica não aprendida"));
         if(skill.trainedLevel()!=request.expectedLevel())throw new ConflictException("O nível foi atualizado. Recarregue as técnicas");
@@ -47,6 +47,19 @@ public class SkillService {
         int cost=SkillRules.cost(skill.trainedLevel());if(!p.spendBits(cost))throw new UnprocessableException("Bits insuficientes");
         repository.train(id,skill.code());players.save(p);repository.receipt(player,request.requestId(),id,skill.code(),skill.trainedLevel(),cost);
         audit.success("skill-train:"+player+":"+request.requestId(),"SKILL_TRAINED","DIGIMON",id.toString(),Map.of("playerId",player.toString(),"skillName",skill.name(),"level",skill.trainedLevel()+1,"costBits",cost));
+        return view(p,d);
+    }
+    @Transactional public Overview trainWithDisc(UUID player,UUID id,Train request){
+        Player p=player(player);Digimon d=owned(player,id);repository.learn(d);
+        String fingerprint=id+":"+request.code()+":"+request.expectedLevel()+":DISC";
+        var prior=repository.receipt(player,request.requestId());
+        if(prior.isPresent()){if(!prior.get().equals(fingerprint))throw new ConflictException("Identificador já utilizado em outro treinamento");return view(p,d);}
+        Entry skill=repository.list(d).stream().filter(s->s.code().equals(request.code())).findFirst().orElseThrow(()->new BadRequestException("Técnica não aprendida"));
+        if(skill.trainedLevel()!=request.expectedLevel())throw new ConflictException("O nível foi atualizado. Recarregue as técnicas");
+        if(skill.trainedLevel()>=skill.cap())throw new BadRequestException("Limite atual da técnica atingido");
+        if(!repository.consumeDisc(player))throw new UnprocessableException("Você não possui um Disco de Técnica disponível");
+        repository.train(id,skill.code());repository.receipt(player,request.requestId(),id,skill.code(),skill.trainedLevel(),0,"DISC");
+        audit.success("skill-train:"+player+":"+request.requestId(),"SKILL_TRAINED","DIGIMON",id.toString(),Map.of("playerId",player.toString(),"digimonName",d.getName(),"skillName",skill.name(),"level",skill.trainedLevel()+1,"costBits",0,"itemCode","SKILL_TRAINING_DISC","quantity",1,"paymentMethod","DISC"));
         return view(p,d);
     }
     @Transactional public void learnCurrent(Digimon d){if(d!=null&&d.getDigimonInfoId()!=null)repository.learn(d);}

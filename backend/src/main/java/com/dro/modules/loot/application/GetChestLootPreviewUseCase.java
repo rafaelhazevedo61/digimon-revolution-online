@@ -15,6 +15,7 @@ import java.util.Map;
 
 @Service
 public class GetChestLootPreviewUseCase {
+    private ChestBonusDropService bonusDrops;
     private final ChestDefinitionRepository chestDefinitionRepository;
     private final ItemDefinitionRepository itemDefinitionRepository;
 
@@ -52,9 +53,11 @@ public class GetChestLootPreviewUseCase {
                 })
                 .toList();
         return new ChestLootPreviewResponse(chest.getCode(), chest.getName(), chest.getDescription(), chest.getIcon(),
-                lootTable.getMinItems(), lootTable.getMaxItems(), rarityWeights, items);
+                lootTable.getMinItems(), lootTable.getMaxItems(), rarityWeights, items,bonusDrops==null?java.util.List.of():bonusDrops.entries(chest.getCode()));
     }
 
+    @org.springframework.beans.factory.annotation.Autowired
+    public GetChestLootPreviewUseCase(ChestDefinitionRepository chests,ItemDefinitionRepository items,ChestBonusDropService bonuses){this(chests,items);this.bonusDrops=bonuses;}
     public GetChestLootPreviewUseCase(ChestDefinitionRepository chestDefinitionRepository,
                                       ItemDefinitionRepository itemDefinitionRepository) {
         this.chestDefinitionRepository = chestDefinitionRepository;

@@ -153,3 +153,7 @@ O painel **Técnicas de combate** permite editar nome, potência, crescimento, r
 O catálogo documentado contém 310 nomes próprios distintos; a V271 substitui 304 nomes genéricos e mantém os seis nomes do piloto. O objetivo é distinguir as técnicas de uma mesma linha sem depender de um sufixo com a espécie. Elemento, características e efeito orientam a identidade: por exemplo, Lalamon usa Semente Sonora, Sunflowmon usa Facho de Fotossíntese e Rosemon usa Bálsamo da Rosa Soberana. São criações do jogo, não nomes oficiais de ataques.
 
 A concessão e o treinamento continuam ligados ao código estável da técnica. A migration preserva nomes que já tenham sido personalizados no admin e incrementa a versão somente quando renomeia a definição. Logs de combates existentes não são reescritos. Consulte o catálogo para os nomes de referência e o painel para as definições atuais da instalação.
+
+## Treinamento por Disco de Técnica
+
+Além dos Bits, o jogador pode consumir um **Disco de Técnica** para subir uma técnica aprendida em um nível. Não cobra Bits e respeita o mesmo cap, incluindo os renascimentos. O inventário encaminha à tela de Técnicas, onde há escolha do parceiro, botão por técnica e confirmação do consumo. O saldo aparece no resumo; itens e Bits não são gastos duas vezes em uma repetição de requisição. Cada baú de boss diário tem chance adicional independente de 1% de conceder uma unidade. Consulte [DISCO-DE-TECNICA.md](DISCO-DE-TECNICA.md) para regras, APIs, configuração de drops e homologação.

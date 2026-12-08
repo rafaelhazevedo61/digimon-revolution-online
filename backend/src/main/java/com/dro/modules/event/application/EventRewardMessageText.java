@@ -138,6 +138,7 @@ public final class EventRewardMessageText {
                 case ENERGY_CELL -> "Célula de Energia";
                 case VIP_ENERGY_CHARGE -> "Carga de Energia Total";
                 case VIP_DAY_PASS -> "Passe VIP de 1 Dia";
+                case SKILL_TRAINING_DISC -> "Disco de Técnica";
                 case TRAINING_STONE -> "Pedra de treinamento";
                 case DATA_CORE -> "Núcleo de dados";
                 case CODE_INFINITE -> "Código Infinito";

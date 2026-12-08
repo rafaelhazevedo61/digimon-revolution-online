@@ -11,6 +11,7 @@ public enum ItemType {
 
     // Recursos
     TRAINING_STONE,
+    SKILL_TRAINING_DISC,
     DATA_CORE,
     CODE_INFINITE,
 

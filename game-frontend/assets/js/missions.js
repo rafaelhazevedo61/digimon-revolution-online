@@ -502,7 +502,7 @@ async function loadChestLootPreview(chestCode) {
 function modeLootPreviewMarkup(previews, title = gameT("play.possiveis.drops")) {
   const validPreviews = (previews || []).filter(preview => preview && Array.isArray(preview.items));
   if (!validPreviews.length) return "";
-  return `<section class="card mt-3 mode-loot-preview"><div class="flex items-center justify-between gap-3 mb-3"><div><p class="text-xs uppercase tracking-wide text-cyan-400 font-bold" data-i18n="play.recompensas">${escapeHtml(gameT("play.recompensas"))}</p><h3 class="font-bold">${escapeHtml(title)}</h3></div><span class="text-xs text-slate-400" data-i18n="play.clique.em.cada.bau.para.ver.o.conteudo">${escapeHtml(gameT("play.clique.em.cada.bau.para.ver.o.conteudo"))}</span></div>${validPreviews.map((preview, index) => `<details class="mode-loot-chest border-t border-slate-700 py-3"${index === 0 ? "" : ""}><summary class="flex cursor-pointer list-none items-center justify-between gap-3"><span class="min-w-0"><span class="block text-sm font-semibold text-slate-100">${escapeHtml(gameContentField(preview, "name") || preview.code || gameT("play.bau"))}</span><span class="mt-1 block text-xs text-slate-500">${Number(preview.minItems) === Number(preview.maxItems) ? gameT("play.loot.draw.fixed",{count:Number(preview.minItems)||0}) : gameT("play.loot.draw.range",{min:Number(preview.minItems)||0,max:Number(preview.maxItems)||0})}</span></span><span class="text-xs font-bold text-cyan-300">${escapeHtml(gameT("play.ver.drops"))} <span aria-hidden="true">▾</span></span></summary><div class="grid grid-cols-1 gap-2 mt-3">${preview.items.map(item => missionLootItemMarkup(item, true)).join("")}</div></details>`).join("")}</section>`;
+  return `<section class="card mt-3 mode-loot-preview"><div class="flex items-center justify-between gap-3 mb-3"><div><p class="text-xs uppercase tracking-wide text-cyan-400 font-bold" data-i18n="play.recompensas">${escapeHtml(gameT("play.recompensas"))}</p><h3 class="font-bold">${escapeHtml(title)}</h3></div><span class="text-xs text-slate-400" data-i18n="play.clique.em.cada.bau.para.ver.o.conteudo">${escapeHtml(gameT("play.clique.em.cada.bau.para.ver.o.conteudo"))}</span></div>${validPreviews.map((preview, index) => `<details class="mode-loot-chest border-t border-slate-700 py-3"${index === 0 ? "" : ""}><summary class="flex cursor-pointer list-none items-center justify-between gap-3"><span class="min-w-0"><span class="block text-sm font-semibold text-slate-100">${escapeHtml(gameContentField(preview, "name") || preview.code || gameT("play.bau"))}</span><span class="mt-1 block text-xs text-slate-500">${Number(preview.minItems) === Number(preview.maxItems) ? gameT("play.loot.draw.fixed",{count:Number(preview.minItems)||0}) : gameT("play.loot.draw.range",{min:Number(preview.minItems)||0,max:Number(preview.maxItems)||0})}</span></span><span class="text-xs font-bold text-cyan-300">${escapeHtml(gameT("play.ver.drops"))} <span aria-hidden="true">▾</span></span></summary><div class="grid grid-cols-1 gap-2 mt-3">${preview.items.map(item => missionLootItemMarkup(item, true)).join("")}</div>${renderChestBonusDrops(preview.bonusItems)}</details>`).join("")}</section>`;
 }
 
 function missionRaritySort(a, b) {
@@ -550,6 +550,7 @@ function missionRenderLootPreview(preview) {
         ${chestItems.length > 0
           ? `<div class="space-y-2">${chestItems.map(item => missionLootItemMarkup(item, true)).join("")}</div>`
           : `<p class="text-sm text-slate-400" data-i18n="play.nenhum.item.ativo.foi.configurado.neste.bau">${escapeHtml(gameT("play.nenhum.item.ativo.foi.configurado.neste.bau"))}</p>`}
+        ${renderChestBonusDrops(chest.bonusItems)}
         ${Array.isArray(chest.rarityWeights) && chest.rarityWeights.length > 0 ? `
           <div class="mt-3 rounded-lg border border-slate-700 bg-slate-900/50 px-3 py-3">
             <p class="text-xs font-bold text-slate-300 mb-2" data-i18n="play.pesos.das.raridades">${escapeHtml(gameT("play.pesos.das.raridades"))}</p>
@@ -1132,4 +1133,9 @@ function renderMissionCards(missions, area) {
 
 async function startMission(missionId, area) {
   openMissionTeamSelectionModal(missionId);
+}
+
+function renderChestBonusDrops(items){
+  if(!Array.isArray(items)||!items.length)return '';
+  return `<section class="mt-3 rounded-lg border border-violet-700 p-3"><h4>${escapeHtml(gameT('skills.discs.bonusTitle'))}</h4><p>${escapeHtml(gameT('skills.discs.bonusNote'))}</p>${items.map(item=>`<p><strong>${Number(item.quantity)} × ${escapeHtml(gameItemName(item.itemCode,item.itemName))}</strong> · ${new Intl.NumberFormat(getGameLocale(),{maximumFractionDigits:2}).format(Number(item.chanceBasisPoints)/100)}%</p>`).join('')}</section>`;
 }
