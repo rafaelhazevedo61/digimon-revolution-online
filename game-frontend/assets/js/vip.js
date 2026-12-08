@@ -2,12 +2,18 @@ async function renderVipPage() {
   const app = document.getElementById("app");
   showBottomNav("more");
   app.innerHTML = `
-    <div class="page-container max-w-3xl mx-auto">
+    <div class="page-container vip-page-container max-w-3xl mx-auto">
       <header class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <h2 class="progression-page-title">${escapeHtml("VIP")}</h2>
         <button type="button" class="btn-secondary" onclick="navigateTo('more')">${escapeHtml(gameT("common.back"))}</button>
       </header>
 
+      <div class="vip-tabs" role="tablist" aria-label="${escapeAttr(gameT('vipTabs.navigation'))}" data-i18n-aria="vipTabs.navigation">
+        <button type="button" id="vip-tab-details" role="tab" aria-selected="true" aria-controls="vip-panel-details" tabindex="0" data-vip-tab="details" data-i18n="vipTabs.details">${escapeHtml(gameT('vipTabs.details'))}</button>
+        <button type="button" id="vip-tab-subscription" role="tab" aria-selected="false" aria-controls="vip-panel-subscription" tabindex="-1" data-vip-tab="subscription" data-i18n="vipTabs.subscription">${escapeHtml(gameT('vipTabs.subscription'))}</button>
+        <button type="button" id="vip-tab-store" role="tab" aria-selected="false" aria-controls="vip-panel-store" tabindex="-1" data-vip-tab="store" data-i18n="vipTabs.store">${escapeHtml(gameT('vipTabs.store'))}</button>
+      </div>
+      <div id="vip-panel-details" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-details">
       <section class="card border-amber-500/30 bg-amber-950/20 mb-4">
         <h3 class="font-semibold text-amber-200">${escapeHtml(gameT("rest.d1805a12cc87"))}</h3>
         <p id="vip-status" class="text-sm text-slate-300 mt-2" aria-live="polite">${escapeHtml(gameT("rest.0307625c3d8c"))}</p>
@@ -42,13 +48,30 @@ async function renderVipPage() {
         </section>
       </div>
 
-      <section class="card">
+      </div>
+      <div id="vip-panel-subscription" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-subscription" hidden>
+      <section class="card vip-store-plans">
         <h3 class="font-semibold">${escapeHtml(gameT("rest.ccf2fd0aaf90"))}</h3>
-        <div id="vip-plans" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3" aria-live="polite">${escapeHtml(gameT("rest.a6aa4b061cb1"))}</div>
+        <div id="vip-plans" class="vip-store-plan-grid grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3" aria-live="polite">${escapeHtml(gameT("rest.a6aa4b061cb1"))}</div>
         <p class="text-sm text-slate-400 mt-3">${escapeHtml(gameT("rest.8af48c5cfc86"))}</p>
       </section>
+      </div>
+      <div id="vip-panel-store" class="vip-tab-panel" role="tabpanel" aria-labelledby="vip-tab-store" hidden>
+      <section class="vip-packs-section" aria-labelledby="vip-packs-title"><header class="vip-packs-header"><p class="vip-packs-eyebrow">VIP · DRO</p><h3 id="vip-packs-title">${escapeHtml(gameT('vipPacks.title'))}</h3><p class="vip-packs-subtitle">${escapeHtml(gameT('vipPacks.subtitle'))}</p></header><p class="vip-packs-notice">${escapeHtml(gameT('vipPacks.prototype'))}</p><div id="vip-pack-catalog" aria-live="polite"></div></section><section id="vip-orders-panel" class="vip-packs-section"></section>
+      </div>
     </div>`;
 
+  const tabs=Array.from(app.querySelectorAll('[data-vip-tab]'));
+  let packCatalogLoaded=false;
+  function selectTab(selected,focus=false){
+    tabs.forEach(tab=>{const active=tab===selected;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;});
+    if(selected.dataset.vipTab==='store'&&!packCatalogLoaded){packCatalogLoaded=true;loadVipPackCatalog(document.getElementById("vip-pack-catalog"));}
+    if(focus)selected.focus();
+  }
+  tabs.forEach((tab,index)=>{
+    tab.onclick=()=>selectTab(tab);
+    tab.onkeydown=event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();selectTab(tabs[next],true);};
+  });
   const status = document.getElementById("vip-status");
   const claimButton = document.getElementById("vip-energy-claim");
   const claimStatus = document.getElementById("vip-energy-status");
@@ -99,13 +122,7 @@ async function renderVipPage() {
       <div class="rounded-xl border border-slate-700 p-3">
         <h4 class="text-sm font-semibold">${Number(days)} ${days === 1 ? gameT("rest.de1f0cfa183b") : "dias"}</h4>
         <p class="text-lg font-semibold text-amber-200 mt-1">${brl.format(priceInCents / 100)}</p>
-        <figure class="mt-3 text-center">
-          <img src="${paymentQrImages[days] || paymentQrImages[1]}"
-            alt="${escapeAttr(gameT("rest.f65054300eb9", {v4:(Number(days))}))}"
-            width="160" height="160" class="mx-auto rounded-lg bg-white"
-            style="max-width:100%;height:auto" />
-          <figcaption class="text-xs text-slate-400 mt-2">${escapeHtml(gameT("rest.64e2f269e67a"))}<br>${escapeHtml(gameT("rest.25274eb3b329"))}</figcaption>
-        </figure>
+        <button class="btn-primary mt-3" type="button" onclick="showVipPaymentQr(this.parentElement.querySelector('h4').textContent, '${paymentQrImages[days] || paymentQrImages[1]}')">${escapeHtml(gameT('vipPacks.showQr'))}</button>
       </div>`).join("");
   }).catch(() => {
     if (plansContainer.isConnected) plansContainer.textContent = gameT("rest.d33b0d6a87f3");

@@ -7806,3 +7806,71 @@ Object.assign(GAME_MESSAGES.es,{
   "calendar.error.choice": "Elige una recompensa válida para este día.",
   "calendar.error.reward": "No se encontró una recompensa configurada. Inténtalo más tarde."
 });
+// VIP chest pack catalog.
+Object.assign(GAME_MESSAGES.pt,{
+  "vipPacks.title": "Packs de baús",
+  "vipPacks.subtitle": "Um tipo de baú por pack. Escolha a categoria que combina com sua jornada.",
+  "vipPacks.prototype": "Em breve: as compras ainda não estão disponíveis. Os valores exibidos são da oferta planejada.",
+  "vipPacks.loading": "Carregando catálogo…",
+  "vipPacks.soon": "Em breve",
+  "vipPacks.quantity": "{count} baús",
+  "vipPacks.priceTbd": "Preço a definir",
+  "vipPacks.limit": "Limite planejado por conta: {count}",
+  "vipPacks.preview": "Ver conteúdo e chances",
+  "vipPacks.empty": "Nenhum pack disponível no catálogo.",
+  "vipPacks.loadError": "Não foi possível carregar os packs.",
+  "vipPacks.retry": "Tentar novamente",
+  "vipPacks.openingNote": "O pack entrega {count} baús deste tipo. Os itens são definidos ao abrir cada baú; comprar baús não garante um resultado específico.",
+  "vipPacks.draws": "Cada baú sorteia entre {min} e {max} entradas de recompensa.",
+  "vipPacks.chanceNote": "Chances do primeiro sorteio de cada baú, calculadas pelos pesos ativos de raridade e item. Em baús com vários sorteios, as chances seguintes mudam porque entradas já sorteadas são removidas. As quantidades ao lado dos itens são por entrada sorteada.",
+  "vipPacks.previewError": "O conteúdo deste baú não está disponível agora. Feche e tente novamente."
+});
+Object.assign(GAME_MESSAGES.en,{
+  "vipPacks.title": "Chest packs",
+  "vipPacks.subtitle": "One chest type per pack. Choose the category that suits your journey.",
+  "vipPacks.prototype": "Coming soon: purchases are not available yet. Displayed prices belong to the planned offer.",
+  "vipPacks.loading": "Loading catalog…",
+  "vipPacks.soon": "Coming soon",
+  "vipPacks.quantity": "{count} chests",
+  "vipPacks.priceTbd": "Price to be announced",
+  "vipPacks.limit": "Planned limit per account: {count}",
+  "vipPacks.preview": "View contents and chances",
+  "vipPacks.empty": "No packs available in the catalog.",
+  "vipPacks.loadError": "Could not load the packs.",
+  "vipPacks.retry": "Try again",
+  "vipPacks.openingNote": "The pack contains {count} chests of this type. Items are determined when each chest is opened; buying chests does not guarantee a specific outcome.",
+  "vipPacks.draws": "Each chest draws between {min} and {max} reward entries.",
+  "vipPacks.chanceNote": "Chances for the first draw of each chest, calculated from active rarity and item weights. With multiple draws, later chances change because drawn entries are removed. Item quantities refer to one drawn entry.",
+  "vipPacks.previewError": "This chest's contents are unavailable right now. Close and try again."
+});
+Object.assign(GAME_MESSAGES.es,{
+  "vipPacks.title": "Packs de cofres",
+  "vipPacks.subtitle": "Un tipo de cofre por pack. Elige la categoría que acompañe tu aventura.",
+  "vipPacks.prototype": "Próximamente: las compras aún no están disponibles. Los precios mostrados corresponden a la oferta prevista.",
+  "vipPacks.loading": "Cargando catálogo…",
+  "vipPacks.soon": "Próximamente",
+  "vipPacks.quantity": "{count} cofres",
+  "vipPacks.priceTbd": "Precio por definir",
+  "vipPacks.limit": "Límite previsto por cuenta: {count}",
+  "vipPacks.preview": "Ver contenido y probabilidades",
+  "vipPacks.empty": "No hay packs disponibles en el catálogo.",
+  "vipPacks.loadError": "No se pudieron cargar los packs.",
+  "vipPacks.retry": "Intentar de nuevo",
+  "vipPacks.openingNote": "El pack contiene {count} cofres de este tipo. Los objetos se determinan al abrir cada cofre; comprar cofres no garantiza un resultado específico.",
+  "vipPacks.draws": "Cada cofre sortea entre {min} y {max} entradas de recompensa.",
+  "vipPacks.chanceNote": "Probabilidades del primer sorteo de cada cofre, calculadas con los pesos activos de rareza y objeto. Con varios sorteos, las probabilidades siguientes cambian porque se eliminan las entradas ya sorteadas. Las cantidades corresponden a una entrada sorteada.",
+  "vipPacks.previewError": "El contenido de este cofre no está disponible ahora. Cierra e inténtalo de nuevo."
+});
+// VIP top-level navigation.
+Object.assign(GAME_MESSAGES.pt,{"vipTabs.details":"Detalhes","vipTabs.store":"Loja","vipTabs.subscription":"Assinatura","vipTabs.navigation":"Seções VIP"});
+Object.assign(GAME_MESSAGES.en,{"vipTabs.details":"Details","vipTabs.store":"Store","vipTabs.subscription":"Subscription","vipTabs.navigation":"VIP sections"});
+Object.assign(GAME_MESSAGES.es,{"vipTabs.details":"Detalles","vipTabs.store":"Tienda","vipTabs.subscription":"Suscripción","vipTabs.navigation":"Secciones VIP"});
+Object.assign(GAME_MESSAGES.pt,{"vipPacks.showQr":"Exibir QR Code","vipPacks.qrDemo":"QR Code demonstrativo. Não efetue pagamentos: as compras ainda não estão disponíveis."});
+Object.assign(GAME_MESSAGES.en,{"vipPacks.showQr":"Show QR Code","vipPacks.qrDemo":"Demo QR code. Do not send payments: purchases are not available yet."});
+Object.assign(GAME_MESSAGES.es,{"vipPacks.showQr":"Mostrar QR Code","vipPacks.qrDemo":"Código QR de demostración. No realices pagos: las compras aún no están disponibles."});
+
+Object.assign(GAME_MESSAGES.pt,{"vipOrders.historyType": "Loja VIP", "vipOrders.createTitle": "Criar pedido", "vipOrders.createNote": "Um pedido registra este preço e esta quantidade. O pagamento será conferido manualmente antes da entrega. Só pague depois de criar o pedido.", "vipOrders.create": "Criar pedido e exibir QR Code", "vipOrders.loading": "Carregando…", "vipOrders.payment": "Pagamento do pedido", "vipOrders.orderId": "Pedido", "vipOrders.paymentNote": "Confira o destinatário e o valor antes de pagar. Se possível, informe o código do pedido na descrição da transferência. Após o pagamento, clique em “Já paguei”. A entrega depende da conferência manual. Não pague o mesmo pedido novamente.", "vipOrders.paid": "Já paguei", "vipOrders.qrError": "Não foi possível exibir o QR Code. Não efetue pagamentos; tente novamente ou contate o suporte.", "vipOrders.cancel": "Cancelar pedido", "vipOrders.paidConfirm": "Confirma que já efetuou o pagamento deste pedido? Isso o enviará para conferência manual; não confirma recebimento do dinheiro nem entrega os itens imediatamente.", "vipOrders.cancelConfirm": "Cancele somente se não pagou este pedido. Caso já tenha pago, contate o suporte. Cancelar não efetua reembolso.", "vipOrders.confirm": "Confirmar", "vipOrders.title": "Meus pedidos", "vipOrders.refresh": "Atualizar", "vipOrders.reviewNote": "Pagamento informado. Aguarde a conferência manual. Não pague novamente; fale com o suporte se precisar corrigir o pedido.", "vipOrders.empty": "Você ainda não tem pedidos nesta página.", "vipOrders.pages": "Páginas de pedidos", "vipOrders.previous": "Anterior", "vipOrders.next": "Próxima", "vipOrders.loadError": "Não foi possível carregar os pedidos. Use Atualizar para tentar novamente.", "vipOrders.status.WAITING_PAYMENT": "Aguardando pagamento", "vipOrders.status.UNDER_REVIEW": "Em análise", "vipOrders.status.DELIVERED": "Entregue", "vipOrders.status.CANCELLED": "Cancelado", "vipPacks.prototype": "Pedidos e pagamentos são conferidos manualmente. Packs sem pagamento configurado exibem apenas um QR Code demonstrativo."});
+
+Object.assign(GAME_MESSAGES.en,{"vipOrders.historyType": "VIP Store", "vipOrders.createTitle": "Create order", "vipOrders.createNote": "An order records this price and quantity. Payment is checked manually before delivery. Only pay after creating the order.", "vipOrders.create": "Create order and show QR code", "vipOrders.loading": "Loading…", "vipOrders.payment": "Order payment", "vipOrders.orderId": "Order", "vipOrders.paymentNote": "Check the recipient and amount before paying. If possible, include the order ID in the transfer description. After payment, select “I have paid”. Delivery requires manual review. Do not pay the same order twice.", "vipOrders.paid": "I have paid", "vipOrders.qrError": "Could not display the QR code. Do not send payment; try again or contact support.", "vipOrders.cancel": "Cancel order", "vipOrders.paidConfirm": "Have you already paid for this order? This submits it for manual review; it does not confirm receipt of funds or deliver items immediately.", "vipOrders.cancelConfirm": "Only cancel if you have not paid for this order. If you have paid, contact support. Cancellation does not issue a refund.", "vipOrders.confirm": "Confirm", "vipOrders.title": "My orders", "vipOrders.refresh": "Refresh", "vipOrders.reviewNote": "Payment reported. Await manual review. Do not pay again; contact support if you need to correct the order.", "vipOrders.empty": "You have no orders on this page.", "vipOrders.pages": "Order pages", "vipOrders.previous": "Previous", "vipOrders.next": "Next", "vipOrders.loadError": "Could not load orders. Select Refresh to try again.", "vipOrders.status.WAITING_PAYMENT": "Awaiting payment", "vipOrders.status.UNDER_REVIEW": "Under review", "vipOrders.status.DELIVERED": "Delivered", "vipOrders.status.CANCELLED": "Cancelled", "vipPacks.prototype": "Orders and payments are reviewed manually. Packs without payment configured only show a demo QR code."});
+
+Object.assign(GAME_MESSAGES.es,{"vipOrders.historyType": "Tienda VIP", "vipOrders.createTitle": "Crear pedido", "vipOrders.createNote": "Un pedido registra este precio y esta cantidad. El pago se verifica manualmente antes de la entrega. Paga solo después de crear el pedido.", "vipOrders.create": "Crear pedido y mostrar código QR", "vipOrders.loading": "Cargando…", "vipOrders.payment": "Pago del pedido", "vipOrders.orderId": "Pedido", "vipOrders.paymentNote": "Verifica el destinatario y el importe antes de pagar. Si es posible, incluye el código del pedido en la descripción de la transferencia. Después del pago, pulsa “Ya pagué”. La entrega requiere revisión manual. No pagues el mismo pedido dos veces.", "vipOrders.paid": "Ya pagué", "vipOrders.qrError": "No se pudo mostrar el código QR. No realices pagos; inténtalo de nuevo o contacta con soporte.", "vipOrders.cancel": "Cancelar pedido", "vipOrders.paidConfirm": "¿Ya has pagado este pedido? Se enviará a revisión manual; esto no confirma la recepción del dinero ni entrega los objetos de inmediato.", "vipOrders.cancelConfirm": "Cancela solo si no has pagado este pedido. Si ya pagaste, contacta con soporte. Cancelar no emite un reembolso.", "vipOrders.confirm": "Confirmar", "vipOrders.title": "Mis pedidos", "vipOrders.refresh": "Actualizar", "vipOrders.reviewNote": "Pago informado. Espera la revisión manual. No vuelvas a pagar; contacta con soporte si necesitas corregir el pedido.", "vipOrders.empty": "No tienes pedidos en esta página.", "vipOrders.pages": "Páginas de pedidos", "vipOrders.previous": "Anterior", "vipOrders.next": "Siguiente", "vipOrders.loadError": "No se pudieron cargar los pedidos. Pulsa Actualizar para intentarlo de nuevo.", "vipOrders.status.WAITING_PAYMENT": "Esperando pago", "vipOrders.status.UNDER_REVIEW": "En revisión", "vipOrders.status.DELIVERED": "Entregado", "vipOrders.status.CANCELLED": "Cancelado", "vipPacks.prototype": "Los pedidos y pagos se verifican manualmente. Los packs sin pago configurado solo muestran un código QR de demostración."});

@@ -243,9 +243,9 @@
     },
     "vip.js": {
       "requests": "236a13336f4f2f4776c28abe70ec209611539052b96d942d56c108999b829b0e",
-      "identifiers": "cc9e596e2b8bf574fbbf18fc51a7336cb4466515ea3e8f043df2ab8c5b941841",
+      "identifiers": "b48afcfdf58174aeae8b0241f3fc2856282298a9d2cbe53751cd9fb5856ea93e",
       "requestCount": 4,
-      "identifierCount": 6
+      "identifierCount": 8
     },
     "world-boss.js": {
       "requests": "eb2237b0f2c74da1c490bfa081f4ffc208069b21d7f2e059577c8b842c9e0e13",
@@ -256,6 +256,8 @@
   },
   "featureUpdates": {
     "account-email": "auth.js adds email-flow-message selector for post-registration confirmation. Existing outgoing request expressions preserved.",
-    "calendar-choice": "activity-calendar.js now posts optionCode explicitly and refreshes the saved state after conflicts; adds native choice dialog controls."
+    "calendar-choice": "activity-calendar.js now posts optionCode explicitly and refreshes the saved state after conflicts; adds native choice dialog controls.",
+    "vip-packs": "vip.js adds the vip-pack-catalog container; existing VIP energy and plan request expressions are preserved.",
+    "vip-tabs": "vip.js adds accessible details/store tab selectors; existing VIP request expressions remain unchanged."
   }
 }

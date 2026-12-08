@@ -17,6 +17,7 @@ public class PlayerActivityRecorder {
         if(payload==null)return;
         Type type=switch(eventType){
             case "MERCHANT_PURCHASED"->Type.MERCHANT;
+            case "VIP_ORDER_DELIVERED"->Type.VIP_SHOP;
             case "DIGIMON_BORN"->Type.BIRTH;case "DIGIMON_EVOLVED"->Type.EVOLUTION;
             case "DIGIMON_REBORN"->Type.REBIRTH;case "EVOLUTION_FRAGMENTS_EXCHANGED"->Type.FRAGMENT_EXCHANGE;
             case "MISSION_CLAIMED"->Type.MISSION;case "CHEST_OPENED"->Type.CHEST;
@@ -47,6 +48,7 @@ public class PlayerActivityRecorder {
         long xp=number(p,"xpGained");if(xp>0)details.add("+"+xp+" XP");
         String title,summary;
         switch(type){
+            case VIP_SHOP->{title="Pack da Loja VIP recebido";summary=number(p,"quantity")+" × "+label(p,"itemName","Baú");details.add("Pedido: "+text(p,"orderId"));}
             case MERCHANT->{title="Compra no Comerciante Itinerante";summary=number(p,"quantity")+" × "+label(p,"itemName","Item");details.add("Custo: "+number(p,"costBits")+" Bits");}
             case BIRTH->{title="Digimon nasceu";summary=label(p,"digimonName","Digimon");details.add("Raridade: "+rarityLabel(text(p,"rarity")));details.add("Grade: "+label(p,"grade","Não informada"));details.add("Digitama: "+label(p,"digitamaName","Digitama"));}
             case EVOLUTION->{title="Digievolução concluída";summary=label(p,"previousName","Digimon")+" → "+label(p,"targetName",label(p,"digimonName","Digimon"));details.add("Parceiro: "+label(p,"digimonName","Digimon"));details.add("Nível: "+number(p,"level"));}

@@ -1,4 +1,5 @@
 const routes = {
+    "vip-packs": renderAdminVipPacksPage,
     "tower-simulator": renderTowerSimulatorPage,
     "skills": renderAdminSkillsPage,
     "skill-simulator": renderSkillSimulatorPage,

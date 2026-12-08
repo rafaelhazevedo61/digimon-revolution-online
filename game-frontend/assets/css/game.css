@@ -5210,3 +5210,71 @@ body {
   .rebirth-page-container .rebirth-bonus-card { padding: 1rem; }
   .rebirth-page-container .rebirth-level-badge, .rebirth-page-container .rebirth-code-available { padding: .45rem .7rem; font-size: .75rem; }
 }
+
+/* VIP pack catalog: all purchase actions remain unavailable in this prototype. */
+.vip-packs-section { min-width:0; margin-top:20px; padding:20px; border:1px solid #1e293b; border-radius:16px; background:rgba(15,23,42,.8); }
+.vip-packs-eyebrow { color:#fbbf24; font-size:.65rem; font-weight:800; letter-spacing:.18em; }
+.vip-packs-section h3 { margin:8px 0; font-size:1.5rem; font-weight:800; }
+.vip-packs-header { display:block; min-width:0; }
+.vip-packs-subtitle { max-width:64ch; margin:0; color:#94a3b8; font-size:.875rem; line-height:1.7; white-space:normal; overflow-wrap:anywhere; }
+.vip-packs-notice { margin:18px 0; padding:14px 16px; border:1px solid #854d0e; border-radius:12px; background:#42200644; color:#fde68a; font-size:.8rem; line-height:1.6; }
+.vip-packs-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+.vip-pack-card { display:flex; flex-direction:column; min-width:0; padding:22px; border:1px solid #334155; border-radius:16px; background:linear-gradient(155deg,#172033,#0b1222); }
+.vip-pack-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.vip-pack-icon { display:block; flex:0 0 56px; width:56px; height:56px; color:#fbbf24; }
+.vip-pack-icon img, .vip-pack-icon svg { display:block; width:100%; height:100%; max-width:100%; object-fit:contain; }
+.vip-pack-badge { padding:5px 9px; border:1px solid #854d0e; border-radius:999px; background:#42200666; color:#fde68a; font-size:.65rem; font-weight:700; }
+.vip-pack-quantity { margin:20px 0 6px; color:#67e8f9; font-size:.8rem; font-weight:800; }
+.vip-pack-card h4 { font-size:1.1rem; line-height:1.5; font-weight:750; }
+.vip-pack-description { flex:1; margin:10px 0 18px; color:#94a3b8; font-size:.8rem; line-height:1.7; }
+.vip-pack-price { margin-bottom:12px; color:#fde68a; font-size:1.2rem; font-weight:800; }
+.vip-pack-limit { color:#94a3b8; font-size:.7rem; margin-bottom:12px; }
+.vip-pack-card button { width:100%; margin-top:8px; min-height:44px; }
+.vip-pack-card button:disabled { opacity:.5; cursor:not-allowed; }
+.vip-pack-dialog { width:min(720px,calc(100% - 24px)); max-height:90vh; padding:0; border:1px solid #334155; border-radius:16px; background:#0f172a; color:#e2e8f0; }
+.vip-pack-dialog::backdrop { background:#020617cc; }
+.vip-pack-preview-content { padding:24px; }
+.vip-pack-preview-content header { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+.vip-pack-preview-content h3 { font-size:1.2rem; font-weight:800; }
+.vip-pack-preview-content header button { font-size:1.7rem; line-height:1; padding:0 6px; }
+.vip-pack-preview-content p { margin:14px 0; color:#94a3b8; font-size:.8rem; line-height:1.7; }
+.vip-pack-loot-list { display:grid; gap:8px; margin-top:20px; }
+.vip-pack-loot-row { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:12px; border:1px solid #334155; border-radius:10px; }
+.vip-pack-loot-row strong { font-size:.85rem; }
+.vip-pack-loot-row small { display:block; color:#94a3b8; font-size:.7rem; margin-top:5px; }
+.vip-pack-loot-row > span { color:#67e8f9; font-size:.85rem; white-space:nowrap; }
+@media(min-width:640px){.vip-packs-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(min-width:1024px){.vip-page-container{max-width:80rem;padding:1.5rem 2rem 5rem;}.vip-packs-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+.vip-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; width:100%; max-width:36rem; padding:5px; margin:0 0 22px; border:1px solid #334155; border-radius:14px; background:#0b1222; }
+.vip-tabs [role="tab"] { min-width:0; min-height:44px; padding:10px 12px; border-radius:10px; color:#94a3b8; font-size:.875rem; font-weight:750; transition:background .15s,color .15s; }
+.vip-tabs [aria-selected="true"] { background:#164e63; color:#cffafe; box-shadow:inset 0 0 0 1px #0891b2; }
+.vip-tabs [role="tab"]:hover { color:#f8fafc; }
+.vip-tabs [role="tab"]:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
+.vip-tab-panel[hidden] { display:none !important; }
+@media(prefers-reduced-motion:reduce){.vip-tabs [role="tab"]{transition:none;}}
+
+/* Keep the two store sections aligned, including long localized labels. */
+.vip-tab-panel { min-width:0; }
+.vip-store-plans, .vip-packs-section { box-sizing:border-box; width:100%; }
+.vip-store-plans { padding:20px; }
+.vip-store-plan-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:16px; }
+.vip-store-plan-grid > div { min-width:0; }
+.vip-packs-notice, .vip-pack-card h4, .vip-pack-description { overflow-wrap:anywhere; }
+.vip-pack-card, .vip-pack-top { min-width:0; }
+.vip-pack-card button { box-sizing:border-box; padding-inline:12px; white-space:normal; line-height:1.4; }
+.vip-pack-badge { text-align:center; }
+@media(min-width:640px){.vip-store-plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:479px){.vip-store-plans,.vip-packs-section{padding:16px;}.vip-packs-section h3{font-size:1.25rem;}.vip-pack-card{padding:18px;}.vip-packs-notice{margin-block:16px;}.vip-pack-preview-content{padding:18px;}}
+
+#vip-panel-store > .vip-packs-section { margin-top:0; }
+@media(max-width:359px){.vip-tabs [role="tab"]{padding-inline:6px;font-size:.8rem;}}
+/* Manual VIP orders share the shop panel and remain readable on small screens. */
+.vip-orders-header,.vip-order-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.vip-order-actions{justify-content:flex-start;margin-top:16px;}
+.vip-order-card{padding:20px;margin-top:16px;border:1px solid #334155;border-radius:14px;background:#0b1222;overflow-wrap:anywhere;}
+.vip-order-card p{color:#94a3b8;line-height:1.6;margin-top:8px;}
+.vip-order-status{font-size:.8rem;color:#fde68a;}.vip-order-status[data-status=DELIVERED]{color:#86efac;}.vip-order-status[data-status=CANCELLED]{color:#cbd5e1;}
+.vip-order-id{font-size:.8rem;overflow-wrap:anywhere;}.vip-order-summary{font-weight:700;line-height:1.6;margin-block:16px;}
+.vip-order-qr{display:block;max-width:100%;height:auto;background:white;border-radius:12px;margin:20px auto;}
+@media(max-width:479px){.vip-order-actions button{width:100%;}.vip-order-card{padding:16px;}}
