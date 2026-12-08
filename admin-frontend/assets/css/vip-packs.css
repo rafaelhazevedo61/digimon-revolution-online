@@ -8,3 +8,5 @@
 @media(max-width:1050px){.vip-admin-layout{grid-template-columns:1fr;}}
 .vip-admin-dialog{width:min(560px,calc(100vw - 32px));padding:24px;color:#e2e8f0;background:#0f172a;border:1px solid #475569;border-radius:16px;}
 .vip-admin-dialog::backdrop{background:rgba(0,0,0,.7);}.vip-admin-dialog form{display:grid;gap:18px;}.vip-admin-dialog p{line-height:1.6;overflow-wrap:anywhere;}.vip-admin-dialog label{display:block;line-height:1.6;}.vip-admin-dialog textarea{display:block;width:100%;min-height:100px;}
+.vip-admin-editor [data-vp-editor-status]{min-height:1.5em;color:#86efac;overflow-wrap:anywhere;}
+.vip-admin-editor [data-vp-editor-status][role=alert]{color:#fca5a5;}

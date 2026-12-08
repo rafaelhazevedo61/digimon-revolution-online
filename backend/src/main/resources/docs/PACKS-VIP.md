@@ -137,3 +137,7 @@ Checklist local:
 ## Fora deste fluxo
 
 Sem gateway, webhook, leitura automática de extrato, upload de comprovantes, reembolso automático ou compra de assinaturas VIP pelo novo endpoint. Expiração de pedidos, recibo por e-mail e conciliação automática ficam para evolução futura. Ativar pedidos pressupõe que a operação de conferência manual e suporte está disponível.
+
+## Confirmação de edição no admin
+
+Depois de salvar, a oferta permanece selecionada no editor, incluindo a opção Aceitar pedidos e a URL do QR Code. A tela relê o catálogo e só confirma o sucesso quando a configuração retornada corresponde à solicitada. Divergência da API, falha de atualização ou QR inválido aparece junto ao botão Salvar, sem apagar a edição. O botão Atualizar também mantém a oferta selecionada e apresenta os valores atuais do servidor.
