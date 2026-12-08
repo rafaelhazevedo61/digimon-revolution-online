@@ -56,6 +56,7 @@ public class UseItemUseCase {
         if (type == null) {
             throw new BadRequestException("Item type is required");
         }
+        if (type == ItemType.SKILL_TRAINING_DISC) throw new BadRequestException("Use o Disco de Técnica na tela de Técnicas e escolha o Digimon e a técnica.");
         if (isIncubationOnly(type)) {
             throw new BadRequestException("Digitamas e incubadoras devem ser usados pela tela de incubação");
         }

@@ -411,6 +411,30 @@ class OpenChestUseCaseTest {
         );
     }
 
+    @Test void bonusRollsPerChestAndReplayNeverRollsAgain(){
+        UUID playerId=UUID.randomUUID(),digimonId=UUID.randomUUID();
+        var chestItem=itemDefinition(1L,"CHEST_BOSS_DAILY_TEST","Baú diário","CHEST",99);
+        var reward=itemDefinition(2L,"FRAGMENT_AGUMON","Fragmento","EVOLUTION_MATERIAL",999);
+        var disc=itemDefinition(3L,"SKILL_TRAINING_DISC","Disco de Técnica","CONSUMABLE",999);
+        var chest=chest("CHEST_BOSS_DAILY_TEST",chestItem,reward);
+        var player=Player.builder().id(playerId).activeDigimonId(digimonId).build();
+        var digimon=Digimon.builder().id(digimonId).playerId(playerId).build();
+        var owned=inventory(playerId,ItemType.LOOT_CHEST,chestItem,3);
+        stubCommon(playerId,digimonId,player,digimon,chest,owned,reward);
+        when(itemDefinitionRepository.findByCode("SKILL_TRAINING_DISC")).thenReturn(Optional.of(disc));
+        var bonus=mock(ChestBonusDropService.class);var rows=List.of(new ChestBonusDropService.Bonus("SKILL_TRAINING_DISC","Disco de Técnica","SKILL_TRAINING_DISC","LEGENDARY",100,1));
+        when(bonus.entries(chest.getCode())).thenReturn(rows);
+        when(bonus.roll(rows)).thenReturn(List.of(new ChestLootRoller.ChestLootItem(LootRarity.LEGENDARY,ItemType.SKILL_TRAINING_DISC,null,1)));
+        when(chestOpeningRepository.saveAndFlush(any())).thenAnswer(inv->{ChestOpeningEntity opening=inv.getArgument(0);opening.setId(5L);return opening;});
+        var service=new OpenChestUseCase(playerRepository,digimonRepository,inventoryRepository,itemDefinitionRepository,chestDefinitionRepository,chestOpeningRepository,chestLootRoller,transactionAuditPublisher,grantEquipmentUseCase,bonus);
+        var response=service.execute(token(playerId),new OpenChestRequest(chest.getCode(),"bonus-batch",3));
+        assertThat(response.items().stream().filter(i->i.itemCode().equals("SKILL_TRAINING_DISC")).mapToInt(i->i.quantity()).sum()).isEqualTo(3);
+        verify(bonus,times(3)).roll(rows);verify(bonus).entries(chest.getCode());
+        var opening=org.mockito.ArgumentCaptor.forClass(ChestOpeningEntity.class);verify(chestOpeningRepository).saveAndFlush(opening.capture());
+        when(chestOpeningRepository.findByRequestId("bonus-batch")).thenReturn(Optional.of(opening.getValue()));
+        service.execute(token(playerId),new OpenChestRequest(chest.getCode(),"bonus-batch",3));verify(bonus,times(3)).roll(rows);
+    }
+
     private String token(UUID playerId) {
         return JwtTokenCodec.create(
                 java.util.Map.of(

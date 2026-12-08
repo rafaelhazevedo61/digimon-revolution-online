@@ -55,6 +55,7 @@ public class OpenChestUseCase {
     private static final Logger log = LoggerFactory.getLogger(OpenChestUseCase.class);
     private static final String OPENING_SOURCE = "PLAYER_INVENTORY";
     private static final int MAX_BATCH_QUANTITY = 999;
+    private ChestBonusDropService bonusDrops;
     private final PlayerRepository playerRepository;
     private final DigimonRepository digimonRepository;
     private final InventoryRepository inventoryRepository;
@@ -98,12 +99,15 @@ public class OpenChestUseCase {
         // (preserva ordem de ocorrência e evita duplicatas quando o mesmo item estoura em rolagens diferentes).
         Set<String> itemsAtStackLimit = new LinkedHashSet<>();
         LootRarity primaryRarity = null;
+        var bonuses=bonusDrops==null?List.<ChestBonusDropService.Bonus>of():bonusDrops.entries(chest.getCode());
         for (int index = 0; index < quantity; index++) {
             ChestLootRoller.ChestLootRoll roll = chestLootRoller.roll(chest.getLootTable());
             if (primaryRarity == null) {
                 primaryRarity = roll.rarity();
             }
-            for (ChestLootRoller.ChestLootItem reward : roll.items()) {
+            var rewards=new ArrayList<>(roll.items());
+            if(bonusDrops!=null)rewards.addAll(bonusDrops.roll(bonuses));
+            for (ChestLootRoller.ChestLootItem reward : rewards) {
                 ChestLootRoller.ChestLootItem resolvedReward = resolveEquipmentRarity(reward);
                 CreditResult creditResult = creditReward(playerId, activeDigimon, resolvedReward, ignoreMaxStackItems);
                 if (creditResult.stackLimitReached()) {
@@ -309,6 +313,10 @@ public class OpenChestUseCase {
         return new ChestOpeningItemResponse(itemCode, itemName, item.getRarity(), item.getItemType(), item.getMaterialCode(), item.getQuantity(), item.getEquipmentTemplateName(), item.getEquipmentRarity());
     }
 
+    @org.springframework.beans.factory.annotation.Autowired
+    public OpenChestUseCase(PlayerRepository players,DigimonRepository digimons,InventoryRepository inventory,ItemDefinitionRepository items,ChestDefinitionRepository chests,ChestOpeningRepository openings,ChestLootRoller roller,TransactionAuditPublisher audit,GrantEquipmentUseCase equipment,ChestBonusDropService bonuses){
+        this(players,digimons,inventory,items,chests,openings,roller,audit,equipment);this.bonusDrops=bonuses;
+    }
     public OpenChestUseCase(final PlayerRepository playerRepository, final DigimonRepository digimonRepository, final InventoryRepository inventoryRepository, final ItemDefinitionRepository itemDefinitionRepository, final ChestDefinitionRepository chestDefinitionRepository, final ChestOpeningRepository chestOpeningRepository, final ChestLootRoller chestLootRoller, final TransactionAuditPublisher transactionAuditPublisher, final GrantEquipmentUseCase grantEquipmentUseCase) {
         this.playerRepository = playerRepository;
         this.digimonRepository = digimonRepository;

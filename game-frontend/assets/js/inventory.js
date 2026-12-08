@@ -507,7 +507,7 @@ function invRenderItems() {
     const isXpDiskItem = invIsXpDisk(item.itemType);
     const isBatchUsableItem = isXpDiskItem || item.itemType === "POTION_SMALL" || item.itemType === "TRAINING_STONE" || item.itemType === "DATA_CORE";
     const name = invItemDisplayName(item);
-    const emoji = isXpDiskItem ? invItemEmoji(item.itemType) : def ? invCategoryEmoji(def.category) : invItemEmoji(item.itemType);
+    const emoji = item.itemType === "SKILL_TRAINING_DISC" ? "💿" : isXpDiskItem ? invItemEmoji(item.itemType) : def ? invCategoryEmoji(def.category) : invItemEmoji(item.itemType);
     const catName = def ? invCategoryLabel(def.category) : invItemCategoryName(item.itemType);
     const category = invResolvedCategory(item);
     const catBadge = def ? invCategoryBadge(category) : invItemCategory(item.itemType);
@@ -528,7 +528,7 @@ function invRenderItems() {
       </div>
     ` : incubatorItem ? `
       <button class="btn-sm btn-primary whitespace-nowrap" onclick="navigateTo('incubation')" data-i18n="play.usar">${escapeHtml(gameT("play.usar"))}</button>
-    ` : isBatchUsableItem ? `
+    ` : item.itemType === "SKILL_TRAINING_DISC" ? `<button type="button" class="btn-sm btn-primary" onclick="navigateTo('skills')">${escapeHtml(gameT("skills.discs.inventory"))}</button>` : isBatchUsableItem ? `
       <div class="inventory-batch-controls">
         <input id="${batchQuantityInputId}" class="input w-16 text-center" type="number" min="1" max="${maxUseQuantity}" value="1" aria-label="${escapeAttr(gameT("play.quantity.of",{name}))}" />
         <button class="btn-sm btn-primary whitespace-nowrap" onclick="invUseItem('${escapeHtml(item.itemType)}', document.getElementById('${batchQuantityInputId}').value)" data-i18n="play.usar">${escapeHtml(gameT("play.usar"))}</button>

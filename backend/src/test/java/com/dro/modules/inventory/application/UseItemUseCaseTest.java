@@ -612,4 +612,10 @@ class UseItemUseCaseTest {
                 JwtSettings.getSecret()
         );
     }
+    @Test void techniqueDiscMustBeUsedWithAnExplicitTechnique(){
+        assertThatThrownBy(()->useItemUseCase.execute("unused-token",ItemType.SKILL_TRAINING_DISC))
+            .isInstanceOf(com.dro.shared.exception.BadRequestException.class)
+            .hasMessageContaining("tela de Técnicas");
+        verifyNoInteractions(inventoryRepository);
+    }
 }

@@ -12,9 +12,10 @@ async function renderSkillsPage(){
   const kinds={DAMAGE:gameT("cycle.dano"),HEAL:gameT("cycle.cura"),GUARD:gameT("cycle.protecao"),BREAK:gameT("cycle.dano.e.reducao.de.defesa")};
   const paint=()=>{
     const selected=data.skills.filter(s=>s.priority!=null).sort((a,b)=>a.priority-b.priority).map(s=>s.code);
-    content.innerHTML=`<div class="skills-summary"><strong>${escapeHtml(gameT("rest.030abd1ae229", {v0:(Number(data.bits).toLocaleString(getGameLocale()))}))}</strong><span>${escapeHtml(gameT("cycle.skills.cap", {cap:data.cap,rebirths:data.rebirths}))}</span></div><p class="skills-note" data-i18n="cycle.uma.tecnica.por.especie.as.tecnicas.antigas.permanecem.aprendidas.recargas.em.">${escapeHtml(gameT("cycle.uma.tecnica.por.especie.as.tecnicas.antigas.permanecem.aprendidas.recargas.em."))}</p>${renderEquippedSkills(data.skills)}<div class="skills-loadout"><h3 data-i18n="cycle.prioridade.de.uso">${escapeHtml(gameT("cycle.prioridade.de.uso"))}</h3>${[0,1,2,3].map(i=>`<label>${escapeHtml(gameT("cycle.priority.position", {position:i+1}))}<select data-skills-slot="${i}"><option value="" data-i18n="cycle.ataque.basico.vaga.livre">${escapeHtml(gameT("cycle.ataque.basico.vaga.livre"))}</option>${data.skills.map(s=>`<option value="${escapeAttr(s.code)}" ${selected[i]===s.code?"selected":""}>${escapeHtml(gameContentField(s, "name"))} · ${escapeHtml(gameT("play.level.value",{level:s.effectiveLevel}))}</option>`).join("")}</select></label>`).join("")}<button type="button" class="btn-primary" data-skills-equip data-i18n="cycle.salvar.prioridades">${escapeHtml(gameT("cycle.salvar.prioridades"))}</button></div><div class="skills-grid">${data.skills.map(s=>`<article class="skill-card"><span>${escapeHtml(s.species)} · ${escapeHtml(kinds[s.kind]||s.kind)}</span><h3>${escapeHtml(gameContentField(s, "name"))}</h3><p>${escapeHtml(gameT("cycle.skill.levels", {trained:s.trainedLevel,effective:s.effectiveLevel,cap:s.cap}))}</p><p class="skill-description">${escapeHtml(skillEffectDescription(s))}</p>${renderSkillTrainingPreview(s)}<p class="skill-preserved">${s.trainedLevel>s.effectiveLevel?gameT("cycle.o.treinamento.foi.preservado.o.nivel.em.uso.esta.limitado.pelo.nivel.e.pelos.r"):''}</p><p class="skill-cooldown">${escapeHtml(gameT("cycle.cooldown.after", {turns:Number(s.cooldown)}))}</p>${renderSkillTrainButton(s, data.bits)}</article>`).join("")}</div>${data.skills.length?"":`<p class="skills-note" data-i18n="cycle.nenhuma.tecnica.aprendida.por.este.parceiro.na.arena.usara.ataque.basico">${escapeHtml(gameT("cycle.nenhuma.tecnica.aprendida.por.este.parceiro.na.arena.usara.ataque.basico"))}</p>`}<p class="skills-note" data-skills-message role="status"></p>`;
+    content.innerHTML=`<div class="skills-summary"><strong>${escapeHtml(gameT("rest.030abd1ae229", {v0:(Number(data.bits).toLocaleString(getGameLocale()))}))}</strong><strong>${escapeHtml(gameT("skills.discs.balance",{count:Number(data.trainingDiscs)||0}))}</strong><span>${escapeHtml(gameT("cycle.skills.cap", {cap:data.cap,rebirths:data.rebirths}))}</span></div><p class="skills-note" data-i18n="cycle.uma.tecnica.por.especie.as.tecnicas.antigas.permanecem.aprendidas.recargas.em.">${escapeHtml(gameT("cycle.uma.tecnica.por.especie.as.tecnicas.antigas.permanecem.aprendidas.recargas.em."))}</p>${renderEquippedSkills(data.skills)}<div class="skills-loadout"><h3 data-i18n="cycle.prioridade.de.uso">${escapeHtml(gameT("cycle.prioridade.de.uso"))}</h3>${[0,1,2,3].map(i=>`<label>${escapeHtml(gameT("cycle.priority.position", {position:i+1}))}<select data-skills-slot="${i}"><option value="" data-i18n="cycle.ataque.basico.vaga.livre">${escapeHtml(gameT("cycle.ataque.basico.vaga.livre"))}</option>${data.skills.map(s=>`<option value="${escapeAttr(s.code)}" ${selected[i]===s.code?"selected":""}>${escapeHtml(gameContentField(s, "name"))} · ${escapeHtml(gameT("play.level.value",{level:s.effectiveLevel}))}</option>`).join("")}</select></label>`).join("")}<button type="button" class="btn-primary" data-skills-equip data-i18n="cycle.salvar.prioridades">${escapeHtml(gameT("cycle.salvar.prioridades"))}</button></div><div class="skills-grid">${data.skills.map(s=>`<article class="skill-card"><span>${escapeHtml(s.species)} · ${escapeHtml(kinds[s.kind]||s.kind)}</span><h3>${escapeHtml(gameContentField(s, "name"))}</h3><p>${escapeHtml(gameT("cycle.skill.levels", {trained:s.trainedLevel,effective:s.effectiveLevel,cap:s.cap}))}</p><p class="skill-description">${escapeHtml(skillEffectDescription(s))}</p>${renderSkillTrainingPreview(s)}<p class="skill-preserved">${s.trainedLevel>s.effectiveLevel?gameT("cycle.o.treinamento.foi.preservado.o.nivel.em.uso.esta.limitado.pelo.nivel.e.pelos.r"):''}</p><p class="skill-cooldown">${escapeHtml(gameT("cycle.cooldown.after", {turns:Number(s.cooldown)}))}</p>${renderSkillTrainButton(s, data.bits)}${renderSkillDiscButton(s,data.trainingDiscs)}</article>`).join("")}</div>${data.skills.length?"":`<p class="skills-note" data-i18n="cycle.nenhuma.tecnica.aprendida.por.este.parceiro.na.arena.usara.ataque.basico">${escapeHtml(gameT("cycle.nenhuma.tecnica.aprendida.por.este.parceiro.na.arena.usara.ataque.basico"))}</p>`}<p class="skills-note" data-skills-message role="status"></p>`;
     content.querySelector("[data-skills-equip]").onclick=equip;
     content.querySelectorAll("[data-skills-train]").forEach(b=>b.onclick=()=>train(b.dataset.skillsTrain));
+    content.querySelectorAll("[data-skills-disc]").forEach(b=>b.onclick=()=>useDisc(b.dataset.skillsDisc));
   };
   const load=async()=>{
     const request=++serial;busy=true;setSearchDisabled(true);select.disabled=true;root.querySelector("[data-skills-refresh]").disabled=true;content.textContent=gameT("cycle.carregando.tecnicas");
@@ -22,10 +23,10 @@ async function renderSkillsPage(){
     catch(error){if(live()&&request===serial){content.innerHTML=`<p class="skills-note" data-skills-error></p><button class="btn-secondary" data-skills-retry data-i18n="cycle.tentar.novamente">${escapeHtml(gameT("cycle.tentar.novamente"))}</button>`;content.querySelector("[data-skills-error]").textContent=error.message;content.querySelector("button").onclick=load;}}
     finally{if(live()&&request===serial){busy=false;setSearchDisabled(false);select.disabled=false;root.querySelector("[data-skills-refresh]").disabled=false;}}
   };
-  const mutate=async(url,body,method)=>{
+  const mutate=async(url,body,method,messageKey="cycle.estrategia.atualizada")=>{
     if(busy)return;busy=true;setSearchDisabled(true);select.disabled=true;content.querySelectorAll("button").forEach(b=>b.disabled=true);
-    try{const next=await (method==="PUT"?apiPut(url,body):apiPost(url,body));if(!live())return;data=next;paint();content.querySelector("[data-skills-message]").textContent=gameT("cycle.estrategia.atualizada");}
-    catch(error){if(live()){paint();content.querySelector("[data-skills-message]").textContent=error.message||gameT("cycle.nao.foi.possivel.salvar");}}
+    try{const next=await (method==="PUT"?apiPut(url,body):apiPost(url,body));if(!live())return;data=next;paint();content.querySelector("[data-skills-message]").textContent=gameT(messageKey);}
+    catch(error){if(live()){paint();content.querySelector("[data-skills-message]").textContent=(typeof gameServerText==='function'?gameServerText(error.message):error.message)||gameT("cycle.nao.foi.possivel.salvar");}}
     finally{busy=false;if(live()){select.disabled=false;setSearchDisabled(false);}}
   };
   const equip=()=>{
@@ -33,10 +34,20 @@ async function renderSkillsPage(){
     if(new Set(codes).size!==codes.length){content.querySelector("[data-skills-message]").textContent=gameT("cycle.selecione.tecnicas.distintas");return;}
     mutate("/digimon-skills/"+data.digimonId+"/loadout",{skills:codes},"PUT");
   };
-  const train=code=>{
-    const skill=data.skills.find(s=>s.code===code),key=data.digimonId+":"+code+":"+skill.trainedLevel;
+  const train=(code,method="BITS")=>{
+    const skill=data.skills.find(s=>s.code===code),key=data.digimonId+":"+code+":"+skill.trainedLevel+":"+method;
     if(!requests.has(key))requests.set(key,crypto.randomUUID());
-    mutate("/digimon-skills/"+data.digimonId+"/train",{requestId:requests.get(key),code,expectedLevel:skill.trainedLevel},"POST");
+    mutate("/digimon-skills/"+data.digimonId+"/train"+(method==="DISC"?"/disc":""),{requestId:requests.get(key),code,expectedLevel:skill.trainedLevel},"POST",method==="DISC"?"skills.discs.success":"cycle.estrategia.atualizada");
+  };
+  const useDisc=code=>{
+    if(busy)return;
+    const skill=data.skills.find(s=>s.code===code);
+    if(!skill||skill.trainedLevel>=skill.cap||!(Number(data.trainingDiscs)>0))return;
+    const previous=document.activeElement,dialog=document.createElement('dialog');dialog.className='skill-disc-dialog';dialog.setAttribute('aria-label',gameT('skills.discs.confirmTitle'));
+    dialog.innerHTML=`<h3>${escapeHtml(gameT('skills.discs.confirmTitle'))}</h3><p>${escapeHtml(data.name)} · ${escapeHtml(gameContentField(skill,'name'))}</p><p>${escapeHtml(gameT('skills.discs.confirm',{current:skill.trainedLevel,next:skill.trainedLevel+1}))}</p><p>${escapeHtml(skillEffectDescription({...skill,effectiveLevel:skill.trainedLevel+1}))}</p><div><button type="button" class="btn-secondary" data-disc-cancel>${escapeHtml(gameT('skills.discs.cancel'))}</button><button type="button" class="btn-primary" data-disc-confirm>${escapeHtml(gameT('skills.discs.consume'))}</button></div>`;
+    dialog.querySelector('[data-disc-cancel]').onclick=()=>dialog.close();
+    dialog.querySelector('[data-disc-confirm]').onclick=()=>{dialog.close();if(live()&&!busy)train(code,'DISC');};
+    dialog.addEventListener('close',()=>{dialog.remove();if(previous?.isConnected)previous.focus();});document.body.appendChild(dialog);dialog.showModal();
   };
   const filterPartners=()=>{
     if(busy)return;
@@ -113,4 +124,10 @@ function renderSkillTrainingPreview(skill) {
   const nextLevel=Number(skill.trainedLevel)+1;
   const next={...skill,effectiveLevel:Math.min(nextLevel,Number(skill.cap))};
   return `<p class="skill-preview"><strong>${escapeHtml(gameT("cycle.train.preview.level", {current:Number(skill.trainedLevel),next:nextLevel}))}</strong><br>${escapeHtml(skillEffectDescription(next))}<br>${escapeHtml(gameT("cycle.train.preview.cost", {price:Number(skill.nextCost).toLocaleString(getGameLocale()),turns:Number(skill.cooldown)}))}</p>`;
+}
+
+function renderSkillDiscButton(skill,count){
+  const capped=Number(skill.trainedLevel)>=Number(skill.cap),empty=!(Number(count)>0);
+  const label=capped?'skills.discs.capped':empty?'skills.discs.empty':'skills.discs.use';
+  return `<button type="button" class="btn-secondary skill-disc" data-skills-disc="${escapeAttr(skill.code)}" ${capped||empty?'disabled':''}>${escapeHtml(gameT(label))}</button>`;
 }
